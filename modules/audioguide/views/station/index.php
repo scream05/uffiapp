@@ -11,12 +11,12 @@
 
 use humhub\helpers\Html;
 
-$namen = ['golli' => 'Golli', 'tuermer' => 'Türmer Balthasar'];
+$namen = ['uffi' => 'Uffi', 'tuermer' => 'Türmer Balthasar'];
 $klaenge = ['glocke' => 'Die Feuerglocke läutet: Bamm – bamm – bamm.'];
 ?>
 <header class="kopf">
     <div class="breite">
-        <img src="<?= $res ?>/golli.svg" alt="Ente Golli">
+        <img src="<?= $res ?>/uffi-loewe.svg" alt="Uffi, der Löwe">
         <div>
             <div class="titel"><a href="/audioguide"><?= Html::encode($daten['titel']) ?></a> · Station <?= Html::encode($nr) ?></div>
             <h1><?= Html::encode($station['name']) ?></h1>
@@ -92,7 +92,7 @@ $klaenge = ['glocke' => 'Die Feuerglocke läutet: Bamm – bamm – bamm.'];
     <section class="karte ziffer" id="ziffer" hidden>
         <div>Schatzziffer von Station <?= Html::encode($nr) ?></div>
         <div class="zahl"><?= (int)$station['ziffer'] ?></div>
-        <div>Golli hat sie in dein Schatzbuch geschrieben.</div>
+        <div>Uffi hat sie in dein Schatzbuch geschrieben.</div>
         <p style="margin:12px 0 0"><a class="knopf" href="/audioguide">Zum Schatzbuch</a></p>
     </section>
 
@@ -113,10 +113,10 @@ $klaenge = ['glocke' => 'Die Feuerglocke läutet: Bamm – bamm – bamm.'];
             if (!an) { var a = el.querySelector('audio'); if (a && !a.paused) a.pause(); }
             el.hidden = !an;
         });
-        if (merken) schreib('golli.stufe', stufe);
+        if (merken) schreib('audioguide.stufe', stufe);
     }
     knoepfe.forEach(function (b) { b.addEventListener('click', function () { zeigeStufe(b.dataset.stufe, true); }); });
-    var gemerkt = lies('golli.stufe', null);
+    var gemerkt = lies('audioguide.stufe', null);
     if (gemerkt && document.querySelector('.stufe-inhalt[data-fuer="' + gemerkt + '"]')) zeigeStufe(gemerkt, false);
 
     // Abspieler
@@ -150,7 +150,7 @@ $klaenge = ['glocke' => 'Die Feuerglocke läutet: Bamm – bamm – bamm.'];
         zifferKarte.hidden = false;
         if (neu) { zifferKarte.classList.add('neu'); zifferKarte.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
     }
-    var gefunden = lies('golli.ziffern', {});
+    var gefunden = lies('audioguide.ziffern', {});
     if (gefunden[NR] !== undefined) zeigeZiffer(false);
     document.querySelectorAll('.raetsel').forEach(function (r) {
         var meldung = r.querySelector('.rueckmeldung');
@@ -160,7 +160,7 @@ $klaenge = ['glocke' => 'Die Feuerglocke läutet: Bamm – bamm – bamm.'];
                     r.querySelectorAll('.antworten button').forEach(function (x) { x.classList.remove('falsch'); });
                     b.classList.add('richtig');
                     meldung.className = 'rueckmeldung richtig'; meldung.textContent = meldung.dataset.richtig;
-                    var g = lies('golli.ziffern', {}); g[NR] = <?= (int)$station['ziffer'] ?>; schreib('golli.ziffern', g);
+                    var g = lies('audioguide.ziffern', {}); g[NR] = <?= (int)$station['ziffer'] ?>; schreib('audioguide.ziffern', g);
                     setTimeout(function () { zeigeZiffer(true); }, 700);
                 } else {
                     b.classList.add('falsch');

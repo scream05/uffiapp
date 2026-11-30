@@ -13,7 +13,7 @@ $geplant = 10; // geplante Zahl der Stationen (Konzept vom 30.11.2026); bisher g
 ?>
 <header class="kopf">
     <div class="breite">
-        <img src="<?= $res ?>/golli.svg" alt="Ente Golli">
+        <img src="<?= $res ?>/uffi-loewe.svg" alt="Uffi, der Löwe">
         <div>
             <div class="titel">Hörabenteuer in Uffenheim</div>
             <h1><?= Html::encode($daten['titel']) ?></h1>
@@ -29,7 +29,7 @@ $geplant = 10; // geplante Zahl der Stationen (Konzept vom 30.11.2026); bisher g
     <section class="karte">
         <h2>So geht's</h2>
         <ol>
-            <li>Such die Schilder mit Golli an den alten Häusern und Türmen in Uffenheim.</li>
+            <li>Such die Schilder mit Uffi, dem Löwen, an den alten Häusern und Türmen in Uffenheim.</li>
             <li>Scann den QR-Code und hör dir die Geschichte an.</li>
             <li>Löse das Rätsel. Dann bekommst du eine Schatzziffer.</li>
             <li>Mit allen Ziffern öffnest du am Ende die Schatztruhe des Türmers.</li>
@@ -59,7 +59,7 @@ $geplant = 10; // geplante Zahl der Stationen (Konzept vom 30.11.2026); bisher g
 <script <?= Html::nonce() ?>>
 (function () {
     var g = {};
-    try { g = JSON.parse(localStorage.getItem('golli.ziffern') || '{}') || {}; } catch (e) {}
+    try { g = JSON.parse(localStorage.getItem('audioguide.ziffern') || '{}') || {}; } catch (e) {}
     var n = 0;
     document.querySelectorAll('#schatzbuch .feld').forEach(function (f) {
         if (g[f.dataset.nr] !== undefined) { f.classList.add('voll'); f.querySelector('.z').textContent = g[f.dataset.nr]; n++; }

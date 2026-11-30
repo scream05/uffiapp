@@ -1,11 +1,23 @@
 {
-  "titel": "Golli und der Schatz des Türmers",
+  "titel": "Uffi und der Schatz des Türmers",
   "untertitel": "Ein Hörabenteuer durch Uffenheim für Kinder von 3 bis 14",
   "hinweis_probe": "Probestation: Texte und Stimmen sind ein erster Entwurf (Computerstimmen als Platzhalter). Die Fakten müssen noch von den Uffenheimer Stadtführern geprüft werden.",
   "stufen": {
-    "minis": {"name": "Minis", "alter": "3–6 Jahre", "symbol": "🐣"},
-    "entdecker": {"name": "Entdecker", "alter": "7–10 Jahre", "symbol": "🔎"},
-    "detektive": {"name": "Detektive", "alter": "11–14 Jahre", "symbol": "🕵️"}
+    "minis": {
+      "name": "Minis",
+      "alter": "3–6 Jahre",
+      "symbol": "🐣"
+    },
+    "entdecker": {
+      "name": "Entdecker",
+      "alter": "7–10 Jahre",
+      "symbol": "🔎"
+    },
+    "detektive": {
+      "name": "Detektive",
+      "alter": "11–14 Jahre",
+      "symbol": "🕵️"
+    }
   },
   "stationen": {
     "1": {
@@ -18,68 +30,179 @@
       "stufen": {
         "minis": {
           "skript": [
-            {"sprecher": "golli", "text": "Quak, quak! Hallo! Ich bin Golli, die Uffenheimer Ente."},
-            {"sprecher": "golli", "text": "Früher sind wir Enten jeden Morgen aus der Stadt gewatschelt, zu unserem Teich. Und jeden Abend wieder zurück. Watschel, watschel."},
-            {"sprecher": "golli", "text": "Schau mal nach oben! Siehst du den hohen Turm? Ganz oben hat er ein rundes Dach. Das sieht aus wie eine Zwiebel!"},
-            {"sprecher": "golli", "text": "Da oben hat früher der Türmer gewohnt. Er hat aufgepasst, ob es irgendwo brennt. Und wenn es gebrannt hat, dann hat er ganz laut die Glocke geläutet."},
-            {"klang": "glocke"},
-            {"sprecher": "tuermer", "text": "Hallo, kleiner Entdecker! Hallo, kleine Entdeckerin! Ich bin Balthasar, der Türmer. Ich habe in Uffenheim einen Schatz versteckt. Hilfst du Golli, ihn zu finden?"},
-            {"sprecher": "golli", "text": "Au ja! Die erste Aufgabe: Geh mit deinen Großen durch das Tor in die Stadt. Dann dreh dich um und schau den Turm an."},
-            {"sprecher": "golli", "text": "Da ist ein Schild mit einem Tier drauf. Ist das ein Löwe, ein Hirsch oder eine Ente? Tipp auf das richtige Tier!"}
+            {
+              "sprecher": "uffi",
+              "text": "Hallo! Ich bin Uffi, der kleine Löwe aus Uffenheim. Ich wohne im Wappen der Stadt. Ein Wappen ist ein besonderes Schild mit Bildern drauf."
+            },
+            {
+              "sprecher": "uffi",
+              "text": "Schau mal nach oben! Siehst du den hohen Turm? Ganz oben hat er ein rundes Dach. Das sieht aus wie eine Zwiebel!"
+            },
+            {
+              "sprecher": "uffi",
+              "text": "Da oben hat früher der Türmer gewohnt. Er hat aufgepasst, ob es irgendwo brennt. Und wenn es gebrannt hat, dann hat er ganz laut die Glocke geläutet."
+            },
+            {
+              "klang": "glocke"
+            },
+            {
+              "sprecher": "tuermer",
+              "text": "Hallo, kleiner Entdecker! Hallo, kleine Entdeckerin! Ich bin Balthasar, der Türmer. Ich habe in Uffenheim einen Schatz versteckt. Hilfst du Uffi, ihn zu finden?"
+            },
+            {
+              "sprecher": "uffi",
+              "text": "Au ja! Die erste Aufgabe: Geh mit deinen Großen durch das Tor in die Stadt. Dann dreh dich um und such mich am Turm. Ich bin der goldene Löwe im Wappen!"
+            },
+            {
+              "sprecher": "uffi",
+              "text": "Neben mir sind Felder in zwei Farben. Welche Farben sind das? Tipp auf die richtigen Farben!"
+            }
           ],
-          "frage": "Welches Tier ist auf dem Wappen am Turm?",
+          "frage": "Welche Farben haben die Felder neben Uffi im Wappen?",
           "antworten": [
-            {"text": "Löwe", "symbol": "🦁", "richtig": true},
-            {"text": "Hirsch", "symbol": "🦌"},
-            {"text": "Ente", "symbol": "🦆"}
+            {
+              "text": "Rot und Blau",
+              "symbol": "🔴🔵"
+            },
+            {
+              "text": "Schwarz und Weiß",
+              "symbol": "⚫⚪",
+              "richtig": true
+            },
+            {
+              "text": "Grün und Gelb",
+              "symbol": "🟢🟡"
+            }
           ],
-          "richtig": "Super! Es ist ein goldener Löwe. Quak!",
+          "richtig": "Super! Schwarz und Weiß – du hast Uffi gefunden!",
           "falsch": "Fast! Schau noch einmal genau hin."
         },
         "entdecker": {
           "skript": [
-            {"sprecher": "golli", "text": "Quak! Da bist du ja endlich! Ich bin Golli, die Uffenheimer Ente."},
-            {"sprecher": "golli", "text": "Früher sind wir Uffenheimer Enten jeden Morgen durch die Stadt gewatschelt, raus zu unserem Weiher, und abends wieder heim. Die ganze Stadt kannte uns!"},
-            {"sprecher": "golli", "text": "Und heute habe ich etwas Unglaubliches gehört. Pssst. Hier oben im Turm soll ein Schatz versteckt sein. Hör mal!"},
-            {"klang": "glocke"},
-            {"sprecher": "tuermer", "text": "Wer läutet denn da unten an meiner Glocke? Ach, Golli, du bist es. Und du hast jemanden mitgebracht!"},
-            {"sprecher": "tuermer", "text": "Ich bin Balthasar, der Türmer von Uffenheim. Hier oben, fast fünfunddreißig Meter hoch, unter dem Dach, das aussieht wie eine Zwiebel, war meine Wohnung."},
-            {"sprecher": "tuermer", "text": "Meine Arbeit war wichtig. Ich habe die Stunden geschlagen, damit alle wussten, wie spät es ist. Ich habe vom Turmfenster Lieder geblasen. Und vor allem habe ich aufgepasst: Sah ich irgendwo Rauch, schlug ich mit dem Hammer auf die Feuerglocke. Bamm, bamm, bamm! Dann rannten alle mit Wassereimern los."},
-            {"sprecher": "tuermer", "text": "Und an Neujahr habe ich das neue Jahr angeblasen. Dann haben mir die Leute Geschenke gebracht: Brot, Würste und Eier. Mmmh!"},
-            {"sprecher": "golli", "text": "Und der Schatz? Erzähl vom Schatz!"},
-            {"sprecher": "tuermer", "text": "Ja, ja, der Schatz. Ich habe ihn gut versteckt. Damit ihn nicht jeder findet, habe ich das Geheimnis den goldenen Tieren der Stadt verraten. Jedes Tier kennt eine Ziffer. Wer alle Ziffern sammelt, kann die Schatztruhe öffnen."},
-            {"sprecher": "tuermer", "text": "Das erste goldene Tier wohnt gleich hier an meinem Turm. Geh durch das Tor in die Stadt hinein und dreh dich um. Am Turm hängt das Wappen von Uffenheim. Welches Tier siehst du darauf?"},
-            {"sprecher": "golli", "text": "Schau genau hin und tipp dann auf die richtige Antwort. Quak!"}
+            {
+              "sprecher": "uffi",
+              "text": "Hallo! Da bist du ja endlich! Ich bin Uffi, der goldene Löwe aus dem Wappen von Uffenheim."
+            },
+            {
+              "sprecher": "uffi",
+              "text": "Seit fast fünfhundert Jahren sitze ich in diesem Wappen und schaue der Stadt zu. Aber heute bin ich herausgeklettert. Denn ich habe etwas Unglaubliches gehört. Pssst. Hier oben im Turm soll ein Schatz versteckt sein. Hör mal!"
+            },
+            {
+              "klang": "glocke"
+            },
+            {
+              "sprecher": "tuermer",
+              "text": "Wer läutet denn da unten an meiner Glocke? Ach, Uffi, du bist es. Und du hast jemanden mitgebracht!"
+            },
+            {
+              "sprecher": "tuermer",
+              "text": "Ich bin Balthasar, der Türmer von Uffenheim. Hier oben, fast fünfunddreißig Meter hoch, unter dem Dach, das aussieht wie eine Zwiebel, war meine Wohnung."
+            },
+            {
+              "sprecher": "tuermer",
+              "text": "Meine Arbeit war wichtig. Ich habe die Stunden geschlagen, damit alle wussten, wie spät es ist. Ich habe vom Turmfenster Lieder geblasen. Und vor allem habe ich aufgepasst: Sah ich irgendwo Rauch, schlug ich mit dem Hammer auf die Feuerglocke. Bamm, bamm, bamm! Dann rannten alle mit Wassereimern los."
+            },
+            {
+              "sprecher": "tuermer",
+              "text": "Und an Neujahr habe ich das neue Jahr angeblasen. Dann haben mir die Leute Geschenke gebracht: Brot, Würste und Eier. Mmmh!"
+            },
+            {
+              "sprecher": "uffi",
+              "text": "Und der Schatz? Erzähl vom Schatz!"
+            },
+            {
+              "sprecher": "tuermer",
+              "text": "Ja, ja, der Schatz. Ich habe ihn gut versteckt. Damit ihn nicht jeder findet, habe ich das Geheimnis den goldenen Tieren der Stadt verraten. Dem goldenen Hirsch, dem goldenen Lamm, den Adlern am Brunnen. Und dir, Uffi! Jedes Tier kennt eine Ziffer. Wer alle Ziffern sammelt, kann die Schatztruhe öffnen."
+            },
+            {
+              "sprecher": "uffi",
+              "text": "Ich? Ach ja, jetzt fällt es mir wieder ein! Aber ich verrate meine Ziffer nur, wenn du mich in meinem Wappen findest. Geh durch das Tor in die Stadt hinein und dreh dich um. Am Turm hänge ich, der goldene Löwe."
+            },
+            {
+              "sprecher": "uffi",
+              "text": "Neben mir sind Felder in Schwarz und Weiß. Zähl sie genau und tipp dann auf die richtige Zahl!"
+            }
           ],
-          "frage": "Welches goldene Tier ist im Stadtwappen am Turm?",
+          "frage": "Wie viele schwarze und weiße Felder sind neben Uffi im Wappen?",
           "antworten": [
-            {"text": "Adler", "symbol": "🦅"},
-            {"text": "Löwe", "symbol": "🦁", "richtig": true},
-            {"text": "Hirsch", "symbol": "🦌"},
-            {"text": "Ente", "symbol": "🦆"}
+            {
+              "text": "2 Felder",
+              "symbol": "2️⃣"
+            },
+            {
+              "text": "4 Felder",
+              "symbol": "4️⃣",
+              "richtig": true
+            },
+            {
+              "text": "6 Felder",
+              "symbol": "6️⃣"
+            }
           ],
-          "richtig": "Richtig! Der goldene Löwe ist seit fast 500 Jahren im Uffenheimer Wappen.",
+          "richtig": "Richtig! Vier Felder – das ist das Zeichen der Markgrafen, denen Uffenheim lange gehört hat.",
           "falsch": "Nicht ganz. Schau dir das Wappen noch einmal genau an – auf der Stadtseite des Turms."
         },
         "detektive": {
           "skript": [
-            {"sprecher": "golli", "text": "Quak. Ah, die Detektive sind da. Gut. Ich bin Golli, und ich habe einen Fall für euch."},
-            {"sprecher": "golli", "text": "Es geht um einen Schatz, um einen Türmer und um einen Turm, der gewachsen ist. Hört gut zu, denn ihr braucht jedes Detail."},
-            {"klang": "glocke"},
-            {"sprecher": "tuermer", "text": "Ich bin Balthasar, der letzte Türmer dieser Geschichte. Mein Turm ist älter, als ihr denkt. Um das Jahr 1340 bauten die Uffenheimer eine Mauer um ihre Stadt, und mit ihr dieses Tor."},
-            {"sprecher": "tuermer", "text": "Kurz danach, im Jahr 1349, machte Kaiser Karl der Vierte Uffenheim zur Stadt. Mit Mauer und Toren konnte man sich jetzt schützen. Nachts wurden die Tore geschlossen."},
-            {"sprecher": "tuermer", "text": "Dann kamen die Kanonen. Gegen sie half eine einfache Mauer nicht mehr viel. Also bauten die Uffenheimer 1583 eine runde Kanonenstation vor das Tor, eine Barbakane. Ein Jahr später setzten sie zwei Stockwerke aus Fachwerk auf den Turm."},
-            {"sprecher": "tuermer", "text": "Und 1696 bekam er sein Zwiebeldach mit der Laterne obendrauf. Seitdem ist er fast fünfunddreißig Meter hoch, bis zur Kugel an der Spitze."},
-            {"sprecher": "tuermer", "text": "Unter dem Dach lag meine Wohnung. Und neben mir hing die Feuerglocke. Gegossen im Jahr 1744 in Dinkelsbühl, die Namen der Glockengießer stehen auf ihr. Bei Feuer schlug ein Hammer auf die Glocke, und die ganze Stadt wusste Bescheid. Erst 1929 übernahm eine Sirene am Rathaus diese Aufgabe."},
-            {"sprecher": "golli", "text": "Jetzt zum Fall. Der Türmer hat einen Schatz versteckt. Das Geheimnis kennen die goldenen Tiere der Stadt. Jedes verrät euch eine Ziffer, aber nur, wenn ihr eine Detektivfrage richtig beantwortet."},
-            {"sprecher": "golli", "text": "Das erste Tier findet ihr auf der Stadtseite des Turms, im Wappen von Uffenheim. Es ist ein goldener Löwe. Links daneben seht ihr Felder in Schwarz und Silber. Das ist das Zeichen der Hohenzollern, der Markgrafen, denen Uffenheim lange gehört hat."},
-            {"sprecher": "golli", "text": "Und hier ist eure Frage. Denkt an die Geschichte des Turms."}
+            {
+              "sprecher": "uffi",
+              "text": "Ah, die Detektive sind da. Gut. Ich bin Uffi, der goldene Löwe aus dem Wappen von Uffenheim, und ich habe einen Fall für euch."
+            },
+            {
+              "sprecher": "uffi",
+              "text": "Es geht um einen Schatz, um einen Türmer und um einen Turm, der gewachsen ist. Hört gut zu, denn ihr braucht jedes Detail."
+            },
+            {
+              "klang": "glocke"
+            },
+            {
+              "sprecher": "tuermer",
+              "text": "Ich bin Balthasar, der letzte Türmer dieser Geschichte. Mein Turm ist älter, als ihr denkt. Um das Jahr 1340 bauten die Uffenheimer eine Mauer um ihre Stadt, und mit ihr dieses Tor."
+            },
+            {
+              "sprecher": "tuermer",
+              "text": "Kurz danach, im Jahr 1349, machte Kaiser Karl der Vierte Uffenheim zur Stadt. Mit Mauer und Toren konnte man sich jetzt schützen. Nachts wurden die Tore geschlossen."
+            },
+            {
+              "sprecher": "tuermer",
+              "text": "Dann kamen die Kanonen. Gegen sie half eine einfache Mauer nicht mehr viel. Also bauten die Uffenheimer 1583 eine runde Kanonenstation vor das Tor, eine Barbakane. Ein Jahr später setzten sie zwei Stockwerke aus Fachwerk auf den Turm."
+            },
+            {
+              "sprecher": "tuermer",
+              "text": "Und 1696 bekam er sein Zwiebeldach mit der Laterne obendrauf. Seitdem ist er fast fünfunddreißig Meter hoch, bis zur Kugel an der Spitze."
+            },
+            {
+              "sprecher": "tuermer",
+              "text": "Unter dem Dach lag meine Wohnung. Und neben mir hing die Feuerglocke. Gegossen im Jahr 1744 in Dinkelsbühl, die Namen der Glockengießer stehen auf ihr. Bei Feuer schlug ein Hammer auf die Glocke, und die ganze Stadt wusste Bescheid. Erst 1929 übernahm eine Sirene am Rathaus diese Aufgabe."
+            },
+            {
+              "sprecher": "uffi",
+              "text": "Jetzt zum Fall. Der Türmer hat einen Schatz versteckt. Das Geheimnis kennen die goldenen Tiere der Stadt, und ich bin eines davon. Jedes Tier verrät euch eine Ziffer, aber nur, wenn ihr eine Detektivfrage richtig beantwortet."
+            },
+            {
+              "sprecher": "uffi",
+              "text": "Mich findet ihr auf der Stadtseite des Turms, im Wappen von Uffenheim, seit dem Jahr 1546. Neben mir seht ihr Felder in Schwarz und Silber. Das ist das Zeichen der Hohenzollern, der Markgrafen, denen Uffenheim lange gehört hat."
+            },
+            {
+              "sprecher": "uffi",
+              "text": "Und hier ist eure Frage. Denkt an die Geschichte des Turms."
+            }
           ],
           "frage": "Warum bekam das Tor 1583 eine runde Kanonenstation davor?",
           "antworten": [
-            {"text": "Damit der Türmer mehr Platz zum Wohnen hatte", "symbol": "🏠"},
-            {"text": "Weil die alte Mauer gegen Kanonen nicht mehr genug schützte", "symbol": "💣", "richtig": true},
-            {"text": "Damit der Kaiser bei seinem Besuch etwas zu sehen hatte", "symbol": "👑"}
+            {
+              "text": "Damit der Türmer mehr Platz zum Wohnen hatte",
+              "symbol": "🏠"
+            },
+            {
+              "text": "Weil die alte Mauer gegen Kanonen nicht mehr genug schützte",
+              "symbol": "💣",
+              "richtig": true
+            },
+            {
+              "text": "Damit der Kaiser bei seinem Besuch etwas zu sehen hatte",
+              "symbol": "👑"
+            }
           ],
           "richtig": "Richtig kombiniert! Mit den Kanonen musste die Stadt ihre Verteidigung neu erfinden.",
           "falsch": "Hmm, ein guter Detektiv prüft noch einmal: Was hat sich um 1580 an Kriegen geändert?"

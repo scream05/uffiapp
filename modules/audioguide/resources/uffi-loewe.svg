@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Uffi, der Löwe">
+  <!-- Uffi als Löwe für den Kinder-Audioguide: eigene Figur der Plattform (kein Nachbau des Stadtwappens),
+       Gesicht im Stil des Chat-Bots Uffi (Augen, Wangen, Lächeln, grünes Blatt #91b80f) -->
+  <ellipse cx="100" cy="190" rx="56" ry="7" fill="#000" opacity=".08"/>
+  <!-- Mähne -->
+  <circle cx="160.0" cy="108.0" r="24" fill="#e89e27"/><circle cx="154.1" cy="134.0" r="24" fill="#d98a1c"/><circle cx="137.4" cy="154.9" r="24" fill="#e89e27"/><circle cx="113.4" cy="166.5" r="24" fill="#d98a1c"/><circle cx="86.6" cy="166.5" r="24" fill="#e89e27"/><circle cx="62.6" cy="154.9" r="24" fill="#d98a1c"/><circle cx="45.9" cy="134.0" r="24" fill="#e89e27"/><circle cx="40.0" cy="108.0" r="24" fill="#d98a1c"/><circle cx="45.9" cy="82.0" r="24" fill="#e89e27"/><circle cx="62.6" cy="61.1" r="24" fill="#d98a1c"/><circle cx="86.6" cy="49.5" r="24" fill="#e89e27"/><circle cx="113.4" cy="49.5" r="24" fill="#d98a1c"/><circle cx="137.4" cy="61.1" r="24" fill="#e89e27"/><circle cx="154.1" cy="82.0" r="24" fill="#d98a1c"/>
+  <circle cx="100" cy="108" r="62" fill="#e89e27"/>
+  <!-- Blatt auf der Mähne (wie die Antenne des Chat-Bots) -->
+  <path d="M100 40 V30" stroke="#5b7f08" stroke-width="4" stroke-linecap="round"/>
+  <path d="M100 30 C100 18 110 12 122 12 C122 24 113 31 100 30 Z" fill="#91b80f"/>
+  <!-- Ohren -->
+  <circle cx="62" cy="68" r="15" fill="#f6c945"/><circle cx="62" cy="68" r="8" fill="#f2a9a0"/>
+  <circle cx="138" cy="68" r="15" fill="#f6c945"/><circle cx="138" cy="68" r="8" fill="#f2a9a0"/>
+  <!-- Gesicht -->
+  <ellipse cx="100" cy="112" rx="47" ry="45" fill="#f6c945"/>
+  <ellipse cx="100" cy="136" rx="28" ry="20" fill="#fff3c4"/>
+  <!-- Augen -->
+  <ellipse cx="82" cy="98" rx="7.5" ry="9.5" fill="#1f2d38"/><circle cx="84.7" cy="94.6" r="2.7" fill="#fff"/>
+  <ellipse cx="118" cy="98" rx="7.5" ry="9.5" fill="#1f2d38"/><circle cx="120.7" cy="94.6" r="2.7" fill="#fff"/>
+  <!-- Wangen -->
+  <ellipse cx="68" cy="118" rx="7" ry="4.5" fill="#f2a9a0" opacity=".85"/>
+  <ellipse cx="132" cy="118" rx="7" ry="4.5" fill="#f2a9a0" opacity=".85"/>
+  <!-- Nase und Mund -->
+  <path d="M92 119 H108 Q108 127 100 129 Q92 127 92 119 Z" fill="#7a4a1e"/>
+  <path d="M100 129 V134 M88 134 Q94 141 100 134 Q106 141 112 134" fill="none" stroke="#7a4a1e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Schnurrhaar-Punkte -->
+  <circle cx="84" cy="128" r="1.8" fill="#c9a04a"/><circle cx="79" cy="133" r="1.8" fill="#c9a04a"/>
+  <circle cx="116" cy="128" r="1.8" fill="#c9a04a"/><circle cx="121" cy="133" r="1.8" fill="#c9a04a"/>
+</svg>

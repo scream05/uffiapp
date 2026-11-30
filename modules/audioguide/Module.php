@@ -5,7 +5,7 @@ namespace humhub\modules\audioguide;
 use Yii;
 
 /**
- * Kinder-Audioguide „Golli und der Schatz des Türmers“ (Probestation, Stand 30.11.2026).
+ * Kinder-Audioguide „Uffi und der Schatz des Türmers“ (Leitfigur: Uffi als Löwe aus dem Stadtwappen, wie der Chat-Bot) (Probestation, Stand 30.11.2026).
  *
  * Jede Station hat einen QR-Code mit der Adresse /audioguide/<nr>. Die Seite ist eigenständig (kein Plattform-Layout,
  * keine Anmeldung, kein Tracking über die normale Seitenstatistik hinaus). Inhalte stehen in data/stationen.json,

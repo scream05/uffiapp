@@ -19,7 +19,7 @@ $res = $this->context->module->getRessourcen();
     <meta name="robots" content="noindex, nofollow">
     <meta name="theme-color" content="#0d6f90">
     <title><?= Html::encode($this->title) ?></title>
-    <link rel="icon" href="<?= $res ?>/golli.svg" type="image/svg+xml">
+    <link rel="icon" href="<?= $res ?>/uffi-loewe.svg" type="image/svg+xml">
     <style <?= Html::nonce() ?>>
         @font-face { font-family: 'Nunito Sans'; font-weight: 200 1000; font-display: swap; src: url('/fonts/nunito-sans-latin-wght-normal.woff2') format('woff2'); }
         :root {
@@ -68,7 +68,7 @@ $res = $this->context->module->getRessourcen();
         summary { cursor: pointer; font-weight: 800; color: var(--tuerkis-dunkel); }
         .text p { margin: .5em 0; }
         .text .wer { font-weight: 800; }
-        .text .golli .wer { color: var(--tuerkis-dunkel); }
+        .text .uffi .wer { color: var(--tuerkis-dunkel); }
         .text .tuermer .wer { color: #8a5a00; }
         .text .klang { color: var(--grau); font-style: italic; }
 
