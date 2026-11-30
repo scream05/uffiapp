@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Ente Golli">
+  <!-- Ente Golli, eigene Zeichnung für den Kinder-Audioguide (AGPL wie das Modul) -->
+  <ellipse cx="100" cy="186" rx="58" ry="8" fill="#000" opacity=".08"/>
+  <!-- Füße -->
+  <path d="M72 168 q-14 10 -4 14 h24 q4 -2 0 -6 z" fill="#f28c28"/>
+  <path d="M112 168 q-14 10 -4 14 h24 q4 -2 0 -6 z" fill="#f28c28"/>
+  <!-- Körper -->
+  <path d="M40 120 C40 86 70 82 96 92 C120 100 150 92 170 78 C176 104 170 140 140 160 C116 176 70 176 52 160 C44 152 40 138 40 120 Z" fill="#fffdf6" stroke="#e7dcc0" stroke-width="3"/>
+  <!-- Flügel -->
+  <path d="M84 120 C100 108 134 110 146 124 C136 146 108 152 90 140 C84 134 82 126 84 120 Z" fill="#f3ecd8"/>
+  <path d="M100 128 q16 4 30 0 M98 136 q16 4 28 0" stroke="#e0d3b0" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <!-- Halstuch -->
+  <path d="M58 96 C72 106 100 106 112 94 L114 104 C100 116 70 116 56 106 Z" fill="#1088b0"/>
+  <path d="M100 104 l10 22 l8 -18 z" fill="#0d6f90"/>
+  <!-- Kopf -->
+  <circle cx="84" cy="62" r="38" fill="#fffdf6" stroke="#e7dcc0" stroke-width="3"/>
+  <!-- Schnabel -->
+  <path d="M40 66 C30 66 22 72 24 78 C30 84 48 82 56 76 C56 70 50 66 40 66 Z" fill="#f6a23a"/>
+  <path d="M26 76 C34 79 46 78 55 74" stroke="#d97f1c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <!-- Auge -->
+  <ellipse cx="72" cy="54" rx="9" ry="11" fill="#1d2a33"/>
+  <circle cx="75" cy="50" r="3.5" fill="#fff"/>
+  <!-- Wange -->
+  <ellipse cx="88" cy="74" rx="8" ry="5" fill="#f7b7a3" opacity=".7"/>
+  <!-- Haarbüschel -->
+  <path d="M86 25 q2 -12 12 -14 q-6 8 -2 14 q6 -8 14 -6 q-8 4 -10 10" fill="#fffdf6" stroke="#e7dcc0" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Goldener Stern (Schatzsucherin) -->
+  <path d="M124 70 l4 9 l10 1 l-7.5 6.5 l2.5 9.5 l-9 -5 l-9 5 l2.5 -9.5 l-7.5 -6.5 l10 -1 z" fill="#d0a810" stroke="#a88507" stroke-width="1.5" stroke-linejoin="round"/>
+</svg>

@@ -49,6 +49,7 @@ services:
       - ./modules/neuigkeiten:/data/modules/neuigkeiten:ro
       - ./modules/oeffnungszeiten:/data/modules/oeffnungszeiten:ro
       - ./modules/kurse:/data/modules/kurse:ro
+      - ./modules/audioguide:/data/modules/audioguide:ro
       # Stadtwissen von uffenheim.de (scripts/stadtwissen.py)
       - ./wissen:/srv/wissen:ro
     secrets:

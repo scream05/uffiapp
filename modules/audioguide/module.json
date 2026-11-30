@@ -1,0 +1,10 @@
+{
+  "id": "audioguide",
+  "name": "Kinder-Audioguide",
+  "description": "Hörabenteuer für Kinder an den historischen Bauwerken in Uffenheim: QR-Code scannen, Geschichte hören, Rätsel lösen, Schatzziffern sammeln.",
+  "keywords": ["audioguide", "kinder", "stadtrundgang", "schatzsuche"],
+  "version": "0.1.0",
+  "humhub": {
+    "minVersion": "1.18"
+  }
+}
