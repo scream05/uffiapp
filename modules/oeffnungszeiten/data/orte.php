@@ -49,6 +49,8 @@ return [
         'saisons' => [['2026-09-30', null]],
         'feiertagZu' => false,
         'zuAn' => ['12-24' => 'Heiligabend', '12-31' => 'Silvester'], // laut Nutzer 24.10.2026
+        // uffenheim.de 02.12.2026: „vom 24.12.2026 bis 10.01.2027 geschlossen“ – nur die regulären Öffnungstage nötig
+        'ausnahmen' => array_fill_keys(['2026-12-25', '2026-12-27', '2026-12-30', '2027-01-01', '2027-01-03', '2027-01-06', '2027-01-08', '2027-01-10'], []),
         'hinweis' => 'Einlass bis eine Stunde vor Schluss, Badezeit endet 30 Minuten vor Schluss.',
         'quelle' => 'https://www.uffenheim.de/erleben/sport-freizeiteinrichtungen/hallenbad',
         'pruefen' => ['datei' => 'erleben/sport-freizeiteinrichtungen/hallenbad.md', 'bis' => '/^## Eintrittspreise/'],
