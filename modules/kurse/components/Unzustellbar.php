@@ -201,7 +201,9 @@ class Unzustellbar
                 . "Grund: $grund\n\n"
                 . "Die Familie hat diese Information also nicht erhalten. Bitte meldet euch auf anderem Weg"
                 . ($a->telefon ? " (Telefon: {$a->telefon})" : '')
-                . " und fragt nach der richtigen E-Mail-Adresse. Ihr könnt sie in der Teilnehmerliste bei der Anmeldung unter „Bearbeiten“ korrigieren:\n"
+                . (str_contains($grund, 'voll')
+                    ? ". Die Adresse selbst stimmt, die Familie muss nur Platz in ihrem Postfach schaffen. Andernfalls könnt ihr in der Teilnehmerliste bei der Anmeldung unter „Bearbeiten“ eine andere Adresse eintragen:\n"
+                    : " und fragt nach der richtigen E-Mail-Adresse. Ihr könnt sie in der Teilnehmerliste bei der Anmeldung unter „Bearbeiten“ korrigieren:\n")
                 . "$link\n\n"
                 . "Technische Meldung des Mailservers: " . mb_strimwidth($diagnose, 0, 300, '…') . "\n\n"
                 . "Diese Nachricht wurde automatisch von Rund um Uffni verschickt.";
