@@ -4399,6 +4399,13 @@ class SetupController extends Controller
             $gleich('Museum Saisontext', $Z::saisonText($o['museum'], strtotime('2026-11-01 12:00')), 'Saison 01.05.2027 bis 31.10.2027');
             $gleich('Freibad Saisontext', $Z::saisonText($o['freibad'], strtotime('2026-10-24 12:00')), 'Saison beendet (letzter Tag 13.09.2026) – der neue Termin steht noch nicht fest.');
             $gleich('Hallenbad Saisontext', $Z::saisonText($o['hallenbad'], strtotime('2026-10-24 12:00')), 'Saison seit 30.09.2026');
+            // Schließzeitraum (zu): Hallenbad 24.12.2026–10.01.2027
+            $gleich('Hallenbad Schließzeit zu', $text('hallenbad', '2027-01-03 10:00'), 'öffnet Mittwoch, 13.1. um 16:00 Uhr');
+            $gleich('Hallenbad nach Schließzeit mit Datum', $text('hallenbad', '2026-12-30 17:00'), 'öffnet Mittwoch, 13.1. um 16:00 Uhr');
+            $gleich('Hallenbad Schließzeit Hinweis vorher', $Z::ausnahmeTexte($o['hallenbad'], strtotime('2026-12-20 12:00')), ['24.12.2026 bis 10.01.2027: geschlossen']);
+            $gleich('Hallenbad Schließzeit Hinweis währenddessen', $Z::ausnahmeTexte($o['hallenbad'], strtotime('2027-01-02 12:00')), ['bis 10.01.2027 geschlossen']);
+            $gleich('Hallenbad Schließzeit Kasten erst 7 Tage vorher', $Z::ausnahmeTexte($o['hallenbad'], strtotime('2026-12-10 12:00')), []);
+            $gleich('Hallenbad danach kein Hinweis', $Z::ausnahmeTexte($o['hallenbad'], strtotime('2027-01-11 12:00'), $Z::VORLAUF_SEITE), []);
             $zeilen = fn(string $id, string $zeit) => array_map(fn($z) => $z[0] . ' ' . $z[1] . ($z[2] ? ' *' : ''), $Z::zeilen($o[$id], strtotime($zeit)));
             $gleich('Rathaus Zeilen (Mo heute)', $zeilen('rathaus', '2026-10-26 09:00'), ['Mo., Di., Do. 8:00–12:00, 14:00–15:30 Uhr *', 'Mi., Fr. 8:00–12:00 Uhr', 'am 1. Donnerstag im Monat 8:00–12:00, 14:00–18:00 Uhr']);
             $gleich('Rathaus Zeilen (1. Do heute)', $zeilen('rathaus', '2026-11-05 09:00')[2], 'am 1. Donnerstag im Monat 8:00–12:00, 14:00–18:00 Uhr *');

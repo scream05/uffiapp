@@ -78,5 +78,7 @@ return [
     'und' => 'و',
     'Heute' => 'اليوم',
     '{tag}: ausnahmsweise geschlossen' => '{tag}: مغلق استثنائيًا',
+    '{von} bis {bis}: geschlossen' => 'من {von} إلى {bis}: مغلق',
+    'bis {bis} geschlossen' => 'مغلق حتى {bis}',
     '{tag}: ausnahmsweise {zeiten}' => '{tag}: استثنائيًا {zeiten}',
 ];

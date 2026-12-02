@@ -86,10 +86,24 @@ class Zeiten
     public const AUSNAHME_VORLAUF = 7;
     public const VORLAUF_SEITE = 90;
 
+    /** Schließzeitraum [von, bis], in den der Tag fällt, oder null */
+    public static function zuZeitraum(array $ort, string $datum): ?array
+    {
+        foreach ($ort['zu'] ?? [] as [$von, $bis]) {
+            if ($datum >= $von && $datum <= $bis) {
+                return [$von, $bis];
+            }
+        }
+        return null;
+    }
+
     /** Tatsächliche Zeiten an einem Tag als [[von-ts, bis-ts], …] */
     public static function anTag(array $ort, int $ts): array
     {
         $datum = date('Y-m-d', $ts);
+        if (self::zuZeitraum($ort, $datum) !== null) {
+            return [];
+        }
         if (isset($ort['ausnahmen'][$datum])) {
             return array_map(fn($z) => [strtotime("$datum {$z[0]}"), strtotime("$datum {$z[1]}")], $ort['ausnahmen'][$datum]);
         }
@@ -125,8 +139,9 @@ class Zeiten
                 $text = match (true) {
                     $t === 0 => Yii::t('OeffnungszeitenModule.base', 'öffnet um {zeit} Uhr', ['zeit' => $zeit]),
                     $t === 1 => Yii::t('OeffnungszeitenModule.base', 'öffnet morgen um {zeit} Uhr', ['zeit' => $zeit]),
+                    // ab einer Woche Abstand mit Datum, sonst wäre „Mittwoch“ mehrdeutig (z. B. nach einem Schließzeitraum)
                     default => Yii::t('OeffnungszeitenModule.base', 'öffnet {tag} um {zeit} Uhr',
-                        ['tag' => Yii::t('OeffnungszeitenModule.base', self::TAGE[(int)date('N', $von)]), 'zeit' => $zeit]),
+                        ['tag' => Yii::t('OeffnungszeitenModule.base', self::TAGE[(int)date('N', $von)]) . ($t >= 7 ? ', ' . date('j.n.', $von) : ''), 'zeit' => $zeit]),
                 };
                 return ['offen' => false, 'bald' => false, 'saison' => $saison, 'ab' => $von, 'text' => $text];
             }
@@ -163,7 +178,8 @@ class Zeiten
 
     /**
      * Anstehende Ausnahmen (heute bis $vorlauf Tage, Standard AUSNAHME_VORLAUF) als übersetzte Sätze,
-     * z. B. „Do., 10.12.: abweichend 13:30–17:00 Uhr“ bzw. „… geschlossen“
+     * z. B. „Do., 10.12.: abweichend 13:30–17:00 Uhr“ bzw. „… geschlossen“; Schließzeiträume als
+     * „24.12.2026 bis 10.01.2027: geschlossen“ (läuft er schon: „bis 10.01.2027 geschlossen“), nach Datum sortiert
      * @return string[]
      */
     public static function ausnahmeTexte(array $ort, ?int $jetzt = null, int $vorlauf = self::AUSNAHME_VORLAUF): array
@@ -172,20 +188,28 @@ class Zeiten
         $heute = date('Y-m-d', $jetzt);
         $grenze = date('Y-m-d', strtotime("+$vorlauf days", $jetzt));
         $texte = [];
-        $ausnahmen = $ort['ausnahmen'] ?? [];
-        ksort($ausnahmen);
-        foreach ($ausnahmen as $datum => $zeiten) {
-            if ($datum < $heute || $datum > $grenze) {
+        $d = fn(string $datum) => date('d.m.Y', strtotime("$datum 12:00"));
+        foreach ($ort['zu'] ?? [] as [$von, $bis]) {
+            if ($bis < $heute || $von > $grenze) {
+                continue;
+            }
+            $texte[max($von, $heute) . ' 0'] = $von <= $heute
+                ? Yii::t('OeffnungszeitenModule.base', 'bis {bis} geschlossen', ['bis' => $d($bis)])
+                : Yii::t('OeffnungszeitenModule.base', '{von} bis {bis}: geschlossen', ['von' => $d($von), 'bis' => $d($bis)]);
+        }
+        foreach ($ort['ausnahmen'] ?? [] as $datum => $zeiten) {
+            if ($datum < $heute || $datum > $grenze || self::zuZeitraum($ort, $datum) !== null) {
                 continue;
             }
             $ts = strtotime("$datum 12:00");
             $tag = $datum === $heute ? Yii::t('OeffnungszeitenModule.base', 'Heute')
                 : Yii::t('OeffnungszeitenModule.base', self::KURZ[(int)date('N', $ts)]) . ' ' . date('j.n.', $ts);
-            $texte[] = $zeiten === []
+            $texte["$datum 1"] = $zeiten === []
                 ? Yii::t('OeffnungszeitenModule.base', '{tag}: ausnahmsweise geschlossen', ['tag' => $tag])
                 : Yii::t('OeffnungszeitenModule.base', '{tag}: ausnahmsweise {zeiten}', ['tag' => $tag, 'zeiten' => self::zeitText($zeiten)]);
         }
-        return $texte;
+        ksort($texte);
+        return array_values($texte);
     }
 
     public static function zeitText(array $zeiten): string
@@ -283,6 +307,11 @@ class Zeiten
                 }
                 $teile[] = !empty($ort['feiertagZu']) ? 'an Feiertagen geschlossen' : '';
                 $teile[] = !empty($ort['zuAn']) ? 'außerdem geschlossen: ' . implode(', ', $ort['zuAn']) : '';
+                foreach ($ort['zu'] ?? [] as [$von, $bis]) {
+                    if ($bis >= date('Y-m-d')) {
+                        $teile[] = 'geschlossen vom ' . date('d.m.Y', strtotime($von)) . ' bis ' . date('d.m.Y', strtotime($bis));
+                    }
+                }
                 foreach ($ort['ausnahmen'] ?? [] as $datum => $zeiten) {
                     if ($datum >= date('Y-m-d')) {
                         $teile[] = 'Ausnahme am ' . date('d.m.Y', strtotime($datum)) . ': ' . ($zeiten === [] ? 'geschlossen' : self::zeitText($zeiten));

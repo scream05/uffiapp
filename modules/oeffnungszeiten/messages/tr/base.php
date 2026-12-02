@@ -78,5 +78,7 @@ return [
     'und' => 've',
     'Heute' => 'Bugün',
     '{tag}: ausnahmsweise geschlossen' => '{tag}: istisnai olarak kapalı',
+    '{von} bis {bis}: geschlossen' => '{von} – {bis}: kapalı',
+    'bis {bis} geschlossen' => '{bis} tarihine kadar kapalı',
     '{tag}: ausnahmsweise {zeiten}' => '{tag}: istisnai olarak {zeiten}',
 ];

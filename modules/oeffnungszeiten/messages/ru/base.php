@@ -78,5 +78,7 @@ return [
     'und' => 'и',
     'Heute' => 'Сегодня',
     '{tag}: ausnahmsweise geschlossen' => '{tag}: в виде исключения закрыто',
+    '{von} bis {bis}: geschlossen' => 'С {von} по {bis}: закрыто',
+    'bis {bis} geschlossen' => 'закрыто до {bis}',
     '{tag}: ausnahmsweise {zeiten}' => '{tag}: в виде исключения {zeiten}',
 ];

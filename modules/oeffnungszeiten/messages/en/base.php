@@ -78,5 +78,7 @@ return [
     'und' => 'and',
     'Heute' => 'Today',
     '{tag}: ausnahmsweise geschlossen' => '{tag}: closed (exception)',
+    '{von} bis {bis}: geschlossen' => '{von} to {bis}: closed',
+    'bis {bis} geschlossen' => 'closed until {bis}',
     '{tag}: ausnahmsweise {zeiten}' => '{tag}: exceptionally {zeiten}',
 ];
