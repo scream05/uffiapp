@@ -575,6 +575,8 @@ class Dienst
                 ->setReplyTo($a->kurs->kontakt_email)
                 ->setSubject($betreff);
             $mail->getSymfonyEmail()->text($text)->html($html);
+            // Zuordnung, falls die Mail unzustellbar zurückkommt (Unzustellbar::abrufen)
+            $mail->getSymfonyEmail()->getHeaders()->addTextHeader(Unzustellbar::KOPF, (string)$a->id);
             $ok = $mail->send();
         } catch (\Throwable $e) {
             Yii::error($e, 'kurse');

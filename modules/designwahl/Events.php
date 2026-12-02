@@ -735,10 +735,13 @@ JS;
 
     /**
      * Empfänger mit Adresse auf .invalid (Platzhalterkonten ohne Postfach) aus jeder Mail streichen;
-     * bleibt kein Empfänger übrig, wird die Mail gar nicht verschickt.
+     * bleibt kein Empfänger übrig, wird die Mail gar nicht verschickt. Ausnahme: Ablage als Datei (Selbsttests).
      */
     public static function onMailBeforeSend($event)
     {
+        if (!empty($event->sender->useFileTransport)) {
+            return; // nur als Datei abgelegt (Selbsttests), nichts geht raus
+        }
         $mail = $event->message->getSymfonyEmail();
         $echt = fn(array $adressen) => array_values(array_filter($adressen,
             fn($a) => !preg_match('/\.invalid$/i', rtrim($a->getAddress(), '.'))));

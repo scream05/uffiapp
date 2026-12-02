@@ -71,6 +71,20 @@ class KurseController extends Controller
         return ExitCode::OK;
     }
 
+    /**
+     * Unzustellbare Kursmails (Fehlermeldungen im Postfach der Plattform) an die Kursleitung melden.
+     * kurse/unzustellbar [1 = Probelauf] [Tage zurück, Standard 3] [1 = nur als erledigt markieren, ohne Hinweise]
+     */
+    public function actionUnzustellbar($probe = 0, $tage = 3, $markieren = 0)
+    {
+        foreach (\humhub\modules\kurse\components\Unzustellbar::abrufen((bool)$probe, (int)$tage, (bool)$markieren) as $zeile) {
+            if (!str_contains($zeile, 'übersprungen') || $probe) {
+                $this->stdout(date('Y-m-d H:i ') . $zeile . "\n");
+            }
+        }
+        return ExitCode::OK;
+    }
+
     public function actionCron($probe = 0)
     {
         if ($probe) {
