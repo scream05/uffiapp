@@ -4424,6 +4424,15 @@ class SetupController extends Controller
                 && str_contains($meldung, "Bei uns eingetragen:\n  Mo., Di., Do.: 8:00–12:00, 14:00–15:30 Uhr"), true);
             $uffi = $Z::forAssistant();
             $gleich('Uffi-Abschnitt mit allen Einrichtungen', count(array_filter(array_column($o, 'name'), fn($n) => str_contains($uffi, "- $n"))), count($o));
+            // Uffi-Abschnitt auch dann deutsch, wenn ihn eine englische Sitzung baut (Formatter-Locale!)
+            [$sprache, $locale] = [Yii::$app->language, Yii::$app->formatter->locale];
+            [Yii::$app->language, Yii::$app->formatter->locale] = ['en-US', 'en-US'];
+            try {
+                $uffiEn = $Z::forAssistant();
+            } finally {
+                [Yii::$app->language, Yii::$app->formatter->locale] = [$sprache, $locale];
+            }
+            $gleich('Uffi-Abschnitt Saisondatum deutsch (englische Sitzung)', str_contains($uffiEn, 'Saison seit 30.09.2026'), true);
             // Übersetzungen: alle Texte aus Code und Daten in jeder Sprache
             $quellen = '';
             foreach (\yii\helpers\FileHelper::findFiles('/data/modules/oeffnungszeiten', ['only' => ['*.php'], 'except' => ['messages/']]) as $f) {

@@ -297,7 +297,10 @@ class Zeiten
     private static function fuerUffi(): string
     {
         $alt = Yii::$app->language;
+        $altLocale = Yii::$app->formatter->locale;
         Yii::$app->language = 'de';
+        // Datumsangaben (Saison) deutsch, egal in welcher Sprache der Abschnitt zuerst gebaut wird
+        Yii::$app->formatter->locale = 'de-DE';
         try {
             $lines = [];
             foreach (self::modul()->orte() as $ort) {
@@ -335,6 +338,7 @@ class Zeiten
                 . 'Nächste Feiertage: ' . implode(', ', $feiertage);
         } finally {
             Yii::$app->language = $alt;
+            Yii::$app->formatter->locale = $altLocale;
         }
     }
 }
