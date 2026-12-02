@@ -64,7 +64,7 @@ class GutscheinController extends ContentContainerController
     }
 
     /** Ziel des Theken-QR: alle Gutscheine des Betriebs, die die Person jetzt einlösen kann */
-    public function actionTheke($t = '')
+    public function actionTheke(string $t = '')
     {
         $betrieb = GutscheinDienst::betriebZuToken((string)$t);
         if ($betrieb === null) {

@@ -1,4 +1,31 @@
 {
+    "anhaenge-dateitypen": {
+        "en": {
+            "titel": "Attachments: only common file types now",
+            "text": "To keep everyone safe, you can now only attach photos, PDF, Office and text files, as well as audio and video (MP3, MP4) to posts and comments. Programs and website files will be rejected.",
+            "quelle": "8c25e48591ce2492f8e5eeb87e055a31034dc3d3"
+        },
+        "uk": {
+            "titel": "Вкладення: тепер лише поширені типи файлів",
+            "text": "Для безпеки всіх ти тепер можеш додавати до дописів і коментарів лише фото, файли PDF, Office і текстові документи, а також аудіо та відео (MP3, MP4). Програми та файли для веббраузера відхиляються.",
+            "quelle": "8c25e48591ce2492f8e5eeb87e055a31034dc3d3"
+        },
+        "ar": {
+            "titel": "المرفقات: أنواع الملفات الشائعة فقط",
+            "text": "من أجل حماية الجميع، يمكنك الآن إرفاق الصور وملفات PDF وملفات Office والملفات النصية، إضافة إلى الملفات الصوتية والمرئية (MP3 وMP4) بالمنشورات والتعليقات فقط. سيتم رفض البرامج وملفات المواقع الإلكترونية.",
+            "quelle": "8c25e48591ce2492f8e5eeb87e055a31034dc3d3"
+        },
+        "tr": {
+            "titel": "Ekler: artık yalnızca yaygın dosya türleri",
+            "text": "Herkesin güvenliği için artık gönderilerine ve yorumlarına yalnızca fotoğraf, PDF, Office ve metin dosyaları ile ses ve video (MP3, MP4) ekleyebilirsin. Programlar ve web sitesi dosyaları reddedilir.",
+            "quelle": "8c25e48591ce2492f8e5eeb87e055a31034dc3d3"
+        },
+        "ru": {
+            "titel": "Вложения: теперь только распространённые типы файлов",
+            "text": "Для безопасности всех ты теперь можешь прикреплять к публикациям и комментариям только фотографии, файлы PDF, Office и текстовые файлы, а также аудио и видео (MP3, MP4). Программы и файлы веб-страниц будут отклонены.",
+            "quelle": "8c25e48591ce2492f8e5eeb87e055a31034dc3d3"
+        }
+    },
     "vereinsseite-formular-zeilen": {
         "en": {
             "titel": "Edit your club page more easily",

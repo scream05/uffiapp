@@ -433,6 +433,11 @@ JS, ['DN_ABBRECHEN' => json_encode(Yii::t('DesignwahlModule.base', 'Abbrechen'),
     /** Vor jeder Aktion: Termin-Teilnehmerlisten schützen, Gastsprache, eigene Views (ANSICHTEN) einbinden */
     public static function onControllerBeforeAction($event)
     {
+        // Captcha nur einmal gültig, Registrierung erst nach Captcha, Mengenlimit (Pentest 02.12.2026)
+        components\CaptchaSchutz::vorAktion($event);
+        if (!$event->isValid) {
+            return;
+        }
         // Teilnehmerlisten von Terminen (Namen der Teilnehmer) nur für alle, die den Termin bearbeiten dürfen
         // (Ersteller, Space-Admins, Admins) – Gäste und Mitglieder sehen nur die Anzahl, auch nicht über die Adresse
         if ($event->action->controller->uniqueId === 'calendar/entry'

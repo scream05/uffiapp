@@ -57,7 +57,7 @@ class IndexController extends ContentContainerController
     }
 
     /** Archiv aller Ausgaben, mit ?q= Volltextsuche */
-    public function actionIndex($q = '')
+    public function actionIndex(string $q = '')
     {
         $this->view->setPageTitle(Yii::t('MitteilungsblattModule.base', 'Mitteilungsblatt'));
         $q = trim(mb_substr((string)$q, 0, 100));
@@ -75,7 +75,7 @@ class IndexController extends ContentContainerController
      * Verzeichnis der amtlichen Bekanntmachungen (nichtamtlich, verlinkt auf die Originalseite im Amtsblatt).
      * Filter: ?art=…, ?jahr=…, ?frist=1 (nur laufende Fristen), ?q= (Titel), ?hinweise=1 (auch Hinweise der Verwaltung)
      */
-    public function actionBekanntmachungen($art = '', $jahr = '', $frist = 0, $q = '', $hinweise = 0)
+    public function actionBekanntmachungen(string $art = '', string $jahr = '', $frist = 0, string $q = '', $hinweise = 0)
     {
         if (!$this->module->darfBekanntmachungenSehen()) {
             throw new ForbiddenHttpException(Yii::t('MitteilungsblattModule.base', 'Diese Seite ist noch nicht freigegeben.'));

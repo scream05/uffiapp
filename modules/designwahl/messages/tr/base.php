@@ -168,4 +168,5 @@ return [
     'Der Benutzername darf kein {zeichen} enthalten. Erlaubt sind Buchstaben, Ziffern und _ - . @ – zum Beispiel „{vorschlag}“.' => 'Kullanıcı adı {zeichen} içeremez. Harf, rakam ve _ - . @ kullanılabilir – örneğin „{vorschlag}“.',
     'Auch alle meine Beiträge, Termine, Mängelmeldungen, Kommentare und „Gefällt mir“ löschen' => 'Tüm gönderilerimi, etkinliklerimi, arıza bildirimlerimi, yorumlarımı ve beğenilerimi de sil',
     'Ohne Häkchen bleiben deine Beiträge und Kommentare ohne deinen Namen stehen, damit Gespräche verständlich bleiben. Private Nachrichten bleiben bei den Empfängern.' => 'İşaretlemezsen gönderilerin ve yorumların, sohbetler anlaşılır kalsın diye adın olmadan yerinde kalır. Özel mesajlar alıcılarda kalır.',
+    'Zu viele Anfragen. Bitte versuch es in einer Stunde noch einmal.' => 'Çok fazla istek. Lütfen bir saat sonra tekrar dene.',
 ];

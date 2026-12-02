@@ -21,7 +21,8 @@ class EinstellungenController extends BaseAccountController
         $user = Yii::$app->user->getIdentity();
         if (Yii::$app->request->isPost) {
             $r = Yii::$app->request;
-            Erinnerung::save($user, (bool)$r->post('aktiv'), (string)$r->post('gebiet'), (array)$r->post('tonnen', []), (string)$r->post('zeit'));
+            $text = fn($v) => is_string($v) ? $v : ''; // Arrays (gebiet[]=…) nicht als Fehler 500 enden lassen
+            Erinnerung::save($user, (bool)$r->post('aktiv'), $text($r->post('gebiet')), (array)$r->post('tonnen', []), $text($r->post('zeit')));
             $this->view->saved();
             return $this->redirect(['index']);
         }

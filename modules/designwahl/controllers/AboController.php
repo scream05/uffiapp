@@ -25,7 +25,7 @@ class AboController extends Controller
         return []; // auch für Gäste
     }
 
-    public function actionIndex($kalender = 'veranstaltungen')
+    public function actionIndex(string $kalender = 'veranstaltungen')
     {
         if (!isset(self::KALENDER[$kalender])) {
             throw new NotFoundHttpException();

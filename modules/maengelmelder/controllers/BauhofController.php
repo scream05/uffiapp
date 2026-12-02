@@ -29,7 +29,7 @@ class BauhofController extends ContentContainerController
 {
     protected function getAccessRules()
     {
-        return [['login'], ['post' => ['mitarbeiter-loeschen', 'loeschen', 'senden', 'freigeben']]];
+        return [['login'], ['post' => ['mitarbeiter-loeschen', 'telegram-trennen', 'loeschen', 'senden', 'freigeben']]];
     }
 
     public function beforeAction($action)

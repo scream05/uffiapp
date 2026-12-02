@@ -370,7 +370,7 @@ class MeldungController extends ContentContainerController
      * Ort zu einer eingegebenen Adresse (Nominatim über unseren Server), damit der Ort auch ohne Karte und Ortung
      * gesetzt werden kann (Tastatur, Screenreader). Nur Stadtgebiet; höchstens 30 Suchen je Anschluss und Stunde.
      */
-    public function actionSuche($q)
+    public function actionSuche(string $q)
     {
         $q = trim((string)$q);
         if (mb_strlen($q) < 3) {

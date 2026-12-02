@@ -40,7 +40,7 @@ class VereinController extends ContentContainerController
         return parent::beforeAction($action);
     }
 
-    public function actionIndex($q = '', $kategorie = '', $ortsteil = '', $keyword = '')
+    public function actionIndex(string $q = '', string $kategorie = '', string $ortsteil = '', string $keyword = '')
     {
         $q = $q !== '' ? $q : $keyword; // „Alle Ergebnisse anzeigen“ der Suche in der Kopfleiste
         $query = Verein::find()->orderBy(['name' => SORT_ASC]);

@@ -20,7 +20,7 @@ class HilfeController extends Controller
         return $this->redirect(['/neuigkeiten/hilfe/seite', 'seite' => 'app']);
     }
 
-    public function actionSeite($seite)
+    public function actionSeite(string $seite)
     {
         if (!isset(Module::HILFE[$seite])) {
             throw new NotFoundHttpException();

@@ -10,6 +10,9 @@
  * link   optional [Space-URL oder null, Route] für den Knopf „Ansehen“
  */
 return [
+    ['id' => 'anhaenge-dateitypen', 'datum' => '2026-12-02', 'art' => 'besser', 'popup' => false,
+        'titel' => 'Anhänge: nur noch gängige Dateitypen',
+        'text' => 'Zum Schutz aller kannst du an Beiträge und Kommentare jetzt nur noch Fotos, PDF-, Office- und Textdateien sowie Audio und Video (MP3, MP4) anhängen. Programme und Webseiten-Dateien werden abgelehnt.'],
     ['id' => 'vereinsseite-formular-zeilen', 'datum' => '2026-11-27', 'art' => 'besser', 'popup' => false,
         'titel' => 'Vereinsseite einfacher bearbeiten',
         'text' => 'Beim Bearbeiten deiner Vereinsseite fügst du Ansprechpartner und Links jetzt mit „hinzufügen“ einzeln hinzu und entfernst sie mit dem ×, statt leere Zeilen auszufüllen.'],

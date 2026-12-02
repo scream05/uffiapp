@@ -41,7 +41,7 @@ class IndexController extends ContentContainerController
         return true;
     }
 
-    public function actionIndex($gremium = '', $q = '', $alle = 0)
+    public function actionIndex(string $gremium = '', string $q = '', $alle = 0)
     {
         $filter = function ($query) use ($gremium, $q) {
             if ($gremium !== '') {

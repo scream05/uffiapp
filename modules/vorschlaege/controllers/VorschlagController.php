@@ -37,7 +37,7 @@ class VorschlagController extends ContentContainerController
     }
 
     /** Alle Vorschläge, nach Stimmen oder Datum, gefiltert nach Stand („offen“ = noch nicht abgeschlossen) */
-    public function actionIndex($stand = 'offen', $sortierung = 'stimmen')
+    public function actionIndex(string $stand = 'offen', string $sortierung = 'stimmen')
     {
         $stand = $stand === 'alle' || $stand === 'offen' || isset(Vorschlag::STATUSES[$stand]) ? $stand : 'offen';
         $sortierung = $sortierung === 'neu' ? 'neu' : 'stimmen';

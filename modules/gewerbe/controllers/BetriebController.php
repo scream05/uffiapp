@@ -30,7 +30,7 @@ class BetriebController extends ContentContainerController
         return [['login' => ['create', 'edit', 'delete', 'anfrage', 'verwalter', 'anfragen']]]; // Lesen auch für Gäste
     }
 
-    public function actionIndex($q = '', $kategorie = '', $ortsteil = '', $offen = '', $keyword = '')
+    public function actionIndex(string $q = '', string $kategorie = '', string $ortsteil = '', string $offen = '', string $keyword = '')
     {
         $q = $q !== '' ? $q : $keyword; // „Alle Ergebnisse anzeigen“ der Suche in der Kopfleiste
         $query = $this->filterQuery($q, $kategorie, $ortsteil);
@@ -60,7 +60,7 @@ class BetriebController extends ContentContainerController
     }
 
     /** Karte aller Betriebe mit bekanntem Ort (gleiche Filter wie die Liste) */
-    public function actionKarte($q = '', $kategorie = '', $ortsteil = '')
+    public function actionKarte(string $q = '', string $kategorie = '', string $ortsteil = '')
     {
         $punkte = [];
         foreach ($this->filterQuery($q, $kategorie, $ortsteil)->andWhere(['not', ['lat' => null]])->all() as $b) {

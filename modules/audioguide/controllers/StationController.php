@@ -33,7 +33,7 @@ class StationController extends Controller
         return $this->render('start', ['daten' => $daten, 'res' => $this->module->getRessourcen()]);
     }
 
-    public function actionIndex($nr)
+    public function actionIndex(string $nr)
     {
         $station = $this->module->getStation((string)$nr);
         if ($station === null) {

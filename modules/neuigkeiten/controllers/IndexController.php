@@ -18,7 +18,7 @@ class IndexController extends Controller
         return [['login' => ['gesehen', 'rundgang']], ['post' => ['gesehen', 'rundgang']]];
     }
 
-    public function actionIndex($art = '')
+    public function actionIndex(string $art = '')
     {
         $art = isset(Module::ARTEN[$art]) ? $art : '';
         $this->view->setPageTitle(Yii::t('NeuigkeitenModule.base', 'Neuigkeiten'));

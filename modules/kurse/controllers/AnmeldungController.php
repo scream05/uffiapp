@@ -30,7 +30,10 @@ class AnmeldungController extends ContentContainerController
     public function beforeAction($action)
     {
         Yii::$app->response->headers->set('X-Robots-Tag', 'noindex, nofollow');
-        Yii::$app->response->headers->set('Referrer-Policy', 'no-referrer'); // Token nicht weitergeben
+        // Token aus den Mail-Links nicht weitergeben. Erst ganz am Ende setzen und dabei ersetzen: Der Kern hängt seinen
+        // Standard-Header zusätzlich an, und bei mehreren gilt der letzte (Pentest 02.12.2026)
+        Yii::$app->response->on(\yii\web\Response::EVENT_AFTER_PREPARE,
+            fn($e) => $e->sender->headers->set('Referrer-Policy', 'no-referrer'));
         return parent::beforeAction($action);
     }
 

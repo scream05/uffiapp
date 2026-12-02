@@ -42,7 +42,10 @@ class SeiteController extends Controller
     {
         $h = Yii::$app->response->headers;
         $h->set('X-Robots-Tag', 'noindex, nofollow');
-        $h->set('Referrer-Policy', 'no-referrer'); // Token aus den Mail-Links nicht weitergeben
+        // Token aus den Mail-Links nicht weitergeben. Erst ganz am Ende setzen und dabei ersetzen: Der Kern hängt seinen
+        // Standard-Header zusätzlich an, und bei mehreren gilt der letzte (Pentest 02.12.2026)
+        Yii::$app->response->on(\yii\web\Response::EVENT_AFTER_PREPARE,
+            fn($e) => $e->sender->headers->set('Referrer-Policy', 'no-referrer'));
         $h->set('Cache-Control', 'no-store');
 
         // Sprachauswahl im Kopf (?sprache=uk), per GET-Link, damit kein Formular (z. B. Bestätigen) ausgelöst wird:

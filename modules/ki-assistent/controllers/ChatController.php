@@ -256,7 +256,7 @@ class ChatController extends Controller
     }
 
     /** Ausgefülltes Formular herunterladen (nur für den Nutzer, der es erstellt hat, höchstens 1 Stunde) */
-    public function actionFormular($token)
+    public function actionFormular(string $token)
     {
         $file = Formulare::file((string)$token);
         if ($file === null) {

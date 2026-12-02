@@ -62,7 +62,7 @@ window.kiChat = function (root, opts) {
             var buttons = c.knoepfe || (c.url ? [{text: c.knopf, url: c.url}] : []);
             html += '<div>';
             buttons.forEach(function (b, i) {
-                if (!/^\/|^https:\/\//.test(b.url)) return;
+                if (!/^\/(?!\/)|^https:\/\//.test(b.url)) return; // „//fremd.example“ wäre ein fremder Link
                 html += '<a class="btn btn-sm ' + (i === 0 ? 'btn-primary' : 'btn-light') + '" href="' + esc(b.url) + '"'
                     + (c.typ === 'download' ? ' download' : ' target="_blank" rel="noopener"') + '>' + esc(b.text) + '</a>';
             });
