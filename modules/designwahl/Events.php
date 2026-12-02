@@ -732,4 +732,27 @@ JS;
             Yii::error($e, 'designwahl');
         }
     }
+
+    /**
+     * Empfänger mit Adresse auf .invalid (Platzhalterkonten ohne Postfach) aus jeder Mail streichen;
+     * bleibt kein Empfänger übrig, wird die Mail gar nicht verschickt.
+     */
+    public static function onMailBeforeSend($event)
+    {
+        $mail = $event->message->getSymfonyEmail();
+        $echt = fn(array $adressen) => array_values(array_filter($adressen,
+            fn($a) => !preg_match('/\.invalid$/i', rtrim($a->getAddress(), '.'))));
+        $gestrichen = 0;
+        foreach (['To', 'Cc', 'Bcc'] as $feld) {
+            $alt = $mail->{'get' . $feld}();
+            $neu = $echt($alt);
+            if (count($neu) !== count($alt)) {
+                $gestrichen += count($alt) - count($neu);
+                $mail->{strtolower($feld)}(...$neu);
+            }
+        }
+        if ($gestrichen && !$mail->getTo() && !$mail->getCc() && !$mail->getBcc()) {
+            $event->isValid = false;
+        }
+    }
 }

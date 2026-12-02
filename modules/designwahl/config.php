@@ -40,5 +40,7 @@ return [
         // Registrierung: Hinweis zu erlaubten Zeichen im Benutzernamen und genauere Fehlermeldung
         ['class' => 'humhub\modules\user\models\forms\Registration', 'event' => 'afterSetForm', 'callback' => [Events::class, 'onRegistrationSetForm']],
         ['class' => 'humhub\modules\user\models\User', 'event' => 'afterValidate', 'callback' => [Events::class, 'onUserAfterValidate']],
+        // Keine Mails an Platzhalteradressen (.invalid: Mitteilungsblatt-, Facebook-, Website-, Gastkonten) – für jeden Versand
+        ['class' => 'yii\mail\BaseMailer', 'event' => 'beforeSend', 'callback' => [Events::class, 'onMailBeforeSend']],
     ],
 ];
