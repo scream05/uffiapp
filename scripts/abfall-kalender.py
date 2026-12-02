@@ -125,6 +125,22 @@ def write(path, calname, found):
     os.replace(tmp, path)
 
 
+def carry_over(found, path=OUT):
+    """Künftige Termine aus der bisherigen Datei, die das Portal nicht mehr liefert."""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            old = list(events(fh.read()))
+    except FileNotFoundError:
+        return set()
+    today = datetime.now().strftime("%Y%m%d")
+    first = {}
+    for day, title in found:
+        if day >= today:
+            first[title] = min(day, first.get(title, day))
+    return {(day, title) for title, day in old
+            if day >= today and day < first.get(title, "99999999") and (day, title) not in found}
+
+
 def main():
     sources = {KERNSTADT: fetch_ics(*KERNSTADT), ORTSTEIL: fetch_ics(*ORTSTEIL)}
     found = set()
@@ -136,6 +152,11 @@ def main():
     if len({t for _, t in found}) < 4:
         # Lieber alte Datei behalten als einen halbleeren Kalender ausliefern
         raise RuntimeError("Zu wenige Tonnenarten gefunden: %s" % sorted({t for _, t in found}))
+
+    # Zum Jahreswechsel (Dezember 2026) zeigt das Portal nur noch das neue Jahr, die restlichen
+    # Termine des laufenden Jahres fehlen dann. Bekannte künftige Termine aus der bisherigen Datei
+    # deshalb behalten, soweit sie vor dem ersten neuen Termin derselben Tonnenart liegen.
+    found |= carry_over(found)
 
     write(OUT, "Abfuhrtermine Uffenheim", sorted(found))
     # Abos für Bürger: alle Tonnen, Gelbe Tonne nur für den eigenen Bereich

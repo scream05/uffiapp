@@ -10,6 +10,10 @@
  * link   optional [Space-URL oder null, Route] für den Knopf „Ansehen“
  */
 return [
+    ['id' => 'abfuhr-dezember-2026', 'datum' => '2026-12-02', 'art' => 'behoben', 'popup' => false,
+        'titel' => 'Abfuhrtermine im Dezember wieder da',
+        'text' => 'Seit dem 1. Dezember fehlten im Abfallkalender die restlichen Termine für Dezember, weil der Landkreis schon auf 2027 umgestellt hat. Die Termine sind jetzt wieder drin, auch die Erinnerungen. Nächste Abfuhr ist Restmüll am Freitag, 4. Dezember.',
+        'link' => ['abfall-and-termine', '/calendar/view/index']],
     ['id' => 'anhaenge-dateitypen', 'datum' => '2026-12-02', 'art' => 'besser', 'popup' => false,
         'titel' => 'Anhänge: nur noch gängige Dateitypen',
         'text' => 'Zum Schutz aller kannst du an Beiträge und Kommentare jetzt nur noch Fotos, PDF-, Office- und Textdateien sowie Audio und Video (MP3, MP4) anhängen. Programme und Webseiten-Dateien werden abgelehnt.'],

@@ -1,4 +1,31 @@
 {
+    "abfuhr-dezember-2026": {
+        "en": {
+            "titel": "Abfuhrtermine im Dezember wieder da",
+            "text": "Seit dem 1. Dezember fehlten im Abfallkalender die restlichen Termine für Dezember, weil der Landkreis schon auf 2027 umgestellt hat. Die Termine sind jetzt wieder drin, auch die Erinnerungen. Nächste Abfuhr ist Restmüll am Freitag, 4. Dezember.",
+            "quelle": "fcd4f886cc57783480ab06185235cfea810ab4da"
+        },
+        "uk": {
+            "titel": "Вивезення сміття у грудні знову доступне",
+            "text": "З 1 грудня в календарі вивезення сміття бракувало решти грудневих дат, бо повіт уже перейшов на 2027 рік. Тепер дати знову на місці, разом із нагадуваннями. Найближче вивезення — залишкові відходи в п'ятницю, 4 грудня.",
+            "quelle": "fcd4f886cc57783480ab06185235cfea810ab4da"
+        },
+        "ar": {
+            "titel": "مواعيد جمع النفايات لشهر ديسمبر عادت",
+            "text": "منذ 1 ديسمبر كانت مواعيد جمع النفايات المتبقية لشهر ديسمبر غير موجودة في تقويم النفايات، لأن منطقة الحكم (Landkreis) انتقلت بالفعل إلى عام 2027. المواعيد موجودة الآن من جديد، وكذلك التذكيرات. أقرب موعد لجمع النفايات المتبقية هو يوم الجمعة، 4 ديسمبر.",
+            "quelle": "fcd4f886cc57783480ab06185235cfea810ab4da"
+        },
+        "tr": {
+            "titel": "Aralık ayındaki çöp toplama tarihleri yeniden burada",
+            "text": "1 Aralık'tan beri atık takvimindeki Aralık ayının kalan tarihleri eksikti, çünkü ilçe yönetimi zaten 2027'ye geçmişti. Tarihler ve hatırlatmalar artık yeniden eklendi. Bir sonraki toplama, 4 Aralık Cuma günü kalan atık (Restmüll) olacak.",
+            "quelle": "fcd4f886cc57783480ab06185235cfea810ab4da"
+        },
+        "ru": {
+            "titel": "Termine zur Abfuhr im Dezember wieder da",
+            "text": "Seit dem 1. Dezember fehlten im Abfallkalender die restlichen Termine für Dezember, weil der Landkreis schon auf 2027 umgestellt hat. Die Termine sind jetzt wieder drin, auch die Erinnerungen. Die nächste Abfuhr ist Restmüll am Freitag, 4. Dezember.",
+            "quelle": "fcd4f886cc57783480ab06185235cfea810ab4da"
+        }
+    },
     "anhaenge-dateitypen": {
         "en": {
             "titel": "Attachments: only common file types now",
