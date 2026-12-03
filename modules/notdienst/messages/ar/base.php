@@ -2,6 +2,7 @@
 
 return [
     'Notdienste' => 'خدمات الطوارئ',
+    'Online-Dienste (BayernPortal)' => 'الخدمات الإلكترونية (BayernPortal)',
     'Notrufnummern' => 'أرقام الطوارئ',
     'Notruf (Rettungsdienst, Feuerwehr)' => 'الطوارئ (الإسعاف، الإطفاء)',
     'Lebensgefahr, Unfall, Brand – auch ohne Guthaben/SIM' => 'خطر على الحياة، حادث، حريق – حتى بدون رصيد/شريحة',

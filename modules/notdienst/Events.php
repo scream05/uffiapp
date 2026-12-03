@@ -22,7 +22,8 @@ class Events
     public static function onSpaceMenuInit($event)
     {
         try {
-            if ($event->sender->space->url !== Yii::$app->getModule('notdienst')->spaceUrl) {
+            $modul = Yii::$app->getModule('notdienst');
+            if ($event->sender->space->url !== $modul->spaceUrl) {
                 return;
             }
             $event->sender->addEntry(new MenuLink([
@@ -31,6 +32,15 @@ class Events
                 'icon' => 'medkit',
                 'sortOrder' => 60,
                 'isActive' => Yii::$app->controller?->module?->id === 'notdienst',
+            ]));
+            // Online-Dienste der Stadt im BayernPortal (externer Link, neuer Tab); vorerst nur für Admins
+            $event->sender->addEntry(new MenuLink([
+                'label' => Yii::t('NotdienstModule.base', 'Online-Dienste (BayernPortal)'),
+                'url' => $modul->bayernportalUrl,
+                'icon' => 'external-link',
+                'sortOrder' => 65,
+                'htmlOptions' => ['target' => '_blank', 'rel' => 'noopener noreferrer'],
+                'isVisible' => !$modul->bayernportalNurAdmins || (!Yii::$app->user->isGuest && Yii::$app->user->isAdmin()),
             ]));
         } catch (\Throwable $e) {
             Yii::error($e);

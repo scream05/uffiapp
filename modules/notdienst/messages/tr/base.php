@@ -2,6 +2,7 @@
 
 return [
     'Notdienste' => 'Acil servisler',
+    'Online-Dienste (BayernPortal)' => 'Çevrimiçi hizmetler (BayernPortal)',
     'Notrufnummern' => 'Acil numaralar',
     'Notruf (Rettungsdienst, Feuerwehr)' => 'Acil çağrı (ambulans, itfaiye)',
     'Lebensgefahr, Unfall, Brand – auch ohne Guthaben/SIM' => 'Hayati tehlike, kaza, yangın – kontörsüz/SIM kartsız da',

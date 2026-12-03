@@ -2,6 +2,7 @@
 
 return [
     'Notdienste' => 'Невідкладна допомога',
+    'Online-Dienste (BayernPortal)' => 'Онлайн-послуги (BayernPortal)',
     'Notrufnummern' => 'Номери екстрених служб',
     'Notruf (Rettungsdienst, Feuerwehr)' => 'Екстрений виклик (швидка допомога, пожежна служба)',
     'Lebensgefahr, Unfall, Brand – auch ohne Guthaben/SIM' => 'Загроза життю, аварія, пожежа – також без коштів на рахунку/SIM',

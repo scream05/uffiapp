@@ -2,6 +2,7 @@
 
 return [
     'Notdienste' => 'Emergency services',
+    'Online-Dienste (BayernPortal)' => 'Online services (BayernPortal)',
     'Notrufnummern' => 'Emergency numbers',
     'Notruf (Rettungsdienst, Feuerwehr)' => 'Emergency (ambulance, fire brigade)',
     'Lebensgefahr, Unfall, Brand – auch ohne Guthaben/SIM' => 'Danger to life, accident, fire – also without credit/SIM',
