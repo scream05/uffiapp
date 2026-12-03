@@ -33,4 +33,13 @@ return [
     '{n, plural, =1{und 1 weiterer Punkt} other{und # weitere Punkte}}' => '{n, plural, =1{and 1 more item} other{and # more items}}',
     'Die Tagesordnung ist noch nicht veröffentlicht.' => 'The agenda has not been published yet.',
     'Alle Sitzungen und Tagesordnungen' => 'All meetings and agendas',
+    // Vier-Augen-Freigabe (03.12.2026)
+    'Freigabe nötig: {name} hat {art} eingereicht' => 'Approval needed: {name} submitted {art}',
+    '{name} hat {art} in {space} zur Freigabe eingereicht.' => '{name} submitted {art} in {space} for approval.',
+    'Dein Beitrag wurde zur Überarbeitung zurückgegeben' => 'Your post was returned for revision',
+    'Dein Beitrag ist freigegeben' => 'Your post has been approved',
+    '{name} hat deinen Beitrag zurückgegeben: „{hinweis}“' => '{name} returned your post: “{hinweis}”',
+    '{name} hat deinen Beitrag freigegeben.' => '{name} approved your post.',
+    'eine Änderung an einem Beitrag' => 'a change to a post',
+    'einen neuen Beitrag' => 'a new post',
 ];

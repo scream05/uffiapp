@@ -10,6 +10,9 @@
  * link   optional [Space-URL oder null, Route] für den Knopf „Ansehen“
  */
 return [
+    ['id' => 'rathaus-vier-augen', 'datum' => '2026-12-03', 'art' => 'besser', 'popup' => false,
+        'titel' => 'Rathaus-Beiträge mit Vier-Augen-Prinzip',
+        'text' => 'Beiträge im Bereich „Rathaus Uffenheim“ erscheinen jetzt erst, wenn eine zweite Person sie geprüft und freigegeben hat. Das gilt auch für spätere Änderungen. Automatisch übernommene Meldungen der Stadt-Website kommen wie bisher sofort.'],
     ['id' => 'bayernportal-online-dienste', 'datum' => '2026-12-03', 'art' => 'neu', 'popup' => false,
         'titel' => 'Online-Dienste der Stadt mit einem Klick',
         'text' => 'Im Bereich „Rathaus Uffenheim“ findest du jetzt den Menüpunkt „Online-Dienste (BayernPortal)“. Er führt direkt zur Seite der Stadt Uffenheim im BayernPortal, wo du viele Anträge online stellen kannst.',

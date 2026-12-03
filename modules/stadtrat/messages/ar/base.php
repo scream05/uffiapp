@@ -33,4 +33,13 @@ return [
     '{n, plural, =1{und 1 weiterer Punkt} other{und # weitere Punkte}}' => '{n, plural, =1{وبند آخر} =2{وبندان آخران} few{و# بنود أخرى} many{و# بندًا آخر} other{و# بند آخر}}',
     'Die Tagesordnung ist noch nicht veröffentlicht.' => 'لم يُنشر جدول الأعمال بعد.',
     'Alle Sitzungen und Tagesordnungen' => 'كل الجلسات وجداول الأعمال',
+    // Vier-Augen-Freigabe (03.12.2026)
+    'Freigabe nötig: {name} hat {art} eingereicht' => 'مطلوب موافقة: أرسل {name} {art}',
+    '{name} hat {art} in {space} zur Freigabe eingereicht.' => 'أرسل {name} {art} في {space} للموافقة.',
+    'Dein Beitrag wurde zur Überarbeitung zurückgegeben' => 'أُعيد منشورك للتعديل',
+    'Dein Beitrag ist freigegeben' => 'تمت الموافقة على منشورك',
+    '{name} hat deinen Beitrag zurückgegeben: „{hinweis}“' => 'أعاد {name} منشورك: «{hinweis}»',
+    '{name} hat deinen Beitrag freigegeben.' => 'وافق {name} على منشورك.',
+    'eine Änderung an einem Beitrag' => 'تعديلًا على منشور',
+    'einen neuen Beitrag' => 'منشورًا جديدًا',
 ];

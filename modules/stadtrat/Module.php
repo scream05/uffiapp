@@ -18,6 +18,12 @@ class Module extends \humhub\components\Module
      */
     public ?array $freigabe = null;
 
+    /**
+     * Vier-Augen-Freigabe (components/Freigabe.php) für Beiträge in diesen Spaces (URLs).
+     * Ein-/Ausschalten und strenger Modus: /app/yii stadtrat/vieraugen [an|aus|strikt|normal]. Seit 03.12.2026.
+     */
+    public array $freigabeSpaces = ['rathaus-uffenheim'];
+
     /** Ratsinformationssystem der VG Uffenheim (komuna/KIC): öffentliche Gast-Schnittstelle */
     public string $api = 'https://risapi3.komuna.net/';
     public string $orgKey = 'RIS52';
@@ -61,6 +67,20 @@ class Module extends \humhub\components\Module
             return true;
         }
         return $user !== null && in_array($user->username, $this->freigabe, true);
+    }
+
+    /** Recht „Beiträge freigeben“ in den geschützten Spaces */
+    public function getPermissions($contentContainer = null)
+    {
+        if ($contentContainer instanceof \humhub\modules\space\models\Space && in_array($contentContainer->url, $this->freigabeSpaces, true)) {
+            return [new permissions\FreigabeErteilen()];
+        }
+        return [];
+    }
+
+    public function getNotifications()
+    {
+        return [notifications\FreigabeAngefragt::class, notifications\FreigabeEntschieden::class];
     }
 
     public function sitzungUrl(int $risId): string

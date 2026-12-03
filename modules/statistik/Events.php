@@ -50,8 +50,10 @@ class Events
                 return;
             }
             $url = \yii\helpers\Url::to(['/statistik/track/start']);
+            // Führendes Semikolon: HumHubs Statusmeldung (view->success) steht ohne Semikolon davor,
+            // sonst würde „success(...)(function…)“ daraus (JS-Fehler nach jeder Erfolgsmeldung, gefunden 03.12.2026)
             $js = <<<JS
-(function () {
+;(function () {
     try {
         var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
         // Start über das Symbol = Seite ohne Herkunft frisch geladen (ohne Speicherung im Browser, Datenschutz §3)

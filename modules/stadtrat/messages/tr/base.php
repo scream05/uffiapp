@@ -33,4 +33,13 @@ return [
     '{n, plural, =1{und 1 weiterer Punkt} other{und # weitere Punkte}}' => '{n, plural, =1{ve 1 madde daha} other{ve # madde daha}}',
     'Die Tagesordnung ist noch nicht veröffentlicht.' => 'Gündem henüz yayımlanmadı.',
     'Alle Sitzungen und Tagesordnungen' => 'Tüm toplantılar ve gündemler',
+    // Vier-Augen-Freigabe (03.12.2026)
+    'Freigabe nötig: {name} hat {art} eingereicht' => 'Onay gerekli: {name} {art} gönderdi',
+    '{name} hat {art} in {space} zur Freigabe eingereicht.' => '{name}, {space} içinde onay için {art} gönderdi.',
+    'Dein Beitrag wurde zur Überarbeitung zurückgegeben' => 'Gönderin düzeltilmek üzere geri gönderildi',
+    'Dein Beitrag ist freigegeben' => 'Gönderin onaylandı',
+    '{name} hat deinen Beitrag zurückgegeben: „{hinweis}“' => '{name} gönderini geri gönderdi: “{hinweis}”',
+    '{name} hat deinen Beitrag freigegeben.' => '{name} gönderini onayladı.',
+    'eine Änderung an einem Beitrag' => 'bir gönderide değişiklik',
+    'einen neuen Beitrag' => 'yeni bir gönderi',
 ];

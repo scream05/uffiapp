@@ -33,4 +33,13 @@ return [
     '{n, plural, =1{und 1 weiterer Punkt} other{und # weitere Punkte}}' => '{n, plural, one{і ще # пункт} few{і ще # пункти} many{і ще # пунктів} other{і ще # пункту}}',
     'Die Tagesordnung ist noch nicht veröffentlicht.' => 'Порядок денний ще не опубліковано.',
     'Alle Sitzungen und Tagesordnungen' => 'Усі засідання та порядки денні',
+    // Vier-Augen-Freigabe (03.12.2026)
+    'Freigabe nötig: {name} hat {art} eingereicht' => 'Потрібне схвалення: {name} подав(ла) {art}',
+    '{name} hat {art} in {space} zur Freigabe eingereicht.' => '{name} подав(ла) {art} у {space} на схвалення.',
+    'Dein Beitrag wurde zur Überarbeitung zurückgegeben' => 'Твій допис повернули на доопрацювання',
+    'Dein Beitrag ist freigegeben' => 'Твій допис схвалено',
+    '{name} hat deinen Beitrag zurückgegeben: „{hinweis}“' => '{name} повернув(ла) твій допис: «{hinweis}»',
+    '{name} hat deinen Beitrag freigegeben.' => '{name} схвалив(ла) твій допис.',
+    'eine Änderung an einem Beitrag' => 'зміну до допису',
+    'einen neuen Beitrag' => 'новий допис',
 ];
