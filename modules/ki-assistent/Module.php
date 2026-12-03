@@ -453,4 +453,10 @@ class Module extends \humhub\components\Module
             return array_values(array_unique($domains));
         }, 3600);
     }
+
+    /** Globales Recht „Rathaus-Chat bedienen“ (Gruppe RathausChat) */
+    public function getPermissions($contentContainer = null)
+    {
+        return $contentContainer === null ? [new permissions\RathausChatBedienen()] : [];
+    }
 }

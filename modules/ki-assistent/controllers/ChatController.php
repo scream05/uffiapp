@@ -330,6 +330,10 @@ TXT;
         if (Yii::$app->has('user') && Yii::$app->user->isGuest) {
             $gast = "- Der Nutzer ist nicht angemeldet (Gast). Lesen geht ohne Konto, Mängel melden ebenfalls (mit Name und E-Mail oder Telefon, der Bauhof prüft vor der Veröffentlichung); Abfuhr-Erinnerung aufs Handy, Kommentieren und Beiträge brauchen ein kostenloses Konto (Anmelden/Registrieren oben rechts). Sag das kurz, wenn es passt.\n";
         }
+        // Rathaus-Chat (nur wenn der Knopf für diesen Nutzer sichtbar ist): Wunsch nach einem Menschen sofort erfüllen
+        if (Yii::$app->has('user') && Yii::$app->has('session') && \humhub\modules\kiAssistent\components\Rathauschat::sichtbar()) {
+            $gast .= "- Rathaus-Chat: Möchte jemand mit einem Menschen bzw. Mitarbeitenden im Rathaus sprechen, oder kannst du ein Anliegen an die Stadtverwaltung nicht klären, weise auf den Knopf „Mit dem Rathaus chatten“ unten im Chatfenster hin (Mitarbeitende der Stadt antworten dort; ist niemand da, nimmt der Chat eine Nachricht an).\n";
+        }
         $prompt = str_replace('{GAST}', $gast, $prompt);
         $sprachen = ['de' => 'Deutsch', 'en' => 'Englisch', 'uk' => 'Ukrainisch', 'ar' => 'Arabisch', 'tr' => 'Türkisch', 'ru' => 'Russisch'];
         $prompt = str_replace('{SPRACHE}', $sprachen[substr(Yii::$app->language, 0, 2)] ?? 'Deutsch', $prompt);

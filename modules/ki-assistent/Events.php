@@ -24,6 +24,7 @@ class Events
     {
         try {
             components\Formulare::cleanup();
+            components\Rathauschat::aufraeumen(); // verwaiste Gespräche schließen, nach 30 Tagen löschen
         } catch (\Throwable $e) {
             Yii::error($e, 'ki-assistent');
         }
@@ -71,12 +72,33 @@ class Events
                 return;
             }
             $event->sender->addWidget(widgets\FloatingChat::class);
+            $event->sender->addWidget(widgets\RathauschatConfig::class); // Rathaus-Chat im Uffi-Fenster (wenn sichtbar)
             // „Übersetzen“ unter Inhalten, wenn die eingestellte Sprache nicht Deutsch ist
             if (components\Uebersetzer::ziel() !== null && Yii::$app->getModule('ki-assistent')->getApiKey() !== null) {
                 $event->sender->addWidget(widgets\UebersetzenConfig::class);
             }
         } catch (\Throwable $e) {
             Yii::error($e);
+        }
+    }
+
+    /** Space „Rathaus-Chat“: Menüpunkt „Anfragen“ (nur Rolle RathausChat und Systemadmins) */
+    public static function onSpaceMenuInit($event)
+    {
+        try {
+            $space = $event->sender->space;
+            if ($space->url !== components\Rathauschat::SPACE_URL || !components\Rathauschat::darfBedienen()) {
+                return;
+            }
+            $event->sender->addEntry(new MenuLink([
+                'label' => 'Anfragen',
+                'url' => $space->createUrl('/ki-assistent/rathauschat-team/index'),
+                'icon' => 'comments',
+                'sortOrder' => 50,
+                'isActive' => Yii::$app->controller?->id === 'rathauschat-team',
+            ]));
+        } catch (\Throwable $e) {
+            Yii::error($e, 'ki-assistent');
         }
     }
 }
