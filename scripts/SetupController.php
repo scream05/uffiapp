@@ -2814,13 +2814,24 @@ class SetupController extends Controller
             return ExitCode::CONFIG;
         }
         $tr = $alles ? [] : $modul->uebersetzungen();
-        $claude = $ki->ki();
+        // Haiku gibt Ukrainisch/Russisch oft unverändert deutsch zurück: Sonnet nehmen und jede Übersetzung auf die Zielschrift prüfen
+        $claude = $ki->ki('standard', \humhub\modules\kiAssistent\components\Uebersetzer::RUECKFALL_MODELL);
+        $schrift = ['uk' => '/\p{Cyrillic}/u', 'ru' => '/\p{Cyrillic}/u', 'ar' => '/\p{Arabic}/u'];
+        $passt = function (string $lang, array $de, array $x) use ($schrift): bool {
+            $t = $x['titel'] . "\n" . $x['text'];
+            if (isset($schrift[$lang])) { // mindestens die Hälfte der Buchstaben in der Zielschrift
+                $buchstaben = preg_match_all('/\pL/u', $t);
+                return $buchstaben > 0 && preg_match_all($schrift[$lang], $t) / $buchstaben >= 0.5;
+            }
+            return $x['text'] !== $de['text']; // en/tr: nicht unverändert deutsch
+        };
         $ids = array_column($modul->eintraege(), 'id');
         foreach (\humhub\modules\kiAssistent\components\Uebersetzer::SPRACHEN as $lang => $sprache) {
             $offen = [];
             foreach ($modul->eintraege() as $e) {
                 $quelle = sha1($e['titel'] . "\n" . $e['text']);
-                if (($tr[$e['id']][$lang]['quelle'] ?? null) !== $quelle) {
+                $vorh = $tr[$e['id']][$lang] ?? null;
+                if (($vorh['quelle'] ?? null) !== $quelle || !$passt($lang, $e, $vorh)) {
                     $offen[$e['id']] = ['titel' => $e['titel'], 'text' => $e['text']];
                 }
             }
@@ -2842,7 +2853,8 @@ class SetupController extends Controller
             }
             $n = 0;
             foreach ($offen as $id => $de) {
-                if (!empty($daten[$id]['titel']) && !empty($daten[$id]['text'])) {
+                if (!empty($daten[$id]['titel']) && !empty($daten[$id]['text'])
+                    && $passt($lang, $de, ['titel' => (string)$daten[$id]['titel'], 'text' => (string)$daten[$id]['text']])) {
                     $tr[$id][$lang] = ['titel' => (string)$daten[$id]['titel'], 'text' => (string)$daten[$id]['text'],
                         'quelle' => sha1($de['titel'] . "\n" . $de['text'])];
                     $n++;

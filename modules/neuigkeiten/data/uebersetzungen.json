@@ -1,8 +1,89 @@
 {
+    "rathaus-chat": {
+        "en": {
+            "titel": "Chatting with the Town Hall",
+            "text": "Open Uffi and tap \"Chat with the Town Hall\": Choose the department, write down your concern – if someone is available, you'll chat with them directly; otherwise the answer will come later in the chat and, if you like, by email. Conversations are deleted after 30 days.",
+            "quelle": "133663f9b7d3b5836cfb74c7b418830dfed3ddbb"
+        },
+        "uk": {
+            "titel": "Чат із ратушею",
+            "text": "Відкрий Uffi і натисни «Чат із ратушею»: обери відділ, напиши своє запитання – якщо хтось на місці, ти спілкуєшся одразу, а якщо ні, відповідь прийде пізніше в чат і, за бажанням, на електронну пошту. Розмови видаляються через 30 днів.",
+            "quelle": "133663f9b7d3b5836cfb74c7b418830dfed3ddbb"
+        },
+        "ar": {
+            "titel": "الدردشة مع البلدية",
+            "text": "افتح تطبيق Uffi واضغط على „الدردشة مع البلدية“: اختر المكتب، واكتب استفسارك. إذا كان أحد متاحًا، تدردش معه مباشرة، وإلا تصلك الإجابة لاحقًا في الدردشة، وعند الرغبة أيضًا عبر البريد الإلكتروني. تُحذف المحادثات بعد 30 يومًا.",
+            "quelle": "133663f9b7d3b5836cfb74c7b418830dfed3ddbb"
+        },
+        "tr": {
+            "titel": "Rathaus ile sohbet et",
+            "text": "Uffi'yi aç ve „Mit dem Rathaus chatten“ (Rathaus ile sohbet et) seçeneğine dokun: Birimi seç, derdini yaz – biri hazırsa doğrudan sohbet edersin, yoksa cevap daha sonra sohbete ve istersen e-posta ile gelir. Sohbetler 30 gün sonra silinir.",
+            "quelle": "133663f9b7d3b5836cfb74c7b418830dfed3ddbb"
+        },
+        "ru": {
+            "titel": "Чат с ратушей",
+            "text": "Открой Uffi и нажми «Чат с ратушей»: выбери отдел, напиши, с чем обращаешься. Если кто-то на месте, вы сразу пообщаетесь в чате, если нет, ответ придёт позже в чат и, по желанию, на электронную почту. Переписка удаляется через 30 дней.",
+            "quelle": "133663f9b7d3b5836cfb74c7b418830dfed3ddbb"
+        }
+    },
+    "rathaus-vier-augen": {
+        "en": {
+            "titel": "Town Hall Posts with the Four-Eyes Principle",
+            "text": "Posts in the \"Rathaus Uffenheim\" area now only appear once a second person has checked and approved them. This also applies to later changes. Messages automatically taken over from the town's website appear immediately, as before.",
+            "quelle": "ae63e8932500d0d715bb4745f8f5f65213fb0f28"
+        },
+        "uk": {
+            "titel": "Публікації ратуші за принципом чотирьох очей",
+            "text": "Публікації в розділі «Rathaus Uffenheim» тепер з'являються лише після того, як їх перевірить і схвалить друга особа. Це стосується й пізніших змін. Автоматично перенесені повідомлення з вебсайту міста з'являються, як і раніше, одразу.",
+            "quelle": "ae63e8932500d0d715bb4745f8f5f65213fb0f28"
+        },
+        "ar": {
+            "titel": "منشورات البلدية بمبدأ الرؤية المزدوجة",
+            "text": "المنشورات في قسم „Rathaus Uffenheim“ لا تظهر الآن إلا بعد أن يراجعها شخص ثانٍ ويوافق عليها. ينطبق هذا أيضًا على التعديلات اللاحقة. أما الرسائل المنقولة تلقائيًا من موقع المدينة فتظهر فورًا كما في السابق.",
+            "quelle": "ae63e8932500d0d715bb4745f8f5f65213fb0f28"
+        },
+        "tr": {
+            "titel": "Belediye gönderileri için dört göz ilkesi",
+            "text": "„Rathaus Uffenheim“ alanındaki gönderiler artık yalnızca ikinci bir kişi onlara baktıktan ve onayladıktan sonra görünür. Bu, sonraki değişiklikler için de geçerli. Şehir web sitesinden otomatik aktarılan duyurular ise her zamanki gibi hemen yayınlanır.",
+            "quelle": "ae63e8932500d0d715bb4745f8f5f65213fb0f28"
+        },
+        "ru": {
+            "titel": "Публикации ратуши: принцип двух пар глаз",
+            "text": "Публикации в разделе «Rathaus Uffenheim» теперь появляются только после того, как их проверит и одобрит второй человек. Это относится и к последующим изменениям. Сообщения, автоматически подтянутые с сайта города, по-прежнему появляются сразу.",
+            "quelle": "ae63e8932500d0d715bb4745f8f5f65213fb0f28"
+        }
+    },
+    "bayernportal-online-dienste": {
+        "en": {
+            "titel": "Online Services of the Town with One Click",
+            "text": "In the \"Rathaus Uffenheim\" area you'll now find the menu item \"Online Services (BayernPortal)\". It takes you directly to the page of the Town of Uffenheim in the BayernPortal, where you can submit many applications online.",
+            "quelle": "b8f455f6f591258e90084496fae9d8a99efd4713"
+        },
+        "uk": {
+            "titel": "Онлайн-послуги міста одним кліком",
+            "text": "У розділі «Rathaus Uffenheim» тепер є пункт меню «Online-Dienste (BayernPortal)». Він веде прямо на сторінку міста Uffenheim у BayernPortal, де можна подати багато заяв онлайн.",
+            "quelle": "b8f455f6f591258e90084496fae9d8a99efd4713"
+        },
+        "ar": {
+            "titel": "الخدمات الإلكترونية للمدينة بنقرة واحدة",
+            "text": "في قسم „Rathaus Uffenheim“ تجد الآن عنصر القائمة „Online-Dienste (BayernPortal)“. يأخذك مباشرة إلى صفحة مدينة Uffenheim في BayernPortal، حيث يمكنك تقديم كثير من الطلبات عبر الإنترنت.",
+            "quelle": "b8f455f6f591258e90084496fae9d8a99efd4713"
+        },
+        "tr": {
+            "titel": "Şehrin çevrim içi hizmetleri tek tıkla",
+            "text": "„Rathaus Uffenheim“ alanında artık „Online-Dienste (BayernPortal)“ (Çevrim içi hizmetler (BayernPortal)) menü maddesini bulabilirsin. Bu madde seni doğrudan BayernPortal'daki Uffenheim şehir sayfasına götürür; orada birçok başvuruyu çevrim içi yapabilirsin.",
+            "quelle": "b8f455f6f591258e90084496fae9d8a99efd4713"
+        },
+        "ru": {
+            "titel": "Онлайн-услуги города в один клик",
+            "text": "В разделе «Rathaus Uffenheim» теперь есть пункт меню «Online-Dienste (BayernPortal)». Он ведёт прямо на страницу города Uffenheim в BayernPortal, где можно подать многие заявления онлайн.",
+            "quelle": "b8f455f6f591258e90084496fae9d8a99efd4713"
+        }
+    },
     "abfuhr-dezember-2026": {
         "en": {
-            "titel": "Abfuhrtermine im Dezember wieder da",
-            "text": "Seit dem 1. Dezember fehlten im Abfallkalender die restlichen Termine für Dezember, weil der Landkreis schon auf 2027 umgestellt hat. Die Termine sind jetzt wieder drin, auch die Erinnerungen. Nächste Abfuhr ist Restmüll am Freitag, 4. Dezember.",
+            "titel": "Collection dates for December are back",
+            "text": "Since December 1, the remaining collection dates for December were missing from the waste calendar because the district had already switched to 2027. The dates are now back in, including the reminders. The next collection is residual waste on Friday, December 4.",
             "quelle": "fcd4f886cc57783480ab06185235cfea810ab4da"
         },
         "uk": {
@@ -21,8 +102,8 @@
             "quelle": "fcd4f886cc57783480ab06185235cfea810ab4da"
         },
         "ru": {
-            "titel": "Termine zur Abfuhr im Dezember wieder da",
-            "text": "Seit dem 1. Dezember fehlten im Abfallkalender die restlichen Termine für Dezember, weil der Landkreis schon auf 2027 umgestellt hat. Die Termine sind jetzt wieder drin, auch die Erinnerungen. Die nächste Abfuhr ist Restmüll am Freitag, 4. Dezember.",
+            "titel": "Даты вывоза мусора в декабре снова на месте",
+            "text": "С 1 декабря в календаре вывоза мусора не хватало остальных дат на декабрь, потому что район уже перешёл на 2027 год. Теперь даты снова в календаре, как и напоминания. Ближайший вывоз: остаточные отходы в пятницу, 4 декабря.",
             "quelle": "fcd4f886cc57783480ab06185235cfea810ab4da"
         }
     },
@@ -60,8 +141,8 @@
             "quelle": "44b69dcfac23e2987e049f5da9fa9f70e5065b1f"
         },
         "uk": {
-            "titel": "Vereinsseite einfacher bearbeiten",
-            "text": "Beim Bearbeiten deiner Vereinsseite fügst du Ansprechpartner und Links jetzt mit „hinzufügen“ einzeln hinzu und entfernst sie mit dem ×, statt leere Zeilen auszufüllen.",
+            "titel": "Простіше редагувати сторінку клубу",
+            "text": "Редагуючи сторінку свого клубу, ти тепер додаєш контактних осіб і посилання по одному кнопкою «додати» та видаляєш їх через ×, а не заповнюєш порожні рядки.",
             "quelle": "44b69dcfac23e2987e049f5da9fa9f70e5065b1f"
         },
         "ar": {
@@ -75,8 +156,8 @@
             "quelle": "44b69dcfac23e2987e049f5da9fa9f70e5065b1f"
         },
         "ru": {
-            "titel": "Vereinsseite einfacher bearbeiten",
-            "text": "Beim Bearbeiten deiner Vereinsseite fügst du Ansprechpartner und Links jetzt mit „hinzufügen“ einzeln hinzu und entfernst sie mit dem ×, statt leere Zeilen auszufüllen.",
+            "titel": "Страницу клуба редактировать проще",
+            "text": "При редактировании страницы клуба контактных лиц и ссылки теперь можно добавлять по одному кнопкой «добавить» и удалять крестиком ×, а не заполнять пустые строки.",
             "quelle": "44b69dcfac23e2987e049f5da9fa9f70e5065b1f"
         }
     },
@@ -97,8 +178,8 @@
             "quelle": "8296574edb450337679a9b3a9b691fb1795246a9"
         },
         "tr": {
-            "titel": "Vereinskurse jetzt online buchen",
-            "text": "Vereine können ihre Kurse jetzt hier anbieten, den Anfang machen die Schwimmkurse der SBU Abteilung Schwimmen. Du siehst freie Plätze, meldest dein Kind direkt an und kommst bei vollen Kursen auf die Warteliste. Ein Konto brauchst du dafür nicht. Möchte dein Verein auch Kurse anbieten, melde dich bei uns.",
+            "titel": "Dernek kurslarını online rezerve et",
+            "text": "Dernekler kurslarını artık burada sunabiliyor. İlk olarak SBU Yüzme Bölümü'nün yüzme kursları yer alıyor. Boş kontenjanları görürsün, çocuğunu doğrudan kaydedersin, dolu kurslarda ise bekleme listesine alınırsın. Bunun için hesaba ihtiyacın yok. Derneğin de kurs sunmak istiyorsa bize ulaş.",
             "quelle": "8296574edb450337679a9b3a9b691fb1795246a9"
         },
         "ru": {
@@ -114,8 +195,8 @@
             "quelle": "cf46687da148e49ec1343c369d1fcbf0de725424"
         },
         "uk": {
-            "titel": "Öffnungszeiten: abweichende Tage werden angezeigt",
-            "text": "Hat eine Einrichtung an einem Tag ausnahmsweise andere Öffnungszeiten, steht das jetzt als Hinweis bei den Öffnungszeiten und eine Woche vorher auch im Kasten auf der Startseite. Zum Beispiel öffnet der Kompostplatz am Donnerstag, 10. Dezember, erst um 13:30 Uhr.",
+            "titel": "Години роботи: тепер показуються винятки",
+            "text": "Якщо в якийсь день заклад виняткового працює в інші години, тепер це видно як примітку біля годин роботи, а за тиждень – ще й у блоці на головній сторінці. Наприклад, пункт компостування у четвер, 10 грудня, відкривається лише о 13:30.",
             "quelle": "cf46687da148e49ec1343c369d1fcbf0de725424"
         },
         "ar": {
@@ -129,8 +210,8 @@
             "quelle": "cf46687da148e49ec1343c369d1fcbf0de725424"
         },
         "ru": {
-            "titel": "Öffnungszeiten: abweichende Tage werden angezeigt",
-            "text": "Hat eine Einrichtung an einem Tag ausnahmsweise andere Öffnungszeiten, steht das jetzt als Hinweis bei den Öffnungszeiten und eine Woche vorher auch im Kasten auf der Startseite. Zum Beispiel öffnet der Kompostplatz am Donnerstag, 10. Dezember, erst um 13:30 Uhr.",
+            "titel": "Часы работы: отображаются дни с изменениями",
+            "text": "Если у учреждения в какой-то день исключительно другие часы работы, теперь это указано в примечании к часам работы, а за неделю до этого и в блоке на главной странице. Например, пункт приёма компоста в четверг, 10 декабря, откроется только в 13:30.",
             "quelle": "cf46687da148e49ec1343c369d1fcbf0de725424"
         }
     },
@@ -141,8 +222,8 @@
             "quelle": "531ed19a568d6b71969a87350a1333f86d456a00"
         },
         "uk": {
-            "titel": "Uffi nennt keine Geburtstage und Trauerfälle mehr",
-            "text": "Uffi kennt das Mitteilungsblatt jetzt ohne Geburtstagslisten, Jubiläen, Geburten, Hochzeiten und Sterbefälle. So kann niemand Uffi gezielt nach Personen ausfragen. Im Mitteilungsblatt selbst stehen diese Angaben weiterhin.",
+            "titel": "Uffi більше не називає дні народження та випадки втрати",
+            "text": "Uffi тепер знає Mitteilungsblatt без списків днів народження, ювілеїв, народжень, весіль і смертей. Так ніхто не зможе цілеспрямовано розпитувати Uffi про людей. У самому Mitteilungsblatt ці відомості, як і раніше, є.",
             "quelle": "531ed19a568d6b71969a87350a1333f86d456a00"
         },
         "ar": {
@@ -183,8 +264,8 @@
             "quelle": "97c10584430bee8a54638b52dafb130671379a93"
         },
         "ru": {
-            "titel": "Hinweis, wenn du als Verwalter entfernt wirst",
-            "text": "Verwaltest du einen Verein oder Betrieb und ein anderer Verwalter entfernt dich, bekommst du jetzt eine Benachrichtigung. Bisher hast du davon nichts mitbekommen.",
+            "titel": "Уведомление, если тебя убрали из администраторов",
+            "text": "Если ты управляешь клубом или предприятием и другой администратор убирает тебя, ты теперь получишь уведомление. Раньше ты об этом ничего не узнавал.",
             "quelle": "97c10584430bee8a54638b52dafb130671379a93"
         }
     },
@@ -195,8 +276,8 @@
             "quelle": "b5de625b28c75df2cb5c92434f241cd16d6d12e3"
         },
         "uk": {
-            "titel": "Mängelmelder: E-Mail-Adresse per Knopf bestätigen",
-            "text": "Wenn du ohne Konto einen Mangel meldest, öffnet der Link in der Bestätigungsmail jetzt eine Seite mit dem Knopf „E-Mail-Adresse bestätigen“. Erst der Knopfdruck bestätigt die Adresse. So kann kein Programm, das Links in Mails automatisch öffnet, eine fremde Adresse bestätigen.",
+            "titel": "Скарги на недоліки: підтвердження e-mail кнопкою",
+            "text": "Якщо ти повідомляєш про недолік без облікового запису, посилання в листі підтвердження тепер відкриває сторінку з кнопкою «E-Mail-Adresse bestätigen». Адресу підтверджує лише натискання кнопки. Тож жодна програма, що автоматично відкриває посилання в листах, не зможе підтвердити чужу адресу.",
             "quelle": "b5de625b28c75df2cb5c92434f241cd16d6d12e3"
         },
         "ar": {
@@ -205,13 +286,13 @@
             "quelle": "b5de625b28c75df2cb5c92434f241cd16d6d12e3"
         },
         "tr": {
-            "titel": "Mängelmelder: E-Mail-Adresse per Knopf bestätigen",
-            "text": "Wenn du ohne Konto einen Mangel meldest, öffnet der Link in der Bestätigungsmail jetzt eine Seite mit dem Knopf „E-Mail-Adresse bestätigen“. Erst der Knopfdruck bestätigt die Adresse. So kann kein Programm, das Links in Mails automatisch öffnet, eine fremde Adresse bestätigen.",
+            "titel": "Arıza bildirimi: E-posta adresini düğmeyle onayla",
+            "text": "Hesabın olmadan bir arıza bildirdiğinde, onay e-postasındaki bağlantı artık „E-Mail-Adresse bestätigen“ (E-posta adresini onayla) düğmesi olan bir sayfa açıyor. Adres ancak düğmeye bastığında onaylanır. Böylece e-postalardaki bağlantıları otomatik açan programlar başkasının adresini onaylayamaz.",
             "quelle": "b5de625b28c75df2cb5c92434f241cd16d6d12e3"
         },
         "ru": {
-            "titel": "Mängelmelder: E-Mail-Adresse per Knopf bestätigen",
-            "text": "Wenn du ohne Konto einen Mangel meldest, öffnet der Link in der Bestätigungsmail jetzt eine Seite mit dem Knopf „E-Mail-Adresse bestätigen“. Erst der Knopfdruck bestätigt die Adresse. So kann kein Programm, das Links in Mails automatisch öffnet, eine fremde Adresse bestätigen.",
+            "titel": "Сообщения о неисправностях: подтверждение адреса кнопкой",
+            "text": "Если ты сообщаешь о неисправности без аккаунта, ссылка в письме с подтверждением теперь открывает страницу с кнопкой «Подтвердить адрес электронной почты». Адрес подтверждается только после нажатия кнопки. Так программа, автоматически открывающая ссылки в письмах, не сможет подтвердить чужой адрес.",
             "quelle": "b5de625b28c75df2cb5c92434f241cd16d6d12e3"
         }
     },
@@ -357,8 +438,8 @@
             "quelle": "16f8fc2405ec0f20733f7d226186ba2984d325f3"
         },
         "uk": {
-            "titel": "Fußball-Spielberichte bis zum Schluss",
-            "text": "Der Liveticker eines Fußballspiels blieb bisher manchmal zur Halbzeit stehen, weil der Halbzeitpfiff als Spielende galt. Jetzt läuft er bis zum Abpfiff weiter. Der Bericht vom Spiel in Arberg am 15.11. ist nachgetragen.",
+            "titel": "Футбольні звіти до кінця матчу",
+            "text": "Лайвтикер футбольного матчу раніше іноді зупинявся на перерві, бо свисток на перерву вважався кінцем гри. Тепер він працює до фінального свистка. Звіт про матч в Arberg 15.11. додано.",
             "quelle": "16f8fc2405ec0f20733f7d226186ba2984d325f3"
         },
         "ar": {
@@ -367,13 +448,13 @@
             "quelle": "16f8fc2405ec0f20733f7d226186ba2984d325f3"
         },
         "tr": {
-            "titel": "Fußball-Spielberichte bis zum Schluss",
-            "text": "Der Liveticker eines Fußballspiels blieb bisher manchmal zur Halbzeit stehen, weil der Halbzeitpfiff als Spielende galt. Jetzt läuft er bis zum Abpfiff weiter. Der Bericht vom Spiel in Arberg am 15.11. ist nachgetragen.",
+            "titel": "Futbol maç raporları son düdüğe kadar",
+            "text": "Bir futbol maçının canlı yayın akışı, devre arası düdüğü maçın sonu sayıldığı için bazen devre arasında duruyordu. Artık son düdüğe kadar devam ediyor. 15.11. tarihli Arberg maçının raporu da sonradan eklendi.",
             "quelle": "16f8fc2405ec0f20733f7d226186ba2984d325f3"
         },
         "ru": {
-            "titel": "Fußball-Spielberichte bis zum Schluss",
-            "text": "Der Liveticker eines Fußballspiels blieb bisher manchmal zur Halbzeit stehen, weil der Halbzeitpfiff als Spielende galt. Jetzt läuft er bis zum Abpfiff weiter. Der Bericht vom Spiel in Arberg am 15.11. ist nachgetragen.",
+            "titel": "Отчёты о футбольных матчах до конца игры",
+            "text": "Лайв-тикер футбольного матча раньше иногда останавливался на перерыве, потому что свисток на перерыв считался концом игры. Теперь он идёт до финального свистка. Отчёт о матче в Arberg 15.11. добавлен.",
             "quelle": "16f8fc2405ec0f20733f7d226186ba2984d325f3"
         }
     },
@@ -384,8 +465,8 @@
             "quelle": "9c1b4cd72f9f6d0b616ebec8d523055f14924c16"
         },
         "uk": {
-            "titel": "Stadtrat und Wochenüberblick in deiner Sprache",
-            "text": "Wer Englisch, Ukrainisch, Arabisch, Türkisch oder Russisch eingestellt hat, sieht jetzt auch „Stadtrat kurz erklärt“ und den Kasten zur nächsten Sitzung in dieser Sprache. Der Wochenüberblick kommt ebenfalls mit übersetzten Überschriften, Wetter und Datum. Tagesordnungen, Kurzfassungen und Termintitel bleiben auf Deutsch.",
+            "titel": "Міська рада та огляд тижня твоєю мовою",
+            "text": "Якщо в тебе вибрана англійська, українська, арабська, турецька або російська, ти тепер бачиш «Stadtrat kurz erklärt» і блок про наступне засідання цією мовою. Огляд тижня теж має перекладені заголовки, погоду та дату. Порядки денні, короткі виклади та назви подій залишаються німецькою.",
             "quelle": "9c1b4cd72f9f6d0b616ebec8d523055f14924c16"
         },
         "ar": {
@@ -399,8 +480,8 @@
             "quelle": "9c1b4cd72f9f6d0b616ebec8d523055f14924c16"
         },
         "ru": {
-            "titel": "Stadtrat und Wochenüberblick in deiner Sprache",
-            "text": "Wer Englisch, Ukrainisch, Arabisch, Türkisch oder Russisch eingestellt hat, sieht jetzt auch „Stadtrat kurz erklärt“ und den Kasten zur nächsten Sitzung in dieser Sprache. Der Wochenüberblick kommt ebenfalls mit übersetzten Überschriften, Wetter und Datum. Tagesordnungen, Kurzfassungen und Termintitel bleiben auf Deutsch.",
+            "titel": "Городской совет и обзор недели на твоём языке",
+            "text": "Если у тебя выбран английский, украинский, арабский, турецкий или русский, то «Городской совет вкратце» и блок о ближайшем заседании теперь тоже отображаются на этом языке. Обзор недели тоже приходит с переведёнными заголовками, погодой и датой. Повестки дня, краткие версии и названия событий остаются на немецком.",
             "quelle": "9c1b4cd72f9f6d0b616ebec8d523055f14924c16"
         }
     },
@@ -426,8 +507,8 @@
             "quelle": "d8b0a796542ca848f64a448cd8d10dab2d24ddce"
         },
         "ru": {
-            "titel": "Erinnerung an die Abholung jetzt sauber dargestellt",
-            "text": "In den Einstellungen der Abholungs-Erinnerung waren die Auswahlknöpfe (Kernstadt\/Ortsteil, Tonnen, Uhrzeit) verrutscht, und lange Texte liefen unter den Knopf. Jetzt stehen Knopf und Text wieder ordentlich nebeneinander.",
+            "titel": "Напоминание о вывозе мусора отображается корректно",
+            "text": "В настройках напоминания о вывозе мусора кнопки выбора (центр города\/пригород, контейнеры, время) съезжали, а длинные тексты заходили под кнопку. Теперь кнопка и текст снова аккуратно стоят рядом.",
             "quelle": "d8b0a796542ca848f64a448cd8d10dab2d24ddce"
         }
     },
@@ -465,8 +546,8 @@
             "quelle": "a902a95e45a515f3f9977b73c4a8468ab6f4ff5f"
         },
         "uk": {
-            "titel": "Mangel melden: Fehler direkt am Feld",
-            "text": "Fehlt beim Mangel melden noch etwas, springt die Seite jetzt direkt zum betroffenen Feld. Es ist rot umrandet und der Hinweis steht gleich darunter. Die Hinweise oben im roten Kasten lassen sich antippen und führen ebenfalls zum Feld.",
+            "titel": "Повідомлення про недолік: помилки прямо біля поля",
+            "text": "Якщо при поданні повідомлення про недолік чогось бракує, сторінка тепер одразу переходить до потрібного поля. Воно обведене червоним, а підказка стоїть одразу під ним. Підказки вгорі в червоному блоці можна натискати – вони теж ведуть до поля.",
             "quelle": "a902a95e45a515f3f9977b73c4a8468ab6f4ff5f"
         },
         "ar": {
@@ -480,8 +561,8 @@
             "quelle": "a902a95e45a515f3f9977b73c4a8468ab6f4ff5f"
         },
         "ru": {
-            "titel": "Mangel melden: Fehler direkt am Feld",
-            "text": "Fehlt beim Mangel melden noch etwas, springt die Seite jetzt direkt zum betroffenen Feld. Es ist rot umrandet und der Hinweis steht gleich darunter. Die Hinweise oben im roten Kasten lassen sich antippen und führen ebenfalls zum Feld.",
+            "titel": "Сообщить о неисправности: ошибка прямо у поля",
+            "text": "Если при сообщении о неисправности чего-то не хватает, страница теперь сразу прокручивается к нужному полю. Оно обведено красным, а подсказка стоит прямо под ним. Подсказки в красном блоке вверху можно нажать, и они тоже ведут к полю.",
             "quelle": "a902a95e45a515f3f9977b73c4a8468ab6f4ff5f"
         }
     },
@@ -502,13 +583,13 @@
             "quelle": "96f47ac116c3c08824c1be9304375ecd66ff5288"
         },
         "tr": {
-            "titel": "Uffi vergisst beim Vergrößern nichts mehr",
-            "text": "Wenn du Uffis kleines Fenster als ganze Seite öffnest, siehst du dort jetzt dasselbe Gespräch und deinen angefangenen Text. Bisher war beides auf der großen Seite verschwunden und tauchte erst im kleinen Fenster wieder auf.",
+            "titel": "Uffi büyütünce artık hiçbir şeyi unutmuyor",
+            "text": "Uffi'nin küçük penceresini tam sayfa olarak açtığında artık aynı sohbeti ve yazmaya başladığın metni orada görüyorsun. Daha önce ikisi de büyük sayfada kayboluyor, ancak küçük pencerede yeniden ortaya çıkıyordu.",
             "quelle": "96f47ac116c3c08824c1be9304375ecd66ff5288"
         },
         "ru": {
-            "titel": "Uffi vergisst beim Vergrößern nichts mehr",
-            "text": "Wenn du Uffis kleines Fenster als ganze Seite öffnest, siehst du dort jetzt dasselbe Gespräch und deinen angefangenen Text. Bisher war beides auf der großen Seite verschwunden und tauchte erst im kleinen Fenster wieder auf.",
+            "titel": "Uffi больше ничего не забывает при увеличении",
+            "text": "Если ты открываешь маленькое окно Uffi на всю страницу, ты теперь видишь там тот же разговор и начатый текст. Раньше и то и другое пропадало на большой странице и появлялось только в маленьком окне.",
             "quelle": "96f47ac116c3c08824c1be9304375ecd66ff5288"
         }
     },
@@ -853,8 +934,8 @@
             "quelle": "c079fcdf2deaf73beec471a27c71a292fc96b411"
         },
         "tr": {
-            "titel": "Eilmeldungen aufs Handy",
-            "text": "Bei Straßensperrungen, Wasserrohrbrüchen, Stromausfällen, Unwettern und amtlichen Warnungen für den Landkreis bekommst du jetzt sofort eine Push-Nachricht. Die Meldung steht außerdem oben auf der Startseite. Wenn du keine Nachrichten möchtest, schaltest du sie unter Konto → Benachrichtigungen → „Eilmeldungen“ ab.",
+            "titel": "Acil haberler telefonuna",
+            "text": "Yol kapanmaları, su borusu patlamaları, elektrik kesintileri, kötü hava koşulları ve ilçe için resmi uyarılarda artık hemen bir push bildirimi alıyorsun. Haber ayrıca ana sayfanın en üstünde de yer alıyor. Bildirim almak istemezsen Hesap → Bildirimler → „Eilmeldungen“ (Acil haberler) bölümünden kapatabilirsin.",
             "quelle": "c079fcdf2deaf73beec471a27c71a292fc96b411"
         },
         "ru": {
@@ -865,18 +946,18 @@
     },
     "stadtrat-aufklappen": {
         "en": {
-            "titel": "Stadtrat übersichtlicher",
-            "text": "Jede Sitzung zeigt Kurz erklärt, Zum Anhören, Ausführlich erklärt und die Tagesordnung jetzt als eigene Abschnitte zum Aufklappen. Stadtrat, Finanz- und Werkausschuss sowie Verwaltungs- und Bauausschuss erkennst du an eigenen Symbolen und Farben.",
+            "titel": "Town council made clearer",
+            "text": "Each meeting now shows Kurz erklärt (Short summary), Zum Anhören (Listen), Ausführlich erklärt (Detailed explanation) and the agenda as separate sections you can expand. You can recognize the Stadtrat (town council), the Finanz- und Werkausschuss (finance and utilities committee) and the Verwaltungs- und Bauausschuss (administration and building committee) by their own icons and colors.",
             "quelle": "db680f6ed61be5797e372993746e0c3355703640"
         },
         "uk": {
-            "titel": "Stadtrat übersichtlicher",
-            "text": "Jede Sitzung zeigt jetzt Kurz erklärt, Zum Anhören, Ausführlich erklärt und die Tagesordnung als eigene Abschnitte zum Aufklappen. Stadtrat, Finanz- und Werkausschuss sowie Verwaltungs- und Bauausschuss erkennst du an eigenen Symbolen und Farben.",
+            "titel": "Міська рада стала зрозумілішою",
+            "text": "Кожне засідання тепер показує «Коротко», «Послухати», «Детально» і порядок денний як окремі розділи, що розгортаються. Stadtrat, Finanz- und Werkausschuss та Verwaltungs- und Bauausschuss ти впізнаєш за власними значками й кольорами.",
             "quelle": "db680f6ed61be5797e372993746e0c3355703640"
         },
         "ar": {
-            "titel": "Stadtrat übersichtlicher",
-            "text": "Jede Sitzung zeigt jetzt „Kurz erklärt“, „Zum Anhören“, „Ausführlich erklärt“ und die Tagesordnung als eigene Abschnitte zum Aufklappen. Stadtrat, Finanz- und Werkausschuss sowie Verwaltungs- und Bauausschuss erkennst du an eigenen Symbolen und Farben.",
+            "titel": "مجلس المدينة أوضح وأسهل",
+            "text": "صار كل اجتماع يعرض الأقسام «شرح مختصر» و«للاستماع» و«شرح مفصّل» وجدول الأعمال كأقسام منفصلة يمكنك فتحها وطيّها. وتتعرّف على مجلس المدينة، ولجنة المالية والمرافق، ولجنة الإدارة، ولجنة البناء من خلال رموز وألوان خاصة بكل واحدة منها.",
             "quelle": "db680f6ed61be5797e372993746e0c3355703640"
         },
         "tr": {
@@ -885,8 +966,8 @@
             "quelle": "db680f6ed61be5797e372993746e0c3355703640"
         },
         "ru": {
-            "titel": "Stadtrat übersichtlicher",
-            "text": "Jede Sitzung zeigt jetzt „Kurz erklärt“, „Zum Anhören“, „Ausführlich erklärt“ und die Tagesordnung als eigene Abschnitte zum Aufklappen. Stadtrat, Finanz- und Werkausschuss sowie Verwaltungs- und Bauausschuss erkennst du an eigenen Symbolen und Farben.",
+            "titel": "Городской совет нагляднее",
+            "text": "Каждое заседание теперь показывает разделы «Вкратце», «Прослушать», «Подробно» и повестку дня как отдельные раскрывающиеся блоки. Городской совет, комитет по финансам и коммунальным предприятиям, а также комитет по управлению и строительству отличаются своими значками и цветами.",
             "quelle": "db680f6ed61be5797e372993746e0c3355703640"
         }
     },
@@ -897,8 +978,8 @@
             "quelle": "5bac7641b3f192b21a0484a1ff31161e87f506c5"
         },
         "uk": {
-            "titel": "Stadtrat: Sitzungen und Tagesordnungen",
-            "text": "Im Space „Rathaus Uffenheim“ findest du unter „Stadtrat“ alle Sitzungen von Stadtrat und Ausschüssen mit der öffentlichen Tagesordnung. Zu vielen Sitzungen gibt es eine kurze Erklärung in einfacher Sprache zum Lesen und Anhören.",
+            "titel": "Міська рада: засідання та порядки денні",
+            "text": "У спейсі «Rathaus Uffenheim» у розділі «Stadtrat» ти знайдеш усі засідання міської ради та комітетів із публічним порядком денним. До багатьох засідань є коротке пояснення простою мовою, яке можна прочитати й послухати.",
             "quelle": "5bac7641b3f192b21a0484a1ff31161e87f506c5"
         },
         "ar": {
@@ -912,8 +993,8 @@
             "quelle": "5bac7641b3f192b21a0484a1ff31161e87f506c5"
         },
         "ru": {
-            "titel": "Stadtrat: Sitzungen und Tagesordnungen",
-            "text": "Im Space „Rathaus Uffenheim“ findest du unter „Stadtrat“ alle Sitzungen von Stadtrat und Ausschüssen mit der öffentlichen Tagesordnung. Zu vielen Sitzungen gibt es eine kurze Erklärung in einfacher Sprache zum Lesen und Anhören.",
+            "titel": "Городской совет: заседания и повестки дня",
+            "text": "В пространстве «Rathaus Uffenheim» в разделе «Городской совет» ты найдёшь все заседания совета и комитетов с публичной повесткой дня. Ко многим заседаниям есть краткое объяснение простым языком, которое можно прочитать и прослушать.",
             "quelle": "5bac7641b3f192b21a0484a1ff31161e87f506c5"
         }
     },
@@ -961,8 +1042,8 @@
             "quelle": "3e26ae044f6801668ed8517a417546f3294dfc30"
         },
         "tr": {
-            "titel": "„Auf einen Blick“-Fach jetzt wieder ganz sichtbar",
-            "text": "Auf manchen Android-Handys ragte das Fach mit Notdiensten, Öffnungszeiten und Spritpreisen rechts über den Bildschirmrand hinaus. Jetzt passt es wieder vollständig hinein, auch die Lasche am rechten Rand ist wieder zu sehen.",
+            "titel": "„Auf einen Blick“ bölümü yine tamamen görünüyor",
+            "text": "Bazı Android telefonlarda acil servisler, çalışma saatleri ve akaryakıt fiyatlarının yer aldığı bölüm sağda ekran kenarından taşıyordu. Artık yeniden tamamen sığıyor, sağ kenardaki tutamaç da yine görünüyor.",
             "quelle": "3e26ae044f6801668ed8517a417546f3294dfc30"
         },
         "ru": {
@@ -993,8 +1074,8 @@
             "quelle": "dc51e899a47bcce0003672bdf757576707d23e1f"
         },
         "ru": {
-            "titel": "Beendete Spiele nicht mehr „live“",
-            "text": "Blieb der Liveticker eines Spiels hängen, wurde es bisher noch lange als „live“ angezeigt. Sobald das Ergebnis vorliegt, gilt das Spiel jetzt als beendet.",
+            "titel": "Завершённые матчи больше не «live»",
+            "text": "Если лайв-тикер матча зависал, матч раньше долго числился как «live». Как только появляется результат, матч теперь считается завершённым.",
             "quelle": "dc51e899a47bcce0003672bdf757576707d23e1f"
         }
     },
@@ -1074,8 +1155,8 @@
             "quelle": "7bdd97b4c53c27ee77a24579a3bbd45178d7ab83"
         },
         "ru": {
-            "titel": "Kalender ohne Filterfelder",
-            "text": "Die Auswahlfelder, die Überschrift und der Export-Knopf über dem Kalender sind weg, er beginnt jetzt weiter oben. Zum Filtern tippst du einfach auf eine der farbigen Gruppen.",
+            "titel": "Календарь без полей фильтра",
+            "text": "Поля выбора, заголовок и кнопка экспорта над календарём убраны, теперь он начинается выше. Чтобы отфильтровать события, просто нажми на одну из цветных групп.",
             "quelle": "7bdd97b4c53c27ee77a24579a3bbd45178d7ab83"
         }
     },
@@ -1204,13 +1285,13 @@
             "quelle": "949d896f62bc02827a4d643abe2ccbf83fdd7357"
         },
         "tr": {
-            "titel": "Termin in den eigenen Kalender",
-            "text": "Beim Öffnen eines Termins siehst du zuerst Zeit, Ort und Gruppe. Darunter übernimmst du ihn mit „In meinen Kalender“ in deinen Handy-Kalender, auch in der Web-App auf dem iPhone, oder teilst ihn per WhatsApp. Das Plakat steht unten.",
+            "titel": "Randevuyu kendi takvimine ekle",
+            "text": "Bir etkinliği açtığında önce saati, yeri ve grubu görürsün. Altında „In meinen Kalender“ (Takvimime ekle) ile etkinliği telefon takvimine aktarabilir, iPhone'daki web uygulamasında da olduğu gibi, ya da WhatsApp ile paylaşabilirsin. Afiş en altta yer alıyor.",
             "quelle": "949d896f62bc02827a4d643abe2ccbf83fdd7357"
         },
         "ru": {
-            "titel": "Termin in den eigenen Kalender",
-            "text": "Wenn du einen Termin öffnest, siehst du zuerst Zeit, Ort und Gruppe. Darunter übernimmst du ihn mit „In meinen Kalender“ in deinen Handy-Kalender, auch in der Web-App auf dem iPhone, oder teilst ihn per WhatsApp. Das Plakat steht unten.",
+            "titel": "Событие в твой календарь",
+            "text": "При открытии события ты сначала видишь время, место и группу. Ниже можно добавить его кнопкой «В мой календарь» в календарь на телефоне, в том числе в веб-приложении на iPhone, или поделиться им через WhatsApp. Афиша находится внизу.",
             "quelle": "949d896f62bc02827a4d643abe2ccbf83fdd7357"
         }
     },
@@ -1263,8 +1344,8 @@
             "quelle": "42fedff2d3b8cc69ce4e6723cf7afc8b577142fb"
         },
         "ru": {
-            "titel": "Termine mit Plakat",
-            "text": "In der Terminliste steht jetzt jeder Termin auf einer eigenen Karte: Uhrzeit, Titel, Ort und Gruppe, dazu das Plakat als kleines Bild. Ein Tipp auf die Karte öffnet den Termin.",
+            "titel": "События с афишей",
+            "text": "В списке событий теперь каждое событие на отдельной карточке: время, название, место и группа, а также афиша в виде маленькой картинки. Нажатие на карточку открывает событие.",
             "quelle": "42fedff2d3b8cc69ce4e6723cf7afc8b577142fb"
         }
     },
@@ -1317,8 +1398,8 @@
             "quelle": "c80fc68d915bca22317ce9c1531fcca9e22be6bd"
         },
         "ru": {
-            "titel": "Termine auf dem Handy als Liste",
-            "text": "Auf dem Handy zeigt der Veranstaltungskalender jetzt die nächsten 30 Tage als Liste statt des vollen Monats. Mehrtägige Feste wie die Kerwa stehen nur einmal drin, mit „bis …“. Die Kategorien und die Knöpfe Monat und Liste stehen jetzt oben, und die Kategorien kannst du auch ohne Konto filtern.",
+            "titel": "События на телефоне списком",
+            "text": "На телефоне календарь мероприятий теперь показывает ближайшие 30 дней списком вместо полного месяца. Многодневные праздники, например Kerwa, указаны один раз с пометкой «до …». Категории и кнопки «Месяц» и «Список» теперь вверху, категории фильтруют и без аккаунта.",
             "quelle": "c80fc68d915bca22317ce9c1531fcca9e22be6bd"
         }
     },
@@ -1339,13 +1420,13 @@
             "quelle": "d040166f94051cf0003329936392521255418968"
         },
         "tr": {
-            "titel": "Mängelmeldungen per Klick öffnen",
-            "text": "Ein Klick auf die Überschrift einer Mängelmeldung, zum Beispiel „Mängelmeldung: Straßenbeleuchtung“, öffnet jetzt direkt diese Meldung. Wer für den Bauhof arbeitet, landet gleich in der Bauhof-Ansicht der Meldung.",
+            "titel": "Arıza bildirimlerini tıklayarak aç",
+            "text": "Bir arıza bildiriminin başlığına, örneğin „Mängelmeldung: Straßenbeleuchtung“ başlığına tıklamak artık doğrudan o bildirimi açıyor. Belediye yapı işleri müdürlüğünde (Bauhof) çalışanlar doğrudan bildirimin Bauhof görünümüne ulaşıyor.",
             "quelle": "d040166f94051cf0003329936392521255418968"
         },
         "ru": {
-            "titel": "Mängelmeldungen per Klick öffnen",
-            "text": "Ein Klick auf die Überschrift einer Mängelmeldung, zum Beispiel „Mängelmeldung: Straßenbeleuchtung“, öffnet jetzt direkt diese Meldung. Wer für den Bauhof arbeitet, landet gleich in der Bauhof-Ansicht der Meldung.",
+            "titel": "Сообщения о неисправностях открываются по клику",
+            "text": "Клик по заголовку сообщения о неисправности, например «Mängelmeldung: Straßenbeleuchtung», теперь сразу открывает это сообщение. Те, кто работает на Bauhof, сразу попадают в вид сообщения для Bauhof.",
             "quelle": "d040166f94051cf0003329936392521255418968"
         }
     },
@@ -1371,8 +1452,8 @@
             "quelle": "f42194f6cb212caa1b234c97d949d8b37952cfb7"
         },
         "ru": {
-            "titel": "Eigenes Symbol für Ideen & Vorschläge",
-            "text": "„Ideen & Vorschläge“ hat jetzt ein eigenes Symbol, eine Glühbirne. Beiträge aus „Gewerbe & Einkaufen“ und „Ideen & Vorschläge“ tragen das Symbol ihres Bereichs in der Kopfzeile, Beiträge aus dem Mitteilungsblatt das Symbol der Vereine.",
+            "titel": "Отдельный значок для идей и предложений",
+            "text": "У раздела «Ideen & Vorschläge» теперь свой значок — лампочка. Публикации из «Gewerbe & Einkaufen» и «Ideen & Vorschläge» несут значок своего раздела в заголовке, а публикации из Mitteilungsblatt — значок клубов.",
             "quelle": "f42194f6cb212caa1b234c97d949d8b37952cfb7"
         }
     },
@@ -1383,8 +1464,8 @@
             "quelle": "b15c3bc904189a7bdbdffed9d62cd10c75dad597"
         },
         "uk": {
-            "titel": "Beiträge zeigen das Bild ihres Bereichs",
-            "text": "Termine, Beiträge aus dem Rathaus und aus dem Mitteilungsblatt tragen jetzt links das Bild ihres Bereichs statt eines Kalenderblatts oder Platzhalters. Der Name des Bereichs steht dafür nicht mehr extra in der Kopfzeile, und vor dem Datum eines Termins steht kein Blatt-Symbol mehr.",
+            "titel": "Публікації показують зображення свого розділу",
+            "text": "Події, публікації з ратуші та з Mitteilungsblatt тепер мають ліворуч зображення свого розділу замість аркуша календаря чи заглушки. Назва розділу більше не дублюється в заголовку, а перед датою події немає значка аркуша.",
             "quelle": "b15c3bc904189a7bdbdffed9d62cd10c75dad597"
         },
         "ar": {
@@ -1410,8 +1491,8 @@
             "quelle": "ada6f61ead263bcdd274f7823bf1b34753f6a96b"
         },
         "uk": {
-            "titel": "Wischen öffnet das Fach „Auf einen Blick“",
-            "text": "Wenn du auf der Startseite am Handy nach links wischst, öffnet sich jetzt dasselbe Fach wie mit der Lasche am rechten Rand. Vorher füllte die Leiste die ganze Seite und ließ sich nur wieder wegwischen.",
+            "titel": "Свайп відкриває відсік «Коротко»",
+            "text": "Якщо на головній сторінці на телефоні свайпнути ліворуч, тепер відкривається той самий відсік, що й за допомогою вкладки на правому краї. Раніше панель займала всю сторінку, і її можна було лише змахнути назад.",
             "quelle": "ada6f61ead263bcdd274f7823bf1b34753f6a96b"
         },
         "ar": {
@@ -1425,8 +1506,8 @@
             "quelle": "ada6f61ead263bcdd274f7823bf1b34753f6a96b"
         },
         "ru": {
-            "titel": "Wischen öffnet das Fach „Auf einen Blick“",
-            "text": "Wenn du auf der Startseite am Handy nach links wischst, öffnet sich jetzt dasselbe Fach wie mit der Lasche am rechten Rand. Vorher füllte die Leiste die ganze Seite und ließ sich nur wieder wegwischen.",
+            "titel": "Свайп открывает отсек «Auf einen Blick»",
+            "text": "Если на главной странице на телефоне провести пальцем влево, теперь открывается тот же отсек, что и по язычку у правого края. Раньше панель занимала всю страницу, и её можно было только смахнуть обратно.",
             "quelle": "ada6f61ead263bcdd274f7823bf1b34753f6a96b"
         }
     },
@@ -1442,8 +1523,8 @@
             "quelle": "c5b914aaf487dd8eedfadba455b19c56509b31b3"
         },
         "ar": {
-            "titel": "Rund um Uffni in einfacher Sprache",
-            "text": "Eine kurze Erklärung der Plattform in einfacher Sprache: was du hier machen kannst, wie du ein Konto bekommst und wo du Hilfe findest. Link in der Fußzeile.",
+            "titel": "Rund um Uffni بلغة سهلة",
+            "text": "شرح قصير للمنصّة بلغة سهلة: ماذا يمكنك أن تفعل هنا، وكيف تحصل على حساب، وأين تجد المساعدة. الرابط موجود في أسفل الصفحة.",
             "quelle": "c5b914aaf487dd8eedfadba455b19c56509b31b3"
         },
         "tr": {
@@ -1518,8 +1599,8 @@
             "quelle": "617d1904df792440f434f7f169abcb41e5639007"
         },
         "uk": {
-            "titel": "Bildbeschreibungen",
-            "text": "Du kannst zu deinen Bildern eine kurze Beschreibung ergänzen: Menü ⋯ am Beitrag → „Bildbeschreibungen“. So wissen auch Menschen, die das Bild nicht sehen, was darauf ist.",
+            "titel": "Описи зображень",
+            "text": "До своїх зображень можна додати короткий опис: меню ⋯ біля публікації → «Bildbeschreibungen». Так і люди, які не бачать зображення, знатимуть, що на ньому.",
             "quelle": "617d1904df792440f434f7f169abcb41e5639007"
         },
         "ar": {
@@ -1533,8 +1614,8 @@
             "quelle": "617d1904df792440f434f7f169abcb41e5639007"
         },
         "ru": {
-            "titel": "Bildbeschreibungen",
-            "text": "Du kannst zu deinen Bildern eine kurze Beschreibung ergänzen: Menü ⋯ am Beitrag → „Bildbeschreibungen“. So wissen auch Menschen, die das Bild nicht sehen, was darauf ist.",
+            "titel": "Описания изображений",
+            "text": "К своим картинкам ты можешь добавить короткое описание: меню ⋯ у публикации → «Bildbeschreibungen». Так и люди, которые не видят изображение, узнают, что на нём.",
             "quelle": "617d1904df792440f434f7f169abcb41e5639007"
         }
     },
@@ -1572,8 +1653,8 @@
             "quelle": "554ed7e3d9aaa8d9b5f3dfa54b85e110c577057a"
         },
         "uk": {
-            "titel": "Besser nutzbar mit Screenreader und Tastatur",
-            "text": "Bilder in Vereins- und Betriebsbeiträgen sind für Screenreader jetzt benannt, Links sind überall unterstrichen und Überschriften sauber gegliedert. Auch die Spritpreise sind besser lesbar.",
+            "titel": "Зручніше з screenreader і клавіатурою",
+            "text": "Зображення в публікаціях клубів і підприємств тепер мають назви для screenreader, посилання скрізь підкреслені, а заголовки чітко структуровані. Ціни на пальне також стали читабельнішими.",
             "quelle": "554ed7e3d9aaa8d9b5f3dfa54b85e110c577057a"
         },
         "ar": {
@@ -1626,8 +1707,8 @@
             "quelle": "acd3c557a5a7f864b708dce590dbd3ddedf1f0e0"
         },
         "uk": {
-            "titel": "Uffi füllt Formulare wieder zuverlässig aus",
-            "text": "Wenn Uffi dir ein Formular wie die Vollmacht für den Ausweis ausfüllen sollte, kam manchmal kein PDF, obwohl alle Angaben da waren – ohne Konto sogar meistens. Jetzt bekommst du das fertige PDF zum Herunterladen.",
+            "titel": "Uffi знову надійно заповнює форми",
+            "text": "Коли Uffi мав заповнити для тебе форму, наприклад довіреність для посвідчення, іноді PDF не приходив, хоча всі дані були – без облікового запису навіть здебільшого. Тепер ти отримуєш готовий PDF для завантаження.",
             "quelle": "acd3c557a5a7f864b708dce590dbd3ddedf1f0e0"
         },
         "ar": {
@@ -1636,13 +1717,13 @@
             "quelle": "acd3c557a5a7f864b708dce590dbd3ddedf1f0e0"
         },
         "tr": {
-            "titel": "Uffi füllt Formulare jetzt zuverlässig aus",
-            "text": "Wenn Uffi dir ein Formular wie die Vollmacht für den Ausweis ausfüllen sollte, kam manchmal kein PDF, obwohl alle Angaben da waren – ohne Konto sogar meistens. Jetzt bekommst du das fertige PDF zum Herunterladen.",
+            "titel": "Uffi formları yine güvenilir şekilde dolduruyor",
+            "text": "Uffi'den kimlik için vekâletname gibi bir formu doldurmasını istediğinde, tüm bilgiler olmasına rağmen bazen PDF gelmiyordu. Hesap olmadan çoğunlukla böyleydi. Artık hazır PDF'i indirmek üzere alıyorsun.",
             "quelle": "acd3c557a5a7f864b708dce590dbd3ddedf1f0e0"
         },
         "ru": {
-            "titel": "Uffi füllt Formulare wieder zuverlässig aus",
-            "text": "Wenn Uffi dir ein Formular wie die Vollmacht für den Ausweis ausfüllen sollte, kam manchmal kein PDF, obwohl alle Angaben da waren – ohne Konto sogar meistens. Jetzt bekommst du das fertige PDF zum Herunterladen.",
+            "titel": "Uffi снова надёжно заполняет формы",
+            "text": "Когда Uffi должен был заполнить тебе форму, например доверенность на получение удостоверения, иногда PDF не приходил, хотя все данные были указаны, а без аккаунта так бывало почти всегда. Теперь ты получаешь готовый PDF для скачивания.",
             "quelle": "acd3c557a5a7f864b708dce590dbd3ddedf1f0e0"
         }
     },
@@ -1668,8 +1749,8 @@
             "quelle": "213c6b35939ee42cfad07cd23443bd26f974ae1c"
         },
         "ru": {
-            "titel": "Leiste in der Web-App bleibt unten",
-            "text": "In der Web-App auf dem iPhone rutschte die Leiste mit Übersicht, Terminen und Co. manchmal in die Bildmitte, meist nachdem die Tastatur offen war. Jetzt rücken Leiste und Uffi-Knopf wieder an den unteren Rand.",
+            "titel": "Панель в веб-приложении остаётся внизу",
+            "text": "В веб-приложении на iPhone панель с обзором, событиями и прочим иногда сползала на середину экрана, обычно после того, как была открыта клавиатура. Теперь панель и кнопка Uffi снова встают у нижнего края.",
             "quelle": "213c6b35939ee42cfad07cd23443bd26f974ae1c"
         }
     },
@@ -1680,8 +1761,8 @@
             "quelle": "149316363a7a3f922e3dedc74f4e5e7b8ea52d8e"
         },
         "uk": {
-            "titel": "Auf dem Handy jetzt als Web-App",
-            "text": "Wir empfehlen dir, Rund um Uffni auf dem Handy jetzt als Web-App auf dem Startbildschirm zu nutzen, statt der App „HumHub“, die bei uns noch nicht zuverlässig läuft. Die Anleitung zeigt dir, wie du das Symbol anlegst – Push-Nachrichten und die Zahl am Symbol gibt es dort auch.",
+            "titel": "На телефоні тепер як веб-застосунок",
+            "text": "Тепер ми радимо користуватися Rund um Uffni на телефоні як веб-застосунком на головному екрані замість застосунку «HumHub», який у нас ще не працює надійно. В інструкції показано, як створити значок – push-сповіщення та цифра на значку там теж є.",
             "quelle": "149316363a7a3f922e3dedc74f4e5e7b8ea52d8e"
         },
         "ar": {
@@ -1717,13 +1798,13 @@
             "quelle": "2307df8517f8b315f4a1423cc15e3bf0e3bc7643"
         },
         "tr": {
-            "titel": "Zahl am Symbol auch in der Web-App",
-            "text": "Nutzt du Rund um Uffni als Symbol auf dem Startbildschirm statt der App „HumHub“, zeigt das Symbol jetzt die Zahl deiner neuen Benachrichtigungen und Nachrichten. Sie kommt mit jeder Push-Mitteilung und passt sich an, sobald du die Seite öffnest.",
+            "titel": "Simgedeki sayı web uygulamasında da",
+            "text": "Rund um Uffni'yi „HumHub“ uygulaması yerine ana ekrandaki simge olarak kullanıyorsan, simge artık yeni bildirimlerinin ve mesajlarının sayısını gösteriyor. Sayı her push bildirimiyle gelir ve sayfayı açtığında güncellenir.",
             "quelle": "2307df8517f8b315f4a1423cc15e3bf0e3bc7643"
         },
         "ru": {
-            "titel": "Zahl am Symbol auch in der Web-App",
-            "text": "Nutzt du Rund um Uffni als Symbol auf dem Startbildschirm statt der App „HumHub“, zeigt das Symbol jetzt die Zahl deiner neuen Benachrichtigungen und Nachrichten. Sie kommt mit jeder Push-Mitteilung und passt sich an, sobald du die Seite öffnest.",
+            "titel": "Число на значке и в веб-приложении",
+            "text": "Если ты используешь Rund um Uffni как значок на домашнем экране вместо приложения «HumHub», значок теперь показывает число твоих новых уведомлений и сообщений. Оно приходит с каждым push-уведомлением и обновляется, как только ты открываешь страницу.",
             "quelle": "2307df8517f8b315f4a1423cc15e3bf0e3bc7643"
         }
     },
@@ -1896,8 +1977,8 @@
             "quelle": "7622b8bad1d29497d39bfbbc30335f6e99f7e9b5"
         },
         "uk": {
-            "titel": "Kästen rechts selbst anordnen",
-            "text": "Unter „Meine Übersicht“ legst du jetzt fest, welche Kästen neben deiner Übersicht stehen und in welcher Reihenfolge – am Handy im Fach am rechten Rand. Und „Sport heute“ zeigt erst drei Spiele; mit „+ weitere Spiele heute“ klappst du den Rest auf.",
+            "titel": "Розташовуй блоки праворуч сам",
+            "text": "У «Meine Übersicht» ти тепер визначаєш, які блоки стоять поруч із твоїм оглядом і в якому порядку – на телефоні у відсіку на правому краї. А «Sport heute» спершу показує три матчі; кнопкою «+ weitere Spiele heute» розгортаєш решту.",
             "quelle": "7622b8bad1d29497d39bfbbc30335f6e99f7e9b5"
         },
         "ar": {
@@ -1933,8 +2014,8 @@
             "quelle": "c66aab2b84a08149a394de2ad48027e2bfc8cb24"
         },
         "tr": {
-            "titel": "Sport komplett auf einer Seite",
-            "text": "Im Bereich „Vereine & Ehrenamt“ gibt es jetzt den Menüpunkt „Sport“: Dort findest du alle Vereine mit Spielplan – den 1. FV Uffenheim und die SB Uffenheim mit Basketball, Volleyball und Badminton – jeweils mit dem nächsten Spiel, an Spieltagen auch alle Spiele des Tages.",
+            "titel": "Spor ile ilgili her şey tek sayfada",
+            "text": "„Vereine & Ehrenamt“ (Dernekler ve gönüllülük) bölümünde artık „Sport“ menü öğesi var: Orada maç programı olan tüm dernekleri bulursun. 1. FV Uffenheim ile basketbol, voleybol ve badminton bölümleri olan SB Uffenheim, her biri bir sonraki maçıyla yer alıyor. Maç günlerinde o günün tüm maçları da görünüyor.",
             "quelle": "c66aab2b84a08149a394de2ad48027e2bfc8cb24"
         },
         "ru": {
@@ -1965,8 +2046,8 @@
             "quelle": "8866aeb8146ef6c844f92939c75947dab6f0e6b4"
         },
         "ru": {
-            "titel": "Basketball, Volleyball und Badminton der SBU",
-            "text": "Neben dem Fußball findest du im Bereich „Vereine & Ehrenamt“ jetzt auch die Spiele, Ergebnisse und Tabellen der SB Uffenheim: Basketball, Volleyball (mit den Sätzen) und Badminton, jeweils mit Halle. An Spieltagen zeigt der Kasten „Sport heute“ auf der Startseite alle Spiele des Tages, und Uffi kennt sie auch.",
+            "titel": "Баскетбол, волейбол и бадминтон SBU",
+            "text": "Помимо футбола, в разделе «Vereine & Ehrenamt» теперь есть игры, результаты и таблицы SB Uffenheim: баскетбол, волейбол (с партиями) и бадминтон, везде с указанием зала. В игровые дни блок «Sport heute» на главной странице показывает все игры дня, и Uffi их тоже знает.",
             "quelle": "8866aeb8146ef6c844f92939c75947dab6f0e6b4"
         }
     },
@@ -1992,8 +2073,8 @@
             "quelle": "107aecb47306b7b80511c2f857e1fcb10b627836"
         },
         "ru": {
-            "titel": "Bilder neben dem Text",
-            "text": "In der Übersicht und in den Bereichen steht das Bild eines Beitrags oder Termins jetzt als kleines Vorschaubild links neben dem Text, und der Text ist zunächst nur so lang wie das Bild – mit „Mehr …“ klappst du ihn ganz auf. Tippst du aufs Bild, siehst du es groß; hat ein Beitrag mehrere Bilder, zeigt „+2“ und Co., wie viele noch kommen.",
+            "titel": "Картинки рядом с текстом",
+            "text": "В обзоре и в разделах картинка публикации или события теперь отображается маленьким превью слева от текста, а текст сначала занимает только высоту картинки — по кнопке «Mehr …» его можно раскрыть полностью. Если нажать на картинку, увидишь её в большом размере; если у публикации несколько картинок, «+2» и подобное показывает, сколько ещё есть.",
             "quelle": "107aecb47306b7b80511c2f857e1fcb10b627836"
         }
     },
@@ -2004,8 +2085,8 @@
             "quelle": "315092ba30c6311539b5de6921b4ee3f7148e97a"
         },
         "uk": {
-            "titel": "Fußball heute auf der Startseite",
-            "text": "Spielt der 1. FV Uffenheim, steht das Spiel am selben Tag auf der Startseite – vor dem Anpfiff mit Uhrzeit, danach mit dem aktuellen Spielstand, am Handy im Fach am rechten Rand. Auf der Spieleseite siehst du jetzt nur noch das nächste Spiel je Mannschaft – abgesetzte Spiele stehen weiter mit dabei –, und die Bereiche lassen sich einklappen.",
+            "titel": "Футбол сьогодні на головній сторінці",
+            "text": "Якщо грає 1. FV Uffenheim, матч того ж дня з'являється на головній сторінці – до початку з часом, потім з поточним рахунком, на телефоні у відсіку на правому краї. На сторінці матчів ти тепер бачиш лише наступний матч кожної команди – скасовані матчі теж залишаються – а розділи можна згортати.",
             "quelle": "315092ba30c6311539b5de6921b4ee3f7148e97a"
         },
         "ar": {
@@ -2095,8 +2176,8 @@
             "quelle": "b281dc17d4d2c64a10c812a23383f5e89af10b13"
         },
         "tr": {
-            "titel": "Hinweis bei blauer Fläche in der App",
-            "text": "Zeigt die App „HumHub“ nach einer Pause nur eine blaue Fläche, liegt das an der App selbst. In der App-Anleitung steht, wie du Rund um Uffni bis zu einer neuen App-Version stattdessen als Symbol auf dem Startbildschirm nutzt.",
+            "titel": "Uygulamada mavi ekran için ipucu",
+            "text": "„HumHub“ uygulaması bir aradan sonra sadece mavi bir alan gösteriyorsa, bunun nedeni uygulamanın kendisidir. Uygulama kılavuzunda, yeni bir uygulama sürümü çıkana kadar Rund um Uffni'yi bunun yerine ana ekranda simge olarak nasıl kullanacağın anlatılıyor.",
             "quelle": "b281dc17d4d2c64a10c812a23383f5e89af10b13"
         },
         "ru": {
@@ -2181,8 +2262,8 @@
             "quelle": "00f9a922305a68ce654f270212509347a3addcb0"
         },
         "ru": {
-            "titel": "Uffi antwortet wieder",
-            "text": "Uffi hat zuletzt nur gemeldet, dass er für diesen Monat Pause macht. Das lag an einer zu streng gerechneten Kostengrenze. Jetzt beantwortet er deine Fragen wieder.",
+            "titel": "Uffi снова отвечает",
+            "text": "В последнее время Uffi только сообщал, что берёт паузу на этот месяц. Причиной был слишком строго рассчитанный лимит расходов. Теперь он снова отвечает на твои вопросы.",
             "quelle": "00f9a922305a68ce654f270212509347a3addcb0"
         }
     },
@@ -2230,13 +2311,13 @@
             "quelle": "f1d7b4361f93c7d527ddbd61dd164cc4ef4282e1"
         },
         "tr": {
-            "titel": "Uffi kennt die Neuigkeiten",
-            "text": "Frag Uffi, was neu ist oder seit wann es eine Funktion gibt – er kennt alle Einträge dieser Seite und die Ideen & Vorschläge.",
+            "titel": "Uffi yenilikleri biliyor",
+            "text": "Uffi'ye neyin yeni olduğunu ya da bir özelliğin ne zamandır var olduğunu sor. Bu sayfadaki tüm kayıtları ve Fikirler & Öneriler'i biliyor.",
             "quelle": "f1d7b4361f93c7d527ddbd61dd164cc4ef4282e1"
         },
         "ru": {
-            "titel": "Uffi kennt die Neuigkeiten",
-            "text": "Frag Uffi, was neu ist oder seit wann es eine Funktion gibt – er kennt alle Einträge dieser Seite und die Ideen & Vorschläge.",
+            "titel": "Uffi знает новости",
+            "text": "Спроси Uffi, что нового или с каких пор есть та или иная функция: он знает все записи этой страницы, а также идеи и предложения.",
             "quelle": "f1d7b4361f93c7d527ddbd61dd164cc4ef4282e1"
         }
     },

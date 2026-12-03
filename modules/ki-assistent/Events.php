@@ -19,6 +19,21 @@ class Events
         }
     }
 
+    /** Kontolöschung: eigene Rathaus-Chat-Gespräche löschen (Nachrichten per CASCADE), als Mitarbeitende nur den Bezug entfernen */
+    public static function onUserLoeschen($event)
+    {
+        try {
+            $user = $event->user ?? $event->sender;
+            $db = Yii::$app->db;
+            $db->createCommand()->delete('rc_gespraech', ['user_id' => $user->id])->execute();
+            $db->createCommand()->update('rc_gespraech', ['mitarbeiter_id' => null], ['mitarbeiter_id' => $user->id])->execute();
+            $db->createCommand()->update('rc_nachricht', ['user_id' => null], ['user_id' => $user->id])->execute();
+            $db->createCommand()->delete('rc_anwesenheit', ['user_id' => $user->id])->execute();
+        } catch (\Throwable $e) {
+            Yii::error($e, 'ki-assistent');
+        }
+    }
+
     /** Stündlich: ausgefüllte Formular-PDFs löschen, die älter als Formulare::TTL sind (Datenschutzerklärung Abschnitt 10) */
     public static function onCronHourly($event)
     {
