@@ -10,6 +10,10 @@
  * link   optional [Space-URL oder null, Route] für den Knopf „Ansehen“
  */
 return [
+    ['id' => 'bayernportal-online-dienste', 'datum' => '2026-12-03', 'art' => 'neu', 'popup' => false,
+        'titel' => 'Online-Dienste der Stadt mit einem Klick',
+        'text' => 'Im Bereich „Rathaus Uffenheim“ findest du jetzt den Menüpunkt „Online-Dienste (BayernPortal)“. Er führt direkt zur Seite der Stadt Uffenheim im BayernPortal, wo du viele Anträge online stellen kannst.',
+        'link' => ['rathaus-uffenheim', '/notdienst/index']],
     ['id' => 'abfuhr-dezember-2026', 'datum' => '2026-12-02', 'art' => 'behoben', 'popup' => false,
         'titel' => 'Abfuhrtermine im Dezember wieder da',
         'text' => 'Seit dem 1. Dezember fehlten im Abfallkalender die restlichen Termine für Dezember, weil der Landkreis schon auf 2027 umgestellt hat. Die Termine sind jetzt wieder drin, auch die Erinnerungen. Nächste Abfuhr ist Restmüll am Freitag, 4. Dezember.',

@@ -18,8 +18,8 @@ class Module extends \humhub\components\Module
     /** Online-Dienste der Stadt im BayernPortal (Behörde Stadt Uffenheim, geprüft 03.12.2026) */
     public string $bayernportalUrl = 'https://www.bayernportal.de/dokumente/behoerde/67664443479?plz=97215&behoerde=67664443479&gemeinde=623412197695';
 
-    /** Menüpunkt „Online-Dienste (BayernPortal)“ nur für Systemadmins (Test vor der Freigabe für alle) */
-    public bool $bayernportalNurAdmins = true;
+    /** true = Menüpunkt „Online-Dienste (BayernPortal)“ nur für Systemadmins (seit 03.12.2026 für alle freigegeben) */
+    public bool $bayernportalNurAdmins = false;
 
     /** Zahnärztlicher Notdienst (Link von der Seite „Im Notfall“ der Stadt) */
     public string $zahnarztUrl = 'https://www.zahnarzt-notdienst.de';
