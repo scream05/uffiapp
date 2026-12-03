@@ -27,10 +27,18 @@
         if (host === location.hostname) return true;
         return (window.kiChatDomains || []).some(function (d) { return host === d || host.slice(-(d.length + 1)) === '.' + d; });
     }
-    function render(text) {
-        return esc(text).replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, function (m, l, u) {
+    // Wie im Uffi-Chat: erst escapen, dann Markdown-Links und nackte Adressen klickbar – nur zu vertrauten Seiten
+    function verlinken(html) {
+        return html.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, function (m, l, u) {
             return erlaubt(u.replace(/&amp;/g, '&')) ? '<a href="' + u + '" target="_blank" rel="noopener">' + l + '</a>' : l + ' (' + u + ')';
-        }).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+        }).replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, function (m, vor, u) {
+            var rest = u.match(/[.,;:!?]+$/); // Satzzeichen am Ende gehören nicht zur Adresse
+            if (rest) u = u.slice(0, -rest[0].length);
+            return erlaubt(u.replace(/&amp;/g, '&')) ? vor + '<a href="' + u + '" target="_blank" rel="noopener">' + u + '</a>' + (rest ? rest[0] : '') : m;
+        });
+    }
+    function render(text) {
+        return esc(text).split('\n').map(verlinken).join('<br>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
     }
     function token(v) {
         try {

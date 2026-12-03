@@ -21,10 +21,24 @@
                 return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c];
             });
         }
-        // Wie im Uffi-Chat: erst escapen, dann nur Links (https) und fett
+        // Wie im Uffi-Chat: erst escapen, dann Markdown-Links und nackte Adressen klickbar – nur zu vertrauten Seiten
+        // (window.kiChatDomains), damit eingeschleuste Links von Bürgern nicht als Link erscheinen
+        function erlaubt(url) {
+            var host;
+            try { host = new URL(url.replace(/&amp;/g, '&')).hostname.toLowerCase(); } catch (e) { return false; }
+            if (host === location.hostname) return true;
+            return (window.kiChatDomains || []).some(function (d) { return host === d || host.slice(-(d.length + 1)) === '.' + d; });
+        }
         function render(t) {
-            return esc(t).replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
-                .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+            return esc(t).split('\n').map(function (z) {
+                return z.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, function (m, l, u) {
+                    return erlaubt(u) ? '<a href="' + u + '" target="_blank" rel="noopener">' + l + '</a>' : l + ' (' + u + ')';
+                }).replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, function (m, vor, u) {
+                    var rest = u.match(/[.,;:!?]+$/);
+                    if (rest) u = u.slice(0, -rest[0].length);
+                    return erlaubt(u) ? vor + '<a href="' + u + '" target="_blank" rel="noopener">' + u + '</a>' + (rest ? rest[0] : '') : m;
+                });
+            }).join('<br>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
         }
         function post(url, daten) {
             var fd = new FormData();
