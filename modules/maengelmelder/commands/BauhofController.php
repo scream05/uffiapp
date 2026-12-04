@@ -235,6 +235,20 @@ class BauhofController extends Controller
         return ExitCode::OK;
     }
 
+    /**
+     * Bauhof-Mitarbeiter per Messenger (WhatsApp/Telegram) an- oder abschalten: bauhof/messenger an|aus.
+     * Aus (seit 04.12.2026): Aufträge nur noch auf der Bauhof-Seite, keine Nachrichten aufs Handy.
+     */
+    public function actionMessenger($schalter = null)
+    {
+        $mod = $this->module();
+        if (in_array($schalter, ['an', 'aus'], true)) {
+            $mod->settings->set('bauhofMessenger', $schalter === 'an' ? 1 : 0);
+        }
+        $this->stdout('Bauhof-Messenger: ' . ($mod->bauhofMessengerAktiv() ? 'an (' . $mod->bauhofKanal() . ')' : 'aus') . "\n");
+        return ExitCode::OK;
+    }
+
     /** Infos an Meldende (E-Mail/WhatsApp bei Statusänderung) ein- oder ausschalten: bauhof/buergerinfo an|aus */
     public function actionBuergerinfo($schalter = null)
     {

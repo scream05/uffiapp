@@ -10,6 +10,10 @@
  * link   optional [Space-URL oder null, Route] für den Knopf „Ansehen“
  */
 return [
+    ['id' => 'maengel-nur-mail', 'datum' => '2026-12-04', 'art' => 'besser', 'popup' => false,
+        'titel' => 'Mängelmelder: Infos nur noch per E-Mail',
+        'text' => 'Über den Stand deiner Mängelmeldung informieren wir dich jetzt nur noch per E-Mail, nicht mehr per WhatsApp. Hast du bisher nur WhatsApp gewählt, bekommst du die Infos an deine bestätigte E-Mail-Adresse.',
+        'link' => ['mangelmelder', '/maengelmelder/meldung/create']],
     ['id' => 'rathaus-vier-augen', 'datum' => '2026-12-03', 'art' => 'besser', 'popup' => false,
         'titel' => 'Rathaus-Beiträge mit Vier-Augen-Prinzip',
         'text' => 'Beiträge im Bereich „Rathaus Uffenheim“ erscheinen jetzt erst, wenn eine zweite Person sie geprüft und freigegeben hat. Das gilt auch für spätere Änderungen. Automatisch übernommene Meldungen der Stadt-Website kommen wie bisher sofort.'],
@@ -359,7 +363,7 @@ return [
     ['id' => 'maengel-ohne-konto', 'datum' => '2026-10-14', 'art' => 'neu', 'popup' => false,
         'link' => ['mangelmelder', '/maengelmelder/meldung/create'],
         'titel' => 'Mängel melden ohne Konto',
-        'text' => 'Mängel kannst du auch ohne Anmeldung melden. Auf Wunsch informieren wir dich per E-Mail oder WhatsApp, wenn sich der Stand ändert.'],
+        'text' => 'Mängel kannst du auch ohne Anmeldung melden. Auf Wunsch informieren wir dich per E-Mail, wenn sich der Stand ändert.'],
     ['id' => 'mitteilungsblatt', 'datum' => '2026-10-11', 'art' => 'neu', 'popup' => false,
         'link' => [null, '/mitteilungsblatt/index'],
         'titel' => 'Mitteilungsblatt',

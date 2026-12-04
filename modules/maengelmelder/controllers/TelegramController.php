@@ -42,7 +42,7 @@ class TelegramController extends Controller
             return 'OK';
         }
         $update = json_decode($body, true);
-        if (is_array($update)) {
+        if (is_array($update) && $this->module->bauhofMessengerAktiv()) {
             try {
                 $this->verarbeiteUpdate($update);
             } catch (\Throwable $e) {

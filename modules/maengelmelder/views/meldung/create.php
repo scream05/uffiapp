@@ -221,7 +221,7 @@ $fehlerAria = fn(string $k) => isset($errors[$k]) ? ['aria-invalid' => 'true', '
                 <p style="margin-bottom:8px"><i class="fa fa-user"></i> <?= Html::encode($ich->displayName) ?>
                     &nbsp; <i class="fa fa-envelope-o"></i> <?= Html::encode($ich->email) ?></p>
                 <div class="form-group" style="max-width:360px">
-                    <label for="kontakt-telefon"><?= Yii::t('MaengelmelderModule.base', 'Telefon') ?> <small class="text-muted"><?= Yii::t('MaengelmelderModule.base', '– freiwillig, für WhatsApp-Infos eine Handynummer') ?></small></label>
+                    <label for="kontakt-telefon"><?= Yii::t('MaengelmelderModule.base', 'Telefon') ?> <?php if ($module->buergerWhatsappAktiv()): ?><small class="text-muted"><?= Yii::t('MaengelmelderModule.base', '– freiwillig, für WhatsApp-Infos eine Handynummer') ?></small><?php endif ?></label>
                     <?= Html::activeInput('tel', $kontakt, 'telefon', ['id' => 'kontakt-telefon', 'class' => 'form-control' . $feld('telefon'),
                         'maxlength' => 30, 'autocomplete' => 'tel']) ?>
                         <?= $hinweis('kontakt_telefon') ?>

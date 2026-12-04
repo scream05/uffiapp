@@ -82,6 +82,9 @@ class Bauhof
         $neu = $mitarbeiterId ? Mitarbeiter::findOne($mitarbeiterId) : null;
         self::vermerk($auftrag->content_id, $neu?->id ?? $alt, $user,
             $neu ? "Zugewiesen an {$neu->name}" : 'Zuweisung aufgehoben');
+        if (!self::module()->bauhofMessengerAktiv()) {
+            return null; // Messenger aus: nur zuweisen, nichts aufs Handy
+        }
         if ($alt && ($vorher = Mitarbeiter::findOne($alt)) && $vorher->aktiv) {
             self::nachricht($vorher, $auftrag->content_id, "Auftrag Nr. {$auftrag->content_id} wurde dir wieder abgenommen – bitte nicht mehr bearbeiten.", $user, 'system');
         }
@@ -91,6 +94,9 @@ class Bauhof
     /** Auftrag (erneut) an den zuständigen Mitarbeiter schicken; @return string|null Fehlermeldung */
     public static function sendeAuftrag(Auftrag $auftrag, User $user): ?string
     {
+        if (!self::module()->bauhofMessengerAktiv()) {
+            return 'Messenger für Bauhof-Mitarbeiter ist abgeschaltet.';
+        }
         $m = $auftrag->mitarbeiter;
         $mangel = ($c = Content::findOne($auftrag->content_id)) ? Mangel::fromContent($c) : null;
         if (!$m || !$mangel) {
@@ -134,6 +140,9 @@ class Bauhof
      */
     public static function sendeAenderung(Mangel $alt, Mangel $neu, User $user): ?string
     {
+        if (!self::module()->bauhofMessengerAktiv()) {
+            return null;
+        }
         $id = $neu->getContentId();
         $m = self::bearbeiter($id);
         if (!$m || ($aenderung = self::aenderung($alt, $neu)) === null) {
@@ -168,6 +177,9 @@ class Bauhof
      */
     public static function meldeAenderung(int $contentId, array $teile, string $was, User $user): ?string
     {
+        if (!self::module()->bauhofMessengerAktiv()) {
+            return null;
+        }
         $m = self::bearbeiter($contentId);
         if (!$m || !$teile) {
             return null;
@@ -248,6 +260,9 @@ class Bauhof
      */
     public static function nachricht(Mitarbeiter $m, ?int $contentId, string $text, ?User $user, string $typ = 'text'): ?string
     {
+        if (!self::module()->bauhofMessengerAktiv()) {
+            return 'Nachrichten an Bauhof-Mitarbeiter sind abgeschaltet.';
+        }
         $log = self::neueAusgehende($m, $contentId, $typ, $text, $user);
         try {
             if ($m->isFensterOffen()) {
@@ -336,6 +351,9 @@ class Bauhof
     /** Webhook (WhatsApp-Modul): Nachrichten von eingetragenen Mitarbeitern übernehmen */
     public static function onEmpfangen(EmpfangEvent $event): void
     {
+        if (!self::module()->bauhofMessengerAktiv()) {
+            return; // nicht auswerten (landet wie jede fremde Nachricht im Termin-Eingang)
+        }
         try {
             $d = $event->daten;
             $m = Mitarbeiter::findOne(['telefon' => preg_replace('/\D/', '', (string)($d['from'] ?? '')), 'aktiv' => 1]);
@@ -413,7 +431,7 @@ class Bauhof
     public static function verarbeiten(int $id): void
     {
         $n = BauhofNachricht::findOne($id);
-        if ($n === null || $n->verarbeitet || !($m = $n->mitarbeiter)) {
+        if ($n === null || $n->verarbeitet || !($m = $n->mitarbeiter) || !self::module()->bauhofMessengerAktiv()) {
             return;
         }
         $n->updateAttributes(['verarbeitet' => 1]);

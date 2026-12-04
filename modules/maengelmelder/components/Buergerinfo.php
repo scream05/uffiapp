@@ -89,6 +89,9 @@ class Buergerinfo
                 };
                 self::whatsapp($k, $content->id, $text, self::module()->vorlagen['buergerStatus'],
                     [(string)$content->id, $mangel->kategorie, $stand, $hinweis ?: '–'], 'status', null, $ersatz);
+            } elseif ($k->info_whatsapp && $gemailt === null && ($an = self::bestaetigteMail($k)) !== null) {
+                // WhatsApp-Infos abgeschaltet (seit 04.12.2026): wer nur WhatsApp gewählt hat, bekommt den Stand per E-Mail
+                self::mail($k, $an, $mangel, $stand, $hinweis);
             }
         } catch (\Throwable $e) {
             Yii::error("Bürgerinfo {$content->id}: " . $e->getMessage(), 'maengelmelder');

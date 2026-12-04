@@ -26,6 +26,7 @@ $mitarbeiter = array_map(fn($x) => $x->name, array_column($mitarbeiterListe, nul
 if ($m && !isset($mitarbeiter[$m->id])) {
     $mitarbeiter[$m->id] = $m->name . ' (inaktiv)';
 }
+$messenger = Yii::$app->getModule('maengelmelder')->bauhofMessengerAktiv(); // aus seit 04.12.2026: keine Nachrichten an Mitarbeiter
 ?>
 <div class="panel panel-default">
     <div class="panel-body">
@@ -105,7 +106,7 @@ if ($m && !isset($mitarbeiter[$m->id])) {
                      data-url="<?= Html::encode($space->createUrl('/maengelmelder/bauhof/verlauf', ['id' => $id])) ?>">
                     <?= $this->render('_verlauf', ['verlauf' => $verlauf, 'space' => $space, 'mitAuftrag' => false]) ?>
                 </div>
-                <?php if ($m): ?>
+                <?php if ($m && $messenger): ?>
                     <?= Html::beginForm('', 'post', ['class' => 'mt-2 bauhof-chat-form', 'id' => 'bauhof-chat']) ?>
                     <?= Html::hiddenInput('aktion', 'chat') ?>
                     <div class="input-group">
@@ -119,6 +120,8 @@ if ($m && !isset($mitarbeiter[$m->id])) {
                             : Html::encode($m->name) . ' hat seit über 24 Std. nicht geschrieben: Er bekommt zuerst den Hinweis „Neue Nachricht vom Bauhof“, die Nachricht folgt, sobald er darauf tippt.' ?>
                     </small>
                     <?= Html::endForm() ?>
+                <?php elseif ($m): ?>
+                    <p class="text-muted small">Nachrichten an Mitarbeiter per Messenger sind abgeschaltet – bitte direkt absprechen.</p>
                 <?php else: ?>
                     <p class="text-muted small">Zum Schreiben zuerst einen Mitarbeiter zuweisen.</p>
                 <?php endif ?>
@@ -155,15 +158,17 @@ if ($m && !isset($mitarbeiter[$m->id])) {
                 <div class="mb-2">
                     <?= Html::activeLabel($auftrag, 'mitarbeiter_id', ['class' => 'form-label']) ?>
                     <?= Html::activeDropDownList($auftrag, 'mitarbeiter_id', $mitarbeiter, ['class' => 'form-control', 'prompt' => '– niemand –']) ?>
+                    <?php if ($messenger): ?>
                     <div class="form-check mt-1">
                         <?= Html::checkbox('senden', true, ['class' => 'form-check-input', 'id' => 'bauhof-senden']) ?>
                         <label class="form-check-label small" for="bauhof-senden">Bei neuer Zuweisung per WhatsApp schicken</label>
                     </div>
+                    <?php endif ?>
                     <?php if ($m): ?>
                         <small class="text-muted">
                             Zugewiesen <?= $auftrag->zugewiesen_at ? $fmt->asDatetime($auftrag->zugewiesen_at, 'short') : '' ?>
                             <?= $auftrag->zuweiser ? 'von ' . Html::encode($auftrag->zuweiser->displayName) : '' ?>
-                            · <?= $auftrag->gesendet_at ? 'per WhatsApp gesendet ' . $fmt->asDatetime($auftrag->gesendet_at, 'short') : 'noch nicht gesendet' ?>
+                            <?php if ($messenger): ?>· <?= $auftrag->gesendet_at ? 'per WhatsApp gesendet ' . $fmt->asDatetime($auftrag->gesendet_at, 'short') : 'noch nicht gesendet' ?><?php endif ?>
                         </small>
                     <?php endif ?>
                 </div>
@@ -188,7 +193,7 @@ if ($m && !isset($mitarbeiter[$m->id])) {
                 <button class="btn btn-primary"><i class="fa fa-save"></i> Speichern</button>
                 <?= Html::endForm() ?>
 
-                <?php if ($m): ?>
+                <?php if ($m && $messenger): ?>
                     <?= Html::beginForm('', 'post') ?>
                     <?= Html::hiddenInput('aktion', 'senden') ?>
                     <button class="btn btn-sm btn-light"><i class="fa fa-whatsapp"></i> Auftrag erneut an <?= Html::encode($m->name) ?> schicken</button>

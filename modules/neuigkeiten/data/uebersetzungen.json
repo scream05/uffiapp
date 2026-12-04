@@ -1,29 +1,29 @@
 {
-    "rathaus-chat": {
+    "maengel-nur-mail": {
         "en": {
-            "titel": "Chatting with the Town Hall",
-            "text": "Open Uffi and tap \"Chat with the Town Hall\": Choose the department, write down your concern – if someone is available, you'll chat with them directly; otherwise the answer will come later in the chat and, if you like, by email. Conversations are deleted after 30 days.",
-            "quelle": "133663f9b7d3b5836cfb74c7b418830dfed3ddbb"
+            "titel": "Issue Reporter: Updates by email only",
+            "text": "We'll now only keep you updated on the status of your issue report by email, no longer via WhatsApp. If you previously chose WhatsApp only, you'll receive the updates at your confirmed email address.",
+            "quelle": "412c62d79b2bfcc482f3788d2f23533c956f0398"
         },
         "uk": {
-            "titel": "Чат із ратушею",
-            "text": "Відкрий Uffi і натисни «Чат із ратушею»: обери відділ, напиши своє запитання – якщо хтось на місці, ти спілкуєшся одразу, а якщо ні, відповідь прийде пізніше в чат і, за бажанням, на електронну пошту. Розмови видаляються через 30 днів.",
-            "quelle": "133663f9b7d3b5836cfb74c7b418830dfed3ddbb"
+            "titel": "Mängelmelder: інформація тепер лише електронною поштою",
+            "text": "Про стан твого повідомлення про проблему ми тепер інформуємо лише електронною поштою, а не через WhatsApp. Якщо раніше ти вибирав(-ла) лише WhatsApp, то інформацію отримуватимеш на свою підтверджену адресу електронної пошти.",
+            "quelle": "412c62d79b2bfcc482f3788d2f23533c956f0398"
         },
         "ar": {
-            "titel": "الدردشة مع البلدية",
-            "text": "افتح تطبيق Uffi واضغط على „الدردشة مع البلدية“: اختر المكتب، واكتب استفسارك. إذا كان أحد متاحًا، تدردش معه مباشرة، وإلا تصلك الإجابة لاحقًا في الدردشة، وعند الرغبة أيضًا عبر البريد الإلكتروني. تُحذف المحادثات بعد 30 يومًا.",
-            "quelle": "133663f9b7d3b5836cfb74c7b418830dfed3ddbb"
+            "titel": "مبلّغ العيوب: المعلومات بالبريد الإلكتروني فقط",
+            "text": "من الآن فصاعدًا سنُبلغك بحالة بلاغك عن العيب بالبريد الإلكتروني فقط، وليس عبر واتساب بعد الآن. وإذا كنت قد اخترت واتساب فقط حتى الآن، فستصلك المعلومات على عنوان بريدك الإلكتروني الذي أكّدته.",
+            "quelle": "412c62d79b2bfcc482f3788d2f23533c956f0398"
         },
         "tr": {
-            "titel": "Rathaus ile sohbet et",
-            "text": "Uffi'yi aç ve „Mit dem Rathaus chatten“ (Rathaus ile sohbet et) seçeneğine dokun: Birimi seç, derdini yaz – biri hazırsa doğrudan sohbet edersin, yoksa cevap daha sonra sohbete ve istersen e-posta ile gelir. Sohbetler 30 gün sonra silinir.",
-            "quelle": "133663f9b7d3b5836cfb74c7b418830dfed3ddbb"
+            "titel": "Mängelmelder: Bilgilendirme artık sadece e-posta ile",
+            "text": "Arıza bildiriminin durumu hakkında seni artık sadece e-posta ile bilgilendiriyoruz, WhatsApp ile değil. Şimdiye kadar sadece WhatsApp'ı seçtiysen, bilgileri onayladığın e-posta adresine alacaksın.",
+            "quelle": "412c62d79b2bfcc482f3788d2f23533c956f0398"
         },
         "ru": {
-            "titel": "Чат с ратушей",
-            "text": "Открой Uffi и нажми «Чат с ратушей»: выбери отдел, напиши, с чем обращаешься. Если кто-то на месте, вы сразу пообщаетесь в чате, если нет, ответ придёт позже в чат и, по желанию, на электронную почту. Переписка удаляется через 30 дней.",
-            "quelle": "133663f9b7d3b5836cfb74c7b418830dfed3ddbb"
+            "titel": "Mängelmelder: информация теперь только по электронной почте",
+            "text": "О статусе твоего сообщения о неисправности мы теперь сообщаем только по электронной почте, а не через WhatsApp. Если раньше ты выбирал(а) только WhatsApp, информация будет приходить на твой подтверждённый адрес электронной почты.",
+            "quelle": "412c62d79b2bfcc482f3788d2f23533c956f0398"
         }
     },
     "rathaus-vier-augen": {
@@ -2809,29 +2809,29 @@
     },
     "maengel-ohne-konto": {
         "en": {
-            "titel": "Report Issues Without an Account",
-            "text": "You can report issues without logging in. If you like, we'll let you know by email or WhatsApp when the status changes.",
-            "quelle": "9b71c41b010ff91a2633e3eef0d05e2b6bbf8ab1"
+            "titel": "Report issues without an account",
+            "text": "You can also report issues without logging in. If you'd like, we'll let you know by email when the status changes.",
+            "quelle": "844394330a826d2a06986edf00b2be4508416987"
         },
         "uk": {
-            "titel": "Недоліки без облікового запису",
-            "text": "Недоліки можна повідомляти й без реєстрації. За бажанням ми повідомимо тебе електронною поштою або через WhatsApp, якщо стан зміниться.",
-            "quelle": "9b71c41b010ff91a2633e3eef0d05e2b6bbf8ab1"
+            "titel": "Повідомлення про проблеми без облікового запису",
+            "text": "Повідомляти про проблеми можна і без реєстрації. За бажанням ми повідомимо тебе електронною поштою, коли стан зміниться.",
+            "quelle": "844394330a826d2a06986edf00b2be4508416987"
         },
         "ar": {
-            "titel": "الإبلاغ عن الأعطال دون حساب",
-            "text": "يمكنك الإبلاغ عن الأعطال أيضاً دون تسجيل. وإذا أردت، نخبرك بالبريد الإلكتروني أو واتساب عندما تتغير الحالة.",
-            "quelle": "9b71c41b010ff91a2633e3eef0d05e2b6bbf8ab1"
+            "titel": "الإبلاغ عن العيوب بدون حساب",
+            "text": "يمكنك الإبلاغ عن العيوب حتى بدون تسجيل الدخول. وإذا رغبت في ذلك، سنُبلغك بالبريد الإلكتروني عندما تتغيّر الحالة.",
+            "quelle": "844394330a826d2a06986edf00b2be4508416987"
         },
         "tr": {
-            "titel": "Hesap olmadan sorun bildirme",
-            "text": "Sorunları giriş yapmadan da bildirebilirsin. İstersen durum değiştiğinde sana e-posta veya WhatsApp ile haber veririz.",
-            "quelle": "9b71c41b010ff91a2633e3eef0d05e2b6bbf8ab1"
+            "titel": "Hesap olmadan arıza bildir",
+            "text": "Arızaları giriş yapmadan da bildirebilirsin. İstersen, durum değiştiğinde seni e-posta ile bilgilendiririz.",
+            "quelle": "844394330a826d2a06986edf00b2be4508416987"
         },
         "ru": {
-            "titel": "Сообщать о проблемах без аккаунта",
-            "text": "О проблемах можно сообщать и без регистрации. По желанию мы сообщим тебе по электронной почте или в WhatsApp, если статус изменится.",
-            "quelle": "9b71c41b010ff91a2633e3eef0d05e2b6bbf8ab1"
+            "titel": "Сообщать о неисправностях без аккаунта",
+            "text": "О неисправностях можно сообщать и без регистрации. Если захочешь, мы сообщим тебе по электронной почте, когда статус изменится.",
+            "quelle": "844394330a826d2a06986edf00b2be4508416987"
         }
     },
     "mitteilungsblatt": {

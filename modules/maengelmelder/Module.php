@@ -146,6 +146,16 @@ class Module extends ContentContainerModule
     }
 
     /**
+     * Bauhof-Mitarbeiter überhaupt per Messenger (WhatsApp/Telegram) anbinden? Aus = keine Aufträge, Änderungen und
+     * Nachrichten aufs Handy, eingehende Nachrichten der Mitarbeiter werden nicht ausgewertet; die Bauhof-Seite
+     * (Zuweisen, Status, Verlauf) bleibt. Seit 04.12.2026 aus. Schalter: yii bauhof/messenger an|aus
+     */
+    public function bauhofMessengerAktiv(): bool
+    {
+        return (string)$this->settings->get('bauhofMessenger', '1') !== '0';
+    }
+
+    /**
      * Über welchen Kanal der Bauhof seine Mitarbeiter erreicht: 'whatsapp' (Standard) oder 'telegram'.
      * Beim Umschalten auf Telegram bekommen nur verbundene Mitarbeiter Telegram, die übrigen weiter WhatsApp
      * (sanfter Übergang). Siehe Mitarbeiter::bote().

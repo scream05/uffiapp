@@ -91,11 +91,18 @@ $fmt = Yii::$app->formatter;
         </div>
         <?= Html::endForm() ?>
 
+        <?php if (!$module->bauhofMessengerAktiv()): ?>
+        <div class="alert alert-secondary mt-3 small" style="max-width:560px">
+            Aufträge werden nur noch hier auf der Bauhof-Seite verwaltet; Mitarbeiter bekommen keine Nachrichten per
+            Messenger, und Nachrichten von ihnen werden nicht ausgewertet. Die Handynummer dient nur noch zur Absprache.
+        </div>
+        <?php else: ?>
         <div class="alert alert-info mt-3 small" style="max-width:560px">
             <strong>So kommt ein neuer Mitarbeiter dazu:</strong> Nummer hier eintragen, dann schreibt er einmal „Hallo“ an
             die WhatsApp-Nummer der Plattform und bekommt eine Kurzanleitung. Danach kommen Aufträge direkt aufs Handy.
             Mit „Aufträge“ sieht er jederzeit seine offenen Aufträge.
         </div>
+        <?php endif ?>
     </div>
 </div>
 <script <?= Html::nonce() ?>>

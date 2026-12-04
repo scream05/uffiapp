@@ -29,7 +29,9 @@ $fmt = Yii::$app->formatter;
             <?= $this->render('_verlauf', ['verlauf' => $verlauf, 'space' => $space, 'mitAuftrag' => true]) ?>
         </div>
 
-        <?php if ($m->aktiv): ?>
+        <?php if (!Yii::$app->getModule('maengelmelder')->bauhofMessengerAktiv()): ?>
+            <p class="text-muted">Nachrichten an Mitarbeiter per Messenger sind abgeschaltet. Der bisherige Verlauf bleibt hier lesbar.</p>
+        <?php elseif ($m->aktiv): ?>
             <?= Html::beginForm('', 'post', ['class' => 'mt-2', 'id' => 'bauhof-chat']) ?>
             <?php if ($offen): ?>
                 <?= Html::dropDownList('content_id', '', $offen, ['class' => 'form-control form-control-sm mb-1', 'prompt' => 'Ohne Auftragsbezug']) ?>
