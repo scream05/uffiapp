@@ -10,10 +10,6 @@
  * link   optional [Space-URL oder null, Route] für den Knopf „Ansehen“
  */
 return [
-    ['id' => 'rathaus-chat', 'datum' => '2026-12-03', 'art' => 'neu', 'popup' => true,
-        'titel' => 'Mit dem Rathaus chatten',
-        'text' => 'Öffne Uffi und tippe auf „Mit dem Rathaus chatten“: Wähl die Stelle, schreib dein Anliegen – ist jemand da, chattest du direkt, sonst kommt die Antwort später in den Chat und auf Wunsch per E-Mail. Gespräche werden nach 30 Tagen gelöscht.',
-        'link' => [null, '/ki-assistent/chat']],
     ['id' => 'rathaus-vier-augen', 'datum' => '2026-12-03', 'art' => 'besser', 'popup' => false,
         'titel' => 'Rathaus-Beiträge mit Vier-Augen-Prinzip',
         'text' => 'Beiträge im Bereich „Rathaus Uffenheim“ erscheinen jetzt erst, wenn eine zweite Person sie geprüft und freigegeben hat. Das gilt auch für spätere Änderungen. Automatisch übernommene Meldungen der Stadt-Website kommen wie bisher sofort.'],
