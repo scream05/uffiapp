@@ -371,4 +371,11 @@ return [
     '„Vereinsseite als Homepage gestalten“ freischalten' => '“Kulüp sayfasını ana sayfa olarak tasarla” özelliğini aç',
     '(nur Administratoren; nach dem Speichern erscheint bzw. verschwindet der Bereich, Inhalte bleiben erhalten)' => '(yalnızca yöneticiler; kaydettikten sonra bölüm görünür veya kaybolur, içerik korunur)',
     'Team' => 'Ekip',
+    'Bitte eine Person auswählen.' => 'Lütfen bir kişi seçin.',
+    '{name} ist bereits Verwalter.' => '{name} zaten yönetici.',
+    'Verwalter direkt eintragen' => 'Yöneticiyi doğrudan ekle',
+    'Nur für Admins: Die Person muss nicht selbst anfragen und bekommt eine Benachrichtigung.' => 'Yalnızca adminler için: Kişinin kendisinin başvurması gerekmez, bir bildirim alır.',
+    'Person suchen …' => 'Kişi ara …',
+    'Funktion im Verein (freiwillig), z. B. Kassier' => 'Kulüpteki görevi (isteğe bağlı), ör. sayman',
+    'Als Verwalter eintragen' => 'Yönetici olarak ekle',
 ];

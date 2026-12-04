@@ -371,4 +371,11 @@ return [
     '„Vereinsseite als Homepage gestalten“ freischalten' => 'تفعيل «تصميم صفحة النادي كصفحة رئيسية»',
     '(nur Administratoren; nach dem Speichern erscheint bzw. verschwindet der Bereich, Inhalte bleiben erhalten)' => '(للمسؤولين فقط؛ يظهر القسم أو يختفي بعد الحفظ، ويبقى المحتوى محفوظًا)',
     'Team' => 'الفريق',
+    'Bitte eine Person auswählen.' => 'يرجى اختيار شخص.',
+    '{name} ist bereits Verwalter.' => '{name} مسؤول بالفعل.',
+    'Verwalter direkt eintragen' => 'إضافة مسؤول مباشرة',
+    'Nur für Admins: Die Person muss nicht selbst anfragen und bekommt eine Benachrichtigung.' => 'للمشرفين فقط: لا يحتاج الشخص إلى تقديم طلب وسيتلقى إشعارًا.',
+    'Person suchen …' => 'البحث عن شخص …',
+    'Funktion im Verein (freiwillig), z. B. Kassier' => 'المنصب في النادي (اختياري)، مثل أمين الصندوق',
+    'Als Verwalter eintragen' => 'إضافة كمسؤول',
 ];

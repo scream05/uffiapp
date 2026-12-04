@@ -371,4 +371,11 @@ return [
     '„Vereinsseite als Homepage gestalten“ freischalten' => 'Enable “Design club page as a homepage”',
     '(nur Administratoren; nach dem Speichern erscheint bzw. verschwindet der Bereich, Inhalte bleiben erhalten)' => '(administrators only; the section appears or disappears after saving, content is kept)',
     'Team' => 'Team',
+    'Bitte eine Person auswählen.' => 'Please select a person.',
+    '{name} ist bereits Verwalter.' => '{name} is already a manager.',
+    'Verwalter direkt eintragen' => 'Add manager directly',
+    'Nur für Admins: Die Person muss nicht selbst anfragen und bekommt eine Benachrichtigung.' => 'Admins only: the person does not need to request access and will receive a notification.',
+    'Person suchen …' => 'Search person …',
+    'Funktion im Verein (freiwillig), z. B. Kassier' => 'Role in the club (optional), e.g. treasurer',
+    'Als Verwalter eintragen' => 'Add as manager',
 ];

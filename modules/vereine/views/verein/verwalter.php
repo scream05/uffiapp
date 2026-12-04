@@ -6,6 +6,8 @@
 
 use humhub\helpers\Html;
 use humhub\modules\user\widgets\Image;
+use humhub\modules\user\widgets\UserPickerField;
+use humhub\modules\vereine\Module;
 use humhub\modules\vereine\models\VereinVerwalter;
 
 $space = $this->context->contentContainer;
@@ -43,6 +45,27 @@ $button = fn($row, $aktion, $label, $class, $confirm = null) => Html::beginForm(
                 <?php endif ?>
             </div>
         <?php endforeach ?>
+        <?php if (Module::canManageAll()): ?>
+            <?= Html::beginForm($space->createUrl('/vereine/verein/verwalter', ['id' => $verein->id]), 'post', ['style' => 'margin-top:16px']) ?>
+                <?= Html::hiddenInput('aktion', 'hinzufuegen') ?>
+                <label for="verwalter-neu"><strong><?= Yii::t('VereineModule.base', 'Verwalter direkt eintragen') ?></strong></label>
+                <p class="help-block"><?= Yii::t('VereineModule.base', 'Nur für Admins: Die Person muss nicht selbst anfragen und bekommt eine Benachrichtigung.') ?></p>
+                <div class="form-group">
+                    <?= UserPickerField::widget([
+                        'id' => 'verwalter-neu',
+                        'name' => 'guids',
+                        'maxSelection' => 1,
+                        'disabledItems' => array_values(array_filter(array_map(fn($r) => $r->status === VereinVerwalter::STATUS_BESTAETIGT ? $r->user?->guid : null, $rows))),
+                        'placeholder' => Yii::t('VereineModule.base', 'Person suchen …'),
+                    ]) ?>
+                </div>
+                <div class="form-group">
+                    <?= Html::textInput('nachricht', '', ['class' => 'form-control', 'maxlength' => 1000,
+                        'placeholder' => Yii::t('VereineModule.base', 'Funktion im Verein (freiwillig), z. B. Kassier')]) ?>
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm"><i class="fa fa-user-plus"></i> <?= Yii::t('VereineModule.base', 'Als Verwalter eintragen') ?></button>
+            <?= Html::endForm() ?>
+        <?php endif ?>
         <p class="help-block" style="margin-top:12px"><?= Yii::t('VereineModule.base', 'Weitere Vorstandsmitglieder fragen auf der Vereinsseite als Verwalter an; du kannst sie dann hier bestätigen.') ?></p>
     </div>
 </div>

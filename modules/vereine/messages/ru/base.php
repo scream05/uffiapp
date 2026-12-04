@@ -371,4 +371,11 @@ return [
     '„Vereinsseite als Homepage gestalten“ freischalten' => 'Включить «Оформить страницу клуба как домашнюю страницу»',
     '(nur Administratoren; nach dem Speichern erscheint bzw. verschwindet der Bereich, Inhalte bleiben erhalten)' => '(только для администраторов; после сохранения раздел появляется или исчезает, содержимое сохраняется)',
     'Team' => 'Команда',
+    'Bitte eine Person auswählen.' => 'Пожалуйста, выберите человека.',
+    '{name} ist bereits Verwalter.' => '{name} уже является администратором.',
+    'Verwalter direkt eintragen' => 'Добавить администратора напрямую',
+    'Nur für Admins: Die Person muss nicht selbst anfragen und bekommt eine Benachrichtigung.' => 'Только для администраторов платформы: человеку не нужно отправлять запрос, он получит уведомление.',
+    'Person suchen …' => 'Поиск человека …',
+    'Funktion im Verein (freiwillig), z. B. Kassier' => 'Должность в клубе (необязательно), напр. казначей',
+    'Als Verwalter eintragen' => 'Добавить как администратора',
 ];

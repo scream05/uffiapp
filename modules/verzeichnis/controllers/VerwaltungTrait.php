@@ -67,8 +67,12 @@ trait VerwaltungTrait
         $eintragKlasse = $this->eintragKlasse();
         $verwalterKlasse = $this->verwalterKlasse();
         if (Yii::$app->request->isPost) {
-            $row = $verwalterKlasse::findOne([$this->eintragName() . '_id' => $eintrag->id, 'user_id' => (int)Yii::$app->request->post('user_id')]);
             $aktion = Yii::$app->request->post('aktion');
+            if ($aktion === 'hinzufuegen') {
+                $this->verwalterDirektEintragen($eintrag);
+                return $this->redirect($this->contentContainer->createUrl('/' . $this->module->id . '/' . $this->id . '/verwalter', ['id' => $eintrag->id]));
+            }
+            $row = $verwalterKlasse::findOne([$this->eintragName() . '_id' => $eintrag->id, 'user_id' => (int)Yii::$app->request->post('user_id')]);
             if ($row && $aktion === 'bestaetigen' && $row->status === VerwalterBasis::STATUS_ANGEFRAGT) {
                 // Ein vorgeschlagener Eintrag wird erst durch Admins freigegeben
                 if ($eintrag->status === $eintragKlasse::STATUS_VORGESCHLAGEN && !$this->module::canManageAll()) {
@@ -96,6 +100,44 @@ trait VerwaltungTrait
             $this->eintragName() => $eintrag,
             'rows' => $eintrag->getVerwalter()->with('user')->orderBy(['status' => SORT_ASC, 'created_at' => SORT_ASC])->all(),
         ]);
+    }
+
+    /**
+     * Admins / Recht „… verwalten“: Nutzer ohne eigene Anfrage direkt als Verwalter eintragen (seit 04.12.2026).
+     * Eine offene Anfrage des Nutzers wird dabei bestätigt; ein vorgeschlagener Eintrag wird freigegeben.
+     */
+    protected function verwalterDirektEintragen($eintrag): void
+    {
+        if (!$this->module::canManageAll()) {
+            throw new ForbiddenHttpException();
+        }
+        $guids = (array)Yii::$app->request->post('guids', []);
+        $user = $guids ? User::find()->active()->andWhere(['guid' => reset($guids)])->one() : null;
+        if (!$user) {
+            $this->view->error(Yii::t($this->kategorie(), 'Bitte eine Person auswählen.'));
+            return;
+        }
+        $verwalterKlasse = $this->verwalterKlasse();
+        $row = $verwalterKlasse::findOne([$this->eintragName() . '_id' => $eintrag->id, 'user_id' => $user->id]);
+        if ($row && $row->status === VerwalterBasis::STATUS_BESTAETIGT) {
+            $this->view->info(Yii::t($this->kategorie(), '{name} ist bereits Verwalter.', ['name' => $user->displayName]));
+            return;
+        }
+        $row ??= new $verwalterKlasse([$this->eintragName() . '_id' => $eintrag->id, 'user_id' => $user->id]);
+        $row->status = VerwalterBasis::STATUS_BESTAETIGT;
+        $funktion = mb_substr(trim((string)Yii::$app->request->post('nachricht', '')), 0, 1000);
+        if ($funktion !== '') {
+            $row->nachricht = $funktion;
+        }
+        $row->save(false);
+        $eintragKlasse = $this->eintragKlasse();
+        if ($eintrag->status === $eintragKlasse::STATUS_VORGESCHLAGEN) {
+            $eintrag->updateAttributes(['status' => $eintragKlasse::STATUS_AKTIV]);
+        }
+        if ($user->id !== Yii::$app->user->id) {
+            $this->bestaetigtBenachrichtigung()::instance()->from(Yii::$app->user->getIdentity())->about($eintrag)->send($user);
+        }
+        $this->view->success($this->verwaltungTexte($user->displayName)['kannVerwalten']);
     }
 
     /** Alle offenen Anfragen (Admins / Recht „… verwalten“) */
