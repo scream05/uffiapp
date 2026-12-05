@@ -45,6 +45,33 @@ Nicht enthalten sind Daten (Datenbank, Uploads, Stadtwissen), Zugangsdaten und d
 Formular-PDFs der Stadt bzw. des Landkreises für den KI-Assistenten
 (`modules/ki-assistent/data/formulare/*.pdf`, erhältlich auf uffenheim.de).
 
+## Sprache im Code
+
+Kommentare und selbst gewählte Namen (Klassen, Funktionen, Variablen) sind auf
+Deutsch, zum Beispiel `Bauhof`, `speichern`, `uebernehmen` oder `onUserLoeschen`.
+Englisch steht nur dort, wo Yii oder HumHub den Namen vorgeben, weil das Framework
+die Stelle sonst nicht findet: `actionIndex`, `beforeSave`, `tableName`, `safeUp`,
+`getAccessRules` usw. Erweitert eine eigene Klasse eine HumHub-Klasse, entstehen
+Mischformen wie `BeitragController` oder `BetriebSearchProvider`.
+
+Dafür gibt es zwei Gründe:
+
+- **Pflege vor Ort.** Die Plattform wird von einem Uffenheimer Verein getragen und
+  soll auch von Ehrenamtlichen ohne Englischkenntnisse gelesen, geprüft und
+  weiterentwickelt werden können. Die Fachbegriffe im Code (Abfuhr, Mängelmelder,
+  Mitteilungsblatt, Gewerbe, Verein) sind dieselben wie auf der Plattform und in
+  der Stadtverwaltung.
+- **Klare Abgrenzung zum HumHub-Kern.** Der Kern und die Marketplace-Module von HumHub
+  sind auf Englisch geschrieben und bleiben unverändert. Was deutsch ist, stammt von
+  uns. So ist auf einen Blick erkennbar, welcher Code unser eigener ist und welcher
+  von HumHub stammt. Das gilt für Fehlersuche, Updates und die Pflichten aus der
+  AGPL gleichermaßen.
+
+Die Bildschirmtexte sind auf Deutsch im Code (`Yii::t(…, 'Erinnerung einrichten')`)
+und werden über `messages/<sprache>/` ins Englische, Ukrainische, Arabische,
+Türkische und Russische übersetzt. Die Übersetzungen hat KI erstellt;
+Muttersprachler haben sie nicht geprüft.
+
 ## Lizenz
 
 GNU Affero General Public License v3.0 (`LICENSE`), © Bürgerliste Uffenheim e. V.
