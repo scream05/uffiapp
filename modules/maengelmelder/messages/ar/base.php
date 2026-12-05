@@ -168,4 +168,6 @@ return [
     'Bitte unten „Ich bin kein Roboter“ antippen und warten, bis „Überprüft“ erscheint.' => 'يرجى النقر أدناه على «لست روبوتًا» والانتظار حتى تظهر «تم التحقق».',
     'Bitte bestätige, dass du diese E-Mail-Adresse bei deiner Meldung angegeben hast.' => 'يرجى تأكيد أنك أدخلت عنوان البريد الإلكتروني هذا في بلاغك.',
     'E-Mail-Adresse bestätigen' => 'تأكيد عنوان البريد الإلكتروني',
+    'Mängelmeldung Nr. {nr}: {status}' => 'بلاغ العطل رقم {nr}: {status}',
+    'Neuer Status der Mängelmeldung Nr. {nr}: {status}' => 'حالة جديدة لبلاغ العطل رقم {nr}: {status}',
 ];

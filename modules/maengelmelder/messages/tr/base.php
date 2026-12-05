@@ -168,4 +168,6 @@ return [
     'Bitte unten „Ich bin kein Roboter“ antippen und warten, bis „Überprüft“ erscheint.' => 'Lütfen aşağıdaki „Ben robot değilim“ kutusuna dokun ve „Doğrulandı“ yazısı çıkana kadar bekle.',
     'Bitte bestätige, dass du diese E-Mail-Adresse bei deiner Meldung angegeben hast.' => 'Lütfen bu e-posta adresini bildiriminde senin girdiğini onayla.',
     'E-Mail-Adresse bestätigen' => 'E-posta adresini onayla',
+    'Mängelmeldung Nr. {nr}: {status}' => 'Arıza bildirimi no. {nr}: {status}',
+    'Neuer Status der Mängelmeldung Nr. {nr}: {status}' => '{nr} numaralı arıza bildiriminin yeni durumu: {status}',
 ];

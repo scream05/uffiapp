@@ -169,4 +169,5 @@ return [
     'Auch alle meine Beiträge, Termine, Mängelmeldungen, Kommentare und „Gefällt mir“ löschen' => 'Also delete all my posts, events, defect reports, comments and likes',
     'Ohne Häkchen bleiben deine Beiträge und Kommentare ohne deinen Namen stehen, damit Gespräche verständlich bleiben. Private Nachrichten bleiben bei den Empfängern.' => 'Without the tick, your posts and comments remain without your name so that conversations stay understandable. Private messages remain with their recipients.',
     'Zu viele Anfragen. Bitte versuch es in einer Stunde noch einmal.' => 'Too many requests. Please try again in an hour.',
+    'Kommentare sind auf dieser Plattform abgeschaltet.' => 'Comments are switched off on this platform.',
 ];

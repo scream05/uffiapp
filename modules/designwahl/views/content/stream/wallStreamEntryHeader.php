@@ -105,7 +105,7 @@ $zeigeSpaceUnten = $zeigeSpace && $renderOptions->isShowContainerInformationInSu
 
             <?= VisibilityIcon::getByModel($model) ?>
             <?= HiddenIcon::getByModel($model) ?>
-            <?= LockCommentsIcon::getByModel($model) ?>
+            <?= \humhub\modules\designwahl\Module::kommentareAus() ? '' : LockCommentsIcon::getByModel($model) ?>
         </div>
     </h5>
 </div>

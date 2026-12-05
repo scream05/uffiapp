@@ -59,4 +59,9 @@ return [
     'Zum Einreichen, Abstimmen und Kommentieren bitte {anmelden}.' => 'Göndermek, oy vermek ve yorum yapmak için lütfen {anmelden}.',
     '{name} hat einen neuen Vorschlag eingereicht: {titel}' => '{name} yeni bir öneri gönderdi: {titel}',
     '{n} Kommentare' => '{n} yorum',
+    'Vorschlag „{titel}“: {stand}' => '“{titel}” önerisi: {stand}',
+    'Neuer Stand beim Vorschlag {titel}: {stand}' => '{titel} önerisinin yeni durumu: {stand}',
+    'Stand und Hinweis erscheinen im Vorschlag; Verfasser und Folgende werden benachrichtigt.' => 'Durum ve not öneride görünür; yazar ve takipçiler bilgilendirilir.',
+    'Verbesserungsvorschläge einreichen und abstimmen.' => 'İyileştirme önerileri gönder ve oy ver.',
+    'Danke für deinen Vorschlag! Andere können jetzt dafür oder dagegen stimmen.' => 'Önerin için teşekkürler! Artık diğerleri lehine veya aleyhine oy verebilir.',
 ];

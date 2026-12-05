@@ -84,7 +84,8 @@ class Module extends ContentContainerModule
 
     public function getNotifications()
     {
-        return [notifications\BauhofMeldung::class, notifications\GastmeldungNeu::class, notifications\BauhofNichtZugestellt::class];
+        return [notifications\BauhofMeldung::class, notifications\GastmeldungNeu::class, notifications\BauhofNichtZugestellt::class,
+            notifications\StatusGeaendert::class];
     }
 
     public function getContentContainerTypes()

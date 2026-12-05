@@ -10,6 +10,9 @@
  * link   optional [Space-URL oder null, Route] für den Knopf „Ansehen“
  */
 return [
+    ['id' => 'kommentare-aus', 'datum' => '2026-12-05', 'art' => 'besser', 'popup' => false,
+        'titel' => 'Keine Kommentare mehr',
+        'text' => 'Unter Beiträgen kann man nicht mehr kommentieren. Den Stand deiner Mängelmeldung oder deines Vorschlags siehst du jetzt direkt im Beitrag, und du bekommst eine Benachrichtigung, wenn er sich ändert.'],
     ['id' => 'maengel-nur-mail', 'datum' => '2026-12-04', 'art' => 'besser', 'popup' => false,
         'titel' => 'Mängelmelder: Infos nur noch per E-Mail',
         'text' => 'Über den Stand deiner Mängelmeldung informieren wir dich jetzt nur noch per E-Mail, nicht mehr per WhatsApp. Hast du bisher nur WhatsApp gewählt, bekommst du die Infos an deine bestätigte E-Mail-Adresse.',

@@ -168,4 +168,6 @@ return [
     'Bitte unten „Ich bin kein Roboter“ antippen und warten, bis „Überprüft“ erscheint.' => 'Будь ласка, натисни нижче «Я не робот» і зачекай, доки з’явиться «Перевірено».',
     'Bitte bestätige, dass du diese E-Mail-Adresse bei deiner Meldung angegeben hast.' => 'Будь ласка, підтвердь, що ти вказав(-ла) цю адресу електронної пошти у своєму повідомленні.',
     'E-Mail-Adresse bestätigen' => 'Підтвердити адресу електронної пошти',
+    'Mängelmeldung Nr. {nr}: {status}' => 'Повідомлення про несправність № {nr}: {status}',
+    'Neuer Status der Mängelmeldung Nr. {nr}: {status}' => 'Новий статус повідомлення про несправність № {nr}: {status}',
 ];

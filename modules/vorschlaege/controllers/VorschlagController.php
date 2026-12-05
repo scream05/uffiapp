@@ -93,7 +93,7 @@ class VorschlagController extends ContentContainerController
                 $this->view->error(Yii::t('VorschlaegeModule.base', 'Das hat leider nicht geklappt. Bitte versuch es noch einmal.'));
                 return $this->render('create', ['form' => $form, 'space' => $this->contentContainer, 'module' => $this->module]);
             }
-            $this->view->success(Yii::t('VorschlaegeModule.base', 'Danke für deinen Vorschlag! Andere können ihn jetzt kommentieren und abstimmen.'));
+            $this->view->success(Yii::t('VorschlaegeModule.base', 'Danke für deinen Vorschlag! Andere können jetzt dafür oder dagegen stimmen.'));
             return $this->redirect($post->content->getUrl());
         }
         return $this->render('create', ['form' => $form, 'space' => $this->contentContainer, 'module' => $this->module]);

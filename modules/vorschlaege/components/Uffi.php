@@ -42,7 +42,8 @@ class Uffi
             $lines[] = "- {$v->titel} ({$v->kategorie}) – Stand: {$v->getLabel()}"
                 . ($v->updated_at ? ' (seit ' . date('d.m.Y', strtotime($v->updated_at)) . ')' : '')
                 . ($v->note ? " – Hinweis des Teams: {$v->note}" : '')
-                . " – {$s['dafuer']} dafür, {$s['dagegen']} dagegen, " . (int)($kommentare[$v->content_id] ?? 0) . ' Kommentare'
+                . " – {$s['dafuer']} dafür, {$s['dagegen']} dagegen"
+                . (\humhub\modules\designwahl\Module::kommentareAus() ? '' : ', ' . (int)($kommentare[$v->content_id] ?? 0) . ' Kommentare')
                 . ' – eingereicht ' . date('d.m.Y', strtotime($v->created_at)) . ' – ' . Url::to($v->content->getUrl(), true)
                 . ($text !== '' ? "\n  " . (mb_strlen($text) > 250 ? mb_substr($text, 0, 250) . '…' : $text) : '');
         }

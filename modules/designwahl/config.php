@@ -30,6 +30,9 @@ return [
         ['class' => 'humhub\components\Controller', 'event' => 'afterAction', 'callback' => [Events::class, 'onControllerAfterAction']],
         ['class' => 'humhub\modules\content\widgets\WallEntryControls', 'event' => 'init', 'callback' => [Events::class, 'onWallEntryControlsInit']],
         ['class' => 'humhub\modules\content\widgets\WallEntryControls', 'event' => 'run', 'callback' => [Events::class, 'onWallEntryControlsRun']],
+        // Kommentare plattformweit aus (Module::$kommentareErlaubt): Link „Kommentieren“ und Kommentarliste entfernen
+        ['class' => 'humhub\modules\content\widgets\WallEntryLinks', 'event' => 'run', 'callback' => [Events::class, 'onWallEntryLinksRun']],
+        ['class' => 'humhub\modules\content\widgets\WallEntryAddons', 'event' => 'run', 'callback' => [Events::class, 'onWallEntryAddonsRun']],
         ['class' => 'yii\web\Response', 'event' => 'beforeSend', 'callback' => [Events::class, 'onResponseBeforeSend']],
         ['class' => LayoutAddons::class, 'event' => LayoutAddons::EVENT_BEFORE_RUN, 'callback' => [Events::class, 'onLayoutAddons']],
         // Zahl am App-Symbol auch bei neuen Meldungen/Nachrichten per stiller Nachricht nachziehen (siehe Events::kennzeichenNachziehen)

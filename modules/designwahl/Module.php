@@ -27,6 +27,19 @@ class Module extends \humhub\components\Module
     public bool $umschalterAnzeigen = false;
 
     /**
+     * Kommentare auf der ganzen Plattform? Seit 05.12.2026 aus: kein „Kommentieren“, keine Kommentarliste, kein
+     * „Kommentare sperren“, Aufrufe von comment/comment gesperrt (Events::kommentareAus). Statusmeldungen von
+     * Mängelmelder und Vorschlägen stehen im Beitrag selbst. Zum Wiedereinschalten auf true setzen.
+     */
+    public bool $kommentareErlaubt = false;
+
+    public static function kommentareAus(): bool
+    {
+        $m = Yii::$app->getModule('designwahl', false);
+        return !($m instanceof self && $m->kommentareErlaubt);
+    }
+
+    /**
      * Ziele im neuen Design: [Text, Symbol, Space-URL oder null, Route, Farbe].
      * „leiste“ steht in der Leiste (Handy unten, Computer oben), „mehr“ im Fach hinter „Mehr“.
      */

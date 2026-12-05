@@ -4,11 +4,11 @@ namespace humhub\modules\vorschlaege\models;
 
 use humhub\components\ActiveRecord;
 use humhub\helpers\Html;
-use humhub\modules\comment\models\Comment;
 use humhub\modules\content\models\Content;
 use humhub\modules\post\models\Post;
 use humhub\modules\space\models\Space;
 use humhub\modules\user\models\User;
+use humhub\modules\vorschlaege\notifications\StandGeaendert;
 use humhub\modules\vorschlaege\notifications\VorschlagNeu;
 use humhub\modules\vorschlaege\permissions\StatusSetzen;
 use Yii;
@@ -127,8 +127,8 @@ class Vorschlag extends ActiveRecord
     }
 
     /**
-     * Stand setzen und als Kommentar unter dem Vorschlag vermerken (benachrichtigt Verfasser und alle,
-     * die dem Beitrag folgen, z. B. weil sie kommentiert haben). Gibt false zurück, wenn sich nichts ändert.
+     * Stand setzen und Verfasser sowie alle, die dem Beitrag folgen, benachrichtigen (Stand und Hinweis
+     * erscheinen im Beitrag). Gibt false zurück, wenn sich nichts ändert.
      */
     public function statusSetzen(string $neu, ?string $hinweis): bool
     {
@@ -145,10 +145,20 @@ class Vorschlag extends ActiveRecord
         $this->updated_at = date('Y-m-d H:i:s');
         $this->save(false);
 
-        $comment = new Comment();
-        $comment->message = '**Stand: ' . $this->getLabel() . '**' . ($hinweis !== null ? " – $hinweis" : '');
-        $comment->content_id = $this->content->id;
-        $comment->save();
+        // Benachrichtigung an Verfasser und Folgende (früher Standkommentar; Kommentare sind plattformweit aus).
+        // Stand und Hinweis stehen im Beitrag selbst (VorschlagAddon).
+        try {
+            $post = $this->content->getPolymorphicRelation();
+            $ids = array_merge([(int)$this->content->created_by],
+                array_map('intval', $post->getFollowersWithNotificationQuery()->select('user.id')->column()));
+            $empfaenger = User::find()->active()
+                ->andWhere(['user.id' => array_values(array_diff(array_unique($ids), [(int)Yii::$app->user->id]))])->all();
+            if ($empfaenger) {
+                StandGeaendert::instance()->from(Yii::$app->user->getIdentity())->about($post)->payload(['s' => $neu])->sendBulk($empfaenger);
+            }
+        } catch (\Throwable $e) {
+            Yii::error($e, 'vorschlaege');
+        }
         return true;
     }
 }

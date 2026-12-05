@@ -168,4 +168,6 @@ return [
     'Bitte unten „Ich bin kein Roboter“ antippen und warten, bis „Überprüft“ erscheint.' => 'Please tap “I\'m not a robot” below and wait until “Verified” appears.',
     'Bitte bestätige, dass du diese E-Mail-Adresse bei deiner Meldung angegeben hast.' => 'Please confirm that you entered this email address with your report.',
     'E-Mail-Adresse bestätigen' => 'Confirm email address',
+    'Mängelmeldung Nr. {nr}: {status}' => 'Issue report no. {nr}: {status}',
+    'Neuer Status der Mängelmeldung Nr. {nr}: {status}' => 'New status of issue report no. {nr}: {status}',
 ];

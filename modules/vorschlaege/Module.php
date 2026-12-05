@@ -36,7 +36,7 @@ class Module extends ContentContainerModule
 
     public function getNotifications()
     {
-        return [notifications\VorschlagNeu::class];
+        return [notifications\VorschlagNeu::class, notifications\StandGeaendert::class];
     }
 
     public function getContentContainerTypes()
@@ -51,7 +51,7 @@ class Module extends ContentContainerModule
 
     public function getContentContainerDescription($container)
     {
-        return Yii::t('VorschlaegeModule.base', 'Verbesserungsvorschläge einreichen, kommentieren und abstimmen.');
+        return Yii::t('VorschlaegeModule.base', 'Verbesserungsvorschläge einreichen und abstimmen.');
     }
 
     /** Globales Recht „Vorschläge bearbeiten“ (an Gruppen vergeben) */

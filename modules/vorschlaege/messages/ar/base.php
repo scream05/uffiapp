@@ -59,4 +59,9 @@ return [
     'Zum Einreichen, Abstimmen und Kommentieren bitte {anmelden}.' => 'للتقديم والتصويت والتعليق، يرجى {anmelden}.',
     '{name} hat einen neuen Vorschlag eingereicht: {titel}' => 'قدّم {name} اقتراحًا جديدًا: {titel}',
     '{n} Kommentare' => '{n} تعليقات',
+    'Vorschlag „{titel}“: {stand}' => 'الاقتراح „{titel}“: {stand}',
+    'Neuer Stand beim Vorschlag {titel}: {stand}' => 'حالة جديدة للاقتراح {titel}: {stand}',
+    'Stand und Hinweis erscheinen im Vorschlag; Verfasser und Folgende werden benachrichtigt.' => 'تظهر الحالة والملاحظة في الاقتراح، ويتم إشعار الكاتب والمتابعين.',
+    'Verbesserungsvorschläge einreichen und abstimmen.' => 'قدّم اقتراحات للتحسين وصوّت عليها.',
+    'Danke für deinen Vorschlag! Andere können jetzt dafür oder dagegen stimmen.' => 'شكرًا لاقتراحك! يمكن للآخرين الآن التصويت معه أو ضده.',
 ];

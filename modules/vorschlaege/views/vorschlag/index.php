@@ -70,9 +70,11 @@ foreach (array_keys(Vorschlag::STATUSES) as $key) {
                         <div class="vs-meta">
                             <?= Html::encode($module->kategorieLabel($v->kategorie)) ?> ·
                             <?= Html::encode($autor->displayName ?? '') ?> ·
-                            <?= Yii::$app->formatter->asDate($v->created_at, 'medium') ?> ·
-                            <?= Html::a('<i class="fa fa-comment-o" aria-hidden="true"></i> ' . ($n === 1 ? Yii::t('VorschlaegeModule.base', '1 Kommentar')
-                                : Yii::t('VorschlaegeModule.base', '{n} Kommentare', ['n' => $n])), $v->content->getUrl()) ?>
+                            <?= Yii::$app->formatter->asDate($v->created_at, 'medium') ?>
+                            <?php if (!\humhub\modules\designwahl\Module::kommentareAus()): ?> ·
+                                <?= Html::a('<i class="fa fa-comment-o" aria-hidden="true"></i> ' . ($n === 1 ? Yii::t('VorschlaegeModule.base', '1 Kommentar')
+                                    : Yii::t('VorschlaegeModule.base', '{n} Kommentare', ['n' => $n])), $v->content->getUrl()) ?>
+                            <?php endif ?>
                         </div>
                         <?php if ($text !== ''): ?><p class="vs-auszug"><?= Html::encode($text) ?></p><?php endif ?>
                         <div class="vs-zeile">

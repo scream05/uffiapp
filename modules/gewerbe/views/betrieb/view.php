@@ -174,7 +174,7 @@ $stand = $betrieb->getStand(true);
                 <small class="text-muted"><?= Yii::$app->formatter->asDate($b->geprueft_am ?? $b->created_at, 'medium') ?></small>
                 <?= $this->render('@gewerbe/views/beitrag/_beitrag', ['beitrag' => $b]) ?>
                 <div style="margin-top:6px;font-size:0.9em">
-                    <?php if ($b->content): ?>
+                    <?php if ($b->content && !\humhub\modules\designwahl\Module::kommentareAus()): ?>
                         <?= Html::a('<i class="fa fa-comment-o" aria-hidden="true"></i> ' . Yii::t('GewerbeModule.base', 'Kommentieren'), $b->content->getUrl()) ?>
                     <?php endif ?>
                     <?php if (Module::canManageAll()): ?>

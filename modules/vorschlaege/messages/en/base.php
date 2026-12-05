@@ -59,4 +59,9 @@ return [
     'Zum Einreichen, Abstimmen und Kommentieren bitte {anmelden}.' => 'To submit, vote and comment, please {anmelden}.',
     '{name} hat einen neuen Vorschlag eingereicht: {titel}' => '{name} submitted a new suggestion: {titel}',
     '{n} Kommentare' => '{n} comments',
+    'Vorschlag „{titel}“: {stand}' => 'Suggestion “{titel}”: {stand}',
+    'Neuer Stand beim Vorschlag {titel}: {stand}' => 'New status of the suggestion {titel}: {stand}',
+    'Stand und Hinweis erscheinen im Vorschlag; Verfasser und Folgende werden benachrichtigt.' => 'Status and note appear in the suggestion; the author and followers are notified.',
+    'Verbesserungsvorschläge einreichen und abstimmen.' => 'Submit suggestions for improvement and vote on them.',
+    'Danke für deinen Vorschlag! Andere können jetzt dafür oder dagegen stimmen.' => 'Thank you for your suggestion! Others can now vote for or against it.',
 ];

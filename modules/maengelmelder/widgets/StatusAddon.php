@@ -36,6 +36,11 @@ class StatusAddon extends Widget
             . '<span class="mm-seit">' . Yii::t('MaengelmelderModule.base', 'seit {datum}', ['datum' => Yii::$app->formatter->asDate($since, 'short')]) . '</span>';
 
         $html .= $this->auch($status);
+        // Hinweis zum aktuellen Status (früher als Kommentar unter der Meldung)
+        if (!$status->isNewRecord && $status->note !== null && $status->note !== '') {
+            $html .= '<div class="mm-hinweis"><i class="fa fa-info-circle" aria-hidden="true"></i> '
+                . Html::encode($status->note) . '</div>';
+        }
 
         if (MaengelStatus::canManage()) {
             $id = 'maengel-status-' . $this->post->content->id;

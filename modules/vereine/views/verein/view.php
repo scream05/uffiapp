@@ -168,7 +168,7 @@ $module = Yii::$app->getModule('vereine');
                 <small class="text-muted"><?= Yii::$app->formatter->asDate($b->geprueft_am ?? $b->created_at, 'medium') ?></small>
                 <?= $this->render('@vereine/views/beitrag/_beitrag', ['beitrag' => $b]) ?>
                 <div style="margin-top:6px;font-size:0.9em">
-                    <?php if ($b->content): ?>
+                    <?php if ($b->content && !\humhub\modules\designwahl\Module::kommentareAus()): ?>
                         <?= Html::a('<i class="fa fa-comment-o"></i> ' . Yii::t('VereineModule.base', 'Kommentieren'), $b->content->getUrl()) ?>
                     <?php endif ?>
                     <?php if (Module::canManageAll()): ?>

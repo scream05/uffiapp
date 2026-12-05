@@ -25,6 +25,11 @@ class VorschlagAddon extends Widget
                 . '<span class="vs-seit">' . Yii::t('VorschlaegeModule.base', 'seit {datum}',
                     ['datum' => Yii::$app->formatter->asDate($v->updated_at ?? $v->created_at, 'short')]) . '</span>'
                 . self::abstimmung($v, Stimme::summen([$id])[$id] ?? null, Stimme::meine([$id])[$id] ?? 0);
+            // Hinweis zum aktuellen Stand (früher als Kommentar unter dem Vorschlag)
+            if ($v->note !== null && $v->note !== '') {
+                $html .= '<div class="vs-hinweistext"><i class="fa fa-info-circle" aria-hidden="true"></i> '
+                    . Html::encode($v->note) . '</div>';
+            }
             if (Vorschlag::canManage()) {
                 $html .= $this->formular($v);
             }
@@ -85,7 +90,7 @@ class VorschlagAddon extends Widget
             . Html::textInput('note', '', ['class' => 'form-control form-control-sm', 'maxlength' => 500,
                 'placeholder' => Yii::t('VorschlaegeModule.base', 'Hinweis (optional), z. B. „kommt mit dem nächsten Update“')])
             . Html::submitButton(Yii::t('VorschlaegeModule.base', 'Speichern'), ['class' => 'btn btn-primary btn-sm'])
-            . '<span class="vs-formular-hinweis">' . Yii::t('VorschlaegeModule.base', 'Erscheint als Kommentar unter dem Vorschlag.') . '</span>'
+            . '<span class="vs-formular-hinweis">' . Yii::t('VorschlaegeModule.base', 'Stand und Hinweis erscheinen im Vorschlag; Verfasser und Folgende werden benachrichtigt.') . '</span>'
             . Html::endForm() . '</div>';
     }
 }

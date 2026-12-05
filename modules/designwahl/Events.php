@@ -203,12 +203,35 @@ class Events
         }
     }
 
+    /** Kommentare aus: Link „Kommentieren“ (auch in Dateien/Galerie) entfernen */
+    public static function onWallEntryLinksRun($event)
+    {
+        if (Module::kommentareAus()) {
+            $event->sender->removeWidget(\humhub\modules\comment\widgets\CommentLink::class);
+        }
+    }
+
+    /** Kommentare aus: Kommentarliste und Eingabefeld unter Beiträgen entfernen */
+    public static function onWallEntryAddonsRun($event)
+    {
+        if (Module::kommentareAus()) {
+            $event->sender->removeWidget(\humhub\modules\comment\widgets\Comments::class);
+        }
+    }
+
     public static function onWallEntryControlsRun($event)
     {
         try {
             /** @var \humhub\modules\content\widgets\WallEntryControls $menu */
             $menu = $event->sender;
             if (!Yii::$app->user->isGuest) {
+                foreach ($menu->getEntries() as $entry) {
+                    // „Kommentare sperren/entsperren“ ist ohne Kommentare sinnlos
+                    if (Module::kommentareAus() && $entry instanceof WidgetMenuEntry
+                        && $entry->widgetClass === 'humhub\\modules\\content\\widgets\\LockCommentsLink') {
+                        $menu->removeEntry($entry);
+                    }
+                }
                 // Eintrag „Teilnehmer“ bei Terminen nur für alle, die die Teilnehmerliste sehen dürfen
                 foreach ($menu->getEntries() as $entry) {
                     if ($entry instanceof WidgetMenuEntry
@@ -444,6 +467,10 @@ JS, ['DN_ABBRECHEN' => json_encode(Yii::t('DesignwahlModule.base', 'Abbrechen'),
             && in_array($event->action->id, ['modal-participants', 'participants-list'], true)
             && !self::darfTeilnehmerSehen(Yii::$app->request->get('id'))) {
             throw new \yii\web\ForbiddenHttpException();
+        }
+        // Kommentare aus: auch kein Schreiben, Bearbeiten oder Anzeigen über die Adresse (comment/perma leitet nur zum Beitrag)
+        if ($event->action->controller->uniqueId === 'comment/comment' && Module::kommentareAus()) {
+            throw new \yii\web\ForbiddenHttpException(Yii::t('DesignwahlModule.base', 'Kommentare sind auf dieser Plattform abgeschaltet.'));
         }
         if ($event->action->controller->uniqueId === 'user/account' && $event->action->id === 'delete'
             && Yii::$app->request->isPost && Yii::$app->request->post('inhalteLoeschen') === '1' && !Yii::$app->user->isGuest) {

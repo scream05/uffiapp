@@ -59,4 +59,9 @@ return [
     'Zum Einreichen, Abstimmen und Kommentieren bitte {anmelden}.' => 'Чтобы подавать, голосовать и комментировать, {anmelden}.',
     '{name} hat einen neuen Vorschlag eingereicht: {titel}' => '{name} подал(а) новое предложение: {titel}',
     '{n} Kommentare' => '{n} комментариев',
+    'Vorschlag „{titel}“: {stand}' => 'Предложение «{titel}»: {stand}',
+    'Neuer Stand beim Vorschlag {titel}: {stand}' => 'Новый статус предложения {titel}: {stand}',
+    'Stand und Hinweis erscheinen im Vorschlag; Verfasser und Folgende werden benachrichtigt.' => 'Статус и примечание появятся в предложении; автор и подписчики получат уведомление.',
+    'Verbesserungsvorschläge einreichen und abstimmen.' => 'Подавайте предложения по улучшению и голосуйте за них.',
+    'Danke für deinen Vorschlag! Andere können jetzt dafür oder dagegen stimmen.' => 'Спасибо за твоё предложение! Теперь другие могут проголосовать за или против.',
 ];

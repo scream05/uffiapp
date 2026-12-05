@@ -169,4 +169,5 @@ return [
     'Auch alle meine Beiträge, Termine, Mängelmeldungen, Kommentare und „Gefällt mir“ löschen' => 'Также удалить все мои публикации, события, сообщения о неисправностях, комментарии и отметки «Нравится»',
     'Ohne Häkchen bleiben deine Beiträge und Kommentare ohne deinen Namen stehen, damit Gespräche verständlich bleiben. Private Nachrichten bleiben bei den Empfängern.' => 'Без отметки ваши публикации и комментарии останутся без вашего имени, чтобы разговоры оставались понятными. Личные сообщения остаются у получателей.',
     'Zu viele Anfragen. Bitte versuch es in einer Stunde noch einmal.' => 'Слишком много запросов. Пожалуйста, попробуй ещё раз через час.',
+    'Kommentare sind auf dieser Plattform abgeschaltet.' => 'Комментарии на этой платформе отключены.',
 ];

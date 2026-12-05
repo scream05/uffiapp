@@ -169,4 +169,5 @@ return [
     'Auch alle meine Beiträge, Termine, Mängelmeldungen, Kommentare und „Gefällt mir“ löschen' => 'احذف أيضًا جميع منشوراتي ومواعيدي وبلاغات الأعطال وتعليقاتي وإعجاباتي',
     'Ohne Häkchen bleiben deine Beiträge und Kommentare ohne deinen Namen stehen, damit Gespräche verständlich bleiben. Private Nachrichten bleiben bei den Empfängern.' => 'بدون هذه العلامة تبقى منشوراتك وتعليقاتك دون اسمك حتى تظل المحادثات مفهومة. تبقى الرسائل الخاصة لدى مستلميها.',
     'Zu viele Anfragen. Bitte versuch es in einer Stunde noch einmal.' => 'طلبات كثيرة جدًا. يرجى المحاولة مرة أخرى بعد ساعة.',
+    'Kommentare sind auf dieser Plattform abgeschaltet.' => 'التعليقات معطّلة على هذه المنصة.',
 ];

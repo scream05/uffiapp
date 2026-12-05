@@ -2,7 +2,6 @@
 
 namespace humhub\modules\maengelmelder\components;
 
-use humhub\modules\comment\models\Comment;
 use humhub\modules\content\models\Content;
 use humhub\modules\file\models\File;
 use humhub\modules\maengelmelder\jobs\BauhofJob;
@@ -10,6 +9,8 @@ use humhub\modules\maengelmelder\models\Auftrag;
 use humhub\modules\maengelmelder\models\BauhofNachricht;
 use humhub\modules\maengelmelder\models\MaengelStatus;
 use humhub\modules\maengelmelder\models\Mangel;
+use humhub\modules\maengelmelder\models\MaengelAuch;
+use humhub\modules\maengelmelder\notifications\StatusGeaendert;
 use humhub\modules\maengelmelder\models\Mitarbeiter;
 use humhub\modules\maengelmelder\Module;
 use humhub\modules\maengelmelder\notifications\BauhofMeldung;
@@ -293,8 +294,8 @@ class Bauhof
     }
 
     /**
-     * Status setzen (Bauhofseite oder Mitarbeiter per WhatsApp). Öffentlich erscheint nur der neue Status als Kommentar
-     * des Bauhof-Kontos, nicht der Name des Mitarbeiters.
+     * Status setzen (Bauhofseite oder Mitarbeiter per WhatsApp). Öffentlich erscheinen Status und Hinweis im Beitrag;
+     * benachrichtigt wird als Bauhof-Konto, nicht mit dem Namen des Mitarbeiters.
      */
     public static function statusSetzen(Content $content, string $neu, ?string $hinweis, User $als, ?Mitarbeiter $von = null, bool $melden = true): bool
     {
@@ -312,21 +313,20 @@ class Bauhof
         $status->updated_at = date('Y-m-d H:i:s');
         $status->save(false);
 
-        // Kommentar unter der Meldung (benachrichtigt die meldende Person); im Hintergrund als Bauhof-Konto
-        $vorher = Yii::$app->user->getIdentity();
-        $wechsel = !$vorher || (int)$vorher->id !== (int)$als->id;
-        if ($wechsel) {
-            Yii::$app->user->switchIdentity($als);
-        }
+        // Benachrichtigung an meldende Person, Folgende und „auch betroffen“ (früher Statuskommentar; Kommentare
+        // sind plattformweit aus). Hinweis und Status stehen im Beitrag selbst (StatusAddon).
         try {
-            $comment = new Comment();
-            $comment->message = '**Status: ' . $status->getLabel() . '**' . ($hinweis !== null ? " – $hinweis" : '');
-            $comment->content_id = $content->id;
-            $comment->save();
-        } finally {
-            if ($wechsel) {
-                Yii::$app->user->switchIdentity($vorher);
+            $post = $content->getPolymorphicRelation();
+            $ids = array_merge(
+                [(int)$content->created_by],
+                array_map('intval', $post->getFollowersWithNotificationQuery()->select('user.id')->column()),
+                array_map('intval', MaengelAuch::find()->select('user_id')->where(['content_id' => $content->id])->column()));
+            $empfaenger = User::find()->active()->andWhere(['user.id' => array_values(array_diff(array_unique($ids), [(int)$als->id]))])->all();
+            if ($empfaenger) {
+                StatusGeaendert::instance()->from($als)->about($post)->payload(['s' => $neu])->sendBulk($empfaenger);
             }
+        } catch (\Throwable $e) {
+            Yii::error($e, 'maengelmelder');
         }
         $wer = $von ? $von->name . ' (WhatsApp)' : $als->displayName;
         self::vermerk($content->id, $von?->id, $von ? null : $als, "Status „{$status->getLabel()}“ – $wer"
