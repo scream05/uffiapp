@@ -34,7 +34,8 @@ class Events
 
     /**
      * Ersatz-Widgets: Space-Kopf ohne Zähler und ohne „Einladen“, Mitgliederkasten und Space-Verzeichnis ohne
-     * Mitgliederzahl, Profilkopf ohne Follower/Folgt, Mitgliederseite ohne „Neue Leute einladen“
+     * Mitgliederzahl, Profilkopf ohne Follower/Folgt, Mitgliederseite ohne „Neue Leute einladen“;
+     * Admin-Benutzerliste standardmäßig nach letztem Login absteigend
      */
     public static function onBeforeRequest($event)
     {
@@ -51,6 +52,8 @@ class Events
         }
         Yii::$container->set(\humhub\modules\space\widgets\InviteButton::class, widgets\OhneEinladen::class);
         Yii::$container->set(\humhub\modules\user\widgets\PeopleHeadingButtons::class, widgets\PersonenKnoepfe::class);
+        // Admin-Benutzerliste: zuletzt online oben
+        Yii::$container->set(\humhub\modules\admin\models\UserSearch::class, models\BenutzerSuche::class);
     }
 
     /**
