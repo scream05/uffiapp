@@ -35,7 +35,7 @@ class Events
     /**
      * Ersatz-Widgets: Space-Kopf ohne Zähler und ohne „Einladen“, Mitgliederkasten und Space-Verzeichnis ohne
      * Mitgliederzahl, Profilkopf ohne Follower/Folgt, Mitgliederseite ohne „Neue Leute einladen“;
-     * Admin-Benutzerliste standardmäßig nach letztem Login absteigend
+     * Admin-Benutzerliste standardmäßig nach „Zuletzt aktiv“ absteigend
      */
     public static function onBeforeRequest($event)
     {
@@ -52,7 +52,7 @@ class Events
         }
         Yii::$container->set(\humhub\modules\space\widgets\InviteButton::class, widgets\OhneEinladen::class);
         Yii::$container->set(\humhub\modules\user\widgets\PeopleHeadingButtons::class, widgets\PersonenKnoepfe::class);
-        // Admin-Benutzerliste: zuletzt online oben
+        // Admin-Benutzerliste: zuletzt aktiv oben
         Yii::$container->set(\humhub\modules\admin\models\UserSearch::class, models\BenutzerSuche::class);
     }
 
@@ -423,6 +423,7 @@ JS, ['DN_ABBRECHEN' => json_encode(Yii::t('DesignwahlModule.base', 'Abbrechen'),
         '@humhub/modules/file/widgets/views' => '@designwahl/views/file/widgets', // nur showFiles.php (Alt-Text aus der Bildbeschreibung)
         '@humhub/modules/content/widgets/stream/views' => '@designwahl/views/content/stream', // nur wallStreamEntryHeader.php (Space-Bild im Beitragskopf)
         '@humhub/modules/user/views/account' => '@designwahl/views/user/account', // nur delete.php (Häkchen „Inhalte mitlöschen“)
+        '@humhub/modules/admin/views/user' => '@designwahl/views/admin/user', // nur list.php (Spalte „Zuletzt aktiv“)
     ];
 
     /** Kontolöschung mit Häkchen „Inhalte mitlöschen“: [Konto-ID] zwischen beforeAction und afterAction */
@@ -733,6 +734,16 @@ JS;
     }
 
     /** Statt „Benutzername enthält ungültige Zeichen“ genau sagen, welche Zeichen stören */
+    /** Konto gelöscht (Status „gelöscht“, Datensatz bleibt): „Zuletzt aktiv“ entfernen */
+    public static function onUserSoftDelete($event)
+    {
+        try {
+            components\ZuletztAktiv::loeschen((int)($event->user ?? $event->sender)->id);
+        } catch (\Throwable $e) {
+            Yii::error($e);
+        }
+    }
+
     public static function onUserAfterValidate($event)
     {
         try {

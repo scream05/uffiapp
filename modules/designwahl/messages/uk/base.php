@@ -170,4 +170,6 @@ return [
     'Ohne Häkchen bleiben deine Beiträge und Kommentare ohne deinen Namen stehen, damit Gespräche verständlich bleiben. Private Nachrichten bleiben bei den Empfängern.' => 'Без позначки ваші дописи й коментарі залишаться без вашого імені, щоб розмови залишалися зрозумілими. Особисті повідомлення залишаються в отримувачів.',
     'Zu viele Anfragen. Bitte versuch es in einer Stunde noch einmal.' => 'Забагато запитів. Будь ласка, спробуй ще раз за годину.',
     'Kommentare sind auf dieser Plattform abgeschaltet.' => 'Коментарі на цій платформі вимкнено.',
+    'Zuletzt aktiv' => 'Остання активність',
+    'Letzte Anmeldung' => 'Останній вхід',
 ];
