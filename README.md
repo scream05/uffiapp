@@ -14,7 +14,7 @@ nach § 13 der AGPL-3.0 veröffentlicht.
 | Ordner | Inhalt |
 |---|---|
 | `modules/abfuhr` | Abfuhr-Erinnerung (Benachrichtigung/Push am Vorabend oder Morgen) |
-| `modules/designwahl` | Design „Uffi frisch“, Hauptmenü, Nur-Text-Eingabefelder, Anmeldeseite |
+| `modules/designwahl` | Design „Uffi frisch“, Hauptmenü, Nur-Text-Eingabefelder, Anmeldeseite, Kommentare plattformweit aus (Schalter `kommentareErlaubt`) |
 | `modules/facebook` | Übernahme der Beiträge der Facebook-Seite der Stadt (mit deren Zustimmung) |
 | `modules/gewerbe` | Gewerbeverzeichnis mit Betriebsseiten, Karte, Beiträgen und Rabatt-Gutscheinen (Theken-QR) |
 | `modules/ki-assistent` | KI-Assistent „Uffi“ (Claude, Anthropic) mit Stadtwissen |
@@ -26,7 +26,7 @@ nach § 13 der AGPL-3.0 veröffentlicht.
 | `modules/tanken` | Spritpreise rund um Uffenheim (Daten MTS-K über Tankerkönig, CC BY 4.0; eigener API-Schlüssel nötig) |
 | `modules/vereine` | Vereinsverzeichnis mit Vorstellungsseiten und Terminen |
 | `modules/verzeichnis` | Gemeinsame Basisklassen für Gewerbe- und Vereinsverzeichnis (Beiträge, Verwalter, Bilder); muss eingebunden, aber nicht aktiviert sein |
-| `modules/vorschlaege` | Ideen & Vorschläge: Verbesserungsvorschläge einreichen, kommentieren, dafür/dagegen stimmen; Stand durch Admins |
+| `modules/vorschlaege` | Ideen & Vorschläge: Verbesserungsvorschläge einreichen, dafür/dagegen stimmen; Stand und Hinweis durch Admins |
 | `modules/whatsapp` | Veranstaltungen aus weitergeleiteten WhatsApp-Plakaten |
 | `scripts/` | Einrichtung (`run-setup.sh` + `SetupController.php`), Importe, Sicherung |
 | `design/` | Theme-Anpassungen (SCSS), App-Symbol, Schrift Nunito Sans (SIL OFL) |
