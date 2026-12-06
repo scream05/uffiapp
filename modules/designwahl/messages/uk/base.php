@@ -148,6 +148,8 @@ return [
     'Wochenende' => 'Вихідні',
     '7 Tage' => '7 днів',
     'Läuft gerade' => 'Триває зараз',
+    'Weitere anzeigen' => 'Показати ще',
+    'Vorherige anzeigen' => 'Показати попередні',
     'Frühere Termine' => 'Раніше',
     'Spätere Termine' => 'Пізніше',
     'Ansicht' => 'Вигляд',

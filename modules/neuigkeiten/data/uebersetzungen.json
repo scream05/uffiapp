@@ -1,4 +1,58 @@
 {
+    "kalender-laeuft-pfeil": {
+        "en": {
+            "titel": "Calendar: Arrow for \"Happening now\"",
+            "text": "If several events are happening at the same time, a small arrow on the right on your phone shows that there are more in the row. Tap it or swipe sideways to see them all.",
+            "quelle": "14c93c21a26a7ab19a81aefca0f0d92f8bd62323"
+        },
+        "uk": {
+            "titel": "Календар: стрілка біля «Зараз триває»",
+            "text": "Якщо зараз триває кілька подій, на телефоні праворуч з’являється маленька стрілка — вона показує, що в ряду є ще події. Торкнися її або проведи пальцем убік, щоб побачити всі.",
+            "quelle": "14c93c21a26a7ab19a81aefca0f0d92f8bd62323"
+        },
+        "ar": {
+            "titel": "التقويم: سهم عند «يجري الآن»",
+            "text": "إذا كانت هناك عدة فعاليات تجري الآن، يظهر على الهاتف سهم صغير على اليمين يدل على أن هناك المزيد في الصف. اضغط عليه أو اسحب إلى الجانب لتشاهد الكل.",
+            "quelle": "14c93c21a26a7ab19a81aefca0f0d92f8bd62323"
+        },
+        "tr": {
+            "titel": "Takvim: „Şu an devam ediyor“ için ok",
+            "text": "Aynı anda birden fazla etkinlik devam ediyorsa, telefonda sağ tarafta küçük bir ok görünür ve sırada daha fazlası olduğunu gösterir. Oka dokun ya da yana kaydır, hepsini göreceksin.",
+            "quelle": "14c93c21a26a7ab19a81aefca0f0d92f8bd62323"
+        },
+        "ru": {
+            "titel": "Календарь: стрелка у раздела «Идёт сейчас»",
+            "text": "Если сейчас проходит сразу несколько мероприятий, на телефоне справа появляется маленькая стрелка — она показывает, что в этом ряду есть ещё что-то. Нажми на неё или проведи пальцем в сторону, чтобы увидеть все мероприятия.",
+            "quelle": "14c93c21a26a7ab19a81aefca0f0d92f8bd62323"
+        }
+    },
+    "kommentare-aus": {
+        "en": {
+            "titel": "No more comments",
+            "text": "You can no longer comment on posts. You can now see the status of your defect report or suggestion directly in the post, and you'll get a notification when it changes.",
+            "quelle": "befdec14533acda7d990177ee47d37518a522e96"
+        },
+        "uk": {
+            "titel": "Коментарів більше немає",
+            "text": "Під дописами більше не можна залишати коментарі. Стан твого повідомлення про проблему або пропозиції тепер видно прямо в дописі, а коли він зміниться, ти отримаєш сповіщення.",
+            "quelle": "befdec14533acda7d990177ee47d37518a522e96"
+        },
+        "ar": {
+            "titel": "لا مزيد من التعليقات",
+            "text": "لم يعد بالإمكان التعليق تحت المنشورات. حالة بلاغك عن عيب أو اقتراحك تراها الآن مباشرة في المنشور نفسه، وستصلك إشعار عندما تتغير.",
+            "quelle": "befdec14533acda7d990177ee47d37518a522e96"
+        },
+        "tr": {
+            "titel": "Artık yorum yok",
+            "text": "Gönderilerin altına artık yorum yapılamıyor. Arıza bildiriminin veya önerinin durumunu artık doğrudan gönderide görebilirsin ve durum değiştiğinde bir bildirim alırsın.",
+            "quelle": "befdec14533acda7d990177ee47d37518a522e96"
+        },
+        "ru": {
+            "titel": "Комментариев больше нет",
+            "text": "Под публикациями больше нельзя оставлять комментарии. Статус твоего сообщения о проблеме или твоего предложения теперь отображается прямо в публикации, а при его изменении ты получишь уведомление.",
+            "quelle": "befdec14533acda7d990177ee47d37518a522e96"
+        }
+    },
     "maengel-nur-mail": {
         "en": {
             "titel": "Issue Reporter: Updates by email only",

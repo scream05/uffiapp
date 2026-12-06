@@ -148,6 +148,8 @@ return [
     'Wochenende' => 'Weekend',
     '7 Tage' => '7 days',
     'Läuft gerade' => 'On now',
+    'Weitere anzeigen' => 'Show more',
+    'Vorherige anzeigen' => 'Show previous',
     'Frühere Termine' => 'Earlier events',
     'Spätere Termine' => 'Later events',
     'Ansicht' => 'View',

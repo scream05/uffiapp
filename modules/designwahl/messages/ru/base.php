@@ -148,6 +148,8 @@ return [
     'Wochenende' => 'Выходные',
     '7 Tage' => '7 дней',
     'Läuft gerade' => 'Идёт сейчас',
+    'Weitere anzeigen' => 'Показать ещё',
+    'Vorherige anzeigen' => 'Показать предыдущие',
     'Frühere Termine' => 'Ранее',
     'Spätere Termine' => 'Позже',
     'Ansicht' => 'Вид',

@@ -10,6 +10,10 @@
  * link   optional [Space-URL oder null, Route] für den Knopf „Ansehen“
  */
 return [
+    ['id' => 'kalender-laeuft-pfeil', 'datum' => '2026-12-06', 'art' => 'besser', 'popup' => false,
+        'titel' => 'Kalender: Pfeil bei „Läuft gerade“',
+        'text' => 'Laufen gerade mehrere Veranstaltungen, zeigt am Handy ein kleiner Pfeil rechts, dass in der Reihe noch mehr kommt. Tipp ihn an oder wisch zur Seite, um alle zu sehen.',
+        'link' => ['veranstaltungen', '/calendar/view/index']],
     ['id' => 'kommentare-aus', 'datum' => '2026-12-05', 'art' => 'besser', 'popup' => false,
         'titel' => 'Keine Kommentare mehr',
         'text' => 'Unter Beiträgen kann man nicht mehr kommentieren. Den Stand deiner Mängelmeldung oder deines Vorschlags siehst du jetzt direkt im Beitrag, und du bekommst eine Benachrichtigung, wenn er sich ändert.'],

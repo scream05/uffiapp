@@ -647,7 +647,8 @@ JS, ['DN_ABBRECHEN' => json_encode(Yii::t('DesignwahlModule.base', 'Abbrechen'),
             $texte = ['bis' => $t('bis {datum}'), 'liste' => $t('Liste'), 'monat' => $t('Monat'), 'heute' => $t('Heute'),
                 'morgen' => $t('Morgen'), 'wochenende' => $t('Wochenende'), 'laeuft' => $t('Läuft gerade'),
                 'frueher' => $t('Frühere Termine'), 'spaeter' => $t('Spätere Termine'), 'ansicht' => $t('Ansicht'),
-                'zeitraum' => $t('Zeitraum'), 'kategorie' => $t('Kategorie')];
+                'zeitraum' => $t('Zeitraum'), 'kategorie' => $t('Kategorie'),
+                'weitere' => $t('Weitere anzeigen'), 'vorherige' => $t('Vorherige anzeigen')];
             $view->registerJs('window.dnKalText = ' . json_encode($texte, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) . ';',
                 \yii\web\View::POS_HEAD, 'dn-kal-text');
             assets\KalenderListeAsset::register($view);

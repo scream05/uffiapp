@@ -23,7 +23,7 @@
     var T = $.extend({
         bis: 'bis {datum}', liste: 'Liste', monat: 'Monat', heute: 'Heute', morgen: 'Morgen', wochenende: 'Wochenende',
         laeuft: 'Läuft gerade', frueher: 'Frühere Termine', spaeter: 'Spätere Termine',
-        ansicht: 'Ansicht', zeitraum: 'Zeitraum', kategorie: 'Kategorie'
+        ansicht: 'Ansicht', zeitraum: 'Zeitraum', kategorie: 'Kategorie', weitere: 'Weitere anzeigen', vorherige: 'Vorherige anzeigen'
     }, window.dnKalText || {});
 
     function ersetzen(o, muster, durch) {
@@ -103,7 +103,14 @@
         });
         $legende.addClass('dn-kal-legende-leer');
         $box.prepend($leiste.add($kat.children().length ? $kat : $()));
-        $('<div class="dn-kal-laufend" hidden><strong></strong><ul></ul></div>').find('strong').text(T.laeuft).end().insertBefore($kal);
+        // Band mit Pfeilen: am Handy scrollt die Reihe seitlich – Pfeil + Ausblendung zeigen, dass da noch mehr kommt
+        $('<div class="dn-kal-laufend" hidden><strong></strong><div class="dn-kal-band"><ul></ul></div></div>')
+            .find('strong').text(T.laeuft).end()
+            .find('.dn-kal-band')
+            .append($('<button type="button" class="dn-kal-pfeil dn-kal-pfeil-zurueck" tabindex="-1">').attr('aria-label', T.vorherige).text('‹'))
+            .append($('<button type="button" class="dn-kal-pfeil dn-kal-pfeil-vor" tabindex="-1">').attr('aria-label', T.weitere).text('›'))
+            .end()
+            .insertBefore($kal);
         $('<div class="dn-kal-blaettern">')
             .append(knopf('data-blaettern', 'zurueck', '‹ ' + T.frueher), knopf('data-blaettern', 'vor', T.spaeter + ' ›'))
             .insertAfter($kal);
@@ -189,6 +196,26 @@
         var leiste = document.querySelector('.dn-kal-leiste');
         if (leiste && leiste.getBoundingClientRect().top < 0) leiste.scrollIntoView({block: 'start'});
     });
+    // „Läuft gerade“: Pfeile nur, wenn die Reihe seitlich überläuft; links erst nach dem ersten Wischen
+    function pfeile() {
+        document.querySelectorAll('.dn-kal-band').forEach(function (band) {
+            var ul = band.querySelector('ul');
+            if (!ul) return;
+            var pos = Math.abs(ul.scrollLeft), rest = ul.scrollWidth - ul.clientWidth - pos;
+            band.classList.toggle('dn-mehr-vor', rest > 4);
+            band.classList.toggle('dn-mehr-zurueck', pos > 4);
+        });
+    }
+    $(document).on('click', '.dn-kal-pfeil', function () {
+        var ul = this.parentNode.querySelector('ul');
+        var rtl = getComputedStyle(ul).direction === 'rtl';
+        var schritt = Math.round(ul.clientWidth * 0.7) * ($(this).hasClass('dn-kal-pfeil-vor') ? 1 : -1) * (rtl ? -1 : 1);
+        ul.scrollBy({left: schritt, behavior: 'smooth'});
+    });
+    document.addEventListener('scroll', function (e) {
+        if (e.target.closest && e.target.closest('.dn-kal-band')) pfeile();
+    }, true);
+    $(window).on('resize', pfeile);
     $(document).on('click', '.dn-kal-laufend li', function () {
         var zeile = document.querySelector('.fc-list-table tr[data-dn-termin="' + $(this).data('termin') + '"]');
         if (zeile) zeile.click();
@@ -325,6 +352,7 @@
             return $('<li tabindex="0" role="button">').attr('data-termin', l.id).text(l.titel + ' ').append($('<small>').text(l.bis));
         }));
         $laufend.prop('hidden', !laufend.length || !$('.dn-kal').hasClass('dn-kal-liste'));
+        pfeile();
         kartenLaden();
         if (sprungZiel) {
             springen(sprungZiel);

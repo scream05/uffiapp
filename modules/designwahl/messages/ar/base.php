@@ -148,6 +148,8 @@ return [
     'Wochenende' => 'نهاية الأسبوع',
     '7 Tage' => '7 أيام',
     'Läuft gerade' => 'جارٍ الآن',
+    'Weitere anzeigen' => 'عرض المزيد',
+    'Vorherige anzeigen' => 'عرض السابق',
     'Frühere Termine' => 'فعاليات سابقة',
     'Spätere Termine' => 'فعاليات لاحقة',
     'Ansicht' => 'العرض',

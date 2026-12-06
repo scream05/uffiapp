@@ -148,6 +148,8 @@ return [
     'Wochenende' => 'Hafta sonu',
     '7 Tage' => '7 gün',
     'Läuft gerade' => 'Şu anda sürüyor',
+    'Weitere anzeigen' => 'Daha fazla göster',
+    'Vorherige anzeigen' => 'Öncekileri göster',
     'Frühere Termine' => 'Önceki etkinlikler',
     'Spätere Termine' => 'Sonraki etkinlikler',
     'Ansicht' => 'Görünüm',
