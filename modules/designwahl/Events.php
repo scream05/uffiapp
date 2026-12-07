@@ -424,6 +424,7 @@ JS, ['DN_ABBRECHEN' => json_encode(Yii::t('DesignwahlModule.base', 'Abbrechen'),
         '@humhub/modules/content/widgets/stream/views' => '@designwahl/views/content/stream', // nur wallStreamEntryHeader.php (Space-Bild im Beitragskopf)
         '@humhub/modules/user/views/account' => '@designwahl/views/user/account', // nur delete.php (Häkchen „Inhalte mitlöschen“)
         '@humhub/modules/admin/views/user' => '@designwahl/views/admin/user', // nur list.php (Spalte „Zuletzt aktiv“)
+        '@humhub/widgets/views' => '@designwahl/views/widgets', // nur logo.php (Schriftzug „Uffi-App“ oben in der Leiste)
     ];
 
     /** Kontolöschung mit Häkchen „Inhalte mitlöschen“: [Konto-ID] zwischen beforeAction und afterAction */
