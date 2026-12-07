@@ -9,7 +9,7 @@ use humhub\components\ActiveRecord;
  *
  * @property int $id
  * @property string $name
- * @property string $telefon
+ * @property string|null $telefon nur bei eingeschaltetem Bauhof-Messenger
  * @property int $aktiv
  * @property string $einwilligung_at
  * @property int|null $einwilligung_by
@@ -34,14 +34,17 @@ class Mitarbeiter extends ActiveRecord
     {
         return [
             [['name', 'telefon'], 'trim'],
-            [['name', 'telefon'], 'required'],
+            ['name', 'required'],
+            // Nummer nur, solange der Messenger an ist; sonst wird keine gespeichert (Datensparsamkeit)
+            ['telefon', 'required', 'when' => fn() => self::messenger()],
+            ['telefon', 'filter', 'filter' => fn() => null, 'when' => fn() => !self::messenger()],
             ['name', 'string', 'max' => 100],
-            ['telefon', 'filter', 'filter' => [self::class, 'normalisieren']],
+            ['telefon', 'filter', 'filter' => [self::class, 'normalisieren'], 'skipOnEmpty' => true],
             ['telefon', 'match', 'pattern' => '/^[1-9]\d{8,14}$/', 'message' => 'Bitte eine gültige Handynummer eingeben, z. B. 0151 23456789.'],
             ['telefon', 'unique', 'message' => 'Diese Nummer ist schon eingetragen.'],
             ['aktiv', 'boolean'],
             ['einwilligung', 'boolean'],
-            ['einwilligung', 'required', 'requiredValue' => 1, 'when' => fn() => $this->isNewRecord,
+            ['einwilligung', 'required', 'requiredValue' => 1, 'when' => fn() => $this->isNewRecord && self::messenger(),
                 'message' => 'Bitte bestätigen, dass der Mitarbeiter eingewilligt hat.'],
         ];
     }
@@ -54,6 +57,11 @@ class Mitarbeiter extends ActiveRecord
             'aktiv' => 'Aktiv',
             'einwilligung' => 'Der Mitarbeiter ist einverstanden, dass seine Nummer hier gespeichert wird und er Aufträge per WhatsApp bekommt.',
         ];
+    }
+
+    private static function messenger(): bool
+    {
+        return \Yii::$app->getModule('maengelmelder')->bauhofMessengerAktiv();
     }
 
     /** „0151 234 567-89“, „+49 151 …“, „0049 151 …“ → 4915123456789 */
@@ -72,6 +80,9 @@ class Mitarbeiter extends ActiveRecord
     /** „+49 151 23456789“ */
     public function getTelefonAnzeige(): string
     {
+        if (!$this->telefon) {
+            return '';
+        }
         return str_starts_with($this->telefon, '49') ? '+49 ' . substr($this->telefon, 2, 3) . ' ' . substr($this->telefon, 5) : '+' . $this->telefon;
     }
 

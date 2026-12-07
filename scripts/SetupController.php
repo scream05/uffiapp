@@ -4635,4 +4635,44 @@ class SetupController extends Controller
         $this->stdout("\n$ok ok, $fehler Fehler\n");
         return $fehler ? 1 : 0;
     }
+
+    /**
+     * Bauhof-Mitarbeiter ohne Handynummer (Messenger aus, seit 07.12.2026): Anlegen nur mit Namen, keine Nummer
+     * gespeichert, Anzeige leer. Alles wird zurückgerollt.   scripts/run-setup.sh bauhof-mitarbeiter-test
+     */
+    public function actionBauhofMitarbeiterTest()
+    {
+        $M = \humhub\modules\maengelmelder\models\Mitarbeiter::class;
+        $mod = Yii::$app->getModule('maengelmelder');
+        $ok = 0;
+        $fehler = 0;
+        $pruefe = function (string $was, bool $bedingung, string $zeige = '') use (&$ok, &$fehler) {
+            $bedingung ? $ok++ : $fehler++;
+            $this->stdout(($bedingung ? 'ok   ' : 'FEHL ') . "$was\n" . (!$bedingung && $zeige !== '' ? "     $zeige\n" : ''));
+        };
+        $pruefe('Messenger ist aus', !$mod->bauhofMessengerAktiv());
+        $tx = Yii::$app->db->beginTransaction();
+        try {
+            $m = new $M();
+            $m->name = 'Test UffiTest';
+            $m->telefon = '0151 23456789';
+            $pruefe('Neu ohne Einwilligung gültig', $m->validate(), json_encode($m->getErrors()));
+            $pruefe('Nummer wird verworfen', $m->telefon === null, (string)$m->telefon);
+            $m->einwilligung_at = date('Y-m-d H:i:s');
+            $m->created_at = date('Y-m-d H:i:s');
+            $pruefe('Speichern ohne Nummer', $m->save(false));
+            $pruefe('In DB ohne Nummer', $M::findOne($m->id)?->telefon === null);
+            $pruefe('Anzeige leer', $m->getTelefonAnzeige() === '');
+            foreach ($M::find()->all() as $alt) {
+                $pruefe("Bestehend gültig: {$alt->id}", $alt->validate(), json_encode($alt->getErrors()));
+            }
+            $leer = new $M();
+            $pruefe('Name bleibt Pflicht', !$leer->validate(['name']));
+            $pruefe('Keine Nummer gespeichert', !$M::find()->where(['not', ['telefon' => null]])->exists());
+        } finally {
+            $tx->rollBack();
+        }
+        $this->stdout("\n$ok ok, $fehler Fehler\n");
+        return $fehler ? ExitCode::SOFTWARE : ExitCode::OK;
+    }
 }

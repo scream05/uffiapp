@@ -18,17 +18,17 @@ $fmt = Yii::$app->formatter;
 
         <?php if ($liste): ?>
             <table class="table table-sm align-middle">
-                <thead><tr><th>Name</th><th>Handynummer</th><th>Offene Aufträge</th><th>Letzte Nachricht</th><?php if ($module->telegramAktiv()): ?><th>Telegram</th><?php endif ?><th></th></tr></thead>
+                <thead><tr><th>Name</th><?php if ($module->bauhofMessengerAktiv()): ?><th>Handynummer</th><?php endif ?><th>Offene Aufträge</th><th>Letzte Nachricht</th><?php if ($module->telegramAktiv() && $module->bauhofMessengerAktiv()): ?><th>Telegram</th><?php endif ?><th></th></tr></thead>
                 <tbody>
                 <?php foreach ($liste as $m): ?>
                     <tr class="<?= $m->aktiv ? '' : 'text-muted' ?>">
                         <td><?= Html::encode($m->name) ?><?= $m->aktiv ? '' : ' <small>(inaktiv)</small>' ?>
                             <?php if (!empty($ungelesen[$m->id])): ?><span class="bauhof-neu"><?= (int)$ungelesen[$m->id] ?></span><?php endif ?></td>
-                        <td><?= Html::encode($m->getTelefonAnzeige()) ?></td>
+                        <?php if ($module->bauhofMessengerAktiv()): ?><td><?= Html::encode($m->getTelefonAnzeige()) ?></td><?php endif ?>
                         <td><?= (int)($offen[$m->id] ?? 0) ?></td>
                         <td><small><?= $m->letzte_eingang_at ? $fmt->asRelativeTime($m->letzte_eingang_at) : 'noch nie' ?>
                                 <?= $m->isFensterOffen() ? ' <span class="text-success" title="Freie Nachrichten möglich">●</span>' : '' ?></small></td>
-                        <?php if ($module->telegramAktiv()): ?>
+                        <?php if ($module->telegramAktiv() && $module->bauhofMessengerAktiv()): ?>
                             <td>
                                 <?php if ($m->verbunden()): ?>
                                     <span class="text-success"><i class="fa fa-check"></i> verbunden</span>
@@ -67,17 +67,19 @@ $fmt = Yii::$app->formatter;
             <?= Html::activeLabel($model, 'name', ['class' => 'form-label']) ?>
             <?= Html::activeTextInput($model, 'name', ['class' => 'form-control', 'maxlength' => 100, 'placeholder' => 'z. B. Max M.']) ?>
         </div>
+        <?php if ($module->bauhofMessengerAktiv()): ?>
         <div class="mb-2">
             <?= Html::activeLabel($model, 'telefon', ['class' => 'form-label']) ?>
             <?= Html::activeTextInput($model, 'telefon', ['class' => 'form-control', 'inputmode' => 'tel', 'placeholder' => '0151 23456789',
                 'value' => $model->telefon && !$model->hasErrors('telefon') ? $model->getTelefonAnzeige() : $model->telefon]) ?>
         </div>
+        <?php endif ?>
         <?php if (!$model->isNewRecord): ?>
             <div class="form-check mb-2">
                 <?= Html::activeCheckbox($model, 'aktiv', ['class' => 'form-check-input', 'label' => null, 'id' => 'ma-aktiv']) ?>
                 <label class="form-check-label" for="ma-aktiv">Aktiv (bekommt Aufträge; inaktive Nummern landen wieder im normalen Eingang)</label>
             </div>
-        <?php else: ?>
+        <?php elseif ($module->bauhofMessengerAktiv()): ?>
             <div class="form-check mb-2">
                 <?= Html::activeCheckbox($model, 'einwilligung', ['class' => 'form-check-input', 'label' => null, 'id' => 'ma-einwilligung']) ?>
                 <label class="form-check-label small" for="ma-einwilligung"><?= Html::encode($model->getAttributeLabel('einwilligung')) ?></label>
@@ -94,7 +96,8 @@ $fmt = Yii::$app->formatter;
         <?php if (!$module->bauhofMessengerAktiv()): ?>
         <div class="alert alert-secondary mt-3 small" style="max-width:560px">
             Aufträge werden nur noch hier auf der Bauhof-Seite verwaltet; Mitarbeiter bekommen keine Nachrichten per
-            Messenger, und Nachrichten von ihnen werden nicht ausgewertet. Die Handynummer dient nur noch zur Absprache.
+            Messenger, und Nachrichten von ihnen werden nicht ausgewertet. Handynummern werden deshalb nicht gespeichert;
+            der Name dient nur zum Zuweisen der Aufträge.
         </div>
         <?php else: ?>
         <div class="alert alert-info mt-3 small" style="max-width:560px">
