@@ -82,7 +82,7 @@ foreach ($saetze as $s) {
                 <div class="col-md-6"><?= $feld('mandat_ref', 'text', ['placeholder' => 'leer = MITGLIED-' . ($m->nr ?: 'Nr.')]) ?></div>
                 <div class="col-md-6"><?= $feld('mandat_datum', 'date') ?></div>
             </div>
-            <p class="vv-hinweis">Das unterschriebene Mandat (Papier oder PDF) aufbewahren – bis 14 Monate nach der letzten Lastschrift. Neue IBAN oder Mandatsreferenz ⇒ nächster Einzug als Erstlastschrift.</p>
+            <p class="vv-hinweis">Bankdaten sind freiwillig und können später ergänzt werden – ohne IBAN, Kontoinhaber und Mandatsdatum wird das Mitglied beim Lastschrifteinzug übersprungen. Das unterschriebene Mandat (Papier oder PDF) aufbewahren – bis 14 Monate nach der letzten Lastschrift. Neue IBAN oder Mandatsreferenz ⇒ nächster Einzug als Erstlastschrift.</p>
         <?php else: ?>
             <p class="vv-hinweis">Zahlweise und Bankdaten pflegen nur Schatzmeister/in und Vorsitz.</p>
         <?php endif ?>

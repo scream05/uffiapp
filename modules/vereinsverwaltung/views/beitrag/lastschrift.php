@@ -4,6 +4,7 @@
  * @var string $vorschlag
  * @var int $vorab
  * @var string[] $sepaFehlt
+ * @var int $ohneMandat
  */
 
 use humhub\helpers\Html;
@@ -23,6 +24,9 @@ $c = $this->context;
             <li>Die XML-Datei (pain.008, SEPA-Basislastschrift) im Online-Banking des Vereinskontos hochladen. Die Bank muss den Lastschrifteinzug freigeschaltet haben (Inkassovereinbarung).</li>
             <li>Nach der Gutschrift auf dem Konto „gutgeschrieben – buchen“ klicken: Das erzeugt eine Sammelbuchung im Kassenbuch und setzt die Beiträge auf bezahlt.</li>
         </ol>
+        <?php if ($ohneMandat): ?>
+            <div class="alert alert-info"><?= $ohneMandat ?> offene<?= $ohneMandat === 1 ? 'r Beitrag' : ' Beiträge' ?> von Mitgliedern mit Zahlweise Lastschrift, aber ohne vollständige Bankdaten (IBAN, Kontoinhaber, Mandatsdatum) – die werden hier nicht eingezogen. Daten beim Mitglied ergänzen oder per Überweisung abrechnen.</div>
+        <?php endif ?>
         <?php if (!$kandidaten): ?>
             <p class="text-muted">Keine offenen Beiträge von Mitgliedern mit vollständigem Lastschriftmandat.</p>
         <?php else: ?>

@@ -66,13 +66,17 @@ class VereinsverwaltungController extends Controller
             $m3->save(false);
             $falsch = new Mitglied(['space_id' => $space->id, 'status' => 'aktiv', 'art' => 'ordentlich', 'nachname' => 'X', 'zahlweise' => 'lastschrift', 'iban' => 'DE00123', 'eintritt' => '2020-01-01']);
             $this->pruef('Lastschrift ohne gültige IBAN abgelehnt', !$falsch->validate());
+            $ohneBank = new Mitglied(['space_id' => $space->id, 'status' => 'aktiv', 'art' => 'ordentlich', 'nachname' => 'OhneBank', 'zahlweise' => 'lastschrift', 'eintritt' => '2020-01-01']);
+            $this->pruef('Lastschrift ohne Bankdaten speicherbar, aber nicht einzugsfähig', $ohneBank->validate() && !$ohneBank->lastschriftFaehig());
 
             $neu = $k->beitraegeAnlegen($jahr);
             $nachId = array_column(array_map(fn($n) => ['id' => $n['mitglied']->id, 'b' => $n['betrag'], 'f' => $n['faellig']], $neu), null, 'id');
             $this->pruef('Beitrag voll für Mitglied 1 (24 €)', ($nachId[$m1->id]['b'] ?? 0) === (int)$saetze['ordentlich']->betrag);
             $this->pruef('Halber Beitrag bei Eintritt nach 30.06.', ($nachId[$m2->id]['b'] ?? 0) === (int)round($saetze['ordentlich']->betrag / 2));
             $this->pruef('Fälligkeit Eintrittsjahr = Eintritt + 1 Monat', ($nachId[$m2->id]['f'] ?? '') === "$jahr-10-01");
-            $this->pruef('Ehrenmitglied beitragsfrei', !isset($nachId[$m3->id]));
+            $ehren = (int)($saetze['ehren']->betrag ?? 0);
+            $this->pruef($ehren > 0 ? 'Ehrenmitglied zahlt eingestellten Satz' : 'Ehrenmitglied beitragsfrei',
+                $ehren > 0 ? ($nachId[$m3->id]['b'] ?? 0) === $ehren : !isset($nachId[$m3->id]));
             $this->pruef('Zweiter Lauf legt nichts doppelt an', count($k->beitraegeAnlegen($jahr)) === 0);
 
             $f1 = Forderung::findOne(['mitglied_id' => $m1->id, 'jahr' => $jahr]);

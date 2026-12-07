@@ -75,15 +75,8 @@ class Mitglied extends ActiveRecord
                     }
                 }
             }],
-            ['zahlweise', function () {
-                if ($this->zahlweise === 'lastschrift') {
-                    foreach (['iban' => 'IBAN', 'kontoinhaber' => 'Kontoinhaber', 'mandat_datum' => 'Datum des Mandats'] as $f => $n) {
-                        if (empty($this->$f)) {
-                            $this->addError($f, "Für die Lastschrift fehlt: $n.");
-                        }
-                    }
-                }
-            }],
+            // Bankdaten sind keine Pflicht (07.12.2026): Mitglieder lassen sich auch ohne Mandat anlegen.
+            // Unvollständige Lastschrift-Mitglieder werden in der Liste markiert und beim Einzug übersprungen (lastschriftFaehig()).
             ['eintritt', 'required', 'when' => fn() => $this->status === 'aktiv' || $this->status === 'ausgetreten', 'message' => 'Bitte das Eintrittsdatum angeben.'],
             ['austritt', 'required', 'when' => fn() => $this->status === 'ausgetreten', 'message' => 'Bitte das Datum des Ausscheidens angeben.'],
             ['beitragEuro', function () {

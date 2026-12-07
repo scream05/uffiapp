@@ -130,10 +130,10 @@ class BeitragController extends BaseController
     public function actionLastschrift()
     {
         $this->pruefe('beitraege.schreiben');
-        $kandidaten = array_values(array_filter(
-            Forderung::find()->where(['space_id' => $this->contentContainer->id, 'status' => 'offen'])->with('mitglied')->orderBy(['jahr' => SORT_ASC])->all(),
-            fn($f) => $f->mitglied->lastschriftFaehig() && $f->mitglied->status !== 'geloescht'
-        ));
+        $offen = Forderung::find()->where(['space_id' => $this->contentContainer->id, 'status' => 'offen'])->with('mitglied')->orderBy(['jahr' => SORT_ASC])->all();
+        $kandidaten = array_values(array_filter($offen, fn($f) => $f->mitglied->lastschriftFaehig() && $f->mitglied->status !== 'geloescht'));
+        // Lastschrift gewählt, aber Bankdaten/Mandat unvollständig → werden übersprungen
+        $ohneMandat = count(array_filter($offen, fn($f) => $f->mitglied->zahlweise === 'lastschrift' && !$f->mitglied->lastschriftFaehig() && $f->mitglied->status !== 'geloescht'));
         $vorab = max(1, (int)$this->verein->get('vorab_tage'));
         $vorschlag = date('Y-m-d', strtotime("+$vorab days"));
         if (Yii::$app->request->isPost) {
@@ -178,7 +178,7 @@ class BeitragController extends BaseController
                 . ($senden ? "$gesendet Vorabinformationen versandt" . ($ohneMail ? ", $ohneMail ohne E-Mail (bitte selbst informieren)" : '') . '. ' : '')
                 . 'Jetzt die XML-Datei herunterladen und im Online-Banking hochladen.');
         }
-        return $this->render('lastschrift', ['kandidaten' => $kandidaten, 'vorschlag' => $vorschlag, 'vorab' => $vorab, 'sepaFehlt' => $this->verein->sepaFehlt()]);
+        return $this->render('lastschrift', ['kandidaten' => $kandidaten, 'vorschlag' => $vorschlag, 'vorab' => $vorab, 'sepaFehlt' => $this->verein->sepaFehlt(), 'ohneMandat' => $ohneMandat]);
     }
 
     private function vorabinfo(Forderung $f, Lastschrift $l): bool
