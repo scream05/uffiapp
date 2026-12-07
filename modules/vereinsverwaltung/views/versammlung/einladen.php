@@ -10,7 +10,7 @@
 use humhub\helpers\Html;
 
 $c = $this->context;
-$zuSpaet = $v->istMv() && date('Y-m-d') > $frist;
+$zuSpaet = $v->istSatzungsMv() && date('Y-m-d') > $frist;
 ?>
 <div class="panel panel-default">
     <div class="panel-heading"><strong>Vereinsverwaltung</strong> <span class="text-muted">· Einladung</span></div>

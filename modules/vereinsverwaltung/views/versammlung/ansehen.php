@@ -14,7 +14,7 @@ $schreiben = $c->rechte->darf('versammlung.schreiben');
 $tops = $v->tops();
 ?>
 <div class="panel panel-default">
-    <div class="panel-heading"><strong>Vereinsverwaltung</strong> <span class="text-muted">· <?= Html::encode(Versammlung::ARTEN[$v->art] ?? '') ?></span></div>
+    <div class="panel-heading"><strong>Vereinsverwaltung</strong> <span class="text-muted">· <?= Html::encode($v->artText()) ?></span></div>
     <div class="panel-body">
         <?= $this->render('/_/tabs', ['aktiv' => 'versammlung']) ?>
         <div class="d-flex justify-content-between flex-wrap gap-2">
@@ -34,7 +34,7 @@ $tops = $v->tops();
             <p><span class="badge text-bg-success">verschickt</span> am <?= date('d.m.Y H:i', strtotime($v->eingeladen_am)) ?></p>
         <?php else: ?>
             <p><span class="badge text-bg-warning">noch nicht verschickt</span>
-                <?php if ($v->istMv()): ?>
+                <?php if ($v->istSatzungsMv()): ?>
                     – spätestens am <strong><?= date('d.m.Y', strtotime($frist)) ?></strong> (<?= (int)$c->verein->get('mv_frist_tage') ?> Tage Frist, § 11 Abs. 2)
                     <?= date('Y-m-d') > $frist ? '<span class="vv-minus">– Frist nicht mehr einzuhalten!</span>' : '' ?>
                 <?php endif ?></p>

@@ -12,6 +12,13 @@ class Versammlung extends ActiveRecord
         'mv' => 'Ordentliche Mitgliederversammlung',
         'amv' => 'Außerordentliche Mitgliederversammlung',
         'vorstand' => 'Vorstandssitzung',
+        'sonstige' => 'Eigene Sitzung (z. B. Gründungsversammlung)',
+    ];
+
+    /** Wer zu einer eigenen Sitzung eingeladen wird */
+    public const KREISE = [
+        'mitglieder' => 'alle Mitglieder',
+        'vorstand' => 'Vorstand',
     ];
 
     public const FORMEN = [
@@ -31,6 +38,10 @@ class Versammlung extends ActiveRecord
             [['art', 'titel', 'beginn', 'tagesordnung', 'form'], 'required'],
             [['art'], 'in', 'range' => array_keys(self::ARTEN)],
             [['form'], 'in', 'range' => array_keys(self::FORMEN)],
+            [['art_name'], 'trim'],
+            [['art_name'], 'string', 'max' => 100],
+            [['kreis'], 'in', 'range' => array_keys(self::KREISE)],
+            [['art_name', 'kreis'], 'required', 'when' => fn() => $this->art === 'sonstige', 'message' => 'Bei einer eigenen Sitzung bitte angeben.'],
             [['titel'], 'string', 'max' => 200],
             [['ort'], 'string', 'max' => 255],
             [['zugang'], 'string', 'max' => 500],
@@ -47,7 +58,7 @@ class Versammlung extends ActiveRecord
     public function attributeLabels()
     {
         return [
-            'art' => 'Art', 'titel' => 'Titel', 'beginn' => 'Beginn', 'ort' => 'Ort', 'form' => 'Form',
+            'art' => 'Art', 'art_name' => 'Name der Sitzungsart', 'kreis' => 'Eingeladen werden', 'titel' => 'Titel', 'beginn' => 'Beginn', 'ort' => 'Ort', 'form' => 'Form',
             'zugang' => 'Zugang für Online-Teilnahme (Link, ggf. Kennwort) – steht nur in den Mails an Teilnahmeberechtigte',
             'tagesordnung' => 'Tagesordnung (ein Punkt je Zeile)', 'einladung_text' => 'Einladungstext',
             'leitung' => 'Versammlungsleitung', 'protokollfuehrung' => 'Protokollführung', 'gaeste' => 'Gäste (Anzahl)', 'protokoll' => 'Protokoll',
@@ -64,12 +75,28 @@ class Versammlung extends ActiveRecord
             $this->updated_at = date('Y-m-d H:i:s');
             $this->updated_by = $uid;
         }
+        if ($this->art !== 'sonstige') {
+            $this->art_name = $this->kreis = null;
+        }
         return parent::beforeSave($insert);
     }
 
+    /** Lädt alle Mitglieder ein (MV, außerordentliche MV oder eigene Sitzung mit Kreis „Mitglieder“) */
     public function istMv(): bool
     {
-        return $this->art !== 'vorstand';
+        return $this->art === 'sonstige' ? $this->kreis === 'mitglieder' : $this->art !== 'vorstand';
+    }
+
+    /** Mitgliederversammlung nach Satzung: Einladungsfrist § 11 Abs. 2 gilt */
+    public function istSatzungsMv(): bool
+    {
+        return in_array($this->art, ['mv', 'amv'], true);
+    }
+
+    /** Anzeigename der Art; bei eigener Sitzung der frei gewählte Name */
+    public function artText(): string
+    {
+        return $this->art === 'sonstige' ? (string)$this->art_name : (self::ARTEN[$this->art] ?? (string)$this->art);
     }
 
     /** @return string[] Tagesordnungspunkte */

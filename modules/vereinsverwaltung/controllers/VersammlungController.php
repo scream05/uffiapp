@@ -44,7 +44,10 @@ class VersammlungController extends BaseController
             'space_id' => $this->contentContainer->id, 'art' => isset(Versammlung::ARTEN[$art]) ? $art : 'mv', 'form' => 'praesenz',
             'beginn' => date('Y-m-d', strtotime('+4 weeks')) . ' 19:00',
         ]) : $this->finde($id);
-        if ($neu) {
+        if ($neu && $v->art === 'sonstige') {
+            $v->kreis = 'mitglieder';
+            $v->tagesordnung = "Begrüßung\nWahl der Versammlungsleitung und Protokollführung\nGenehmigung der Tagesordnung\nVerschiedenes";
+        } elseif ($neu) {
             $v->titel = $v->art === 'vorstand' ? 'Vorstandssitzung' : 'Ordentliche Mitgliederversammlung ' . date('Y', strtotime($v->beginn));
             $v->tagesordnung = $v->art === 'vorstand'
                 ? "Begrüßung und Feststellung der Beschlussfähigkeit\nProtokoll der letzten Sitzung\nBericht Finanzen\nBetrieb der Plattform\nVerschiedenes"
@@ -53,9 +56,12 @@ class VersammlungController extends BaseController
             $v->beginn = date('Y-m-d H:i', strtotime($v->beginn));
         }
         if (Yii::$app->request->isPost) {
-            $daten = array_intersect_key((array)Yii::$app->request->post('Versammlung', []), array_flip(['art', 'titel', 'beginn', 'ort', 'form', 'zugang', 'tagesordnung']));
+            $daten = array_intersect_key((array)Yii::$app->request->post('Versammlung', []), array_flip(['art', 'art_name', 'kreis', 'titel', 'beginn', 'ort', 'form', 'zugang', 'tagesordnung']));
             $v->setAttributes($daten);
             $v->beginn = str_replace('T', ' ', (string)$v->beginn);
+            if ($v->art === 'sonstige' && trim((string)$v->titel) === '') {
+                $v->titel = trim((string)$v->art_name);
+            }
             if ($v->validate()) {
                 $v->beginn .= ':00';
                 $v->save(false);
@@ -79,7 +85,7 @@ class VersammlungController extends BaseController
             if ($text === '' || $betreff === '') {
                 return $this->zurueck('versammlung/einladen', ['id' => $v->id], null, 'Betreff und Text dürfen nicht leer sein.');
             }
-            if ($v->istMv() && date('Y-m-d') > $this->fristEnde($v) && !Yii::$app->request->post('frist_ok')) {
+            if ($v->istSatzungsMv() && date('Y-m-d') > $this->fristEnde($v) && !Yii::$app->request->post('frist_ok')) {
                 return $this->zurueck('versammlung/einladen', ['id' => $v->id], null, 'Die Einladungsfrist ist nicht mehr einzuhalten. Termin verschieben oder bewusst bestätigen.');
             }
             $v->einladung_text = $text;
@@ -192,7 +198,7 @@ class VersammlungController extends BaseController
         return $this->druck('/versammlung/druck', ['v' => $v, 'text' => $this->protokollText($v)], 'Protokoll ' . $v->titel);
     }
 
-    /** Wer eingeladen wird: MV = alle Mitglieder (auch Förder-/Ehrenmitglieder, Rederecht); Vorstand = Rolleninhaber außer Kassenprüfung */
+    /** Wer eingeladen wird: MV = alle Mitglieder (auch Förder-/Ehrenmitglieder, Rederecht); Vorstand = Rolleninhaber außer Kassenprüfung; eigene Sitzung je nach gewähltem Kreis */
     private function empfaenger(Versammlung $v): array
     {
         $mail = $post = [];
@@ -216,7 +222,7 @@ class VersammlungController extends BaseController
     /** Letzter Tag, an dem die Einladung noch rechtzeitig rausgeht (Frist in Tagen vor der Versammlung) */
     private function fristEnde(Versammlung $v): string
     {
-        $tage = $v->istMv() ? max(0, (int)$this->verein->get('mv_frist_tage')) : 0;
+        $tage = $v->istSatzungsMv() ? max(0, (int)$this->verein->get('mv_frist_tage')) : 0;
         // +1 Tag Puffer: Zugang am Folgetag des Versands
         return date('Y-m-d', strtotime(substr($v->beginn, 0, 10) . ' -' . ($tage + 1) . ' days'));
     }
@@ -234,6 +240,11 @@ class VersammlungController extends BaseController
         };
         if (!$v->istMv()) {
             return "Hallo {name},\n\nwir treffen uns zur {$v->titel} am {$v->zeitText()} $wo.\n\nTagesordnung:\n$tops\nBitte gib kurz Bescheid, falls du nicht kannst.\n\n" . $this->verein->gruss();
+        }
+        if (!$v->istSatzungsMv()) {
+            return "Guten Tag {name},\n\nhiermit laden wir Sie herzlich ein zur\n\n{$v->titel}\nam {$v->zeitText()}\n$wo.\n\n"
+                . "Tagesordnung:\n$tops\n"
+                . "Den Termin können Sie über den Anhang in Ihren Kalender übernehmen.\n\n" . $this->verein->gruss();
         }
         return "Guten Tag {name},\n\nhiermit lädt der Vorstand Sie herzlich ein zur\n\n{$v->titel}\nam {$v->zeitText()}\n$wo.\n\n"
             . "Tagesordnung:\n$tops\n"
