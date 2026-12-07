@@ -2275,7 +2275,7 @@ class SetupController extends Controller
      * Selbsttest Knopf „Einladen“ (setup/einladen-test): im geschlossenen Space rendert er für den Admin fehlerfrei,
      * in öffentlichen Spaces bleibt er leer.
      */
-    public function actionEinladenTest($url = 'buergerverein', $oeffentlich = 'rathaus-uffenheim')
+    public function actionEinladenTest($url = 'rundumuffni-ev', $oeffentlich = 'rathaus-uffenheim')
     {
         Yii::$app->user->switchIdentity(User::findOne(['username' => 'admin']));
         $ok = true;

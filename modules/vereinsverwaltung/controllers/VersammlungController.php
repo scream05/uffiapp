@@ -1,0 +1,288 @@
+<?php
+
+namespace humhub\modules\vereinsverwaltung\controllers;
+
+use humhub\modules\user\models\User;
+use humhub\modules\vereinsverwaltung\components\BaseController;
+use humhub\modules\vereinsverwaltung\models\Mitglied;
+use humhub\modules\vereinsverwaltung\models\Rolle;
+use humhub\modules\vereinsverwaltung\models\Versammlung;
+use humhub\modules\vereinsverwaltung\models\Versand;
+use Yii;
+use yii\web\NotFoundHttpException;
+
+/**
+ * Mitgliederversammlungen und Vorstandssitzungen: Einladung in Textform (§ 11 Abs. 2, Frist), Versandnachweis,
+ * Anwesenheit, Protokoll (§ 11 Abs. 7) mit Freigabe und Versand an die Mitglieder.
+ */
+class VersammlungController extends BaseController
+{
+    public function actionIndex()
+    {
+        $this->pruefe('versammlung.lesen');
+        $alle = Versammlung::find()->where(['space_id' => $this->contentContainer->id])->orderBy(['beginn' => SORT_DESC])->all();
+        return $this->render('index', ['alle' => $alle]);
+    }
+
+    public function actionAnsehen($id)
+    {
+        $this->pruefe('versammlung.lesen');
+        $v = $this->finde($id);
+        return $this->render('ansehen', [
+            'v' => $v,
+            'empfaenger' => $this->empfaenger($v),
+            'versand' => Versand::find()->where(['space_id' => $this->contentContainer->id, 'bezug_id' => $v->id, 'anlass' => ['einladung', 'protokoll']])->orderBy(['gesendet_am' => SORT_DESC])->all(),
+            'frist' => $this->fristEnde($v),
+        ]);
+    }
+
+    public function actionBearbeiten($id = null, $art = 'mv')
+    {
+        $this->pruefe('versammlung.schreiben');
+        $neu = $id === null;
+        $v = $neu ? new Versammlung([
+            'space_id' => $this->contentContainer->id, 'art' => isset(Versammlung::ARTEN[$art]) ? $art : 'mv', 'form' => 'praesenz',
+            'beginn' => date('Y-m-d', strtotime('+4 weeks')) . ' 19:00',
+        ]) : $this->finde($id);
+        if ($neu) {
+            $v->titel = $v->art === 'vorstand' ? 'Vorstandssitzung' : 'Ordentliche Mitgliederversammlung ' . date('Y', strtotime($v->beginn));
+            $v->tagesordnung = $v->art === 'vorstand'
+                ? "Begrüßung und Feststellung der Beschlussfähigkeit\nProtokoll der letzten Sitzung\nBericht Finanzen\nBetrieb der Plattform\nVerschiedenes"
+                : "Begrüßung, Feststellung der ordnungsgemäßen Einladung und Beschlussfähigkeit\nWahl der Protokollführung\nGenehmigung der Tagesordnung\nBericht des Vorstands\nKassenbericht\nBericht der Kassenprüfung\nEntlastung des Vorstands\nWahlen\nAnträge\nVerschiedenes";
+        } else {
+            $v->beginn = date('Y-m-d H:i', strtotime($v->beginn));
+        }
+        if (Yii::$app->request->isPost) {
+            $daten = array_intersect_key((array)Yii::$app->request->post('Versammlung', []), array_flip(['art', 'titel', 'beginn', 'ort', 'form', 'zugang', 'tagesordnung']));
+            $v->setAttributes($daten);
+            $v->beginn = str_replace('T', ' ', (string)$v->beginn);
+            if ($v->validate()) {
+                $v->beginn .= ':00';
+                $v->save(false);
+                $this->verein->log($neu ? 'versammlung-neu' : 'versammlung-geaendert', $v->titel . ' ' . $v->beginn);
+                $hinweis = !$neu && $v->eingeladen_am ? ' Achtung: Die Einladung ist schon verschickt – wesentliche Änderungen (Termin, Tagesordnung) den Eingeladenen erneut mitteilen.' : '';
+                return $this->zurueck('versammlung/ansehen', ['id' => $v->id], 'Gespeichert.' . $hinweis);
+            }
+        }
+        return $this->render('bearbeiten', ['v' => $v, 'neu' => $neu]);
+    }
+
+    /** Einladung: Vorschau/Text bearbeiten (GET), versenden (POST) */
+    public function actionEinladen($id)
+    {
+        $this->pruefe('versammlung.schreiben');
+        $v = $this->finde($id);
+        $empf = $this->empfaenger($v);
+        if (Yii::$app->request->isPost) {
+            $text = trim((string)Yii::$app->request->post('text'));
+            $betreff = trim((string)Yii::$app->request->post('betreff'));
+            if ($text === '' || $betreff === '') {
+                return $this->zurueck('versammlung/einladen', ['id' => $v->id], null, 'Betreff und Text dürfen nicht leer sein.');
+            }
+            if ($v->istMv() && date('Y-m-d') > $this->fristEnde($v) && !Yii::$app->request->post('frist_ok')) {
+                return $this->zurueck('versammlung/einladen', ['id' => $v->id], null, 'Die Einladungsfrist ist nicht mehr einzuhalten. Termin verschieben oder bewusst bestätigen.');
+            }
+            $v->einladung_text = $text;
+            $ok = $fehler = 0;
+            $ics = [[$v->ics($this->verein->get('name')), 'termin.ics', 'text/calendar']];
+            foreach ($empf['mail'] as $e) {
+                $t = str_replace('{name}', $e['name'], $text);
+                if ($v->form !== 'praesenz' && $v->zugang) {
+                    $t .= "\n\nZugang zur Online-Teilnahme (bitte nicht weitergeben):\n" . $v->zugang;
+                }
+                $this->verein->mail($e['email'], $betreff, $t, 'einladung', $v->id, $e['mitglied_id'] ?? null, $e['user_id'] ?? null, $ics) ? $ok++ : $fehler++;
+            }
+            $v->eingeladen_am = date('Y-m-d H:i:s');
+            $v->eingeladen_von = Yii::$app->user->id;
+            $v->save(false);
+            $this->verein->log('einladung', "{$v->titel}: $ok versandt, $fehler Fehler, " . count($empf['post']) . ' per Post');
+            return $this->zurueck('versammlung/ansehen', ['id' => $v->id], "Einladung an $ok Empfänger versandt."
+                . ($fehler ? " $fehler Mails gingen nicht raus (siehe Versandnachweis)." : '')
+                . (count($empf['post']) ? ' ' . count($empf['post']) . ' Mitglieder ohne E-Mail bitte per Post einladen (Liste unten).' : ''));
+        }
+        return $this->render('einladen', [
+            'v' => $v, 'empf' => $empf, 'frist' => $this->fristEnde($v),
+            'betreff' => 'Einladung: ' . $v->titel . ' am ' . date('d.m.Y', strtotime($v->beginn)),
+            'text' => $v->einladung_text ?: $this->einladungsVorlage($v),
+        ]);
+    }
+
+    public function actionProtokoll($id)
+    {
+        $this->pruefe('versammlung.schreiben');
+        $v = $this->finde($id);
+        if ($v->protokoll_status === 'freigegeben') {
+            return $this->zurueck('versammlung/ansehen', ['id' => $v->id], null, 'Das Protokoll ist freigegeben und kann nicht mehr geändert werden.');
+        }
+        $mitglieder = Mitglied::find()->where(['space_id' => $this->contentContainer->id, 'status' => 'aktiv'])->orderBy(['nachname' => SORT_ASC, 'organisation' => SORT_ASC])->all();
+        if (Yii::$app->request->isPost) {
+            $p = Yii::$app->request->post();
+            $ids = array_map('intval', (array)($p['anwesend'] ?? []));
+            $gueltig = array_map(fn($m) => (int)$m->id, $mitglieder);
+            $v->anwesend = implode(',', array_intersect($ids, $gueltig)) ?: null;
+            $v->leitung = trim((string)($p['leitung'] ?? '')) ?: null;
+            $v->protokollfuehrung = trim((string)($p['protokollfuehrung'] ?? '')) ?: null;
+            $v->gaeste = ($p['gaeste'] ?? '') === '' ? null : max(0, (int)$p['gaeste']);
+            $v->protokoll = (string)($p['protokoll'] ?? '');
+            if ($v->validate(['leitung', 'protokollfuehrung', 'protokoll'])) {
+                $v->save(false);
+                $this->verein->log('protokoll', $v->titel);
+                return $this->zurueck('versammlung/ansehen', ['id' => $v->id], 'Protokoll gespeichert (Entwurf).');
+            }
+        }
+        if (trim((string)$v->protokoll) === '') {
+            $v->protokoll = $this->protokollVorlage($v);
+        }
+        return $this->render('protokoll', ['v' => $v, 'mitglieder' => $mitglieder, 'saetze' => $this->verein->saetze()]);
+    }
+
+    public function actionFreigeben($id)
+    {
+        $this->forcePostRequest();
+        $this->pruefe('versammlung.schreiben');
+        $v = $this->finde($id);
+        if (Yii::$app->request->post('zurueck')) {
+            if (!in_array('vorsitz', $this->rechte->rollen, true)) {
+                return $this->zurueck('versammlung/ansehen', ['id' => $v->id], null, 'Freigabe zurücknehmen darf nur der Vorsitz.');
+            }
+            $v->protokoll_status = 'entwurf';
+            $v->save(false);
+            $this->verein->log('protokoll-zurueck', $v->titel);
+            return $this->zurueck('versammlung/ansehen', ['id' => $v->id], 'Freigabe zurückgenommen.');
+        }
+        if (!$v->leitung || !$v->protokollfuehrung || trim((string)$v->protokoll) === '') {
+            return $this->zurueck('versammlung/ansehen', ['id' => $v->id], null, 'Für die Freigabe fehlen Versammlungsleitung, Protokollführung oder der Text.');
+        }
+        $v->protokoll_status = 'freigegeben';
+        $v->protokoll_freigegeben_am = date('Y-m-d H:i:s');
+        $v->protokoll_freigegeben_von = Yii::$app->user->id;
+        $v->save(false);
+        $this->verein->log('protokoll-freigegeben', $v->titel);
+        return $this->zurueck('versammlung/ansehen', ['id' => $v->id], 'Protokoll freigegeben. Druckfassung von Versammlungsleitung und Protokollführung unterschreiben lassen (§ 11 Abs. 7).');
+    }
+
+    public function actionProtokollSenden($id)
+    {
+        $this->forcePostRequest();
+        $this->pruefe('versammlung.schreiben');
+        $v = $this->finde($id);
+        if ($v->protokoll_status !== 'freigegeben') {
+            return $this->zurueck('versammlung/ansehen', ['id' => $v->id], null, 'Erst freigeben.');
+        }
+        $text = "Guten Tag {name},\n\nanbei das Protokoll: {$v->titel} vom " . date('d.m.Y', strtotime($v->beginn)) . ".\n\n"
+            . "----------------------------------------\n" . $this->protokollText($v) . "\n----------------------------------------\n\n" . $this->verein->gruss();
+        $ok = 0;
+        foreach ($this->empfaenger($v)['mail'] as $e) {
+            $ok += (int)$this->verein->mail($e['email'], 'Protokoll: ' . $v->titel . ' vom ' . date('d.m.Y', strtotime($v->beginn)), str_replace('{name}', $e['name'], $text), 'protokoll', $v->id, $e['mitglied_id'] ?? null, $e['user_id'] ?? null);
+        }
+        $v->protokoll_versandt_am = date('Y-m-d H:i:s');
+        $v->save(false);
+        $this->verein->log('protokoll-versandt', "{$v->titel}: $ok");
+        return $this->zurueck('versammlung/ansehen', ['id' => $v->id], "Protokoll an $ok Empfänger versandt.");
+    }
+
+    public function actionDruck($id, $was = 'protokoll')
+    {
+        $this->pruefe('versammlung.lesen');
+        $v = $this->finde($id);
+        if ($was === 'anwesenheit') {
+            $mitglieder = Mitglied::find()->where(['space_id' => $this->contentContainer->id, 'status' => 'aktiv'])->orderBy(['nachname' => SORT_ASC, 'organisation' => SORT_ASC])->all();
+            return $this->druck('/versammlung/anwesenheit', ['v' => $v, 'mitglieder' => $mitglieder, 'saetze' => $this->verein->saetze()], 'Anwesenheitsliste');
+        }
+        return $this->druck('/versammlung/druck', ['v' => $v, 'text' => $this->protokollText($v)], 'Protokoll ' . $v->titel);
+    }
+
+    /** Wer eingeladen wird: MV = alle Mitglieder (auch Förder-/Ehrenmitglieder, Rederecht); Vorstand = Rolleninhaber außer Kassenprüfung */
+    private function empfaenger(Versammlung $v): array
+    {
+        $mail = $post = [];
+        if ($v->istMv()) {
+            foreach (Mitglied::find()->where(['space_id' => $this->contentContainer->id, 'status' => 'aktiv'])->orderBy('nachname')->all() as $m) {
+                if ($m->email) {
+                    $mail[] = ['email' => $m->email, 'name' => $m->anredeName(), 'mitglied_id' => $m->id];
+                } else {
+                    $post[] = $m;
+                }
+            }
+        } else {
+            $ids = Rolle::find()->select('user_id')->distinct()->where(['space_id' => $this->contentContainer->id])->andWhere(['!=', 'rolle', 'kassenpruefung'])->column();
+            foreach (User::find()->where(['id' => $ids, 'status' => User::STATUS_ENABLED])->all() as $u) {
+                $mail[] = ['email' => $u->email, 'name' => $u->displayName, 'user_id' => $u->id];
+            }
+        }
+        return ['mail' => $mail, 'post' => $post];
+    }
+
+    /** Letzter Tag, an dem die Einladung noch rechtzeitig rausgeht (Frist in Tagen vor der Versammlung) */
+    private function fristEnde(Versammlung $v): string
+    {
+        $tage = $v->istMv() ? max(0, (int)$this->verein->get('mv_frist_tage')) : 0;
+        // +1 Tag Puffer: Zugang am Folgetag des Versands
+        return date('Y-m-d', strtotime(substr($v->beginn, 0, 10) . ' -' . ($tage + 1) . ' days'));
+    }
+
+    private function einladungsVorlage(Versammlung $v): string
+    {
+        $tops = '';
+        foreach ($v->tops() as $i => $t) {
+            $tops .= ($i + 1) . '. ' . $t . "\n";
+        }
+        $wo = match ($v->form) {
+            'virtuell' => 'online (den Zugang finden Sie am Ende dieser Mail)',
+            'hybrid' => 'in ' . $v->ort . ' oder online (den Zugang finden Sie am Ende dieser Mail)',
+            default => 'in ' . $v->ort,
+        };
+        if (!$v->istMv()) {
+            return "Hallo {name},\n\nwir treffen uns zur {$v->titel} am {$v->zeitText()} $wo.\n\nTagesordnung:\n$tops\nBitte gib kurz Bescheid, falls du nicht kannst.\n\n" . $this->verein->gruss();
+        }
+        return "Guten Tag {name},\n\nhiermit lädt der Vorstand Sie herzlich ein zur\n\n{$v->titel}\nam {$v->zeitText()}\n$wo.\n\n"
+            . "Tagesordnung:\n$tops\n"
+            . "Anträge zur Tagesordnung senden Sie bitte bis eine Woche vor der Versammlung an den Vorstand (Antwort auf diese Mail genügt).\n\n"
+            . "Stimmberechtigt sind die ordentlichen Mitglieder; Fördermitglieder haben Rederecht (§ 5 der Satzung). "
+            . "Juristische Personen üben ihr Stimmrecht durch eine bevollmächtigte Person aus.\n\n"
+            . "Den Termin können Sie über den Anhang in Ihren Kalender übernehmen.\n\n" . $this->verein->gruss();
+    }
+
+    private function protokollVorlage(Versammlung $v): string
+    {
+        $s = '';
+        foreach ($v->tops() as $i => $t) {
+            $s .= 'TOP ' . ($i + 1) . ': ' . $t . "\n";
+            $s .= "- \n";
+            if (preg_match('/entlast|wahl|beschluss|antr[äa]g|genehmig|satzung|beitrag/i', $t)) {
+                $s .= "- Beschluss: …\n- Abstimmung: … ja, … nein, … Enthaltungen\n";
+            }
+            $s .= "\n";
+        }
+        $s .= "Ende der Versammlung: … Uhr\n";
+        return $s;
+    }
+
+    /** Protokoll mit Kopfdaten (für Druck und Mail) */
+    private function protokollText(Versammlung $v): string
+    {
+        $anwesend = Mitglied::find()->where(['id' => $v->anwesendIds(), 'space_id' => $this->contentContainer->id])->all();
+        $saetze = $this->verein->saetze();
+        $stimm = count(array_filter($anwesend, fn($m) => isset($saetze[$m->art]) && $saetze[$m->art]->stimmrecht));
+        $wo = $v->form === 'virtuell' ? 'online' : $v->ort . ($v->form === 'hybrid' ? ' und online' : '');
+        $s = "Protokoll: {$v->titel}\n"
+            . "Datum: {$v->zeitText()}\nOrt: $wo\n"
+            . 'Versammlungsleitung: ' . ($v->leitung ?: '…') . "\nProtokoll: " . ($v->protokollfuehrung ?: '…') . "\n";
+        if ($v->istMv()) {
+            $s .= 'Anwesend: ' . count($anwesend) . " Mitglieder, davon $stimm stimmberechtigt" . ($v->gaeste ? ", {$v->gaeste} Gäste" : '') . "\n";
+            $s .= $v->eingeladen_am ? 'Einladung in Textform am ' . date('d.m.Y', strtotime($v->eingeladen_am)) . "\n" : '';
+        } else {
+            $s .= 'Anwesend: ' . implode(', ', array_map(fn($m) => $m->getName(), $anwesend)) . "\n";
+        }
+        return $s . "\n" . trim((string)$v->protokoll) . "\n";
+    }
+
+    private function finde($id): Versammlung
+    {
+        $v = Versammlung::findOne(['id' => (int)$id, 'space_id' => $this->contentContainer->id]);
+        if ($v === null) {
+            throw new NotFoundHttpException();
+        }
+        return $v;
+    }
+}

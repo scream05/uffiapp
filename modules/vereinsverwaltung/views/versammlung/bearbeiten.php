@@ -1,0 +1,32 @@
+<?php
+/**
+ * @var \humhub\modules\vereinsverwaltung\models\Versammlung $v
+ * @var bool $neu
+ */
+
+use humhub\helpers\Html;
+use humhub\modules\vereinsverwaltung\models\Versammlung;
+
+$c = $this->context;
+$fehler = fn($a) => $v->hasErrors($a) ? '<div class="invalid-feedback d-block">' . Html::encode($v->getFirstError($a)) . '</div>' : '';
+?>
+<div class="panel panel-default">
+    <div class="panel-heading"><strong>Vereinsverwaltung</strong> <span class="text-muted">· <?= $neu ? 'Neue Versammlung' : 'Versammlung bearbeiten' ?></span></div>
+    <div class="panel-body vv-form">
+        <?= $this->render('/_/tabs', ['aktiv' => 'versammlung']) ?>
+        <?= Html::beginForm() ?>
+        <div class="row">
+            <div class="col-md-4"><label class="form-label">Art</label><?= Html::dropDownList('Versammlung[art]', $v->art, Versammlung::ARTEN, ['class' => 'form-select']) ?></div>
+            <div class="col-md-8"><label class="form-label">Titel</label><?= Html::textInput('Versammlung[titel]', $v->titel, ['class' => 'form-control', 'maxlength' => 200]) ?><?= $fehler('titel') ?></div>
+            <div class="col-md-4"><label class="form-label">Beginn</label><input type="datetime-local" name="Versammlung[beginn]" value="<?= Html::encode(str_replace(' ', 'T', substr((string)$v->beginn, 0, 16))) ?>" class="form-control"><?= $fehler('beginn') ?></div>
+            <div class="col-md-4"><label class="form-label">Form</label><?= Html::dropDownList('Versammlung[form]', $v->form, Versammlung::FORMEN, ['class' => 'form-select']) ?></div>
+            <div class="col-md-4"><label class="form-label">Ort</label><?= Html::textInput('Versammlung[ort]', $v->ort, ['class' => 'form-control', 'placeholder' => 'z. B. Gasthaus …, Uffenheim']) ?><?= $fehler('ort') ?></div>
+            <div class="col-12"><label class="form-label"><?= Html::encode($v->getAttributeLabel('zugang')) ?></label><?= Html::textInput('Versammlung[zugang]', $v->zugang, ['class' => 'form-control']) ?><?= $fehler('zugang') ?></div>
+            <div class="col-12"><label class="form-label"><?= Html::encode($v->getAttributeLabel('tagesordnung')) ?></label><?= Html::textarea('Versammlung[tagesordnung]', $v->tagesordnung, ['class' => 'form-control', 'rows' => 10]) ?><?= $fehler('tagesordnung') ?></div>
+        </div>
+        <p class="vv-hinweis">Satzungsänderungen: Wortlaut der beabsichtigten Änderung muss mit der Einladung bekannt gegeben werden (§ 15 Abs. 1) – in die Tagesordnung oder den Einladungstext aufnehmen.</p>
+        <button class="btn btn-primary">Speichern</button>
+        <a class="btn btn-light" href="<?= $neu ? $c->url('versammlung/index') : $c->url('versammlung/ansehen', ['id' => $v->id]) ?>">Abbrechen</a>
+        <?= Html::endForm() ?>
+    </div>
+</div>

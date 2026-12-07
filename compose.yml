@@ -50,6 +50,7 @@ services:
       - ./modules/oeffnungszeiten:/data/modules/oeffnungszeiten:ro
       - ./modules/kurse:/data/modules/kurse:ro
       - ./modules/audioguide:/data/modules/audioguide:ro
+      - ./modules/vereinsverwaltung:/data/modules/vereinsverwaltung:ro
       # Stadtwissen von uffenheim.de (scripts/stadtwissen.py)
       - ./wissen:/srv/wissen:ro
     secrets:

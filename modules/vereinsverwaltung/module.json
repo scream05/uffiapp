@@ -1,0 +1,10 @@
+{
+  "id": "vereinsverwaltung",
+  "name": "Vereinsverwaltung",
+  "description": "Mitglieder, Beiträge (SEPA-Lastschrift), Kassenbuch und Versammlungen (Einladung, Protokoll) für einen Verein in seinem geschlossenen Space.",
+  "keywords": ["verein", "mitglieder", "kasse", "beiträge"],
+  "version": "0.1.0",
+  "humhub": {
+    "minVersion": "1.19"
+  }
+}

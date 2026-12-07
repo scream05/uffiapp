@@ -8,7 +8,7 @@ use Yii;
 
 /**
  * Knopf „Einladen“ im Space-Kopf ausblenden – außer in geschlossenen Spaces (Sichtbarkeit „nur Mitglieder“,
- * z. B. Vereins-Arbeitsbereich /s/buergerverein): dort zeigt der Kern-Knopf ihn wie gewohnt, aber nur wer das
+ * z. B. Vereins-Arbeitsbereich /s/rundumuffni-ev): dort zeigt der Kern-Knopf ihn wie gewohnt, aber nur wer das
  * Recht „Mitglieder einladen“ hat (Space-Admins/-Moderatoren). Ersetzt InviteButton per DI-Container
  * (Events::onBeforeRequest), der Kern bleibt unverändert.
  */
