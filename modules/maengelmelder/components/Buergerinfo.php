@@ -157,7 +157,7 @@ class Buergerinfo
                 . $t('der Bauhof hat eine Nachricht zu deiner Mängelmeldung Nr. {nr} ({kategorie}, {ort}):', [
                     'nr' => $content->id, 'kategorie' => self::module()->kategorieLabel($mangel->kategorie), 'ort' => $mangel->getOrt()])
                 . "\n\n$text\n\n" . $t('Du kannst einfach auf diese E-Mail antworten; deine Antwort geht an den Bauhof.') . "\n\n--\n"
-                . $t('Rund um Uffni – Bürgerplattform der Bürgerliste Uffenheim e. V., kein Angebot der Stadt Uffenheim.'),
+                . $t('Uffi-App – Bürgerplattform der Bürgerliste Uffenheim e. V., kein Angebot der Stadt Uffenheim.'),
                 $t('Nachricht vom Bauhof zu deiner Mängelmeldung Nr. {nr}', ['nr' => $content->id])];
         };
         [$mail, $betreff] = $k ? $k->inSprache($baue) : $baue();

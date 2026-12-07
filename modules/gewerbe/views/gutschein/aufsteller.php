@@ -21,7 +21,7 @@ $karte = function () use ($betrieb, $svg, $k, $rtl, $sprache) { ?>
         <div class="qr"><?= $svg ?></div>
         <ol>
             <li><?= $k('QR-Code mit der Handykamera scannen') ?></li>
-            <li><?= $k('Bei <strong>Rund um Uffni</strong> anmelden (kostenlos)') ?></li>
+            <li><?= $k('In der <strong>Uffi-App</strong> anmelden (kostenlos)') ?></li>
             <li><?= $k('„Jetzt einlösen“ tippen und vorzeigen') ?></li>
         </ol>
         <div class="nummer"><?= $k('Ohne Kamera: Nummer {nummer}', ['nummer' => '<strong dir="ltr">' . Html::encode($betrieb->theke_nummer) . '</strong>']) ?></div>

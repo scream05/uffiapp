@@ -10,6 +10,9 @@
  * link   optional [Space-URL oder null, Route] für den Knopf „Ansehen“
  */
 return [
+    ['id' => 'name-uffi-app', 'datum' => '2026-12-07', 'art' => 'besser', 'popup' => false,
+        'titel' => 'Neuer Name: Uffi-App',
+        'text' => 'Die Plattform heißt jetzt Uffi-App. Adresse, Konto und Inhalte bleiben gleich. Hast du sie schon auf dem Startbildschirm, steht dort eventuell noch der alte Name, bis du das Symbol neu hinzufügst.'],
     ['id' => 'kalender-laeuft-pfeil', 'datum' => '2026-12-06', 'art' => 'besser', 'popup' => false,
         'titel' => 'Kalender: Pfeil bei „Läuft gerade“',
         'text' => 'Laufen gerade mehrere Veranstaltungen, zeigt am Handy ein kleiner Pfeil rechts, dass in der Reihe noch mehr kommt. Tipp ihn an oder wisch zur Seite, um alle zu sehen.',

@@ -350,7 +350,7 @@ def mail(betreff, text):
     if PROBE:
         print(text)
         return True
-    r = sh(os.path.join(BASIS, 'scripts', 'run-setup.sh'), 'admin-hinweis', f'Rund um Uffni: {betreff}', text, timeout=180)
+    r = sh(os.path.join(BASIS, 'scripts', 'run-setup.sh'), 'admin-hinweis', f'Uffi-App: {betreff}', text, timeout=180)
     return r.returncode == 0
 
 

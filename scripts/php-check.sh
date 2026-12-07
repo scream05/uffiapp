@@ -13,7 +13,7 @@ NEU=$(docker run --rm --entrypoint php "$IMAGE" -r 'echo PHP_VERSION;')
 LAEUFT=$(docker compose exec -T humhub php -r 'echo PHP_VERSION;')
 echo "$(date '+%F %T') Image: PHP $NEU, läuft: PHP $LAEUFT"
 if [ "$(printf '%s\n' "$ZIEL" "$NEU" | sort -V | head -1)" = "$ZIEL" ] && [ "$LAEUFT" != "$NEU" ] && [ ! -f "$MERKER" ]; then
-  scripts/run-setup.sh admin-hinweis "Rund um Uffni: PHP $NEU verfügbar" \
+  scripts/run-setup.sh admin-hinweis "Uffi-App: PHP $NEU verfügbar" \
 "Das Image $IMAGE enthält jetzt PHP $NEU (läuft: $LAEUFT) – die Lücken CVE-2026-109618/109619 sind damit behoben.
 
 Umstellen (README „PHP-Sicherheit“):

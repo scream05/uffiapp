@@ -428,7 +428,7 @@ class Aktionen
             'zeilen' => array_values(array_filter([
                 Yii::t('KiAssistentModule.base', 'Auf der Buchungsseite zuerst „{amt}“ wählen, dann Anliegen und Uhrzeit.', ['amt' => $amt]),
                 $mitbringen ? Yii::t('KiAssistentModule.base', 'Mitbringen: {liste}', ['liste' => implode(', ', $mitbringen)]) : null,
-                Yii::t('KiAssistentModule.base', 'Gebucht wird direkt bei der Stadt Uffenheim (terminland.de); Rund um Uffni erhält dabei keine Daten.'),
+                Yii::t('KiAssistentModule.base', 'Gebucht wird direkt bei der Stadt Uffenheim (terminland.de); die Uffi-App erhält dabei keine Daten.'),
             ])),
             'knopf' => Yii::t('KiAssistentModule.base', 'Termin buchen'),
             'url' => $ki->terminlandUrl,
@@ -448,7 +448,7 @@ class Aktionen
             'typ' => 'link',
             'icon' => 'trash',
             'titel' => $titel,
-            'zeilen' => array_merge($zeilen, [Yii::t('KiAssistentModule.base', 'Die Seite gehört dem Landratsamt; Rund um Uffni erhält deine Eingaben nicht.')]),
+            'zeilen' => array_merge($zeilen, [Yii::t('KiAssistentModule.base', 'Die Seite gehört dem Landratsamt; die Uffi-App erhält deine Eingaben nicht.')]),
             'knopf' => $knopf,
             'url' => self::PORTAL . $action,
         ];

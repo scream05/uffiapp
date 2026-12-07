@@ -1,4 +1,4 @@
-# Rund um Uffni – Quellcode
+# Uffi-App – Quellcode
 
 Eigene Erweiterungen und Einrichtungsskripte der Bürgerplattform
 [community.rundumuffni.de](https://community.rundumuffni.de) für Uffenheim,

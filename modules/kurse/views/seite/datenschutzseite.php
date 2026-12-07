@@ -1,7 +1,7 @@
 <?php
 /**
  * Datenschutzhinweise der eigenen Kursseite (/kurse/<slug>/datenschutz): Verein verantwortlich,
- * Bürgerliste Uffenheim e. V. als Auftragsverarbeiter (Plattform „Rund um Uffni“).
+ * Bürgerliste Uffenheim e. V. als Auftragsverarbeiter (Plattform „Uffi-App“).
  * Inhaltlich abgeleitet aus legal/datenschutz.md (Abschnitte 2–4, 7, 12, 14, 16) – bei Änderungen dort mitpflegen.
  * Rechtstext bewusst nur auf Deutsch (lang="de"); in anderen Sprachen steht oben ein übersetzter Hinweis darauf.
  *
@@ -34,7 +34,7 @@ $modul = Yii::$app->getModule('kurse');
         <h2>1. Wer ist verantwortlich?</h2>
         <p>Verantwortlich für diese Kursseite und die Kursanmeldungen ist <strong><?= $name ?></strong><?= $email !== '' ? ' (E-Mail: ' . Html::mailto(Html::encode($email), $email) . ')' : '' ?>.
             <?= $seite->impressum_url ? 'Anschrift und Vertretung findest du im ' . Html::a('Impressum', $seite->impressum_url, ['rel' => 'noopener']) . '.' : '' ?></p>
-        <p>Die Seite läuft technisch auf der Bürgerplattform „Rund um Uffni“ der Bürgerliste Uffenheim e. V., Albrecht-Dürer-Str. 30, 97215 Uffenheim.
+        <p>Die Seite läuft technisch auf der Bürgerplattform „Uffi-App“ der Bürgerliste Uffenheim e. V., Albrecht-Dürer-Str. 30, 97215 Uffenheim.
             Die Bürgerliste verarbeitet die Daten nur im Auftrag und nach Weisung des Vereins (Auftragsverarbeitung, Art. 28 DSGVO)
             und nutzt sie nicht für eigene Zwecke – auch nicht für ihre politische Arbeit oder für Werbung.</p>
 

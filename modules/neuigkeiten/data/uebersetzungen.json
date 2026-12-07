@@ -1,4 +1,31 @@
 {
+    "name-uffi-app": {
+        "en": {
+            "titel": "New name: Uffi-App",
+            "text": "The platform is now called Uffi-App. The address, your account and the content stay the same. If you already have it on your home screen, it may still show the old name until you add the icon again.",
+            "quelle": "4752413eaa16d21e1ec1ed1a4452292096510918"
+        },
+        "uk": {
+            "titel": "Нова назва: Uffi-App",
+            "text": "Платформа тепер називається Uffi-App. Адреса, обліковий запис і вміст залишаються тими самими. Якщо ти вже додав(-ла) її на головний екран, там, можливо, ще буде стара назва, доки ти не додаси іконку заново.",
+            "quelle": "4752413eaa16d21e1ec1ed1a4452292096510918"
+        },
+        "ar": {
+            "titel": "اسم جديد: Uffi-App",
+            "text": "أصبح اسم المنصة الآن Uffi-App. العنوان والحساب والمحتويات تبقى كما هي. إذا كنت قد أضفتها بالفعل إلى الشاشة الرئيسية، فقد يظهر هناك الاسم القديم إلى أن تعيد إضافة الأيقونة من جديد.",
+            "quelle": "4752413eaa16d21e1ec1ed1a4452292096510918"
+        },
+        "tr": {
+            "titel": "Yeni ad: Uffi-App",
+            "text": "Platformun adı artık Uffi-App. Adres, hesap ve içerikler aynı kalıyor. Platformu ana ekranına zaten eklediysen, simgeyi yeniden ekleyene kadar orada eski ad görünmeye devam edebilir.",
+            "quelle": "4752413eaa16d21e1ec1ed1a4452292096510918"
+        },
+        "ru": {
+            "titel": "Новое название: Uffi-App",
+            "text": "Платформа теперь называется Uffi-App. Адрес, аккаунт и содержимое остаются прежними. Если ты уже добавил(а) её на главный экран, там, возможно, ещё будет старое название, пока ты не добавишь значок заново.",
+            "quelle": "4752413eaa16d21e1ec1ed1a4452292096510918"
+        }
+    },
     "kalender-laeuft-pfeil": {
         "en": {
             "titel": "Calendar: Arrow for \"Happening now\"",

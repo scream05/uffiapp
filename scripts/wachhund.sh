@@ -30,7 +30,7 @@ speichern() {
 melden() { # Betreff, Text – braucht einen laufenden HumHub-Container (Konsole), Web darf hängen
   log "MAIL: $1"
   [ $PROBE = 1 ] && return
-  timeout 120 scripts/run-setup.sh admin-hinweis "Rund um Uffni: $1" "$2
+  timeout 120 scripts/run-setup.sh admin-hinweis "Uffi-App: $1" "$2
 
 Zeit: $(jetzt)
 Server: $(uptime)

@@ -54,7 +54,7 @@ $f = Yii::$app->formatter;
                     $space->createUrl('/gewerbe/gutschein/bestaetigung', ['id' => $letzte->id]), ['class' => 'btn btn-primary']) ?></p>
         <?php endif ?>
         <?php if ($grund !== null && Yii::$app->user->isGuest && $g->status === Gutschein::STATUS_AKTIV && !$g->istAbgelaufen()): ?>
-            <p><?= Yii::t('GewerbeModule.base', 'Zum Einlösen brauchst du ein kostenloses Konto bei Rund um Uffni.') ?></p>
+            <p><?= Yii::t('GewerbeModule.base', 'Zum Einlösen brauchst du ein kostenloses Konto in der Uffi-App.') ?></p>
             <?= Html::a(Yii::t('GewerbeModule.base', 'Anmelden oder registrieren'), ['/user/auth/login'], ['class' => 'btn btn-primary', 'data-pjax-prevent' => true]) ?>
         <?php elseif ($grund !== null): ?>
             <p class="alert alert-info" style="margin:0"><?= Html::encode($grund) ?></p>

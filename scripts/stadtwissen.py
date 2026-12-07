@@ -1174,7 +1174,7 @@ HILFE_DIR = os.path.join(os.path.dirname(ROOT), 'modules', 'neuigkeiten', 'hilfe
 HILFE_TITEL = {'app': 'Hilfe: App-Anleitung (App, Browser, Konto, Mitteilungen, erste Schritte, Probleme)',
                'regeln': 'Hilfe: Community-Regeln der Plattform',
                'barrierefreiheit': 'Hilfe: Erklärung zur Barrierefreiheit der Plattform (Stand, bekannte Barrieren, Kontakt)',
-               'leichte-sprache': 'Hilfe: Rund um Uffni in Leichter Sprache (was die Plattform ist und kann, Konto, Regeln, Hilfe)'}
+               'leichte-sprache': 'Hilfe: Die Uffi-App in Leichter Sprache (was die Plattform ist und kann, Konto, Regeln, Hilfe)'}
 
 
 def community_hilfe():
@@ -1393,7 +1393,7 @@ def community_mitteilungsblatt():
 BM_ARTEN = {'satzung': 'Satzung', 'verordnung': 'Verordnung', 'haushalt': 'Haushalt', 'bauleitplanung': 'Bauleitplanung',
             'bauen': 'Bauen und Grundstücke', 'verfahren': 'Allgemeinverfügungen und Verfahren', 'wahl': 'Wahlen',
             'zustellung': 'Öffentliche Zustellung', 'sonstiges': 'Sonstiges'}
-BM_HINWEIS = ('Nichtamtliche Übersicht von Rund um Uffni, automatisch aus dem Mitteilungsblatt erstellt. Rechtsverbindlich ist allein '
+BM_HINWEIS = ('Nichtamtliche Übersicht der Uffi-App, automatisch aus dem Mitteilungsblatt erstellt. Rechtsverbindlich ist allein '
               'die Bekanntmachung im Amtsblatt der Stadt Uffenheim (Mitteilungsblatt) bzw. an der Amtstafel im Rathaus; maßgeblich für '
               'Fristen ist das Original. Jeder Eintrag verlinkt die Originalseite.')
 

@@ -292,7 +292,7 @@ class SetupController extends Controller
      * setup/pushtest <benutzername> ["Text"] [still=0]. Fehler stehen im HumHub-Log (Kategorie fcm-push).
      * still=1 schickt nur die stille Nachricht mit der Zahl (wie fcm-push nach dem Lesen), ohne sichtbaren Text.
      */
-    public function actionPushtest($username, $text = 'Test-Push von Rund um Uffni', $still = 0)
+    public function actionPushtest($username, $text = 'Test-Push von der Uffi-App', $still = 0)
     {
         $user = User::findOne(['username' => $username]);
         if ($user === null) {
@@ -2841,7 +2841,7 @@ class SetupController extends Controller
             }
             $system = "You translate release notes (\"what's new\") of a German local community platform for the town of Uffenheim "
                 . "(Bavaria) into {$sprache}. Input and output are JSON objects: id => {\"titel\": …, \"text\": …}. Translate titel and text, "
-                . "keep the ids, use the informal friendly form of address, keep names (Uffi, Rund um Uffni, Uffenheim, street, club and "
+                . "keep the ids, use the informal friendly form of address, keep names (Uffi, Uffi-App, Uffenheim, street, club and "
                 . "service names such as OpenStreetMap, Google Maps) unchanged. Output only the JSON object, no explanation, no code fence.";
             [$antwort, $in, $out] = $claude->ask($system, [['role' => 'user', 'text' => json_encode($offen, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT)]]);
             $ki->addUebersetzungUsage($in, $out);
@@ -3246,7 +3246,7 @@ class SetupController extends Controller
                 }
                 $system = "You translate an HTML help page of a German local community platform for the town of Uffenheim (Bavaria) into {$sprache}. "
                     . "Translate only the visible text and the aria-label values. Keep every HTML tag, attribute, class, id, href and every placeholder "
-                    . "in double curly braces exactly as it is. Use the informal friendly form of address. Keep names unchanged: Uffi, Rund um Uffni, "
+                    . "in double curly braces exactly as it is. Use the informal friendly form of address. Keep names unchanged: Uffi, Uffi-App, "
                     . "Uffenheim, HumHub, community.rundumuffni.de, App Store, Google Play, Safari, Chrome, e-mail addresses. Translate feature and menu names such as „Mängelmelder“ (report a problem), „Ideen & Vorschläge“ (ideas & suggestions) and „Melden“ (report) like a localized app would. Button and menu labels "
                     . "of iOS/Android (e.g. „Zum Home-Bildschirm“, „App installieren“) use the official {$sprache} wording of those systems. "
                     . "Output only the translated HTML, no explanation, no code fence.";

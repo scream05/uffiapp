@@ -96,7 +96,7 @@ def events(ics):
 def write(path, calname, found):
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     lines = [
-        "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Rund um Uffni//Abfallkalender Uffenheim//DE",
+        "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Uffi-App//Abfallkalender Uffenheim//DE",
         "CALSCALE:GREGORIAN", "X-WR-CALNAME:" + calname.replace(",", "\\,"), "X-WR-TIMEZONE:Europe/Berlin",
     ]
     desc = ("Stadtweite Abfuhrtermine. Termine für die eigene Adresse und Erinnerungen: " + PORTAL).replace(",", "\\,")

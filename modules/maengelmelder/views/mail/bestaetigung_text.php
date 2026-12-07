@@ -15,7 +15,7 @@ $t = fn($s, $p = []) => Yii::t('MaengelmelderModule.base', $s, $p);
 <?= $t('Hallo {name},', ['name' => $name]) ?>
 
 
-<?= $t('bei Rund um Uffni ist eine Mängelmeldung (Nr. {nr}) mit dieser E-Mail-Adresse eingegangen.', ['nr' => $nr]) ?>
+<?= $t('bei der Uffi-App ist eine Mängelmeldung (Nr. {nr}) mit dieser E-Mail-Adresse eingegangen.', ['nr' => $nr]) ?>
 
 
 <?= $t('Bitte bestätige deine Adresse mit diesem Link (gültig {stunden} Stunden):', ['stunden' => $stunden]) ?>
@@ -32,5 +32,5 @@ $t = fn($s, $p = []) => Yii::t('MaengelmelderModule.base', $s, $p);
 
 
 --
-<?= $t('Rund um Uffni – Bürgerplattform der Bürgerliste Uffenheim e. V., kein Angebot der Stadt Uffenheim.') ?>
+<?= $t('Uffi-App – Bürgerplattform der Bürgerliste Uffenheim e. V., kein Angebot der Stadt Uffenheim.') ?>
 

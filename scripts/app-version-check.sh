@@ -10,7 +10,7 @@ VERSION=$(printf '%s' "$LOOKUP" | python3 -I -c 'import json,sys; r=json.load(sy
 [ -n "$VERSION" ] || { echo "$(date '+%F %T') keine Version in der Antwort"; exit 1; }
 echo "$(date '+%F %T') App Store: HumHub $VERSION"
 if [ "$(printf '%s\n' "$ZIEL" "$VERSION" | sort -V | head -1)" = "$ZIEL" ] && [ ! -f "$MERKER" ]; then
-  scripts/run-setup.sh admin-hinweis "Rund um Uffni: HumHub-App $VERSION im App Store" \
+  scripts/run-setup.sh admin-hinweis "Uffi-App: HumHub-App $VERSION im App Store" \
 "Die HumHub-App $VERSION ist im App Store (Deutschland). Sie enthält den Fix für die blaue Fläche nach einer Pause
 (https://github.com/humhub/app/issues/362).
 
