@@ -24,7 +24,7 @@ class AnmeldungController extends ContentContainerController
 {
     protected function getAccessRules()
     {
-        return [['login' => ['hand', 'bearbeiten', 'bezahlt', 'platz', 'abmelden', 'notiz']]];
+        return [['login' => ['hand', 'bearbeiten', 'bezahlt', 'platz', 'abmelden', 'notiz', 'erneut']]];
     }
 
     public function beforeAction($action)
@@ -114,7 +114,10 @@ class AnmeldungController extends ContentContainerController
         return $this->render('hand', ['a' => $a, 'kurs' => $kurs]);
     }
 
-    /** Alle Angaben einer Anmeldung ändern – ohne Mail an die Eltern; Status und Platz bleiben unverändert */
+    /**
+     * Alle Angaben einer Anmeldung ändern; Status und Platz bleiben unverändert. Mail nur, wenn eine Mailvariante gewählt ist
+     * (Formular schlägt bei geänderter Adresse die Mail zum aktuellen Stand vor).
+     */
     public function actionBearbeiten($id)
     {
         $a = Anmeldung::findOne((int)$id);
@@ -125,11 +128,48 @@ class AnmeldungController extends ContentContainerController
             throw new NotFoundHttpException(Yii::t('KurseModule.base', 'Diese Anmeldung wurde bereits anonymisiert.'));
         }
         $a->scenario = Anmeldung::SCENARIO_BEARBEITEN;
+        $alteEmail = strtolower(trim((string)$a->email));
         if ($a->load(Yii::$app->request->post()) && $a->save()) {
-            $this->view->success(Yii::t('KurseModule.base', 'Änderungen bei {kind} gespeichert. Es wurde keine Mail verschickt.', ['kind' => $a->getKindName()]));
+            if ($a->unzustellbar_am && strtolower(trim((string)$a->email)) !== $alteEmail) {
+                // Adresse korrigiert: der Rückläufer betraf die alte Adresse
+                $a->updateAttributes(['unzustellbar_am' => null, 'unzustellbar_grund' => null]);
+            }
+            $variante = (string)Yii::$app->request->post('mail_variante', '');
+            if ($variante !== '' && isset(Dienst::mailVarianten($a)[$variante])) {
+                $this->meldeVersand($a, $variante, Dienst::erneutSenden($a, $variante), true);
+            } else {
+                $this->view->success(Yii::t('KurseModule.base', 'Änderungen bei {kind} gespeichert. Es wurde keine Mail verschickt.', ['kind' => $a->getKindName()]));
+            }
             return $this->zurueck($a);
         }
-        return $this->render('bearbeiten', ['a' => $a, 'kurs' => $a->kurs]);
+        return $this->render('bearbeiten', ['a' => $a, 'kurs' => $a->kurs, 'varianten' => Dienst::mailVarianten($a)]);
+    }
+
+    /** Eine Mail zum aktuellen Stand der Anmeldung erneut schicken (Teilnehmerliste) */
+    public function actionErneut($id)
+    {
+        $a = $this->zumVerwalten($id);
+        $variante = (string)Yii::$app->request->post('mail_variante', '');
+        if (!isset(Dienst::mailVarianten($a)[$variante])) {
+            $this->view->error(Yii::t('KurseModule.base', 'Diese Mail passt nicht zum aktuellen Stand der Anmeldung.'));
+            return $this->zurueck($a);
+        }
+        $this->meldeVersand($a, $variante, Dienst::erneutSenden($a, $variante), false);
+        return $this->zurueck($a);
+    }
+
+    private function meldeVersand(Anmeldung $a, string $variante, bool $ok, bool $gespeichert): void
+    {
+        $p = ['kind' => $a->getKindName(), 'mail' => Dienst::mailVarianten($a)[$variante] ?? $variante, 'email' => $a->email];
+        if ($ok) {
+            $this->view->success($gespeichert
+                ? Yii::t('KurseModule.base', 'Änderungen bei {kind} gespeichert. Mail „{mail}“ an {email} verschickt.', $p)
+                : Yii::t('KurseModule.base', 'Mail „{mail}“ an {email} verschickt.', $p));
+        } else {
+            $this->view->error($gespeichert
+                ? Yii::t('KurseModule.base', 'Änderungen bei {kind} gespeichert, aber die Mail an {email} konnte nicht verschickt werden.', $p)
+                : Yii::t('KurseModule.base', 'Die Mail an {email} konnte nicht verschickt werden.', $p));
+        }
     }
 
     public function actionBezahlt($id)

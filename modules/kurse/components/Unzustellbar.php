@@ -138,6 +138,8 @@ class Unzustellbar
         if (!$ok) {
             throw new \RuntimeException("Hinweis an $an nicht versendet");
         }
+        // Vermerk an der Anmeldung (Teilnehmerliste/Bearbeiten); weg, sobald die Adresse geändert oder eine Mail erneut gesendet wurde
+        $a->updateAttributes(['unzustellbar_am' => date('Y-m-d H:i:s'), 'unzustellbar_grund' => mb_substr($grund, 0, 255)]);
         return ["Kursleitung $an informiert (Anmeldung {$a->id}, Kurs {$kurs->id}, an $empfaenger)", $mailId, $schluessel];
     }
 
@@ -191,7 +193,8 @@ class Unzustellbar
         Yii::$app->language = 'de';
         Yii::$app->formatter->locale = 'de-DE';
         try {
-            $link = $kurs->createUrl('/kurse/kurs/teilnehmer', ['id' => $kurs->id], true);
+            // Direkt zur Anmeldung: dort Adresse korrigieren und die Mail mit einem Klick erneut schicken
+            $link = $kurs->createUrl('/kurse/anmeldung/bearbeiten', ['id' => $a->id], true);
             $text = "Hallo,\n\n"
                 . "eine Mail aus dem Kurs „{$kurs->titel}“ konnte nicht zugestellt werden.\n\n"
                 . "Anmeldung: {$a->getNummer()} {$a->getKindName()}"
@@ -202,8 +205,8 @@ class Unzustellbar
                 . "Die Familie hat diese Information also nicht erhalten. Bitte meldet euch auf anderem Weg"
                 . ($a->telefon ? " (Telefon: {$a->telefon})" : '')
                 . (str_contains($grund, 'voll')
-                    ? ". Die Adresse selbst stimmt, die Familie muss nur Platz in ihrem Postfach schaffen. Andernfalls könnt ihr in der Teilnehmerliste bei der Anmeldung unter „Bearbeiten“ eine andere Adresse eintragen:\n"
-                    : " und fragt nach der richtigen E-Mail-Adresse. Ihr könnt sie in der Teilnehmerliste bei der Anmeldung unter „Bearbeiten“ korrigieren:\n")
+                    ? ". Die Adresse selbst stimmt, die Familie muss nur Platz in ihrem Postfach schaffen. Danach – oder mit einer anderen Adresse – könnt ihr die Mail über diesen Link erneut schicken:\n"
+                    : " und fragt nach der richtigen E-Mail-Adresse. Über diesen Link korrigiert ihr sie und schickt die Mail gleich erneut:\n")
                 . "$link\n\n"
                 . "Technische Meldung des Mailservers: " . mb_strimwidth($diagnose, 0, 300, '…') . "\n\n"
                 . "Diese Nachricht wurde automatisch von der Uffi-App verschickt.";

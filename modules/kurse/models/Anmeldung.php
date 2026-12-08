@@ -31,6 +31,8 @@ use Yii;
  * @property bool $von_hand
  * @property int|null $user_id
  * @property string $created_at
+ * @property string|null $unzustellbar_am  letzte Mail kam zurück (Unzustellbar), bis Adresse geändert/Mail erneut gesendet
+ * @property string|null $unzustellbar_grund verständlicher Grund (deutsch, Unzustellbar::grund)
  * @property string|null $bestaetigt_am
  * @property string|null $platz_am
  * @property string|null $storniert_am

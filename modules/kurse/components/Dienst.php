@@ -549,6 +549,76 @@ class Dienst
      * Antworten gehen an die Kontakt-E-Mail des Kurses. Wird aus den mail…-Methoden innerhalb von inSprache aufgerufen,
      * damit auch der Mailrahmen (Layout) in der Sprache der Eltern erscheint.
      */
+    /**
+     * Mails, die ein Kursverwalter zu einer Anmeldung erneut schicken kann – nur solche, die zum aktuellen Stand passen
+     * (sonst bekämen Eltern z. B. eine Platzzusage, obwohl ihr Kind auf der Warteliste steht). Der erste Eintrag ist der Vorschlag.
+     * @return array<string,string> Variante => Bezeichnung
+     */
+    public static function mailVarianten(Anmeldung $a): array
+    {
+        if (!$a->email || $a->anonymisiert_am) {
+            return [];
+        }
+        $k = $a->kurs;
+        $v = [];
+        switch ($a->status) {
+            case Anmeldung::STATUS_UNBESTAETIGT:
+                $v['bestaetigen'] = Yii::t('KurseModule.base', 'Bitte um Bestätigung (mit Bestätigungslink)');
+                break;
+            case Anmeldung::STATUS_PLATZ:
+                $v['zusage'] = Yii::t('KurseModule.base', 'Platz bestätigt (mit Zahlungsangaben)');
+                $v['nachgerueckt'] = Yii::t('KurseModule.base', 'Von der Warteliste nachgerückt');
+                if (!$a->bezahlt_am && $a->betrag !== null && (float)$a->betrag > 0) {
+                    $v['zahlung'] = Yii::t('KurseModule.base', 'Zahlungserinnerung');
+                }
+                if ($k->status === Kurs::STATUS_OFFEN && !$k->beginn_offen && $k->beginn && $k->beginn >= date('Y-m-d')) {
+                    $v['erinnerung'] = Yii::t('KurseModule.base', 'Erinnerung an den Kursbeginn');
+                }
+                break;
+            case Anmeldung::STATUS_WARTELISTE:
+                $v['warteliste'] = Yii::t('KurseModule.base', 'Warteliste (mit aktuellem Platz in der Reihe)');
+                break;
+            case Anmeldung::STATUS_STORNIERT:
+                if ($a->storniert_von === 'voll') {
+                    $v['voll'] = Yii::t('KurseModule.base', 'Kurs und Warteliste voll');
+                } elseif ($a->storniert_von === 'absage') {
+                    $v['absage'] = Yii::t('KurseModule.base', 'Kurs abgesagt');
+                } elseif (in_array($a->storniert_von, ['eltern', 'verein'], true)) {
+                    $v['abgemeldet'] = Yii::t('KurseModule.base', 'Abmeldung');
+                }
+                break;
+        }
+        return $v;
+    }
+
+    /** Eine der Mails aus mailVarianten() noch einmal an die (ggf. korrigierte) Adresse schicken */
+    public static function erneutSenden(Anmeldung $a, string $variante): bool
+    {
+        if (!isset(self::mailVarianten($a)[$variante])) {
+            return false;
+        }
+        if ($variante === 'bestaetigen') {
+            // Der Link gilt ab jetzt wieder volle Frist – sonst löscht der Cron die Anmeldung womöglich, bevor die Familie ihn sieht
+            $a->updateAttributes(['created_at' => date('Y-m-d H:i:s')]);
+        }
+        $ok = match ($variante) {
+            'bestaetigen' => self::mailBestaetigen($a),
+            'zusage' => self::mailZusage($a, false),
+            'nachgerueckt' => self::mailZusage($a, true),
+            'zahlung' => self::mailZahlungserinnerung($a),
+            'erinnerung' => self::mailErinnerung($a),
+            'warteliste' => self::mailWarteliste($a),
+            'voll' => self::mailVoll($a),
+            'absage' => self::mailAbsage($a, (string)$a->kurs->absage_grund),
+            'abgemeldet' => self::mailAbgemeldet($a, $a->storniert_von === 'eltern' ? 'eltern' : 'verein'),
+        };
+        if ($ok && $a->unzustellbar_am) {
+            $a->updateAttributes(['unzustellbar_am' => null, 'unzustellbar_grund' => null]);
+        }
+        Yii::info("Kurs-Mail „{$variante}“ an Anmeldung {$a->id} erneut gesendet: " . ($ok ? 'ok' : 'Fehler'), 'kurse');
+        return $ok;
+    }
+
     public static function senden(Anmeldung $a, string $betreff, string $text, ?array $knopf = null): bool
     {
         if (!$a->email) {

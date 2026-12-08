@@ -297,6 +297,33 @@ class KurseController extends Controller
         $pruefe(count(glob(Yii::getAlias(Yii::$app->mailer->fileTransportPath) . '/*.eml')) === $mailsVorher, 'Bearbeiten verschickt keine Mail');
         $b->load(['Anmeldung' => ['bezahlt_am' => '', 'betrag' => '-5']]);
         $pruefe(!$b->validate(['betrag']), 'Bearbeiten: negativer Betrag abgelehnt');
+        $b->refresh();
+
+        // Mail erneut senden (Kursverwalter): nur Mails, die zum Stand passen; geht an die aktuelle Adresse; Rückläufer-Vermerk verschwindet
+        $emls = fn() => glob(Yii::getAlias(Yii::$app->mailer->fileTransportPath) . '/*.eml') ?: [];
+        $neueste = function () use ($emls) {
+            $f = $emls();
+            usort($f, fn($x, $y) => filemtime($x) <=> filemtime($y) ?: strcmp($x, $y));
+            return $f ? file_get_contents(end($f)) : '';
+        };
+        $pruefe(array_keys(Dienst::mailVarianten($b)) === ['zusage', 'nachgerueckt', 'erinnerung'], 'Varianten bei Platz, bezahlt: ' . implode(',', array_keys(Dienst::mailVarianten($b))));
+        $pruefe(isset(Dienst::mailVarianten($a['Anna'])['zahlung']), 'Platz, nicht bezahlt: Zahlungserinnerung wählbar');
+        $pruefe(array_keys(Dienst::mailVarianten($a['Carl'])) === ['voll'] && array_keys(Dienst::mailVarianten(Anmeldung::findOne($a['Ben']->id))) === ['abgemeldet'],
+            'abgewiesen → nur „voll“, abgemeldet → nur „Abmeldung“');
+        $b->updateAttributes(['unzustellbar_am' => date('Y-m-d H:i:s'), 'unzustellbar_grund' => 'Diese Adresse gibt es nicht (mehr) – vermutlich ein Tippfehler oder ein aufgegebenes Postfach.']);
+        $vorher = count($emls());
+        $pruefe(!Dienst::erneutSenden($b, 'warteliste') && count($emls()) === $vorher, 'unpassende Variante (Warteliste bei Platz) abgelehnt, keine Mail');
+        $pruefe(Dienst::erneutSenden($b, 'zusage') && count($emls()) === $vorher + 1, 'Zusage erneut gesendet: genau eine Mail');
+        $pruefe(str_contains($neueste(), 'papier@example.invalid'), 'Mail ging an die korrigierte Adresse');
+        $b->refresh();
+        $pruefe($b->unzustellbar_am === null && $b->unzustellbar_grund === null, 'Rückläufer-Vermerk nach erneutem Senden entfernt');
+        $gina = $neu('Gina', $alt6);
+        Dienst::anmelden($gina);
+        $gina->updateAttributes(['created_at' => date('Y-m-d H:i:s', strtotime('-47 hours'))]);
+        $pruefe(array_keys(Dienst::mailVarianten($gina)) === ['bestaetigen'] && Dienst::erneutSenden($gina, 'bestaetigen'), 'unbestätigt: Bestätigungslink erneut gesendet');
+        $gina->refresh();
+        $pruefe(strtotime($gina->created_at) > time() - 60 && str_contains($neueste(), $gina->token), 'Link mit gleichem Token, Löschfrist beginnt neu');
+        $gina->delete();
 
         $kurs->plaetze = 4;
         $kurs->save();

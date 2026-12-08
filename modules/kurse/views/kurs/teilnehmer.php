@@ -9,6 +9,7 @@
  */
 
 use humhub\helpers\Html;
+use humhub\modules\kurse\components\Dienst;
 use humhub\modules\kurse\models\Anmeldung;
 use humhub\modules\kurse\models\Kurs;
 
@@ -59,6 +60,10 @@ echo $this->render('_stil');
                             <?= Html::encode($a->eltern_name) ?>
                             <?php if ($a->telefon): ?> · <?= Html::a(Html::encode($a->telefon), 'tel:' . preg_replace('/[^0-9+]/', '', $a->telefon)) ?><?php endif ?>
                             <?php if ($a->email): ?> · <?= Html::mailto(Html::encode($a->email), $a->email) ?><?php endif ?>
+                            <?php if ($a->unzustellbar_am): ?>
+                                <span class="badge text-bg-warning" title="<?= Html::encode(Yii::t('KurseModule.base', (string)$a->unzustellbar_grund)) ?>"><i class="fa fa-exclamation-triangle"></i>
+                                    <?= Yii::t('KurseModule.base', 'Mail kam zurück ({datum})', ['datum' => Kurs::datum($a->unzustellbar_am)]) ?></span>
+                            <?php endif ?>
                             <?php if ($a->notfall_telefon): ?><br><?= Yii::t('KurseModule.base', 'Notfall: {telefon}', ['telefon' => Html::encode($a->notfall_telefon)]) ?><?php endif ?>
                             <?php if ($a->schwimmstand): ?><br><span class="text-muted"><?= Yii::t('KurseModule.base', 'Kann schon: {text}', ['text' => Html::encode($a->schwimmstand)]) ?></span><?php endif ?>
                             <?php if ($a->notiz): ?><br><i class="fa fa-sticky-note-o"></i> <?= Html::encode($a->notiz) ?><?php endif ?>
@@ -94,6 +99,15 @@ echo $this->render('_stil');
                     <?php endif ?>
                     <?php if (!$a->anonymisiert_am): ?>
                         <?= Html::a('<i class="fa fa-pencil"></i> ' . Html::encode(Yii::t('KurseModule.base', 'Bearbeiten')), $space->createUrl('/kurse/anmeldung/bearbeiten', ['id' => $a->id]), ['class' => 'btn btn-sm btn-light']) ?>
+                    <?php endif ?>
+                    <?php if ($varianten = Dienst::mailVarianten($a)): ?>
+                        <details class="d-inline-block"><summary class="btn btn-sm btn-light"><i class="fa fa-repeat"></i> <?= Yii::t('KurseModule.base', 'Mail erneut senden') ?></summary>
+                            <?= Html::beginForm($space->createUrl('/kurse/anmeldung/erneut', ['id' => $a->id]), 'post', ['class' => 'mt-1 d-flex gap-1']) ?>
+                            <?= Html::dropDownList('mail_variante', array_key_first($varianten), $varianten, ['class' => 'form-select form-select-sm', 'aria-label' => Yii::t('KurseModule.base', 'Welche Mail?')]) ?>
+                            <?= Html::submitButton(Html::encode(Yii::t('KurseModule.base', 'Senden')), ['class' => 'btn btn-sm btn-primary',
+                                'data-confirm' => Yii::t('KurseModule.base', 'Mail jetzt an {email} schicken?', ['email' => $a->email])]) ?>
+                            <?= Html::endForm() ?>
+                        </details>
                     <?php endif ?>
                     <details class="d-inline-block"><summary class="btn btn-sm btn-light"><?= Yii::t('KurseModule.base', 'Notiz') ?></summary>
                         <?= Html::beginForm($space->createUrl('/kurse/anmeldung/notiz', ['id' => $a->id]), 'post', ['class' => 'mt-1 d-flex gap-1']) ?>
