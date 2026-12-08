@@ -35,7 +35,6 @@ $zeile = fn($k, $w) => $w === null || $w === '' ? '' : '<tr><th style="width:35%
             <?= $zeile('E-Mail', Html::encode($m->email)) ?>
             <?= $zeile('Telefon', Html::encode($m->telefon)) ?>
             <?= $zeile('Geburtsdatum', $m->geburtsdatum ? $d($m->geburtsdatum) : null) ?>
-            <?= $zeile('Konto auf der Plattform', $m->user ? Html::encode($m->user->displayName) : null) ?>
             <?= $zeile('Antrag vom', $m->antrag_am ? $d($m->antrag_am) : null) ?>
             <?= $zeile('Eintritt', $m->eintritt ? $d($m->eintritt) : null) ?>
             <?= $zeile('Ausgeschieden', $m->austritt ? $d($m->austritt) . ' (' . Html::encode(Mitglied::AUSTRITT[$m->austritt_grund] ?? '') . ')' : null) ?>

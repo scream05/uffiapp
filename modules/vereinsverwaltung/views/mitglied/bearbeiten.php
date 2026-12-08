@@ -4,7 +4,6 @@
  * @var bool $neu
  * @var bool $bank
  * @var \humhub\modules\vereinsverwaltung\models\Beitragssatz[] $saetze
- * @var \humhub\modules\user\models\User[] $konten
  */
 
 use humhub\helpers\Html;
@@ -68,8 +67,6 @@ foreach ($saetze as $s) {
             <div class="col-md-6"><?= $feld('email', 'email') ?></div>
             <div class="col-md-3"><?= $feld('telefon', 'tel') ?></div>
             <div class="col-md-3"><?= $feld('geburtsdatum', 'date') ?></div>
-            <div class="col-md-6"><?= $auswahl('user_id', ['' => '– kein Konto verknüpft –'] + array_combine(array_map(fn($u) => $u->id, $konten), array_map(fn($u) => $u->displayName, $konten))) ?>
-                <div class="vv-hinweis">Nur Mitglieder dieses Spaces. Die Verknüpfung ist rein informativ.</div></div>
         </div>
 
         <?php if ($bank): ?>

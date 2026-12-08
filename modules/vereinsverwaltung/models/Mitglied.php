@@ -2,7 +2,6 @@
 
 namespace humhub\modules\vereinsverwaltung\models;
 
-use humhub\modules\user\models\User;
 use humhub\modules\vereinsverwaltung\components\Geld;
 use humhub\modules\vereinsverwaltung\components\Sepa;
 use Yii;
@@ -12,7 +11,6 @@ use yii\db\ActiveRecord;
  * Mitglied des Vereins (muss kein Plattform-Konto haben). Bankdaten nur für Lastschrift.
  *
  * @property Forderung[] $forderungen
- * @property User|null $user
  */
 class Mitglied extends ActiveRecord
 {
@@ -62,9 +60,8 @@ class Mitglied extends ActiveRecord
             [['mandat_ref'], 'match', 'pattern' => "/^[A-Za-z0-9+?\\/\\-:().,' ]{1,35}$/", 'message' => 'Mandatsreferenz: höchstens 35 Zeichen, nur Buchstaben, Ziffern und + ? / - : ( ) . , \''],
             [['geburtsdatum', 'antrag_am', 'eintritt', 'austritt', 'mandat_datum'], 'date', 'format' => 'php:Y-m-d'],
             [['beitragEuro'], 'safe'],
-            [['user_id'], 'integer'],
             [['vorname', 'nachname', 'organisation', 'vertreten_durch', 'strasse', 'plz', 'ort', 'email', 'telefon', 'kontoinhaber', 'iban', 'bic', 'mandat_ref', 'bemerkung'], 'trim'],
-            [['geburtsdatum', 'antrag_am', 'eintritt', 'austritt', 'mandat_datum', 'austritt_grund', 'user_id', 'bic', 'iban', 'email', 'telefon'], 'default', 'value' => null],
+            [['geburtsdatum', 'antrag_am', 'eintritt', 'austritt', 'mandat_datum', 'austritt_grund', 'bic', 'iban', 'email', 'telefon'], 'default', 'value' => null],
             ['nachname', 'required', 'when' => fn() => trim((string)$this->organisation) === '', 'message' => 'Bitte Nachname oder Organisation angeben.'],
             ['iban', function () {
                 if ($this->iban !== null && $this->iban !== '') {
@@ -93,7 +90,7 @@ class Mitglied extends ActiveRecord
             'nr' => 'Mitgliedsnummer', 'status' => 'Status', 'art' => 'Mitgliedsart', 'vorname' => 'Vorname', 'nachname' => 'Nachname',
             'organisation' => 'Organisation (bei juristischen Personen)', 'vertreten_durch' => 'vertreten durch', 'strasse' => 'Straße, Hausnummer',
             'plz' => 'PLZ', 'ort' => 'Ort', 'email' => 'E-Mail (für Einladungen)', 'telefon' => 'Telefon (freiwillig)', 'geburtsdatum' => 'Geburtsdatum',
-            'user_id' => 'Konto auf der Plattform (freiwillig)', 'antrag_am' => 'Antrag vom', 'eintritt' => 'Eintritt (Aufnahme durch den Vorstand)',
+            'antrag_am' => 'Antrag vom', 'eintritt' => 'Eintritt (Aufnahme durch den Vorstand)',
             'austritt' => 'Ausgeschieden zum', 'austritt_grund' => 'Grund', 'beitragEuro' => 'Abweichender Jahresbeitrag (€, leer = laut Beitragsordnung)',
             'zahlweise' => 'Zahlweise', 'kontoinhaber' => 'Kontoinhaber/in', 'iban' => 'IBAN', 'bic' => 'BIC (freiwillig)',
             'mandat_ref' => 'Mandatsreferenz', 'mandat_datum' => 'Mandat unterschrieben am', 'bemerkung' => 'Interne Bemerkung',
@@ -159,11 +156,6 @@ class Mitglied extends ActiveRecord
         return $this->hasMany(Forderung::class, ['mitglied_id' => 'id'])->orderBy(['jahr' => SORT_DESC]);
     }
 
-    public function getUser()
-    {
-        return $this->hasOne(User::class, ['id' => 'user_id']);
-    }
-
     /** Jahresbeitrag in Cent (abweichend oder laut Satz) */
     public function jahresbeitrag(array $saetze): int
     {
@@ -188,7 +180,7 @@ class Mitglied extends ActiveRecord
     public function anonymisieren(): void
     {
         foreach (['vorname', 'nachname', 'organisation', 'vertreten_durch', 'strasse', 'plz', 'ort', 'email', 'telefon', 'geburtsdatum',
-                     'user_id', 'kontoinhaber', 'iban', 'bic', 'bemerkung'] as $f) {
+                     'kontoinhaber', 'iban', 'bic', 'bemerkung'] as $f) {
             $this->$f = null;
         }
         $this->nachname = 'Gelöscht';

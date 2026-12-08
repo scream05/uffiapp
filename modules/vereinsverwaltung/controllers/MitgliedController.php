@@ -2,7 +2,6 @@
 
 namespace humhub\modules\vereinsverwaltung\controllers;
 
-use humhub\modules\user\models\User;
 use humhub\modules\vereinsverwaltung\components\BaseController;
 use humhub\modules\vereinsverwaltung\components\Geld;
 use humhub\modules\vereinsverwaltung\components\Sepa;
@@ -77,9 +76,6 @@ class MitgliedController extends BaseController
             }
             $m->setAttributes($post);
             $m->beitragEuro = $post['beitragEuro'] ?? $m->beitragEuro;
-            if ($m->user_id && !$this->contentContainer->isMember((int)$m->user_id)) {
-                $m->user_id = null;
-            }
             if (!isset(($this->verein->saetze())[$m->art])) {
                 $m->addError('art', 'Bitte eine Mitgliedsart wählen.');
             } elseif ($m->validate(null, false) && $m->save(false)) {
@@ -93,9 +89,7 @@ class MitgliedController extends BaseController
                 return $this->zurueck('mitglied/ansehen', ['id' => $m->id], $neu ? "Mitglied Nr. {$m->nr} angelegt." : 'Gespeichert.');
             }
         }
-        $konten = User::find()->alias('u')->innerJoin('space_membership sm', 'sm.user_id = u.id AND sm.space_id = :s', [':s' => $this->contentContainer->id])
-            ->where(['u.status' => User::STATUS_ENABLED])->all();
-        return $this->render('bearbeiten', ['m' => $m, 'neu' => $neu, 'bank' => $bank, 'saetze' => $this->verein->saetze(), 'konten' => $konten]);
+        return $this->render('bearbeiten', ['m' => $m, 'neu' => $neu, 'bank' => $bank, 'saetze' => $this->verein->saetze()]);
     }
 
     /** Daten eines ehemaligen Mitglieds löschen (Nummer und Beitragsbuchungen bleiben für die Kasse) */
