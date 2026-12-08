@@ -72,8 +72,7 @@ use yii\helpers\Url;
         chat = kiChat(panel, {
             askUrl: <?= json_encode(Url::to(['/ki-assistent/chat/ask'])) ?>,
             feedbackUrl: <?= json_encode(Url::to(['/ki-assistent/chat/feedback'])) ?>,
-            storageKey: 'ki-assistent-chat',
-            newestFirst: mobile
+            storageKey: 'ki-assistent-chat'
         });
     } catch (e) {
         if (window.console) console.error('Uffi', e); // Knopf und Fenster sollen trotzdem gehen
@@ -86,7 +85,7 @@ use yii\helpers\Url;
         fit();
         if (open) {
             var box = panel.querySelector('.ki-messages');
-            box.scrollTop = mobile() ? 0 : box.scrollHeight;
+            box.scrollTop = box.scrollHeight;
             // Fokus ins Fenster (Screenreader); am Handy auf den Titel, damit keine Tastatur aufspringt
             if (chat && !mobile() && !touch()) chat.focus(); else panel.querySelector('.ki-title').focus();
             // Eingabefeld noch gesperrt (Altersbestätigung fehlt): Fokus trotzdem ins Fenster, sonst landet er im Nichts
@@ -133,7 +132,7 @@ use yii\helpers\Url;
         if (mobile()) {
             panel.style.top = vv.offsetTop + 'px';
             panel.style.height = vv.height + 'px';
-            box.scrollTop = 0;
+            box.scrollTop = box.scrollHeight;
             return;
         }
         // Tablet: Fenster bleibt schwebend, rutscht aber mit der Tastatur nach oben, damit der Kopf mit Uffi sichtbar bleibt

@@ -3,7 +3,6 @@
  * kiChat(root, opts) sucht in root: .ki-messages, .ki-form, .ki-input, .ki-reset
  * opts: askUrl, feedbackUrl, storageKey (Verlauf in sessionStorage – bleibt beim Seitenwechsel erhalten,
  * endet mit dem Tab), pageScroll (Handy-Chat-Seite: die Seite scrollt statt der Nachrichtenliste),
- * newestFirst (Handy-Chatfenster mit Eingabe oben: neueste Frage oben, Antwort direkt darunter),
  * onAsk(), onUsage(usage)
  */
 window.kiChat = function (root, opts) {
@@ -14,8 +13,6 @@ window.kiChat = function (root, opts) {
     var form = root.querySelector('.ki-form');
     var history = [];
     var log = []; // angezeigte Nachrichten zum Wiederherstellen: {role, text, cards}
-    var newestFirst = !!(opts.newestFirst && opts.newestFirst());
-    var lastUser = null;
 
     function touchDevice() {
         return window.matchMedia('(max-width: 767px), (hover: none) and (pointer: coarse)').matches;
@@ -103,9 +100,7 @@ window.kiChat = function (root, opts) {
     }
 
     function scrollTo(div) {
-        if (newestFirst) {
-            box.scrollTop = 0;
-        } else if (opts.pageScroll && opts.pageScroll()) {
+        if (opts.pageScroll && opts.pageScroll()) {
             div.scrollIntoView({block: 'start', behavior: 'smooth'});
         } else {
             box.scrollTop = box.scrollHeight;
@@ -117,14 +112,7 @@ window.kiChat = function (root, opts) {
         div.className = 'ki-msg ki-msg-' + (role === 'user' ? 'user' : 'model');
         div.setAttribute('dir', 'auto'); // Arabisch: Antwort von rechts nach links
         div.innerHTML = html;
-        if (!newestFirst) {
-            box.appendChild(div);
-        } else if (role === 'user' || !lastUser) {
-            box.insertBefore(div, box.querySelector('.ki-msg')); // unter der Begrüßung
-            lastUser = div;
-        } else {
-            lastUser.after(div); // Antwort unter ihre Frage
-        }
+        box.appendChild(div);
         scrollTo(div);
         return div;
     }
@@ -155,7 +143,6 @@ window.kiChat = function (root, opts) {
                 stand = roh;
                 var saved = JSON.parse(roh);
                 box.querySelectorAll('.ki-msg').forEach(function (m) { m.remove(); });
-                lastUser = null;
                 history = [];
                 log = [];
                 if (saved && Array.isArray(saved.history) && Array.isArray(saved.log)) {
@@ -199,7 +186,7 @@ window.kiChat = function (root, opts) {
         function zeigen() {
             frame = null;
             pending.innerHTML = (text ? render(text) : '') + (status || !text ? '<div class="ki-status"><em>' + esc(status || t('Uffi überlegt …')) + '</em></div>' : '');
-            if (!newestFirst && !(opts.pageScroll && opts.pageScroll())) box.scrollTop = box.scrollHeight;
+            if (!(opts.pageScroll && opts.pageScroll())) box.scrollTop = box.scrollHeight;
         }
         function zeile(line) {
             if (!line.trim()) return;
@@ -259,7 +246,6 @@ window.kiChat = function (root, opts) {
         log = [];
         save();
         box.querySelectorAll('.ki-msg').forEach(function (m) { m.remove(); });
-        lastUser = null;
         if (!touchDevice()) input.focus();
     });
 

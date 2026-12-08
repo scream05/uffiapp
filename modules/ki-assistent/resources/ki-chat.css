@@ -98,10 +98,8 @@ body:has(.ki-page) .ki-panel { display: none !important; }
         z-index: 1050;
     }
     .ki-panel-head { padding-top: calc(10px + env(safe-area-inset-top)); }
-    /* Eingabe oben unter dem Kopf: Tastatur und ihre Vorschlagsleiste verdecken sie so nicht */
-    .ki-panel-foot { order: 1; padding: 8px 12px; border-top: 0; border-bottom: 1px solid rgba(0, 0, 0, .08); }
-    .ki-panel .ki-age { order: 2; border-top: 0; border-bottom: 1px solid rgba(0, 0, 0, .08); }
-    .ki-panel .ki-messages { order: 3; padding-bottom: calc(12px + var(--hh-mobile-app-safe-area-inset-bottom, env(safe-area-inset-bottom))); }
+    /* Eingabe unten wie in Messengern (seit 08.12.2026, vorher oben mit neuester Frage oben): bei offener Tastatur
+       legt floatingChat.php das Fenster per visualViewport genau auf den sichtbaren Bereich, das Feld bleibt frei */
     /* Begrüßung nur, solange das Gespräch leer ist – Platz für Antworten über der Tastatur */
     .ki-panel .ki-messages:has(.ki-msg) .ki-hello { display: none; }
     /* iOS zoomt sonst beim Antippen ins Eingabefeld */

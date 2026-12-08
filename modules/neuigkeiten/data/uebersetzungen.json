@@ -1,4 +1,31 @@
 {
+    "uffi-handy-reihenfolge": {
+        "en": {
+            "titel": "Uffi on your phone: new messages at the bottom",
+            "text": "In the Uffi window on your phone, the input field is now at the bottom and new messages appear below the previous ones – just like in the messengers you're used to. The field stays visible when the keyboard is open.",
+            "quelle": "0f73c700c1e816646f88f546179627f794631dbd"
+        },
+        "uk": {
+            "titel": "Uffi на телефоні: нові повідомлення внизу",
+            "text": "У вікні Uffi на телефоні поле введення тепер розташоване внизу, а нові повідомлення з'являються під ним — як у звичних месенджерах. Коли клавіатура відкрита, поле залишається видимим.",
+            "quelle": "0f73c700c1e816646f88f546179627f794631dbd"
+        },
+        "ar": {
+            "titel": "Uffi على الهاتف: الرسائل الجديدة في الأسفل",
+            "text": "في نافذة Uffi على الهاتف أصبح حقل الكتابة الآن في الأسفل، وتظهر الرسائل الجديدة فوقه مباشرةً، تمامًا كما في تطبيقات المراسلة التي اعتدت عليها. وعندما تكون لوحة المفاتيح مفتوحة يبقى الحقل ظاهرًا.",
+            "quelle": "0f73c700c1e816646f88f546179627f794631dbd"
+        },
+        "tr": {
+            "titel": "Telefonda Uffi: yeni mesajlar aşağıda",
+            "text": "Telefondaki Uffi penceresinde yazma alanı artık altta yer alıyor ve yeni mesajlar onun altında görünüyor – alışık olduğun mesajlaşma uygulamalarındaki gibi. Klavye açıkken de alan görünür kalıyor.",
+            "quelle": "0f73c700c1e816646f88f546179627f794631dbd"
+        },
+        "ru": {
+            "titel": "Uffi на телефоне: новые сообщения теперь внизу",
+            "text": "В окне Uffi на телефоне поле ввода теперь находится внизу, а новые сообщения появляются под предыдущими — как в привычных мессенджерах. Когда клавиатура открыта, поле остаётся на виду.",
+            "quelle": "0f73c700c1e816646f88f546179627f794631dbd"
+        }
+    },
     "ausflugstipps-bayerncloud": {
         "en": {
             "titel": "New: Day Trip Tips & Tours",

@@ -10,6 +10,9 @@
  * link   optional [Space-URL oder null, Route] für den Knopf „Ansehen“
  */
 return [
+    ['id' => 'uffi-handy-reihenfolge', 'datum' => '2026-12-08', 'art' => 'besser', 'popup' => false,
+        'titel' => 'Uffi am Handy: neue Nachrichten unten',
+        'text' => 'Im Uffi-Fenster am Handy steht das Eingabefeld jetzt unten und neue Nachrichten erscheinen darunter – wie in gewohnten Messengern. Bei offener Tastatur bleibt das Feld sichtbar.'],
     ['id' => 'ausflugstipps-bayerncloud', 'datum' => '2026-12-08', 'art' => 'neu', 'popup' => true,
         'titel' => 'Neu: Ausflugstipps & Touren',
         'text' => 'Unter „Mehr“ → „Ausflugstipps“ findest du Sehenswertes, Wander- und Radtouren, Veranstaltungen, Einkehr und Spielplätze im Umkreis von 50 km – mit Karte und täglich aktuell aus der BayernCloud Tourismus. Auch Uffi kennt die Tipps.',
