@@ -10,6 +10,10 @@
  * link   optional [Space-URL oder null, Route] für den Knopf „Ansehen“
  */
 return [
+    ['id' => 'rathaus-wappen', 'datum' => '2026-12-08', 'art' => 'besser', 'popup' => false,
+        'titel' => 'Rathaus Uffenheim mit Stadtwappen',
+        'text' => 'Der Bereich „Rathaus Uffenheim“ zeigt jetzt das Wappen der Stadt – mit Zustimmung der Stadt Uffenheim. So erkennst du Beiträge aus dem Rathaus auf einen Blick.',
+        'link' => ['rathaus-uffenheim', '/space/space/home']],
     ['id' => 'uffi-handy-reihenfolge', 'datum' => '2026-12-08', 'art' => 'besser', 'popup' => false,
         'titel' => 'Uffi am Handy: neue Nachrichten unten',
         'text' => 'Im Uffi-Fenster am Handy steht das Eingabefeld jetzt unten und neue Nachrichten erscheinen darunter – wie in gewohnten Messengern. Bei offener Tastatur bleibt das Feld sichtbar.'],

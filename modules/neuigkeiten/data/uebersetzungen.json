@@ -1,4 +1,31 @@
 {
+    "rathaus-wappen": {
+        "en": {
+            "titel": "Rathaus Uffenheim with the town coat of arms",
+            "text": "The \"Rathaus Uffenheim\" section now displays the town's coat of arms – with the approval of the town of Uffenheim. This way, you can spot posts from the town hall at a glance.",
+            "quelle": "111c96739e262f8bd1e173ff3d98f799cd2017ec"
+        },
+        "uk": {
+            "titel": "Рада Uffenheim з міським гербом",
+            "text": "Розділ «Rathaus Uffenheim» тепер показує герб міста — за згодою міста Uffenheim. Так ти з першого погляду впізнаєш дописи з ратуші.",
+            "quelle": "111c96739e262f8bd1e173ff3d98f799cd2017ec"
+        },
+        "ar": {
+            "titel": "بلدية Uffenheim مع شعار المدينة",
+            "text": "يعرض قسم «بلدية Uffenheim» الآن شعار المدينة، وذلك بموافقة مدينة Uffenheim. وهكذا يمكنك التعرّف على منشورات البلدية من النظرة الأولى.",
+            "quelle": "111c96739e262f8bd1e173ff3d98f799cd2017ec"
+        },
+        "tr": {
+            "titel": "Stadtwappen ile Uffenheim Belediyesi",
+            "text": "„Rathaus Uffenheim“ bölümü artık şehrin armasını gösteriyor – Uffenheim Belediyesi'nin onayıyla. Böylece belediyeden gelen paylaşımları tek bakışta fark edebilirsin.",
+            "quelle": "111c96739e262f8bd1e173ff3d98f799cd2017ec"
+        },
+        "ru": {
+            "titel": "Ратуша Уффенхайма с городским гербом",
+            "text": "Раздел «Ратуша Уффенхайма» теперь показывает герб города — с согласия города Уффенхайм. Так ты сразу узнаешь публикации из ратуши.",
+            "quelle": "111c96739e262f8bd1e173ff3d98f799cd2017ec"
+        }
+    },
     "uffi-handy-reihenfolge": {
         "en": {
             "titel": "Uffi on your phone: new messages at the bottom",
