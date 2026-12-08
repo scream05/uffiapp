@@ -1,4 +1,31 @@
 {
+    "ausflugstipps-bayerncloud": {
+        "en": {
+            "titel": "New: Day Trip Tips & Tours",
+            "text": "Under \"More\" → \"Day Trip Tips\" you'll find sights, hiking and cycling tours, events, places to eat and playgrounds within 50 km – with a map and updated daily from the BayernCloud Tourismus. Uffi knows the tips too.",
+            "quelle": "69aeae1b4d6689a89f6679bbf839a4510dcd5a96"
+        },
+        "uk": {
+            "titel": "Новинка: поради для поїздок і маршрути",
+            "text": "У розділі «Ще» → «Поради для поїздок» ти знайдеш цікаві місця, піші та велосипедні маршрути, події, заклади, де можна перекусити, та дитячі майданчики в радіусі 50 км – з картою та щодня оновленими даними з BayernCloud Tourismus. Uffi теж знає ці поради.",
+            "quelle": "69aeae1b4d6689a89f6679bbf839a4510dcd5a96"
+        },
+        "ar": {
+            "titel": "جديد: نصائح للرحلات والجولات",
+            "text": "ستجد تحت «المزيد» ← «نصائح للرحلات» أماكن تستحق الزيارة، وجولات المشي وركوب الدراجات، وفعاليات، وأماكن لتناول الطعام، وملاعب للأطفال ضمن محيط 50 كم، مع خريطة ومعلومات محدَّثة يوميًا من BayernCloud Tourismus. حتى Uffi يعرف هذه النصائح.",
+            "quelle": "69aeae1b4d6689a89f6679bbf839a4510dcd5a96"
+        },
+        "tr": {
+            "titel": "Yeni: Gezi önerileri ve turlar",
+            "text": "„Daha fazla“ → „Gezi önerileri“ bölümünde 50 km çevrede görülmeye değer yerleri, yürüyüş ve bisiklet turlarını, etkinlikleri, yemek molası için uğrayabileceğin yerleri ve oyun alanlarını bulabilirsin – harita ile birlikte ve BayernCloud Tourismus'tan her gün güncellenerek. Uffi de bu önerileri biliyor.",
+            "quelle": "69aeae1b4d6689a89f6679bbf839a4510dcd5a96"
+        },
+        "ru": {
+            "titel": "Новинка: идеи для поездок и маршруты",
+            "text": "В разделе «Ещё» → «Идеи для поездок» ты найдёшь достопримечательности, пешие и велосипедные маршруты, мероприятия, места, где можно перекусить, и детские площадки в радиусе 50 км — с картой и ежедневно обновляемой информацией из BayernCloud Tourismus. Uffi тоже знает эти советы.",
+            "quelle": "69aeae1b4d6689a89f6679bbf839a4510dcd5a96"
+        }
+    },
     "uffi-eingabe-nach-bestaetigung": {
         "en": {
             "titel": "Uffi: Input field only after confirmation",

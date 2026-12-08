@@ -1,0 +1,10 @@
+{
+  "id": "ausflug",
+  "name": "Ausflugstipps & Touren",
+  "description": "Sehenswürdigkeiten, Touren, Veranstaltungen, Einkehr und Unterkünfte im Umkreis von 50 km um Uffenheim (offene Daten der BayernCloud Tourismus).",
+  "keywords": ["ausflug", "tourismus", "bayerncloud", "touren"],
+  "version": "0.1.0",
+  "humhub": {
+    "minVersion": "1.18"
+  }
+}

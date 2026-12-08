@@ -174,4 +174,5 @@ return [
     'Kommentare sind auf dieser Plattform abgeschaltet.' => 'Bu platformda yorumlar kapatılmıştır.',
     'Zuletzt aktiv' => 'Son etkinlik',
     'Letzte Anmeldung' => 'Son giriş',
+    'Ausflugstipps' => 'Gezi önerileri',
 ];

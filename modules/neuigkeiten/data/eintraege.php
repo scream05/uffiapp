@@ -10,6 +10,10 @@
  * link   optional [Space-URL oder null, Route] für den Knopf „Ansehen“
  */
 return [
+    ['id' => 'ausflugstipps-bayerncloud', 'datum' => '2026-12-08', 'art' => 'neu', 'popup' => true,
+        'titel' => 'Neu: Ausflugstipps & Touren',
+        'text' => 'Unter „Mehr“ → „Ausflugstipps“ findest du Sehenswertes, Wander- und Radtouren, Veranstaltungen, Einkehr und Spielplätze im Umkreis von 50 km – mit Karte und täglich aktuell aus der BayernCloud Tourismus. Auch Uffi kennt die Tipps.',
+        'link' => [null, '/ausflug/index/index']],
     ['id' => 'uffi-eingabe-nach-bestaetigung', 'datum' => '2026-12-08', 'art' => 'besser', 'popup' => false,
         'titel' => 'Uffi: Eingabefeld erst nach Bestätigung',
         'text' => 'Das Feld zum Schreiben an Uffi erscheint jetzt erst, wenn du die beiden Häkchen gesetzt und bestätigt hast. So ist klarer, was zuerst zu tun ist.'],

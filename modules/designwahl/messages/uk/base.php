@@ -174,4 +174,5 @@ return [
     'Kommentare sind auf dieser Plattform abgeschaltet.' => 'Коментарі на цій платформі вимкнено.',
     'Zuletzt aktiv' => 'Остання активність',
     'Letzte Anmeldung' => 'Останній вхід',
+    'Ausflugstipps' => 'Поради для поїздок',
 ];

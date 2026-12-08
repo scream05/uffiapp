@@ -1132,6 +1132,56 @@ def main():
     print(f'{datetime.now():%Y-%m-%d %H:%M:%S}: {summary}, {embedded} Embeddings berechnet')
 
 
+AUSFLUG_DATEI = os.path.join(os.path.dirname(ROOT), 'humhub-data', 'bayerncloud', 'daten.json')
+AUSFLUG_RUBRIK = {'sehenswert': 'Sehenswürdigkeit', 'touren': 'Tour (Wandern/Rad)', 'veranstaltungen': 'Veranstaltung',
+                  'natur': 'Natur', 'familie': 'Spielplatz', 'freizeit': 'Freizeit', 'einkehren': 'Einkehren (Gastronomie)',
+                  'uebernachten': 'Unterkunft', 'mobilitaet': 'Mobilität/Ladestation'}
+
+
+def community_ausflug():
+    """Ausflugstipps aus der BayernCloud Tourismus (scripts/bayerncloud.py, offene Lizenzen) als [(rel, titel, url, text)].
+    Nur Einträge, die gerade in der App stehen; Lizenz und Urheber stehen in jedem Text (Namensnennung)."""
+    if not os.path.exists(AUSFLUG_DATEI):
+        return []
+    d = json.load(open(AUSFLUG_DATEI, encoding='utf-8'))
+    found = []
+    for e in d.get('eintraege', []):
+        art = AUSFLUG_RUBRIK.get(e['rubrik'], 'Ausflugstipp')
+        ort = e.get('ort') or ''
+        km = f"{e['km']:.1f}".replace('.', ',')
+        titel = f"Ausflugstipp ({art}): {e['name']}" + (f" in {ort}" if ort and ort.lower() not in e['name'].lower() else '') + f", {km} km von Uffenheim"
+        lage = 'in Uffenheim' if 'uffenheim' in ort.lower() else 'im Umkreis von Uffenheim (außerhalb der Stadt)'
+        lines = [f"{art} {lage}. Ort: {ort or 'siehe Beschreibung'}, {km} km Luftlinie vom Marktplatz Uffenheim."]
+        if e.get('termine'):
+            lines.append('Termine: ' + '; '.join(
+                datetime.fromisoformat(a).strftime('%d.%m.%Y %H:%M').replace(' 00:00', '') + ' bis '
+                + datetime.fromisoformat(b).strftime('%d.%m.%Y %H:%M').replace(' 00:00', '').replace(' 23:59', '')
+                for a, b in e['termine'][:5]))
+        if e['rubrik'] == 'touren':
+            fakten = []
+            if e.get('laenge_km'):
+                fakten.append(str(e['laenge_km']).replace('.', ',') + ' km lang')
+            if e.get('dauer_min'):
+                fakten.append('ca. ' + f"{e['dauer_min'] / 60:.1f}".replace('.', ',') + ' Std.')
+            if e.get('aufstieg_m'):
+                fakten.append(f"{e['aufstieg_m']} m bergauf")
+            fakten.append('Rundweg' if e.get('rundweg') else 'Streckenweg')
+            lines.append('Tour: ' + ', '.join(fakten))
+        if e.get('text'):
+            lines += ['', e['text'][:800] + (' …' if len(e['text']) > 800 else '')]
+        kontakt = [f'- {l}: {v}' for l, v in (('Adresse', ', '.join(x for x in (e.get('strasse'), f"{e.get('plz', '')} {ort}".strip()) if x)),
+                                               ('Veranstaltungsort', e.get('ort_name') if e.get('ort_name') != e['name'] else ''),
+                                               ('Telefon', e.get('telefon')), ('Website', e.get('web'))) if v]
+        if kontakt:
+            lines += ['', *kontakt]
+        lines += ['', f"Quelle: {e.get('urheber') or 'unbekannt'}, Lizenz {e['lizenz']}, über BayernCloud Tourismus "
+                      f"(Stand {d.get('stand', '')[:10]}). Angaben ohne Gewähr."]
+        slug = re.sub(r'[^a-z0-9]+', '-', e['name'].lower().translate(str.maketrans({'ä': 'ae', 'ö': 'oe', 'ü': 'ue', 'ß': 'ss'}))).strip('-')[:60]
+        found.append((f"community/ausflug/{e['rubrik']}/{slug}-{e['id'][:8]}.md", titel,
+                      f"https://community.rundumuffni.de/ausflug/index/eintrag?id={e['id']}", '\n'.join(lines)))
+    return found
+
+
 def community_written():
     try:
         written = [write(rel, title, url, text, extra={'space': r['space'], 'oeffentlich': 'ja' if r['offen'] else 'nein',
@@ -1160,6 +1210,12 @@ def community_written():
     except Exception as e:
         print(f'! Hilfe-Seiten nicht gelesen: {e}', file=sys.stderr)
         for d, _, files in os.walk(os.path.join(ROOT, 'community', 'hilfe')):
+            written += [(os.path.relpath(os.path.join(d, f), ROOT), False, False) for f in files if f.endswith('.md')]
+    try:
+        written += [write(rel, title, url, text) for rel, title, url, text in community_ausflug()]
+    except Exception as e:
+        print(f'! Ausflugstipps nicht gelesen: {e}', file=sys.stderr)
+        for d, _, files in os.walk(os.path.join(ROOT, 'community', 'ausflug')):
             written += [(os.path.relpath(os.path.join(d, f), ROOT), False, False) for f in files if f.endswith('.md')]
     try:
         written += [write(rel, title, url, text, always=immer) for rel, title, url, text, immer in community_bekanntmachungen()]

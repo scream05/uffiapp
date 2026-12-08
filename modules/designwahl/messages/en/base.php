@@ -174,4 +174,5 @@ return [
     'Kommentare sind auf dieser Plattform abgeschaltet.' => 'Comments are switched off on this platform.',
     'Zuletzt aktiv' => 'Last active',
     'Letzte Anmeldung' => 'Last login',
+    'Ausflugstipps' => 'Day trip tips',
 ];

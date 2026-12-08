@@ -23,6 +23,7 @@ nach § 13 der AGPL-3.0 veröffentlicht.
 | `modules/neuigkeiten` | Neuigkeiten-Seite (neue Funktionen, Verbesserungen, Fehlerbehebungen) und einmaliges Popup auf der Startseite |
 | `modules/notdienst` | Notrufnummern und Apotheken-Notdienst |
 | `modules/statistik` | Cookielose Besucherstatistik für Admins (Tages-Salz, keine IP gespeichert) |
+| `modules/ausflug` | Ausflugstipps & Touren im Umkreis von 50 km (offene Daten der BayernCloud Tourismus, Lizenz je Eintrag; Abruf mit `scripts/bayerncloud.py`, eigener API-Schlüssel nötig) |
 | `modules/tanken` | Spritpreise rund um Uffenheim (Daten MTS-K über Tankerkönig, CC BY 4.0; eigener API-Schlüssel nötig) |
 | `modules/vereine` | Vereinsverzeichnis mit Vorstellungsseiten und Terminen |
 | `modules/verzeichnis` | Gemeinsame Basisklassen für Gewerbe- und Vereinsverzeichnis (Beiträge, Verwalter, Bilder); muss eingebunden, aber nicht aktiviert sein |

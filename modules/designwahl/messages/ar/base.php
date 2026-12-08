@@ -174,4 +174,5 @@ return [
     'Kommentare sind auf dieser Plattform abgeschaltet.' => 'التعليقات معطّلة على هذه المنصة.',
     'Zuletzt aktiv' => 'آخر نشاط',
     'Letzte Anmeldung' => 'آخر تسجيل دخول',
+    'Ausflugstipps' => 'نصائح للرحلات',
 ];

@@ -18,7 +18,7 @@ class Module extends \humhub\components\Module
      * Übersetzungen in <modul>/messages/<sprache>/base.php (en, uk, ar, tr, ru). Registrierung in Events::onBeforeRequest.
      */
     public const DEUTSCHE_MODULE = ['abfuhr', 'designwahl', 'gewerbe', 'ki-assistent', 'maengelmelder', 'mitteilungsblatt',
-        'neuigkeiten', 'notdienst', 'statistik', 'tanken', 'uebersicht', 'vereine', 'vorschlaege', 'kurse', 'stadtrat', 'wochenblick'];
+        'neuigkeiten', 'notdienst', 'statistik', 'tanken', 'uebersicht', 'vereine', 'vorschlaege', 'kurse', 'stadtrat', 'wochenblick', 'ausflug'];
 
     /**
      * Umschalter „Design: …“ im Profilmenü anzeigen? Seit 15.10.2026 aus (alle nutzen „Uffi frisch“); die Technik
@@ -56,6 +56,7 @@ class Module extends \humhub\components\Module
         'notdienste' => ['Notdienste', 'medkit', null, '/notdienst/index', 'rot'],
         'oeffnungszeiten' => ['Öffnungszeiten', 'clock-o', null, '/oeffnungszeiten/index', 'gold'],
         'mitteilungsblatt' => ['Mitteilungsblatt', 'newspaper-o', null, '/mitteilungsblatt/index', 'blau'],
+        'ausflug' => ['Ausflugstipps', 'map-signs', null, '/ausflug/index/index', 'gruen'],
     ];
 
     /** Angezeigter (übersetzter) Text eines Ziels aus LEISTE/MEHR – die Konstanten bleiben deutsch */
@@ -71,6 +72,7 @@ class Module extends \humhub\components\Module
             'notdienste' => Yii::t('DesignwahlModule.base', 'Notdienste'),
             'oeffnungszeiten' => Yii::t('DesignwahlModule.base', 'Öffnungszeiten'),
             'mitteilungsblatt' => Yii::t('DesignwahlModule.base', 'Mitteilungsblatt'),
+            'ausflug' => Yii::t('DesignwahlModule.base', 'Ausflugstipps'),
             default => self::LEISTE[$id][0] ?? self::MEHR[$id][0] ?? $id,
         };
     }

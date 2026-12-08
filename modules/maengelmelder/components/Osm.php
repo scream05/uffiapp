@@ -13,8 +13,11 @@ class Osm
     private const UA = 'community.rundumuffni.de Maengelmelder (smartcity@buergerliste-uffenheim.de)';
     private const TILE_URL = 'https://tile.openstreetmap.org/%d/%d/%d.png';
     private const CACHE_DAYS = 30;
-    /** Nur Kacheln rund um Uffenheim (kein offener Proxy) */
+    /** Nur Kacheln rund um Uffenheim (kein offener Proxy): Zoom 13–14 */
     private const TILE_BOUNDS = ['south' => 49.35, 'west' => 9.95, 'north' => 49.75, 'east' => 10.55];
+    /** Übersichtszoom 9–12: Umkreis 50 km für die Ausflugstipps (modules/ausflug), wenige hundert Kacheln */
+    private const WEIT_ZOOM = 12;
+    private const WEIT_BOUNDS = ['south' => 49.08, 'west' => 9.52, 'north' => 50.01, 'east' => 10.95];
     /** Ab dieser Zoomstufe nur das Stadtgebiet mit Ortsteilen (sonst wären es Hunderttausende Kacheln) */
     private const NAH_ZOOM = 15;
     public const NAH_BOUNDS = ['south' => 49.46, 'west' => 10.10, 'north' => 49.62, 'east' => 10.36];
@@ -26,7 +29,7 @@ class Osm
     /** PNG-Daten einer Kachel oder null, wenn außerhalb des erlaubten Bereichs/Zooms */
     public static function tile(int $z, int $x, int $y): ?string
     {
-        if ($z < 10 || $z > 19 || $x < 0 || $y < 0 || $x >= 2 ** $z || $y >= 2 ** $z) {
+        if ($z < 9 || $z > 19 || $x < 0 || $y < 0 || $x >= 2 ** $z || $y >= 2 ** $z) {
             return null;
         }
         // Kachelgrenzen in Grad
@@ -35,7 +38,7 @@ class Osm
         $east = ($x + 1) / $n * 360 - 180;
         $north = rad2deg(atan(sinh(M_PI * (1 - 2 * $y / $n))));
         $south = rad2deg(atan(sinh(M_PI * (1 - 2 * ($y + 1) / $n))));
-        $b = $z >= self::NAH_ZOOM ? self::NAH_BOUNDS : self::TILE_BOUNDS;
+        $b = $z >= self::NAH_ZOOM ? self::NAH_BOUNDS : ($z <= self::WEIT_ZOOM ? self::WEIT_BOUNDS : self::TILE_BOUNDS);
         if ($east < $b['west'] || $west > $b['east'] || $north < $b['south'] || $south > $b['north']) {
             return null;
         }
