@@ -466,5 +466,13 @@
       "11\\.11\\.2024|November 2024",
       "mitteilungsblatt\\/index\\/lesen"
     ]
+  },
+  {
+    "frage": "Welche Radtour kann ich in der Nähe von Uffenheim machen?",
+    "erwartet": [
+      "Hegereiter",
+      "ausflug\\/index\\/eintrag\\?id=",
+      "CC BY"
+    ]
   }
 ]
