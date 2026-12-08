@@ -38,7 +38,7 @@ use yii\helpers\Url;
         <?= Html::endForm() ?>
     <?php endif ?>
     <div class="ki-panel-foot">
-        <form class="ki-form">
+        <form class="ki-form"<?= $ageConfirmed ? '' : ' hidden' ?>><?php // erst nach Bestätigung zeigen (08.12.2026) ?>
             <div class="input-group">
                 <input type="text" class="form-control ki-input" maxlength="2000" autocomplete="off"
                        dir="auto" placeholder="<?= Yii::t('KiAssistentModule.base', 'Deine Frage …') ?>" aria-label="<?= Yii::t('KiAssistentModule.base', 'Deine Frage') ?>" <?= $enabled ? '' : 'disabled' ?>>

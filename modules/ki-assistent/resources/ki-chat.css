@@ -132,3 +132,7 @@ body:has(.ki-page) .ki-panel { display: none !important; }
 }
 .ki-msg-model a[target="_blank"]:not(.btn):not([data-r])::after { content: " ↗"; font-weight: 400; text-decoration: none; display: inline-block; }
 [data-bs-theme="dark"] .ki-msg-model a[href]:not(.btn):not([data-r]) { color: #9cc3dc; }
+
+/* Eingabefeld erst nach Bestätigung von Alter + Einwilligung (08.12.2026) */
+.ki-form[hidden] { display: none !important; }
+.ki-panel-foot .ki-form[hidden] + .ki-links { margin-top: 0; }

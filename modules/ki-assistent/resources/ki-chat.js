@@ -265,6 +265,7 @@ window.kiChat = function (root, opts) {
 
     return {
         enable: function () {
+            if (form) form.hidden = false; // Eingabefeld erst nach Bestätigung sichtbar (08.12.2026)
             root.querySelectorAll('.ki-form input, .ki-form button').forEach(function (el) { el.disabled = false; });
         },
         focus: function () { input.focus(); }

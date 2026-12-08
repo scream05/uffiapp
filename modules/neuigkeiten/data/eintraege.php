@@ -10,6 +10,9 @@
  * link   optional [Space-URL oder null, Route] für den Knopf „Ansehen“
  */
 return [
+    ['id' => 'uffi-eingabe-nach-bestaetigung', 'datum' => '2026-12-08', 'art' => 'besser', 'popup' => false,
+        'titel' => 'Uffi: Eingabefeld erst nach Bestätigung',
+        'text' => 'Das Feld zum Schreiben an Uffi erscheint jetzt erst, wenn du die beiden Häkchen gesetzt und bestätigt hast. So ist klarer, was zuerst zu tun ist.'],
     ['id' => 'name-uffi-app', 'datum' => '2026-12-07', 'art' => 'besser', 'popup' => false,
         'titel' => 'Neuer Name: Uffi-App',
         'text' => 'Die Plattform heißt jetzt Uffi-App. Adresse, Konto und Inhalte bleiben gleich. Hast du sie schon auf dem Startbildschirm, steht dort eventuell noch der alte Name, bis du das Symbol neu hinzufügst.'],

@@ -68,7 +68,8 @@ $this->registerJs('window.kiChatDomains = ' . json_encode(Yii::$app->getModule('
             <?php endif ?>
             <?php $enabled = $configured && $ageConfirmed ?>
             <div id="ki-messages" class="ki-messages" role="log" aria-live="polite" aria-relevant="additions" aria-label="<?= Yii::t('KiAssistentModule.base', 'Gespräch mit Uffi') ?>"></div>
-            <form id="ki-form" class="ki-form">
+            <?php // Eingabefeld erst nach Bestätigung von Alter + Einwilligung zeigen (08.12.2026) ?>
+            <form id="ki-form" class="ki-form"<?= $ageConfirmed ? '' : ' hidden' ?>>
                 <div class="input-group">
                     <input type="text" id="ki-input" class="form-control ki-input" maxlength="2000" autocomplete="off"
                            dir="auto" placeholder="<?= Yii::t('KiAssistentModule.base', 'z. B. Wann kommt die nächste Biotonne? · Laterne kaputt in der Hauptstraße · Saisonkarte beantragen') ?>" <?= $enabled ? '' : 'disabled' ?>>

@@ -1,4 +1,31 @@
 {
+    "uffi-eingabe-nach-bestaetigung": {
+        "en": {
+            "titel": "Uffi: Input field only after confirmation",
+            "text": "The field for writing to Uffi now only appears once you've ticked both checkboxes and confirmed. That makes it clearer what you need to do first.",
+            "quelle": "976dd8eb8191d4c6a55711c16215a99077cc4bbd"
+        },
+        "uk": {
+            "titel": "Uffi: поле введення з'являється лише після підтвердження",
+            "text": "Поле для повідомлень до Uffi тепер з'являється лише після того, як ти поставиш обидві галочки та підтвердиш свій вибір. Так стає зрозуміліше, що потрібно зробити спочатку.",
+            "quelle": "976dd8eb8191d4c6a55711c16215a99077cc4bbd"
+        },
+        "ar": {
+            "titel": "Uffi: حقل الكتابة يظهر فقط بعد التأكيد",
+            "text": "حقل الكتابة إلى Uffi صار يظهر الآن فقط بعد أن تضع علامتَي الاختيار وتؤكّد ذلك. بهذه الطريقة يكون الأمر أوضح بخصوص ما عليك فعله أولاً.",
+            "quelle": "976dd8eb8191d4c6a55711c16215a99077cc4bbd"
+        },
+        "tr": {
+            "titel": "Uffi: Giriş alanı artık onaydan sonra görünüyor",
+            "text": "Uffi'ye yazmak için kullandığın alan artık ancak iki onay kutusunu işaretleyip onayladıktan sonra görünüyor. Böylece önce ne yapman gerektiği daha net anlaşılıyor.",
+            "quelle": "976dd8eb8191d4c6a55711c16215a99077cc4bbd"
+        },
+        "ru": {
+            "titel": "Uffi: поле ввода только после подтверждения",
+            "text": "Поле для сообщений Uffi теперь появляется только после того, как ты поставишь обе галочки и подтвердишь выбор. Так понятнее, что нужно сделать в первую очередь.",
+            "quelle": "976dd8eb8191d4c6a55711c16215a99077cc4bbd"
+        }
+    },
     "name-uffi-app": {
         "en": {
             "titel": "New name: Uffi-App",
