@@ -1,6 +1,6 @@
 <?php
 /**
- * Bereich „Heute & morgen“ der Startseite (KalenderController::actionHeute, eingesetzt von neu.js).
+ * Bereich „Was steht an?“ der Startseite (KalenderController::actionHeute, eingesetzt von neu.js).
  *
  * @var array $laeuft mehrtägige Termine, die schon laufen
  * @var array $tage ['heute' => [...], 'morgen' => [...]]
@@ -29,12 +29,11 @@ $block = function (string $titel, array $liste, string $klasse = '') use ($zeile
 };
 ?>
 <div class="dn-tm-kopf">
-    <h2><?= $naechste !== [] ? Yii::t('DesignwahlModule.base', 'Nächste Termine') : Yii::t('DesignwahlModule.base', 'Heute & morgen') ?></h2>
+    <h2><?= Yii::t('DesignwahlModule.base', 'Was steht an?') ?></h2>
     <a class="dn-tm-alle" href="<?= Html::encode($alleUrl) ?>"><?= Yii::t('DesignwahlModule.base', 'Alle Termine') ?> <i class="fa fa-angle-right" aria-hidden="true"></i></a>
 </div>
 <?php if ($naechste !== []): ?>
-    <p class="dn-tm-leer"><?= Yii::t('DesignwahlModule.base', 'Heute und morgen steht nichts im Kalender.') ?></p>
-    <?= $block('', $naechste) ?>
+    <?= $block(Yii::t('DesignwahlModule.base', 'Demnächst'), $naechste) ?>
 <?php else: ?>
     <?= $block(Yii::t('DesignwahlModule.base', 'Heute'), $tage['heute']) ?>
     <?= $block(Yii::t('DesignwahlModule.base', 'Morgen, {datum}', ['datum' => $morgenDatum]), $tage['morgen']) ?>

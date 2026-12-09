@@ -177,9 +177,7 @@ return [
     'Ausflugstipps' => 'Идеи для поездок',
     'ganztägig' => 'весь день',
     '{zeit} Uhr' => '{zeit}',
-    'Nächste Termine' => 'Ближайшие мероприятия',
-    'Heute & morgen' => 'Сегодня и завтра',
     'Alle Termine' => 'Все мероприятия',
-    'Heute und morgen steht nichts im Kalender.' => 'Сегодня и завтра в календаре ничего нет.',
-    'Termine heute und morgen' => 'Мероприятия сегодня и завтра',
+    'Was steht an?' => 'Что намечается?',
+    'Demnächst' => 'Скоро',
 ];

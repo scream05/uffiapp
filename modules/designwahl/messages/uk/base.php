@@ -177,9 +177,7 @@ return [
     'Ausflugstipps' => 'Поради для поїздок',
     'ganztägig' => 'весь день',
     '{zeit} Uhr' => '{zeit}',
-    'Nächste Termine' => 'Найближчі події',
-    'Heute & morgen' => 'Сьогодні й завтра',
     'Alle Termine' => 'Усі події',
-    'Heute und morgen steht nichts im Kalender.' => 'Сьогодні й завтра в календарі нічого немає.',
-    'Termine heute und morgen' => 'Події сьогодні й завтра',
+    'Was steht an?' => 'Що відбувається?',
+    'Demnächst' => 'Незабаром',
 ];

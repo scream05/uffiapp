@@ -124,7 +124,7 @@ class DesignNeu extends Widget
                 'Vorhersage und Warnungen: Deutscher Wetterdienst (über Bright Sky), Stand {zeit} Uhr. Prozentwerte: Regenwahrscheinlichkeit.' => Yii::t('DesignwahlModule.base', 'Vorhersage und Warnungen: Deutscher Wetterdienst (über Bright Sky), Stand {zeit} Uhr. Prozentwerte: Regenwahrscheinlichkeit.'),
                 'Vorhersage wird geladen …' => Yii::t('DesignwahlModule.base', 'Vorhersage wird geladen …'),
                 'Die Vorhersage ist gerade nicht erreichbar. Bitte später noch einmal versuchen.' => Yii::t('DesignwahlModule.base', 'Die Vorhersage ist gerade nicht erreichbar. Bitte später noch einmal versuchen.'),
-                'Termine heute und morgen' => Yii::t('DesignwahlModule.base', 'Termine heute und morgen'),
+                'Was steht an?' => Yii::t('DesignwahlModule.base', 'Was steht an?'),
                 'Hinweis aufklappen' => Yii::t('DesignwahlModule.base', 'Hinweis aufklappen'),
                 'Hinweis einklappen' => Yii::t('DesignwahlModule.base', 'Hinweis einklappen'),
                 'Notdienste, Öffnungszeiten, Spritpreise und Termine' => Yii::t('DesignwahlModule.base', 'Notdienste, Öffnungszeiten, Spritpreise und Termine'),

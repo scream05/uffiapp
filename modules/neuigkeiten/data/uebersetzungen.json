@@ -1,29 +1,29 @@
 {
     "startseite-heute-morgen": {
         "en": {
-            "titel": "Home page: today's and tomorrow's events",
-            "text": "Below the greeting, you can now see at a glance what's happening in Uffenheim today and tomorrow – and what's going on right now. Newly added events no longer appear among the posts, but in the calendar.",
-            "quelle": "7c41ef1092ca392af722d0e54005e16b07cfb309"
+            "titel": "Home page: What's on?",
+            "text": "Below the greeting, \"What's on?\" now shows today's and tomorrow's events – with poster – and what's happening right now. If nothing is going on on either day, you'll see the next three events. Newly added events no longer appear among the posts, but in the calendar instead.",
+            "quelle": "da2015ca8d10945e5a7ec4ced33a78264d3628d3"
         },
         "uk": {
-            "titel": "Головна сторінка: події на сьогодні та завтра",
-            "text": "Під привітанням ти тепер одразу бачиш, що сьогодні й завтра відбувається в Uffenheim — і що триває просто зараз. Нові події більше не з’являються серед дописів, а додаються до календаря.",
-            "quelle": "7c41ef1092ca392af722d0e54005e16b07cfb309"
+            "titel": "Головна сторінка: що відбувається?",
+            "text": "Під привітанням розділ «Що відбувається?» тепер показує події на сьогодні та завтра — з афішею — і те, що йде просто зараз. Якщо в ці два дні нічого немає, ти побачиш наступні три події. Нові події більше не відображаються серед дописів, а з'являються в календарі.",
+            "quelle": "da2015ca8d10945e5a7ec4ced33a78264d3628d3"
         },
         "ar": {
-            "titel": "الصفحة الرئيسية: فعاليات اليوم وغدًا",
-            "text": "تحت التحية صار بإمكانك الآن أن ترى بنظرة واحدة ما الذي يحدث اليوم وغدًا في Uffenheim، وما الذي يجري في هذه اللحظة. الفعاليات المضافة حديثًا لم تعد تظهر بين المنشورات، بل في التقويم.",
-            "quelle": "7c41ef1092ca392af722d0e54005e16b07cfb309"
+            "titel": "الصفحة الرئيسية: ما الذي ينتظرنا؟",
+            "text": "تحت عبارة الترحيب يعرض لك قسم «ما الذي ينتظرنا؟» الآن فعاليات اليوم وغدًا – مع الملصق – وما يجري حاليًا. وإذا لم يكن هناك شيء في اليومين، فسترى الفعاليات الثلاثة القادمة. أما الفعاليات المضافة حديثًا فلم تعد تظهر بين المنشورات، بل في التقويم.",
+            "quelle": "da2015ca8d10945e5a7ec4ced33a78264d3628d3"
         },
         "tr": {
-            "titel": "Ana sayfa: Bugünün ve yarının etkinlikleri",
-            "text": "Karşılama mesajının altında artık Uffenheim'da bugün ve yarın neler olduğunu ve şu anda neler yaşandığını tek bakışta görebilirsin. Yeni eklenen etkinlikler bunun için artık gönderilerin arasında değil, takvimde yer alıyor.",
-            "quelle": "7c41ef1092ca392af722d0e54005e16b07cfb309"
+            "titel": "Ana sayfa: Neler var?",
+            "text": "Karşılama mesajının altında \"Neler var?\" bölümü artık bugünün ve yarının etkinliklerini – afişiyle birlikte – ve şu anda devam edenleri gösteriyor. Her iki günde de etkinlik yoksa, bir sonraki üç etkinliği görürsün. Yeni eklenen etkinlikler artık gönderilerin arasında değil, takvimde yer alıyor.",
+            "quelle": "da2015ca8d10945e5a7ec4ced33a78264d3628d3"
         },
         "ru": {
-            "titel": "Главная страница: события на сегодня и завтра",
-            "text": "Под приветствием ты теперь с первого взгляда видишь, что сегодня и завтра происходит в Uffenheim — и что идёт прямо сейчас. Новые события больше не появляются среди публикаций, а находятся в календаре.",
-            "quelle": "7c41ef1092ca392af722d0e54005e16b07cfb309"
+            "titel": "Главная страница: Что намечается?",
+            "text": "Под приветствием блок «Что намечается?» теперь показывает события на сегодня и завтра — с афишей — и то, что проходит прямо сейчас. Если в оба дня ничего нет, ты увидишь три ближайших события. Новые события теперь не отображаются среди публикаций, а находятся в календаре.",
+            "quelle": "da2015ca8d10945e5a7ec4ced33a78264d3628d3"
         }
     },
     "begruessung-ohne-trennung": {

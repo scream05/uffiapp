@@ -177,9 +177,7 @@ return [
     'Ausflugstipps' => 'نصائح للرحلات',
     'ganztägig' => 'طوال اليوم',
     '{zeit} Uhr' => 'الساعة {zeit}',
-    'Nächste Termine' => 'الفعاليات القادمة',
-    'Heute & morgen' => 'اليوم وغدًا',
     'Alle Termine' => 'كل الفعاليات',
-    'Heute und morgen steht nichts im Kalender.' => 'لا توجد فعاليات في التقويم اليوم أو غدًا.',
-    'Termine heute und morgen' => 'فعاليات اليوم وغدًا',
+    'Was steht an?' => 'ما الذي ينتظرنا؟',
+    'Demnächst' => 'قريبًا',
 ];

@@ -177,9 +177,7 @@ return [
     'Ausflugstipps' => 'Gezi önerileri',
     'ganztägig' => 'tüm gün',
     '{zeit} Uhr' => 'saat {zeit}',
-    'Nächste Termine' => 'Yaklaşan etkinlikler',
-    'Heute & morgen' => 'Bugün ve yarın',
     'Alle Termine' => 'Tüm etkinlikler',
-    'Heute und morgen steht nichts im Kalender.' => 'Bugün ve yarın takvimde etkinlik yok.',
-    'Termine heute und morgen' => 'Bugün ve yarın etkinlikler',
+    'Was steht an?' => 'Neler var?',
+    'Demnächst' => 'Yakında',
 ];

@@ -11,8 +11,8 @@
  */
 return [
     ['id' => 'startseite-heute-morgen', 'datum' => '2026-12-09', 'art' => 'besser', 'popup' => false,
-        'titel' => 'Startseite: Termine von heute und morgen',
-        'text' => 'Unter der Begrüßung siehst du jetzt auf einen Blick, was heute und morgen in Uffenheim los ist – und was gerade läuft. Neu eingetragene Termine stehen dafür nicht mehr zwischen den Beiträgen, sondern im Kalender.',
+        'titel' => 'Startseite: Was steht an?',
+        'text' => 'Unter der Begrüßung zeigt „Was steht an?“ jetzt die Termine von heute und morgen – mit Plakat – und was gerade läuft. Ist an beiden Tagen nichts, siehst du die nächsten drei Termine. Neu eingetragene Termine stehen dafür nicht mehr zwischen den Beiträgen, sondern im Kalender.',
         'link' => ['veranstaltungen', '/calendar/view/index']],
     ['id' => 'begruessung-ohne-trennung', 'datum' => '2026-12-09', 'art' => 'behoben', 'popup' => false,
         'titel' => 'Begrüßung ohne Silbentrennung',

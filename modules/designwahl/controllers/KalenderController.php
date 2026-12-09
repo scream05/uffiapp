@@ -68,11 +68,11 @@ class KalenderController extends Controller
         return $urls;
     }
 
-    /** Spaces, deren Termine nicht in „Heute & morgen“ gehören (Abfuhr hat eigene Seite und Erinnerung) */
+    /** Spaces, deren Termine nicht in „Was steht an?“ gehören (Abfuhr hat eigene Seite und Erinnerung) */
     private const OHNE_SPACES = ['abfall-and-termine'];
 
     /**
-     * Bereich „Heute & morgen“ der Startseite (neu.js lädt ihn unter die Begrüßungskarte):
+     * Bereich „Was steht an?“ der Startseite (neu.js lädt ihn unter die Begrüßungskarte):
      * /designwahl/kalender/heute → {html}
      * Heute (noch nicht vorbei) und morgen, mehrtägige laufende Termine gesammelt unter „Läuft gerade“; ist an beiden
      * Tagen nichts, die nächsten drei Termine. Nur was der Aufrufer sehen darf (readable-Filter des Kalendermoduls).
@@ -99,7 +99,7 @@ class KalenderController extends Controller
         }
         $naechste = [];
         if ($tage['heute'] === [] && $tage['morgen'] === []) {
-            foreach ($this->termine($uebermorgen, (clone $heute)->modify('+90 days'), 20) as $t) {
+            foreach ($this->termine($uebermorgen, (clone $heute)->modify('+1 year'), 20) as $t) {
                 if ($t['start'] < $uebermorgen) {
                     continue; // läuft schon, steht oben
                 }

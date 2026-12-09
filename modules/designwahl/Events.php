@@ -810,7 +810,7 @@ JS;
 
     /**
      * Startseite im neuen Design: Termine nicht mehr im Beitragsstrom (sonst stehen frisch eingetragene Termine
-     * für in einem halben Jahr ganz oben) – sie stehen in „Heute & morgen“ (KalenderController::actionHeute)
+     * für in einem halben Jahr ganz oben) – sie stehen in „Was steht an?“ (KalenderController::actionHeute)
      * und im Kalender. In den Spaces bleiben sie im Strom.
      */
     public static function onDashboardStreamFilter($event)
@@ -824,7 +824,7 @@ JS;
         }
     }
 
-    /** Kasten „Anstehende Veranstaltungen“ auf der Startseite im neuen Design weglassen (doppelt zu „Heute & morgen“) */
+    /** Kasten „Anstehende Veranstaltungen“ auf der Startseite im neuen Design weglassen (doppelt zu „Was steht an?“) */
     public static function onDashboardSidebarRun($event)
     {
         try {

@@ -177,9 +177,7 @@ return [
     'Ausflugstipps' => 'Day trip tips',
     'ganztägig' => 'all day',
     '{zeit} Uhr' => '{zeit}',
-    'Nächste Termine' => 'Upcoming events',
-    'Heute & morgen' => 'Today & tomorrow',
     'Alle Termine' => 'All events',
-    'Heute und morgen steht nichts im Kalender.' => 'Nothing in the calendar today or tomorrow.',
-    'Termine heute und morgen' => 'Events today and tomorrow',
+    'Was steht an?' => 'What\'s on?',
+    'Demnächst' => 'Coming up',
 ];

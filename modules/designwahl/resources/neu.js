@@ -340,7 +340,7 @@
         termine(ziel.querySelector('.dn-hero'), vorlage.getAttribute('data-termine-url'));
     }
 
-    // --- „Heute & morgen“: Termine direkt unter der Begrüßungskarte (fertiges HTML vom Server) ---
+    // --- „Was steht an?“: Termine direkt unter der Begrüßungskarte (fertiges HTML vom Server) ---
     function termine(karte, url) {
         if (!karte || !url) return;
         fetch(url, {credentials: 'same-origin', cache: 'no-store', headers: {'X-Requested-With': 'XMLHttpRequest'}})
@@ -349,7 +349,7 @@
                 if (!d || !d.html || !karte.isConnected || karte.parentNode.querySelector('.dn-termine')) return;
                 var teil = document.createElement('section');
                 teil.className = 'dn-termine';
-                teil.setAttribute('aria-label', t('Termine heute und morgen'));
+                teil.setAttribute('aria-label', t('Was steht an?'));
                 teil.innerHTML = d.html;
                 karte.parentNode.insertBefore(teil, karte.nextSibling);
             })
