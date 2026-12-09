@@ -337,6 +337,23 @@
         if (kastenKnopf) kastenKnopf.remove();
         document.documentElement.classList.toggle('dn-kasten-start', kaesten());
         wetter(ziel.querySelector('.dn-hero'), vorlage.getAttribute('data-wetter-url'));
+        termine(ziel.querySelector('.dn-hero'), vorlage.getAttribute('data-termine-url'));
+    }
+
+    // --- „Heute & morgen“: Termine direkt unter der Begrüßungskarte (fertiges HTML vom Server) ---
+    function termine(karte, url) {
+        if (!karte || !url) return;
+        fetch(url, {credentials: 'same-origin', cache: 'no-store', headers: {'X-Requested-With': 'XMLHttpRequest'}})
+            .then(function (r) { return r.json(); })
+            .then(function (d) {
+                if (!d || !d.html || !karte.isConnected || karte.parentNode.querySelector('.dn-termine')) return;
+                var teil = document.createElement('section');
+                teil.className = 'dn-termine';
+                teil.setAttribute('aria-label', t('Termine heute und morgen'));
+                teil.innerHTML = d.html;
+                karte.parentNode.insertBefore(teil, karte.nextSibling);
+            })
+            .catch(function () { /* ohne Termine weiter */ });
     }
 
     // --- Fach „Mehr“ (Handy: von unten, Computer: unter der Kopfleiste) ---

@@ -10,6 +10,10 @@
  * link   optional [Space-URL oder null, Route] für den Knopf „Ansehen“
  */
 return [
+    ['id' => 'startseite-heute-morgen', 'datum' => '2026-12-09', 'art' => 'besser', 'popup' => false,
+        'titel' => 'Startseite: Termine von heute und morgen',
+        'text' => 'Unter der Begrüßung siehst du jetzt auf einen Blick, was heute und morgen in Uffenheim los ist – und was gerade läuft. Neu eingetragene Termine stehen dafür nicht mehr zwischen den Beiträgen, sondern im Kalender.',
+        'link' => ['veranstaltungen', '/calendar/view/index']],
     ['id' => 'begruessung-ohne-trennung', 'datum' => '2026-12-09', 'art' => 'behoben', 'popup' => false,
         'titel' => 'Begrüßung ohne Silbentrennung',
         'text' => 'Auf der Startseite steht „Uffenheim“ in der Begrüßung jetzt ganz in der zweiten Zeile, statt am Handy als „Uf-fenheim“ getrennt zu werden.'],

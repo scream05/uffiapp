@@ -12,7 +12,8 @@ $sprache = str_starts_with(Yii::$app->language, 'de') ? [] : ['sprache' => Yii::
 
 ?>
 <template id="dn-hero-vorlage" data-wetter-url="<?= Html::encode(Url::to(['/designwahl/wetter'] + $sprache)) ?>"
-          data-vorhersage-url="<?= Html::encode(Url::to(['/designwahl/wetter/vorhersage'] + $sprache)) ?>">
+          data-vorhersage-url="<?= Html::encode(Url::to(['/designwahl/wetter/vorhersage'] + $sprache)) ?>"
+          data-termine-url="<?= Html::encode(Url::to(['/designwahl/kalender/heute'])) ?>">
     <section class="dn-hero" aria-label="<?= Yii::t('DesignwahlModule.base', 'Begrüßung') ?>">
         <div class="dn-hero-text">
             <div class="dn-hero-zeile">

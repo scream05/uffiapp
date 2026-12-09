@@ -800,4 +800,40 @@ JS;
             $event->isValid = false;
         }
     }
+
+    /** Neues Design aktiv (Gast: Standard, sonst Wahl des Kontos)? */
+    private static function designNeu(): bool
+    {
+        $module = Yii::$app->getModule('designwahl');
+        return $module instanceof Module && $module->getDesign() === 'neu';
+    }
+
+    /**
+     * Startseite im neuen Design: Termine nicht mehr im Beitragsstrom (sonst stehen frisch eingetragene Termine
+     * für in einem halben Jahr ganz oben) – sie stehen in „Heute & morgen“ (KalenderController::actionHeute)
+     * und im Kalender. In den Spaces bleiben sie im Strom.
+     */
+    public static function onDashboardStreamFilter($event)
+    {
+        try {
+            if (self::designNeu()) {
+                $event->sender->query()->andWhere(['!=', 'content.object_model', 'humhub\\modules\\calendar\\models\\CalendarEntry']);
+            }
+        } catch (\Throwable $e) {
+            Yii::error($e, 'designwahl');
+        }
+    }
+
+    /** Kasten „Anstehende Veranstaltungen“ auf der Startseite im neuen Design weglassen (doppelt zu „Heute & morgen“) */
+    public static function onDashboardSidebarRun($event)
+    {
+        try {
+            if (self::designNeu()) {
+                $event->sender->widgets = array_values(array_filter($event->sender->widgets,
+                    fn($w) => ($w[0] ?? null) !== 'humhub\\modules\\calendar\\widgets\\UpcomingEvents'));
+            }
+        } catch (\Throwable $e) {
+            Yii::error($e, 'designwahl');
+        }
+    }
 }

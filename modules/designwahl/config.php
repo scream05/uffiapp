@@ -28,6 +28,9 @@ return [
         ['class' => 'humhub\modules\calendar\widgets\FullCalendar', 'event' => 'beforeRun', 'callback' => [Events::class, 'onFullCalendar']],
         ['class' => 'humhub\components\Controller', 'event' => 'beforeAction', 'callback' => [Events::class, 'onControllerBeforeAction']],
         ['class' => 'humhub\components\Controller', 'event' => 'afterAction', 'callback' => [Events::class, 'onControllerAfterAction']],
+        // Startseite im neuen Design: Termine nicht im Beitragsstrom und nicht in der Seitenleiste – dafür „Heute & morgen“
+        ['class' => 'humhub\modules\dashboard\stream\DashboardStreamQuery', 'event' => 'afterFilter', 'callback' => [Events::class, 'onDashboardStreamFilter']],
+        ['class' => 'humhub\modules\dashboard\widgets\Sidebar', 'event' => 'run', 'callback' => [Events::class, 'onDashboardSidebarRun']],
         ['class' => 'humhub\modules\content\widgets\WallEntryControls', 'event' => 'init', 'callback' => [Events::class, 'onWallEntryControlsInit']],
         ['class' => 'humhub\modules\content\widgets\WallEntryControls', 'event' => 'run', 'callback' => [Events::class, 'onWallEntryControlsRun']],
         // Kommentare plattformweit aus (Module::$kommentareErlaubt): Link „Kommentieren“ und Kommentarliste entfernen

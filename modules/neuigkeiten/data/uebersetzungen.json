@@ -1,4 +1,31 @@
 {
+    "startseite-heute-morgen": {
+        "en": {
+            "titel": "Home page: today's and tomorrow's events",
+            "text": "Below the greeting, you can now see at a glance what's happening in Uffenheim today and tomorrow – and what's going on right now. Newly added events no longer appear among the posts, but in the calendar.",
+            "quelle": "7c41ef1092ca392af722d0e54005e16b07cfb309"
+        },
+        "uk": {
+            "titel": "Головна сторінка: події на сьогодні та завтра",
+            "text": "Під привітанням ти тепер одразу бачиш, що сьогодні й завтра відбувається в Uffenheim — і що триває просто зараз. Нові події більше не з’являються серед дописів, а додаються до календаря.",
+            "quelle": "7c41ef1092ca392af722d0e54005e16b07cfb309"
+        },
+        "ar": {
+            "titel": "الصفحة الرئيسية: فعاليات اليوم وغدًا",
+            "text": "تحت التحية صار بإمكانك الآن أن ترى بنظرة واحدة ما الذي يحدث اليوم وغدًا في Uffenheim، وما الذي يجري في هذه اللحظة. الفعاليات المضافة حديثًا لم تعد تظهر بين المنشورات، بل في التقويم.",
+            "quelle": "7c41ef1092ca392af722d0e54005e16b07cfb309"
+        },
+        "tr": {
+            "titel": "Ana sayfa: Bugünün ve yarının etkinlikleri",
+            "text": "Karşılama mesajının altında artık Uffenheim'da bugün ve yarın neler olduğunu ve şu anda neler yaşandığını tek bakışta görebilirsin. Yeni eklenen etkinlikler bunun için artık gönderilerin arasında değil, takvimde yer alıyor.",
+            "quelle": "7c41ef1092ca392af722d0e54005e16b07cfb309"
+        },
+        "ru": {
+            "titel": "Главная страница: события на сегодня и завтра",
+            "text": "Под приветствием ты теперь с первого взгляда видишь, что сегодня и завтра происходит в Uffenheim — и что идёт прямо сейчас. Новые события больше не появляются среди публикаций, а находятся в календаре.",
+            "quelle": "7c41ef1092ca392af722d0e54005e16b07cfb309"
+        }
+    },
     "begruessung-ohne-trennung": {
         "en": {
             "titel": "Greeting without hyphenation",
@@ -704,27 +731,27 @@
     "abfuhr-auswahl-darstellung": {
         "en": {
             "titel": "Waste collection reminder displayed neatly",
-            "text": "In the settings of the waste collection reminder, the selection buttons (Kernstadt\/Ortsteil, bins, time) had shifted out of place and long texts ran under the button. Now buttons and text sit neatly side by side again.",
+            "text": "In the settings of the waste collection reminder, the selection buttons (Kernstadt/Ortsteil, bins, time) had shifted out of place and long texts ran under the button. Now buttons and text sit neatly side by side again.",
             "quelle": "d8b0a796542ca848f64a448cd8d10dab2d24ddce"
         },
         "uk": {
             "titel": "Нагадування про вивіз сміття тепер гарно відображається",
-            "text": "У налаштуваннях нагадування про вивіз сміття кнопки вибору (Kernstadt\/Ortsteil, Tonnen, Uhrzeit) зсунулися, а довгі тексти заходили під кнопку. Тепер кнопка і текст знову стоять акуратно поруч.",
+            "text": "У налаштуваннях нагадування про вивіз сміття кнопки вибору (Kernstadt/Ortsteil, Tonnen, Uhrzeit) зсунулися, а довгі тексти заходили під кнопку. Тепер кнопка і текст знову стоять акуратно поруч.",
             "quelle": "d8b0a796542ca848f64a448cd8d10dab2d24ddce"
         },
         "ar": {
             "titel": "تنسيق تذكير جمع النفايات بشكل مرتب",
-            "text": "في إعدادات تذكير جمع النفايات كانت أزرار الاختيار (المدينة الرئيسية\/الحي، الحاويات، الوقت) غير مرتبة، وكانت النصوص الطويلة تمتد أسفل الزر. الآن أصبح الزر والنص متجاورين بشكل مرتب من جديد.",
+            "text": "في إعدادات تذكير جمع النفايات كانت أزرار الاختيار (المدينة الرئيسية/الحي، الحاويات، الوقت) غير مرتبة، وكانت النصوص الطويلة تمتد أسفل الزر. الآن أصبح الزر والنص متجاورين بشكل مرتب من جديد.",
             "quelle": "d8b0a796542ca848f64a448cd8d10dab2d24ddce"
         },
         "tr": {
             "titel": "Abfuhr-Erinnerung düzgün gösteriliyor",
-            "text": "Abfuhr-Erinnerung ayarlarında seçim düğmeleri (Kernstadt\/Ortsteil, Tonnen, Uhrzeit) kaymıştı ve uzun metinler düğmenin altına taşıyordu. Artık düğme ile metin yeniden düzgün yan yana duruyor.",
+            "text": "Abfuhr-Erinnerung ayarlarında seçim düğmeleri (Kernstadt/Ortsteil, Tonnen, Uhrzeit) kaymıştı ve uzun metinler düğmenin altına taşıyordu. Artık düğme ile metin yeniden düzgün yan yana duruyor.",
             "quelle": "d8b0a796542ca848f64a448cd8d10dab2d24ddce"
         },
         "ru": {
             "titel": "Напоминание о вывозе мусора отображается корректно",
-            "text": "В настройках напоминания о вывозе мусора кнопки выбора (центр города\/пригород, контейнеры, время) съезжали, а длинные тексты заходили под кнопку. Теперь кнопка и текст снова аккуратно стоят рядом.",
+            "text": "В настройках напоминания о вывозе мусора кнопки выбора (центр города/пригород, контейнеры, время) съезжали, а длинные тексты заходили под кнопку. Теперь кнопка и текст снова аккуратно стоят рядом.",
             "quelle": "d8b0a796542ca848f64a448cd8d10dab2d24ddce"
         }
     },
@@ -984,7 +1011,7 @@
         },
         "ar": {
             "titel": "تم إخفاء مربع «آخر الأنشطة»",
-            "text": "مربع «آخر الأنشطة» على اليمين في الصفحة الرئيسية وفي الـ Spaces لم يعد ظاهرًا. ستجدين\/ستجد كل جديد كما تعوّدت مباشرةً في المنشورات.",
+            "text": "مربع «آخر الأنشطة» على اليمين في الصفحة الرئيسية وفي الـ Spaces لم يعد ظاهرًا. ستجدين/ستجد كل جديد كما تعوّدت مباشرةً في المنشورات.",
             "quelle": "39a31286b12c292dca80ee3809a79d8232ee11b7"
         },
         "tr": {

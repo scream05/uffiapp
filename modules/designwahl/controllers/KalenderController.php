@@ -4,6 +4,8 @@ namespace humhub\modules\designwahl\controllers;
 
 use humhub\components\Controller;
 use humhub\modules\calendar\models\CalendarEntry;
+use humhub\modules\calendar\models\CalendarEntryQuery;
+use humhub\modules\designwahl\Module;
 use humhub\modules\file\converter\PreviewImage;
 use humhub\modules\file\models\File;
 use Yii;
@@ -52,6 +54,112 @@ class KalenderController extends Controller
             ];
         }
         return $this->asJson($result);
+    }
+
+    /** Spaces, deren Termine nicht in „Heute & morgen“ gehören (Abfuhr hat eigene Seite und Erinnerung) */
+    private const OHNE_SPACES = ['abfall-and-termine'];
+
+    /**
+     * Bereich „Heute & morgen“ der Startseite (neu.js lädt ihn unter die Begrüßungskarte):
+     * /designwahl/kalender/heute → {html}
+     * Heute (noch nicht vorbei) und morgen, mehrtägige laufende Termine gesammelt unter „Läuft gerade“; ist an beiden
+     * Tagen nichts, die nächsten drei Termine. Nur was der Aufrufer sehen darf (readable-Filter des Kalendermoduls).
+     */
+    public function actionHeute()
+    {
+        $zone = new \DateTimeZone(Yii::$app->timeZone ?: 'Europe/Berlin');
+        $jetzt = new \DateTime('now', $zone);
+        $heute = new \DateTime('today', $zone);
+        $morgen = (clone $heute)->modify('+1 day');
+        $uebermorgen = (clone $heute)->modify('+2 days');
+
+        $tage = ['heute' => [], 'morgen' => []];
+        $laeuft = [];
+        foreach ($this->termine($heute, $uebermorgen, 60) as $t) {
+            if ($t['ende'] <= $jetzt) {
+                continue; // heute schon vorbei
+            }
+            if ($t['start'] < $heute) {
+                $laeuft[] = $t + ['text' => Yii::t('DesignwahlModule.base', 'bis {datum}', ['datum' => $this->datum($t['ende'], $t['ganztags'])])];
+                continue;
+            }
+            $tage[$t['start'] < $morgen ? 'heute' : 'morgen'][] = $t + ['text' => $this->uhrzeit($t)];
+        }
+        $naechste = [];
+        if ($tage['heute'] === [] && $tage['morgen'] === []) {
+            foreach ($this->termine($uebermorgen, (clone $heute)->modify('+90 days'), 20) as $t) {
+                if ($t['start'] < $uebermorgen) {
+                    continue; // läuft schon, steht oben
+                }
+                $naechste[] = $t + ['text' => $this->datum($t['start'], true) . ($t['ganztags'] ? '' : ' · ' . $this->uhrzeit($t))];
+                if (count($naechste) === 3) {
+                    break;
+                }
+            }
+        }
+        if ($laeuft === [] && $tage['heute'] === [] && $tage['morgen'] === [] && $naechste === []) {
+            return $this->asJson(['html' => '']);
+        }
+        return $this->asJson(['html' => $this->renderPartial('heute', [
+            'laeuft' => $laeuft,
+            'tage' => $tage,
+            'naechste' => $naechste,
+            'morgenDatum' => $this->datum($morgen, true),
+            'alleUrl' => Module::zielUrl('veranstaltungen', '/calendar/view/index') ?? \yii\helpers\Url::to(['/calendar/global/index']),
+        ])]);
+    }
+
+    /** Termine zwischen $von und $bis (Wiederholungen aufgelöst), sortiert, ohne OHNE_SPACES */
+    private function termine(\DateTime $von, \DateTime $bis, int $max): array
+    {
+        $zone = $von->getTimezone();
+        $liste = [];
+        foreach (CalendarEntryQuery::findForFilter(clone $von, clone $bis, null, [], $max, true) as $e) {
+            if (!$e instanceof CalendarEntry) {
+                continue;
+            }
+            $container = $e->content->container;
+            if ($container instanceof \humhub\modules\space\models\Space && in_array($container->url, self::OHNE_SPACES, true)) {
+                continue;
+            }
+            $start = \DateTime::createFromInterface($e->getStartDateTime())->setTimezone($zone);
+            $ende = \DateTime::createFromInterface($e->getEndDateTime())->setTimezone($zone);
+            if ($e->isAllDay()) { // ganztägig: Tage gelten in Ortszeit, Ende = Ende des letzten Tages
+                $start = new \DateTime($e->getStartDateTime()->format('Y-m-d'), $zone);
+                $ende = (new \DateTime($e->getEndDateTime()->format('Y-m-d'), $zone))->modify('+1 day');
+            }
+            $typ = $e->getEventType();
+            $liste[] = [
+                'titel' => (string)$e->getTitle(),
+                'ort' => trim((string)$e->location),
+                'url' => $e->getUrl(),
+                'start' => $start,
+                'ende' => $ende,
+                'ganztags' => $e->isAllDay(),
+                'farbe' => $typ->isNewRecord ? '' : (string)$typ->color,
+            ];
+        }
+        usort($liste, fn($a, $b) => [$a['start'], $a['ende']] <=> [$b['start'], $b['ende']]);
+        return $liste;
+    }
+
+    private function uhrzeit(array $t): string
+    {
+        if ($t['ganztags']) {
+            return Yii::t('DesignwahlModule.base', 'ganztägig');
+        }
+        return Yii::t('DesignwahlModule.base', '{zeit} Uhr', ['zeit' => $t['start']->format('H:i')]);
+    }
+
+    /** „Fr., 12.12.“ in der Sprache der Seite; $mitTag = mit Wochentag */
+    private function datum(\DateTime $d, bool $mitTag): string
+    {
+        $f = Yii::$app->formatter;
+        $muster = $mitTag ? 'EEE, d.M.' : 'd.M.';
+        if (!str_starts_with(Yii::$app->language, 'de') && class_exists(\IntlDatePatternGenerator::class)) {
+            $muster = (new \IntlDatePatternGenerator(Yii::$app->language))->getBestPattern($mitTag ? 'EEEdM' : 'dM') ?: $muster;
+        }
+        return $f->asDate($d->format('Y-m-d'), $muster); // als Datum ohne Uhrzeit: keine Zeitzonen-Umrechnung (sonst Vortag)
     }
 
     /**
