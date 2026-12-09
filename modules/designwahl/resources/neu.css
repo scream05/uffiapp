@@ -883,6 +883,22 @@ html.design-neu .dn-hero-titel strong {
     font-weight: 900;
 }
 
+/* Titel nie mit Bindestrich trennen; „Uffenheim“ steht ganz in der zweiten Zeile
+   (nicht im Türkischen, dort steht der Ort vorn: „Uffenheim'e hoş geldin“) */
+html.design-neu .dn-hero-titel {
+    -webkit-hyphens: none;
+    hyphens: none;
+    overflow-wrap: normal;
+}
+
+html.design-neu .dn-hero-ort {
+    white-space: nowrap;
+}
+
+html.design-neu:not([lang^="tr"]) .dn-hero-ort {
+    display: block;
+}
+
 /* Gäste: Hinweis auf das Konto und Knöpfe in der Begrüßungskarte */
 html.design-neu .dn-hero-gast {
     position: relative;

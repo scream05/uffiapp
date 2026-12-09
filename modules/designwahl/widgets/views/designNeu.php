@@ -23,7 +23,7 @@ $sprache = str_starts_with(Yii::$app->language, 'de') ? [] : ['sprache' => Yii::
                 <h1 class="dn-hero-titel"><span class="dn-hero-gruss"><?= Yii::t('DesignwahlModule.base', 'Hallo') ?></span> <strong><?= Html::encode($vorname) ?></strong></h1>
             <?php else: ?>
                 <div class="dn-hero-kopf">
-                    <h1 class="dn-hero-titel"><?= Yii::t('DesignwahlModule.base', 'Willkommen in {ort}', ['ort' => '<strong>Uffenheim</strong>']) ?></h1>
+                    <h1 class="dn-hero-titel"><?= Yii::t('DesignwahlModule.base', 'Willkommen in {ort}', ['ort' => '<strong class="dn-hero-ort">Uffenheim</strong>']) ?></h1>
                     <button type="button" class="dn-hero-klapp" aria-expanded="true" aria-controls="dn-hero-mehr"
                             aria-label="<?= Yii::t('DesignwahlModule.base', 'Hinweis einklappen') ?>" title="<?= Yii::t('DesignwahlModule.base', 'Hinweis einklappen') ?>"><i class="fa fa-chevron-up" aria-hidden="true"></i></button>
                 </div>

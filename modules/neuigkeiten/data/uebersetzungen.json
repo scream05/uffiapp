@@ -1,4 +1,31 @@
 {
+    "begruessung-ohne-trennung": {
+        "en": {
+            "titel": "Greeting without hyphenation",
+            "text": "On the home page, \"Uffenheim\" now sits entirely on the second line of the greeting, instead of being split into \"Uf-fenheim\" on your phone.",
+            "quelle": "c9da118a34e8649dd36919a80ca714e872092ee1"
+        },
+        "uk": {
+            "titel": "Привітання без переносу слів",
+            "text": "На головній сторінці «Uffenheim» у привітанні тепер повністю стоїть у другому рядку, а не розривається на телефоні як «Uf-fenheim».",
+            "quelle": "c9da118a34e8649dd36919a80ca714e872092ee1"
+        },
+        "ar": {
+            "titel": "ترحيب بدون تقسيم الكلمات",
+            "text": "في الصفحة الرئيسية تظهر كلمة «Uffenheim» الآن كاملة في السطر الثاني من رسالة الترحيب، بدلاً من أن تُقسَّم على الهاتف المحمول إلى «Uf-fenheim».",
+            "quelle": "c9da118a34e8649dd36919a80ca714e872092ee1"
+        },
+        "tr": {
+            "titel": "Karşılama metninde artık heceleme yok",
+            "text": "Ana sayfadaki karşılama metninde \"Uffenheim\" artık telefonda \"Uf-fenheim\" diye bölünmüyor, tamamen ikinci satırda yer alıyor.",
+            "quelle": "c9da118a34e8649dd36919a80ca714e872092ee1"
+        },
+        "ru": {
+            "titel": "Приветствие без переноса слов",
+            "text": "На главной странице «Uffenheim» в приветствии теперь целиком стоит во второй строке, а не разбивается на телефоне переносом как «Uf-fenheim».",
+            "quelle": "c9da118a34e8649dd36919a80ca714e872092ee1"
+        }
+    },
     "rathaus-wappen": {
         "en": {
             "titel": "Rathaus Uffenheim with the town coat of arms",

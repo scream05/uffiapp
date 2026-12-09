@@ -10,6 +10,9 @@
  * link   optional [Space-URL oder null, Route] für den Knopf „Ansehen“
  */
 return [
+    ['id' => 'begruessung-ohne-trennung', 'datum' => '2026-12-09', 'art' => 'behoben', 'popup' => false,
+        'titel' => 'Begrüßung ohne Silbentrennung',
+        'text' => 'Auf der Startseite steht „Uffenheim“ in der Begrüßung jetzt ganz in der zweiten Zeile, statt am Handy als „Uf-fenheim“ getrennt zu werden.'],
     ['id' => 'rathaus-wappen', 'datum' => '2026-12-08', 'art' => 'besser', 'popup' => false,
         'titel' => 'Rathaus Uffenheim mit Stadtwappen',
         'text' => 'Der Bereich „Rathaus Uffenheim“ zeigt jetzt das Wappen der Stadt – mit Zustimmung der Stadt Uffenheim. So erkennst du Beiträge aus dem Rathaus auf einen Blick.',
