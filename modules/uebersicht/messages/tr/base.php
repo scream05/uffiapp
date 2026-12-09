@@ -26,4 +26,7 @@ return [
     'Anstehende Veranstaltungen' => 'Yaklaşan etkinlikler',
     'Lege fest, welche Kästen neben deiner Übersicht stehen und in welcher Reihenfolge (am Handy im Fach am rechten Rand). Manche erscheinen nur, wenn es etwas zu zeigen gibt.' => 'Genel bakışının yanında hangi kutuların hangi sırayla görüneceğini belirle (telefonda sağ kenardaki çekmecede). Bazıları yalnızca gösterecek bir şey olduğunda görünür.',
     '{kasten} anzeigen' => '{kasten} göster',
+    'Oben auf der Übersicht' => 'Genel bakışın üstünde',
+    'Was steht an?' => 'Neler var?',
+    'Termine von heute und morgen unter der Begrüßung' => 'Karşılamanın altında bugünün ve yarının etkinlikleri',
 ];

@@ -351,7 +351,10 @@
                 teil.className = 'dn-termine';
                 teil.setAttribute('aria-label', t('Was steht an?'));
                 teil.innerHTML = d.html;
-                karte.parentNode.insertBefore(teil, karte.nextSibling);
+                // unter „Übersicht anpassen“ (Modul uebersicht), sonst direkt unter die Karte
+                var anpassen = karte.parentNode.querySelector(':scope > .uebersicht-anpassen');
+                var davor = anpassen || karte;
+                davor.parentNode.insertBefore(teil, davor.nextSibling);
             })
             .catch(function () { /* ohne Termine weiter */ });
     }

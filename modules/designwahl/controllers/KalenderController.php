@@ -79,6 +79,9 @@ class KalenderController extends Controller
      */
     public function actionHeute()
     {
+        if (self::termineAus()) {
+            return $this->asJson(['html' => '']);
+        }
         $zone = new \DateTimeZone(Yii::$app->timeZone ?: 'Europe/Berlin');
         $jetzt = new \DateTime('now', $zone);
         $heute = new \DateTime('today', $zone);
@@ -119,6 +122,14 @@ class KalenderController extends Controller
             'morgenDatum' => $this->datum($morgen, true),
             'alleUrl' => Module::zielUrl('veranstaltungen', '/calendar/view/index') ?? \yii\helpers\Url::to(['/calendar/global/index']),
         ])]);
+    }
+
+    /** Hat die angemeldete Person „Was steht an?“ in „Meine Übersicht“ (Modul uebersicht) ausgeblendet? */
+    public static function termineAus(): bool
+    {
+        $user = Yii::$app->user->getIdentity();
+        $uebersicht = Yii::$app->getModule('uebersicht');
+        return $user !== null && $uebersicht !== null && method_exists($uebersicht, 'getTermineAus') && $uebersicht->getTermineAus($user);
     }
 
     /** Termine zwischen $von und $bis (Wiederholungen aufgelöst), sortiert, ohne OHNE_SPACES */

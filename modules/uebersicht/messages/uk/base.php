@@ -26,4 +26,7 @@ return [
     'Anstehende Veranstaltungen' => 'Найближчі події',
     'Lege fest, welche Kästen neben deiner Übersicht stehen und in welcher Reihenfolge (am Handy im Fach am rechten Rand). Manche erscheinen nur, wenn es etwas zu zeigen gibt.' => 'Вибери, які блоки показувати поруч із твоїм оглядом і в якому порядку (на телефоні — у шухляді біля правого краю). Деякі з’являються, лише коли є що показати.',
     '{kasten} anzeigen' => 'Показувати {kasten}',
+    'Oben auf der Übersicht' => 'Угорі огляду',
+    'Was steht an?' => 'Що відбувається?',
+    'Termine von heute und morgen unter der Begrüßung' => 'Події на сьогодні й завтра під привітанням',
 ];

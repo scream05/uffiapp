@@ -2,28 +2,28 @@
     "startseite-heute-morgen": {
         "en": {
             "titel": "Home page: What's on?",
-            "text": "Below the greeting, \"What's on?\" now shows today's and tomorrow's events – with poster – and what's happening right now. If nothing is going on on either day, you'll see the next three events. Newly added events no longer appear among the posts, but in the calendar instead.",
-            "quelle": "da2015ca8d10945e5a7ec4ced33a78264d3628d3"
+            "text": "Below the greeting, \"What's on?\" now shows today's and tomorrow's events – with poster – and what's happening right now. If nothing is on for either day, you'll see the next three events. Newly added events no longer appear among the posts but in the calendar instead. When you're logged in, you can hide this section under \"Customise overview\".",
+            "quelle": "618091e690df2a5055bd68449afaba7d079c696d"
         },
         "uk": {
-            "titel": "Головна сторінка: що відбувається?",
-            "text": "Під привітанням розділ «Що відбувається?» тепер показує події на сьогодні та завтра — з афішею — і те, що йде просто зараз. Якщо в ці два дні нічого немає, ти побачиш наступні три події. Нові події більше не відображаються серед дописів, а з'являються в календарі.",
-            "quelle": "da2015ca8d10945e5a7ec4ced33a78264d3628d3"
+            "titel": "Головна сторінка: Що відбувається?",
+            "text": "Під привітанням розділ «Що відбувається?» тепер показує події на сьогодні та завтра — з афішею — і те, що відбувається просто зараз. Якщо в ці два дні нічого немає, ти побачиш наступні три події. Нещодавно додані події більше не відображаються серед дописів, а з'являються в календарі. Якщо ти увійшов(-ла) в обліковий запис, можеш приховати цей розділ у пункті «Налаштувати огляд».",
+            "quelle": "618091e690df2a5055bd68449afaba7d079c696d"
         },
         "ar": {
             "titel": "الصفحة الرئيسية: ما الذي ينتظرنا؟",
-            "text": "تحت عبارة الترحيب يعرض لك قسم «ما الذي ينتظرنا؟» الآن فعاليات اليوم وغدًا – مع الملصق – وما يجري حاليًا. وإذا لم يكن هناك شيء في اليومين، فسترى الفعاليات الثلاثة القادمة. أما الفعاليات المضافة حديثًا فلم تعد تظهر بين المنشورات، بل في التقويم.",
-            "quelle": "da2015ca8d10945e5a7ec4ced33a78264d3628d3"
+            "text": "تحت التحية، يعرض قسم «ما الذي ينتظرنا؟» الآن فعاليات اليوم وغدًا – مع الملصق – وما يجري حاليًا. وإذا لم يكن هناك شيء في كلا اليومين، فسترى الفعاليات الثلاثة القادمة. أما الفعاليات المضافة حديثًا فلم تعد تظهر بين المنشورات، بل في التقويم. وبعد تسجيل الدخول يمكنك إخفاء هذا القسم من خلال «تخصيص النظرة العامة».",
+            "quelle": "618091e690df2a5055bd68449afaba7d079c696d"
         },
         "tr": {
             "titel": "Ana sayfa: Neler var?",
-            "text": "Karşılama mesajının altında \"Neler var?\" bölümü artık bugünün ve yarının etkinliklerini – afişiyle birlikte – ve şu anda devam edenleri gösteriyor. Her iki günde de etkinlik yoksa, bir sonraki üç etkinliği görürsün. Yeni eklenen etkinlikler artık gönderilerin arasında değil, takvimde yer alıyor.",
-            "quelle": "da2015ca8d10945e5a7ec4ced33a78264d3628d3"
+            "text": "Karşılama mesajının altındaki „Neler var?“ bölümü artık bugünün ve yarının etkinliklerini – afişiyle birlikte – ve şu anda devam edenleri gösteriyor. İki günde de etkinlik yoksa, sıradaki üç etkinliği görürsün. Yeni eklenen etkinlikler artık gönderilerin arasında değil, takvimde yer alıyor. Giriş yaptıysan bu bölümü „Genel bakışı düzenle“ altından gizleyebilirsin.",
+            "quelle": "618091e690df2a5055bd68449afaba7d079c696d"
         },
         "ru": {
             "titel": "Главная страница: Что намечается?",
-            "text": "Под приветствием блок «Что намечается?» теперь показывает события на сегодня и завтра — с афишей — и то, что проходит прямо сейчас. Если в оба дня ничего нет, ты увидишь три ближайших события. Новые события теперь не отображаются среди публикаций, а находятся в календаре.",
-            "quelle": "da2015ca8d10945e5a7ec4ced33a78264d3628d3"
+            "text": "Под приветствием раздел «Что намечается?» теперь показывает события на сегодня и завтра — с афишей — и то, что проходит прямо сейчас. Если в оба дня ничего нет, ты увидишь три ближайших события. Недавно добавленные события теперь отображаются не среди публикаций, а в календаре. Если ты вошёл в аккаунт, этот раздел можно скрыть в «Настроить обзор».",
+            "quelle": "618091e690df2a5055bd68449afaba7d079c696d"
         }
     },
     "begruessung-ohne-trennung": {

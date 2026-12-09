@@ -73,6 +73,17 @@ class Module extends \humhub\components\Module
         $aus ? $this->settings->user($user)->set('kaesten_aus', json_encode($aus)) : $this->settings->user($user)->delete('kaesten_aus');
     }
 
+    /** Bereich „Was steht an?“ (Termine heute und morgen, Modul designwahl) für diese Person ausgeblendet? */
+    public function getTermineAus(User $user): bool
+    {
+        return (string)$this->settings->user($user)->get('termine_aus') === '1'; // kommt teils als Zahl zurück
+    }
+
+    public function setTermineAus(User $user, bool $aus): void
+    {
+        $aus ? $this->settings->user($user)->set('termine_aus', '1') : $this->settings->user($user)->delete('termine_aus');
+    }
+
     /** @return Space[] Bereiche, die die Person sehen und für die Übersicht wählen kann */
     public function getBereiche(User $user): array
     {

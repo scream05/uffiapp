@@ -29,7 +29,9 @@ humhub.module('uebersicht', function (module, require, $) {
         if ($stream.length) {
             var $a = $('<a><i class="fa fa-sliders"></i> </a>').attr('href', module.config.einstellungen)
                 .append(document.createTextNode(text('anpassen', 'Übersicht anpassen')));
-            $stream.before($('<div class="uebersicht-anpassen"></div>').append($a));
+            // direkt unter die Begrüßungskarte, vor „Was steht an?“ (designwahl, wird nachgeladen)
+            var $termine = $stream.siblings('.dn-termine').first();
+            ($termine.length ? $termine : $stream).before($('<div class="uebersicht-anpassen"></div>').append($a));
         }
     };
 

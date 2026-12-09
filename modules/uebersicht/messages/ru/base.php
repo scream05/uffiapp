@@ -26,4 +26,7 @@ return [
     'Anstehende Veranstaltungen' => 'Ближайшие события',
     'Lege fest, welche Kästen neben deiner Übersicht stehen und in welcher Reihenfolge (am Handy im Fach am rechten Rand). Manche erscheinen nur, wenn es etwas zu zeigen gibt.' => 'Выбери, какие блоки показывать рядом с твоим обзором и в каком порядке (на телефоне — в выдвижной панели у правого края). Некоторые появляются, только когда есть что показать.',
     '{kasten} anzeigen' => 'Показывать {kasten}',
+    'Oben auf der Übersicht' => 'Вверху обзора',
+    'Was steht an?' => 'Что намечается?',
+    'Termine von heute und morgen unter der Begrüßung' => 'Мероприятия на сегодня и завтра под приветствием',
 ];

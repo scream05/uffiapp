@@ -34,10 +34,15 @@ class EinstellungenController extends Controller
                 $an = array_map('strval', (array)Yii::$app->request->post('kaesten_an', []));
                 $module->setKaestenAus($user, array_values(array_diff(array_map('strval', (array)$kaesten), $an)));
             }
+            if (Yii::$app->request->post('termine_feld') !== null) {
+                $module->setTermineAus($user, Yii::$app->request->post('termine_an') === null);
+            }
             $this->view->saved();
             return $this->redirect(['/dashboard/dashboard']);
         }
         return $this->render('index', ['bereiche' => $bereiche, 'aus' => $module->getAusgeblendet($user), 'kaesten' => $module->getKaesten($user),
-            'kaestenAus' => $module->getKaestenAus($user)]);
+            'kaestenAus' => $module->getKaestenAus($user), 'termineAus' => $module->getTermineAus($user),
+            // „Was steht an?“ gibt es nur im neuen Design (designwahl)
+            'mitTermine' => Yii::$app->getModule('designwahl')?->getDesign() === 'neu']);
     }
 }

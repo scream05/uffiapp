@@ -26,4 +26,7 @@ return [
     'Anstehende Veranstaltungen' => 'الفعاليات القادمة',
     'Lege fest, welche Kästen neben deiner Übersicht stehen und in welcher Reihenfolge (am Handy im Fach am rechten Rand). Manche erscheinen nur, wenn es etwas zu zeigen gibt.' => 'حدّد المربعات التي تظهر بجانب صفحتك العامة وترتيبها (على الهاتف في الدرج عند الحافة اليمنى). بعضها لا يظهر إلا عند وجود ما يُعرض.',
     '{kasten} anzeigen' => 'عرض {kasten}',
+    'Oben auf der Übersicht' => 'أعلى النظرة العامة',
+    'Was steht an?' => 'ما الذي ينتظرنا؟',
+    'Termine von heute und morgen unter der Begrüßung' => 'فعاليات اليوم وغدًا تحت عبارة الترحيب',
 ];

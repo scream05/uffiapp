@@ -4,6 +4,8 @@
  * @var string[] $aus GUIDs der ausgeschalteten Spaces
  * @var string[] $kaesten Schlüssel der Kästen in der Reihenfolge der Person (Module::KAESTEN)
  * @var string[] $kaestenAus Schlüssel der ausgeblendeten Kästen
+ * @var bool $termineAus Bereich „Was steht an?“ ausgeblendet
+ * @var bool $mitTermine Bereich „Was steht an?“ gibt es (neues Design)
  */
 
 use humhub\helpers\Html;
@@ -41,6 +43,22 @@ $this->title = Yii::t('UebersichtModule.base', 'Meine Übersicht');
                     </label>
                 <?php endforeach ?>
             </div>
+            <?php if ($mitTermine): ?>
+                <h2 style="font-size:1.15em;margin:24px 0 4px"><?= Yii::t('UebersichtModule.base', 'Oben auf der Übersicht') ?></h2>
+                <div class="list-group uebersicht-bereiche" style="margin:12px 0 16px">
+                    <?= Html::hiddenInput('termine_feld', '1') ?>
+                    <label class="list-group-item" style="display:flex;align-items:center;gap:12px;cursor:pointer;margin:0;white-space:normal">
+                        <span style="flex:1;min-width:0">
+                            <strong style="display:block"><?= Yii::t('UebersichtModule.base', 'Was steht an?') ?></strong>
+                            <small class="text-muted"><?= Yii::t('UebersichtModule.base', 'Termine von heute und morgen unter der Begrüßung') ?></small>
+                        </span>
+                        <span class="form-check form-switch" style="margin:0">
+                            <?= Html::checkbox('termine_an', !$termineAus, ['value' => '1', 'class' => 'form-check-input', 'role' => 'switch',
+                                'aria-label' => Yii::t('UebersichtModule.base', '{kasten} anzeigen', ['kasten' => Yii::t('UebersichtModule.base', 'Was steht an?')])]) ?>
+                        </span>
+                    </label>
+                </div>
+            <?php endif ?>
             <h2 style="font-size:1.15em;margin:24px 0 4px"><?= Yii::t('UebersichtModule.base', 'Kästen rechts') ?></h2>
             <p class="help-block"><?= Yii::t('UebersichtModule.base', 'Lege fest, welche Kästen neben deiner Übersicht stehen und in welcher Reihenfolge (am Handy im Fach am rechten Rand). Manche erscheinen nur, wenn es etwas zu zeigen gibt.') ?></p>
             <ol class="list-group uebersicht-kaesten" style="margin:12px 0 16px;padding:0">

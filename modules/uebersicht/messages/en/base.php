@@ -26,4 +26,7 @@ return [
     'Anstehende Veranstaltungen' => 'Upcoming events',
     'Lege fest, welche Kästen neben deiner Übersicht stehen und in welcher Reihenfolge (am Handy im Fach am rechten Rand). Manche erscheinen nur, wenn es etwas zu zeigen gibt.' => 'Choose which boxes appear next to your overview and in which order (on your phone in the drawer on the right edge). Some only appear when there is something to show.',
     '{kasten} anzeigen' => 'Show {kasten}',
+    'Oben auf der Übersicht' => 'At the top of the overview',
+    'Was steht an?' => 'What\'s on?',
+    'Termine von heute und morgen unter der Begrüßung' => 'Today\'s and tomorrow\'s events below the greeting',
 ];

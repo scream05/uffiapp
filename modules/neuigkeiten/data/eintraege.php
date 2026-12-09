@@ -12,7 +12,7 @@
 return [
     ['id' => 'startseite-heute-morgen', 'datum' => '2026-12-09', 'art' => 'besser', 'popup' => false,
         'titel' => 'Startseite: Was steht an?',
-        'text' => 'Unter der Begrüßung zeigt „Was steht an?“ jetzt die Termine von heute und morgen – mit Plakat – und was gerade läuft. Ist an beiden Tagen nichts, siehst du die nächsten drei Termine. Neu eingetragene Termine stehen dafür nicht mehr zwischen den Beiträgen, sondern im Kalender.',
+        'text' => 'Unter der Begrüßung zeigt „Was steht an?“ jetzt die Termine von heute und morgen – mit Plakat – und was gerade läuft. Ist an beiden Tagen nichts, siehst du die nächsten drei Termine. Neu eingetragene Termine stehen dafür nicht mehr zwischen den Beiträgen, sondern im Kalender. Angemeldet kannst du den Bereich unter „Übersicht anpassen“ ausblenden.',
         'link' => ['veranstaltungen', '/calendar/view/index']],
     ['id' => 'begruessung-ohne-trennung', 'datum' => '2026-12-09', 'art' => 'behoben', 'popup' => false,
         'titel' => 'Begrüßung ohne Silbentrennung',
