@@ -796,7 +796,6 @@ html.design-neu .dn-hero {
     border-radius: var(--dn-r-xl);
     color: #fff;
     background:
-        radial-gradient(18rem 12rem at 92% 0%, rgba(145, 184, 15, .45), transparent 70%),
         linear-gradient(130deg, var(--dn-blau-tief), var(--dn-blau) 60%, #5d8aa6);
     box-shadow: 0 12px 34px rgba(43, 74, 95, .3);
 }
