@@ -29,23 +29,13 @@ class KalenderController extends Controller
         if ($ids === []) {
             return $this->asJson($result);
         }
-        $bilder = [];
-        foreach (File::find()->where(['object_model' => CalendarEntry::class, 'object_id' => $ids])
-                     ->andWhere(['like', 'mime_type', 'image/%', false])->orderBy(['id' => SORT_ASC])->all() as $file) {
-            $bilder[$file->object_id] ??= $file;
-        }
+        $bilder = self::bilder($ids);
         foreach (CalendarEntry::find()->where(['calendar_entry.id' => $ids])->all() as $entry) {
             if (!$entry->content->canView()) {
                 continue;
             }
             $typ = $entry->getEventType();
-            $bild = null;
-            if (isset($bilder[$entry->id])) {
-                $vorschau = new PreviewImage();
-                if ($vorschau->applyFile($bilder[$entry->id])) {
-                    $bild = $vorschau->getUrl();
-                }
-            }
+            $bild = $bilder[$entry->id] ?? null;
             $result[$entry->id] = [
                 'ort' => (string)$entry->location,
                 'gruppe' => $typ->isNewRecord ? '' : Yii::t('DesignwahlModule.base', $typ->name),
@@ -54,6 +44,28 @@ class KalenderController extends Controller
             ];
         }
         return $this->asJson($result);
+    }
+
+    /**
+     * Vorschau-URL des ersten angehängten Bildes (meist das Plakat) je Termin-ID: [id => url]
+     */
+    private static function bilder(array $ids): array
+    {
+        $dateien = [];
+        if ($ids !== []) {
+            foreach (File::find()->where(['object_model' => CalendarEntry::class, 'object_id' => $ids])
+                         ->andWhere(['like', 'mime_type', 'image/%', false])->orderBy(['id' => SORT_ASC])->all() as $file) {
+                $dateien[$file->object_id] ??= $file;
+            }
+        }
+        $urls = [];
+        foreach ($dateien as $id => $file) {
+            $vorschau = new PreviewImage();
+            if ($vorschau->applyFile($file)) {
+                $urls[$id] = $vorschau->getUrl();
+            }
+        }
+        return $urls;
     }
 
     /** Spaces, deren Termine nicht in „Heute & morgen“ gehören (Abfuhr hat eigene Seite und Erinnerung) */
@@ -130,6 +142,7 @@ class KalenderController extends Controller
             }
             $typ = $e->getEventType();
             $liste[] = [
+                'id' => (int)$e->id,
                 'titel' => (string)$e->getTitle(),
                 'ort' => trim((string)$e->location),
                 'url' => $e->getUrl(),
@@ -140,6 +153,11 @@ class KalenderController extends Controller
             ];
         }
         usort($liste, fn($a, $b) => [$a['start'], $a['ende']] <=> [$b['start'], $b['ende']]);
+        $bilder = self::bilder(array_unique(array_column($liste, 'id')));
+        foreach ($liste as &$t) {
+            $t['bild'] = $bilder[$t['id']] ?? null;
+        }
+        unset($t);
         return $liste;
     }
 

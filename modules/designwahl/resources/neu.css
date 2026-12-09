@@ -1066,6 +1066,37 @@ html.design-neu .dn-tm-termin {
     text-decoration: none !important;
 }
 
+/* Kleines Plakat rechts, wie in der Kalenderliste (.dn-kal-plakat) */
+html.design-neu .dn-tm-termin.dn-tm-mit-bild {
+    grid-template-columns: 5.6em 1fr auto;
+}
+
+html.design-neu .dn-tm-bild {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    align-self: start;
+    width: 52px;
+    height: 66px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: var(--dn-feld);
+}
+
+@media (min-width: 768px) {
+    html.design-neu .dn-tm-bild {
+        width: 64px;
+        height: 82px;
+    }
+}
+
+html.design-neu .dn-tm-laeuft .dn-tm-bild {
+    display: none;
+}
+
+html.design-neu .dn-tm-laeuft .dn-tm-termin.dn-tm-mit-bild {
+    grid-template-columns: 5.6em 1fr;
+}
+
 html.design-neu .dn-tm-termin:hover .dn-tm-titel,
 html.design-neu .dn-tm-termin:focus .dn-tm-titel {
     text-decoration: underline;

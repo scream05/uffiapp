@@ -13,10 +13,12 @@ use humhub\helpers\Html;
 
 $zeile = function (array $t): string {
     $farbe = preg_match('/^#[0-9a-fA-F]{3,8}$/', $t['farbe']) ? ' style="--dn-tm-farbe:' . $t['farbe'] . '"' : '';
-    return '<li><a class="dn-tm-termin" href="' . Html::encode($t['url']) . '"' . $farbe . '>'
+    $mitBild = !empty($t['bild']) ? ' dn-tm-mit-bild' : '';
+    return '<li><a class="dn-tm-termin' . $mitBild . '" href="' . Html::encode($t['url']) . '"' . $farbe . '>'
         . '<span class="dn-tm-zeit">' . Html::encode($t['text']) . '</span>'
         . '<span class="dn-tm-titel">' . Html::encode($t['titel']) . '</span>'
         . ($t['ort'] !== '' ? '<span class="dn-tm-ort">' . Html::encode($t['ort']) . '</span>' : '')
+        . (!empty($t['bild']) ? '<img class="dn-tm-bild" src="' . Html::encode($t['bild']) . '" alt="" decoding="async">' : '')
         . '</a></li>';
 };
 $block = function (string $titel, array $liste, string $klasse = '') use ($zeile): string {
