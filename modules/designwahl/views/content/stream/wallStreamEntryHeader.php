@@ -3,6 +3,8 @@
 /**
  * Kopie der Kern-Ansicht (content/widgets/stream/views), eingebunden über Events::ANSICHTEN.
  * Geändert: Space-Bild statt Typ-Symbol/Platzhalter (components/Kopfbild), dann ohne Space-Namen in der Kopfzeile.
+ * Mängelmelder (seit 10.12.2026): ohne Bauhof-/Admin-Recht statt Name und Profilbild „Bürgermeldung“ bzw. „Deine Meldung“
+ * mit dem Mängelmelder-Symbol, ohne Link zum Profil (maengelmelder/components/Anonym).
  */
 
 use humhub\components\View;
@@ -16,6 +18,7 @@ use humhub\modules\content\widgets\stream\WallStreamEntryOptions;
 use humhub\modules\content\widgets\UpdatedIcon;
 use humhub\modules\content\widgets\VisibilityIcon;
 use humhub\modules\designwahl\components\Kopfbild;
+use humhub\modules\maengelmelder\components\Anonym;
 use humhub\modules\space\widgets\Image as SpaceImage;
 use humhub\modules\content\widgets\WallEntryControls;
 use humhub\modules\space\models\Space;
@@ -34,6 +37,13 @@ $kopfSpace = Kopfbild::space($model, $this->context);
 if ($kopfSpace !== null) {
     $headImage = SpaceImage::widget(['space' => $kopfSpace, 'width' => 40, 'link' => true, 'showTooltip' => true]);
 }
+$anonym = class_exists(Anonym::class) && Anonym::verbergen($model->content);
+if ($anonym) {
+    $kopfSpace = $container;
+    $headImage = SpaceImage::widget(['space' => $container, 'width' => 40, 'link' => true, 'showTooltip' => true]);
+    $title = Html::tag('span', Html::encode(Anonym::titel($model->content)), ['class' => 'mm-buergermeldung']);
+}
+$zeigeAutor = !$anonym && $renderOptions->isShowAuthorInformationInSubHeadLine($model);
 $zeigeSpace = $kopfSpace === null; // Space-Name nur ohne Space-Bild
 $zeigeSpaceUnten = $zeigeSpace && $renderOptions->isShowContainerInformationInSubTitle($model);
 ?>
@@ -76,11 +86,11 @@ $zeigeSpaceUnten = $zeigeSpace && $renderOptions->isShowContainerInformationInSu
 
     <h5>
         <?php $containerLinkOptions = ['class' => 'wall-entry-container-link link-accent']; ?>
-        <?php if ($renderOptions->isShowAuthorInformationInSubHeadLine($model)) : ?>
+        <?php if ($zeigeAutor) : ?>
             <?= Html::containerLink($model->content->createdBy, $containerLinkOptions) ?>
         <?php endif ?>
         <?php if ($zeigeSpaceUnten) : ?>
-            <?php if ($renderOptions->isShowAuthorInformationInSubHeadLine($model)) : ?>
+            <?php if ($zeigeAutor) : ?>
                 <?= Icon::get('caret-right') ?>
                 <?= Html::containerLink($model->content->container, $containerLinkOptions) ?>
             <?php elseif ($model->content->container instanceof Space) : ?>
@@ -88,7 +98,7 @@ $zeigeSpaceUnten = $zeigeSpace && $renderOptions->isShowContainerInformationInSu
             <?php endif; ?>
         <?php endif; ?>
 
-        <?php if ($renderOptions->isShowAuthorInformationInSubHeadLine($model) || $zeigeSpaceUnten) : ?>
+        <?php if ($zeigeAutor || $zeigeSpaceUnten) : ?>
             &middot;
         <?php endif; ?>
 

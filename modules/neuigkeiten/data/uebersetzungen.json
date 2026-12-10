@@ -1,4 +1,31 @@
 {
+    "maengel-buergermeldung": {
+        "en": {
+            "titel": "Issue Reporter: Reports Without Names",
+            "text": "To protect your data, issue reports now show \"Citizen report\" instead of the name of the person who submitted them – and \"Your report\" for your own. Only the municipal works depot and the administration can still see who made a report.",
+            "quelle": "c35669d5a6ca4bd20fe9e57404792dd5dd363085"
+        },
+        "uk": {
+            "titel": "Мелдер недоліків: повідомлення без імені",
+            "text": "Для захисту твоїх даних у повідомленнях про недоліки тепер відображається «Повідомлення від мешканця» замість імені того, хто повідомив, а у твоїх власних — «Твоє повідомлення». Хто саме повідомив, бачать лише Bauhof (комунальна господарська служба) та адміністрація.",
+            "quelle": "c35669d5a6ca4bd20fe9e57404792dd5dd363085"
+        },
+        "ar": {
+            "titel": "مُبلِّغ الأعطال: بلاغات بدون أسماء",
+            "text": "لحماية بياناتك، يظهر الآن في بلاغات الأعطال «بلاغ مواطن» بدلاً من اسم الشخص المُبلِّغ، وفي بلاغاتك أنت يظهر «بلاغك». أما هوية المُبلِّغ فلا يراها الآن إلا مَرْكَز الأشغال البلدية (Bauhof) والإدارة.",
+            "quelle": "c35669d5a6ca4bd20fe9e57404792dd5dd363085"
+        },
+        "tr": {
+            "titel": "Arıza bildirimi: İsimsiz bildirimler",
+            "text": "Verilerini korumak için arıza bildirimlerinde artık bildirimi yapan kişinin adı yerine „Vatandaş bildirimi“ yazıyor – senin kendi bildirimlerinde ise „Senin bildirimin“ görünüyor. Bildirimi kimin yaptığını artık yalnızca Bauhof (belediye yapı işleri müdürlüğü) ve yönetim görebiliyor.",
+            "quelle": "c35669d5a6ca4bd20fe9e57404792dd5dd363085"
+        },
+        "ru": {
+            "titel": "Система сообщений о неисправностях: сообщения без имени",
+            "text": "Для защиты твоих данных в сообщениях о неисправностях теперь отображается «Сообщение жителя» вместо имени автора, а у твоих собственных сообщений — «Твоё сообщение». Кто именно отправил сообщение, видят только служба коммунального хозяйства (Bauhof) и администрация.",
+            "quelle": "c35669d5a6ca4bd20fe9e57404792dd5dd363085"
+        }
+    },
     "startseite-heute-morgen": {
         "en": {
             "titel": "Home page: What's on?",
@@ -731,27 +758,27 @@
     "abfuhr-auswahl-darstellung": {
         "en": {
             "titel": "Waste collection reminder displayed neatly",
-            "text": "In the settings of the waste collection reminder, the selection buttons (Kernstadt/Ortsteil, bins, time) had shifted out of place and long texts ran under the button. Now buttons and text sit neatly side by side again.",
+            "text": "In the settings of the waste collection reminder, the selection buttons (Kernstadt\/Ortsteil, bins, time) had shifted out of place and long texts ran under the button. Now buttons and text sit neatly side by side again.",
             "quelle": "d8b0a796542ca848f64a448cd8d10dab2d24ddce"
         },
         "uk": {
             "titel": "Нагадування про вивіз сміття тепер гарно відображається",
-            "text": "У налаштуваннях нагадування про вивіз сміття кнопки вибору (Kernstadt/Ortsteil, Tonnen, Uhrzeit) зсунулися, а довгі тексти заходили під кнопку. Тепер кнопка і текст знову стоять акуратно поруч.",
+            "text": "У налаштуваннях нагадування про вивіз сміття кнопки вибору (Kernstadt\/Ortsteil, Tonnen, Uhrzeit) зсунулися, а довгі тексти заходили під кнопку. Тепер кнопка і текст знову стоять акуратно поруч.",
             "quelle": "d8b0a796542ca848f64a448cd8d10dab2d24ddce"
         },
         "ar": {
             "titel": "تنسيق تذكير جمع النفايات بشكل مرتب",
-            "text": "في إعدادات تذكير جمع النفايات كانت أزرار الاختيار (المدينة الرئيسية/الحي، الحاويات، الوقت) غير مرتبة، وكانت النصوص الطويلة تمتد أسفل الزر. الآن أصبح الزر والنص متجاورين بشكل مرتب من جديد.",
+            "text": "في إعدادات تذكير جمع النفايات كانت أزرار الاختيار (المدينة الرئيسية\/الحي، الحاويات، الوقت) غير مرتبة، وكانت النصوص الطويلة تمتد أسفل الزر. الآن أصبح الزر والنص متجاورين بشكل مرتب من جديد.",
             "quelle": "d8b0a796542ca848f64a448cd8d10dab2d24ddce"
         },
         "tr": {
             "titel": "Abfuhr-Erinnerung düzgün gösteriliyor",
-            "text": "Abfuhr-Erinnerung ayarlarında seçim düğmeleri (Kernstadt/Ortsteil, Tonnen, Uhrzeit) kaymıştı ve uzun metinler düğmenin altına taşıyordu. Artık düğme ile metin yeniden düzgün yan yana duruyor.",
+            "text": "Abfuhr-Erinnerung ayarlarında seçim düğmeleri (Kernstadt\/Ortsteil, Tonnen, Uhrzeit) kaymıştı ve uzun metinler düğmenin altına taşıyordu. Artık düğme ile metin yeniden düzgün yan yana duruyor.",
             "quelle": "d8b0a796542ca848f64a448cd8d10dab2d24ddce"
         },
         "ru": {
             "titel": "Напоминание о вывозе мусора отображается корректно",
-            "text": "В настройках напоминания о вывозе мусора кнопки выбора (центр города/пригород, контейнеры, время) съезжали, а длинные тексты заходили под кнопку. Теперь кнопка и текст снова аккуратно стоят рядом.",
+            "text": "В настройках напоминания о вывозе мусора кнопки выбора (центр города\/пригород, контейнеры, время) съезжали, а длинные тексты заходили под кнопку. Теперь кнопка и текст снова аккуратно стоят рядом.",
             "quelle": "d8b0a796542ca848f64a448cd8d10dab2d24ddce"
         }
     },
@@ -1011,7 +1038,7 @@
         },
         "ar": {
             "titel": "تم إخفاء مربع «آخر الأنشطة»",
-            "text": "مربع «آخر الأنشطة» على اليمين في الصفحة الرئيسية وفي الـ Spaces لم يعد ظاهرًا. ستجدين/ستجد كل جديد كما تعوّدت مباشرةً في المنشورات.",
+            "text": "مربع «آخر الأنشطة» على اليمين في الصفحة الرئيسية وفي الـ Spaces لم يعد ظاهرًا. ستجدين\/ستجد كل جديد كما تعوّدت مباشرةً في المنشورات.",
             "quelle": "39a31286b12c292dca80ee3809a79d8232ee11b7"
         },
         "tr": {

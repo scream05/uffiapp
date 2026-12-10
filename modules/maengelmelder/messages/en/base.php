@@ -170,4 +170,6 @@ return [
     'E-Mail-Adresse bestätigen' => 'Confirm email address',
     'Mängelmeldung Nr. {nr}: {status}' => 'Issue report no. {nr}: {status}',
     'Neuer Status der Mängelmeldung Nr. {nr}: {status}' => 'New status of issue report no. {nr}: {status}',
+    'Bürgermeldung' => 'Citizen report',
+    'Deine Meldung' => 'Your report',
 ];

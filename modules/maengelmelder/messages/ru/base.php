@@ -170,4 +170,6 @@ return [
     'E-Mail-Adresse bestätigen' => 'Подтвердить адрес электронной почты',
     'Mängelmeldung Nr. {nr}: {status}' => 'Сообщение о неисправности № {nr}: {status}',
     'Neuer Status der Mängelmeldung Nr. {nr}: {status}' => 'Новый статус сообщения о неисправности № {nr}: {status}',
+    'Bürgermeldung' => 'Сообщение жителя',
+    'Deine Meldung' => 'Твоё сообщение',
 ];

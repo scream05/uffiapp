@@ -170,4 +170,6 @@ return [
     'E-Mail-Adresse bestätigen' => 'E-posta adresini onayla',
     'Mängelmeldung Nr. {nr}: {status}' => 'Arıza bildirimi no. {nr}: {status}',
     'Neuer Status der Mängelmeldung Nr. {nr}: {status}' => '{nr} numaralı arıza bildiriminin yeni durumu: {status}',
+    'Bürgermeldung' => 'Vatandaş bildirimi',
+    'Deine Meldung' => 'Bildirimin',
 ];

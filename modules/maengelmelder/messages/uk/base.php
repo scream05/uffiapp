@@ -170,4 +170,6 @@ return [
     'E-Mail-Adresse bestätigen' => 'Підтвердити адресу електронної пошти',
     'Mängelmeldung Nr. {nr}: {status}' => 'Повідомлення про несправність № {nr}: {status}',
     'Neuer Status der Mängelmeldung Nr. {nr}: {status}' => 'Новий статус повідомлення про несправність № {nr}: {status}',
+    'Bürgermeldung' => 'Повідомлення мешканця',
+    'Deine Meldung' => 'Твоє повідомлення',
 ];

@@ -10,6 +10,17 @@ use Yii;
 
 class Events
 {
+    /** Suche: Treffer-Zeile und Autor-Filter ohne Namen der Meldenden (components/Anonym) */
+    public static function onBeforeRequest($event)
+    {
+        try {
+            Yii::$container->set(\humhub\modules\content\search\driver\MysqlDriver::class, search\SuchTreiber::class);
+            Yii::$container->set(\humhub\modules\content\search\SearchRecord::class, search\SuchTreffer::class);
+        } catch (\Throwable $e) {
+            Yii::error($e, 'maengelmelder');
+        }
+    }
+
     public static function onUserLoeschen($event)
     {
         try {

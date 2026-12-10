@@ -31,6 +31,7 @@ class DesignNeu extends Widget
     /** Import-Konten, deren Profilbild im neuen Design das Symbol ihres Spaces zeigt (Benutzername => Symbol) */
     private const KONTO_SYMBOLE = [
         'mitteilungsblatt' => 'vereine',
+        'gastmeldung' => 'maengelmelder', // „Bürgermeldung“: Gastmeldungen und Absender anonymer Benachrichtigungen
     ];
 
     public function run()

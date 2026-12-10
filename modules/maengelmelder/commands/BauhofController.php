@@ -309,8 +309,8 @@ class BauhofController extends Controller
                     return ExitCode::UNSPECIFIED_ERROR;
                 }
                 $user->profile->scenario = 'editAdmin';
-                $user->profile->firstname = 'Gastmeldung';
-                $user->profile->lastname = '(ohne Konto)';
+                $user->profile->firstname = 'Bürgermeldung'; // seit 10.12.2026 (vorher „Gastmeldung (ohne Konto)“), auch Absender anonymer Benachrichtigungen (Anonym)
+                $user->profile->lastname = '';
                 $user->profile->about = 'Mängelmeldungen von Bürgerinnen und Bürgern ohne Konto, vom Bauhof geprüft und freigegeben.';
                 $user->profile->save();
                 $this->stdout("+ Konto {$mod->gastKonto}\n");
@@ -325,6 +325,10 @@ class BauhofController extends Controller
                 }
                 Yii::$app->getModule('activity')->settings->user($user)->set('mailSummaryInterval', 0);
             }
+            if ($user->profile !== null && $user->profile->firstname === 'Gastmeldung') {
+                $user->profile->updateAttributes(['firstname' => 'Bürgermeldung', 'lastname' => '']);
+                $this->stdout("~ Konto {$mod->gastKonto} heißt jetzt „Bürgermeldung“\n");
+            }
             // Nur im Space des Mängelmelders Mitglied (neue Konten landen sonst automatisch in mehreren Spaces)
             $space = Space::findOne(['url' => $mod->bauhofSpace]);
             if ($space && !$space->isMember($user->id)) {
@@ -334,8 +338,8 @@ class BauhofController extends Controller
                          ->andWhere(['not', ['space_id' => $space?->id]])->all() as $membership) {
                 $membership->delete();
             }
-            foreach (\humhub\modules\activity\models\Activity::find()->where(['created_by' => $user->id,
-                         'class' => \humhub\modules\space\activities\MemberAddedActivity::class])->all() as $activity) {
+            foreach (\humhub\modules\activity\models\Activity::find()->where(['activity.created_by' => $user->id,
+                         'activity.class' => \humhub\modules\space\activities\MemberAddedActivity::class])->all() as $activity) {
                 $activity->delete();
             }
             $mod->settings->set('gastMeldungen', 1);

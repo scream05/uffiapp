@@ -10,6 +10,10 @@
  * link   optional [Space-URL oder null, Route] für den Knopf „Ansehen“
  */
 return [
+    ['id' => 'maengel-buergermeldung', 'datum' => '2026-12-10', 'art' => 'besser', 'popup' => false,
+        'titel' => 'Mängelmelder: Meldungen ohne Namen',
+        'text' => 'Zum Schutz deiner Daten steht bei Mängelmeldungen jetzt „Bürgermeldung“ statt des Namens der meldenden Person – bei deinen eigenen „Deine Meldung“. Wer gemeldet hat, sehen nur noch der Bauhof und die Administration.',
+        'link' => ['mangelmelder', '/space/space/home']],
     ['id' => 'startseite-heute-morgen', 'datum' => '2026-12-09', 'art' => 'besser', 'popup' => false,
         'titel' => 'Startseite: Was steht an?',
         'text' => 'Unter der Begrüßung zeigt „Was steht an?“ jetzt die Termine von heute und morgen – mit Plakat – und was gerade läuft. Ist an beiden Tagen nichts, siehst du die nächsten drei Termine. Neu eingetragene Termine stehen dafür nicht mehr zwischen den Beiträgen, sondern im Kalender. Angemeldet kannst du den Bereich unter „Übersicht anpassen“ ausblenden.',

@@ -170,4 +170,6 @@ return [
     'E-Mail-Adresse bestätigen' => 'تأكيد عنوان البريد الإلكتروني',
     'Mängelmeldung Nr. {nr}: {status}' => 'بلاغ العطل رقم {nr}: {status}',
     'Neuer Status der Mängelmeldung Nr. {nr}: {status}' => 'حالة جديدة لبلاغ العطل رقم {nr}: {status}',
+    'Bürgermeldung' => 'بلاغ من مواطن',
+    'Deine Meldung' => 'بلاغك',
 ];
