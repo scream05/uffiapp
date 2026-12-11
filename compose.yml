@@ -53,6 +53,8 @@ services:
       - ./modules/vereinsverwaltung:/data/modules/vereinsverwaltung:ro
       # Ausflugstipps & Touren (BayernCloud Tourismus, Daten von scripts/bayerncloud.py in /data/bayerncloud)
       - ./modules/ausflug:/data/modules/ausflug:ro
+      # Nachbargemeinden (öffentliche Seiten von Heimat-Info, Abruf stündlich per Crontab)
+      - ./modules/nachbarn:/data/modules/nachbarn:ro
       # Stadtwissen von uffenheim.de (scripts/stadtwissen.py)
       - ./wissen:/srv/wissen:ro
     secrets:

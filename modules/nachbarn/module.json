@@ -1,0 +1,10 @@
+{
+  "id": "nachbarn",
+  "name": "Nachbargemeinden",
+  "description": "Neuigkeiten und Termine benachbarter Gemeinden (öffentliche Seiten von Heimat-Info) in einem eigenen Space.",
+  "keywords": ["nachbarn", "gemeinden", "heimat-info"],
+  "version": "0.1.0",
+  "humhub": {
+    "minVersion": "1.19"
+  }
+}

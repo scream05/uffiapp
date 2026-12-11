@@ -516,6 +516,9 @@ class SetupController extends Controller
 
     private const RSS_URL = 'https://www.uffenheim.de/nachrichten/rss';
     private const RSS_USER = 'stadt-uffenheim';
+
+    /** Spaces, die nur Mitglieder sehen – setup/gastzugang macht sie nicht öffentlich */
+    private const PRIVATE_SPACES = ['rundumuffni-ev', 'rathaus-chat', 'nachbargemeinden'];
     /** Konto der Facebook-Übernahme (modules/facebook, Module::$konto) */
     private const FB_USER = 'stadt-uffenheim-fb';
     /** Verfasser der aus dem Mitteilungsblatt übernommenen Vereinsbeiträge (setup/mb-vereinsbeitraege) */
@@ -2038,6 +2041,10 @@ class SetupController extends Controller
             \humhub\modules\custom_pages\models\CustomPage::class,
         ];
         foreach (Space::find()->all() as $space) {
+            if (in_array($space->url, self::PRIVATE_SPACES, true)) {
+                $this->stdout("{$space->name}: bleibt privat\n");
+                continue;
+            }
             $privat = $space->url === 'mangelmelder';
             $space->visibility = Space::VISIBILITY_ALL;
             $space->default_content_visibility = $privat ? 0 : 1;
@@ -2299,6 +2306,66 @@ class SetupController extends Controller
      * Space „Ideen & Vorschläge“ (url vorschlaege) mit Modul vorschlaege: setup/vorschlaege (idempotent).
      * Startseite ist die Übersicht; Beiträge entstehen nur über „Vorschlag einreichen“, kommentieren dürfen alle Angemeldeten.
      */
+    /**
+     * Space „Nachbargemeinden“ (Modul nachbarn): setup/nachbarn [mitglieder]
+     * Privat (nur Mitglieder sehen ihn), Beitritt nur auf Einladung, keine Beiträge der Mitglieder, Startseite =
+     * Seite des Moduls. Inhaber: admin; weitere Mitglieder (Benutzernamen, Komma) werden still hinzugefügt (ohne
+     * Benachrichtigung). Idempotent.
+     */
+    public function actionNachbarn($mitglieder = '')
+    {
+        $owner = User::findOne(['username' => 'admin']);
+        $space = Space::findOne(['url' => 'nachbargemeinden']);
+        if ($space === null) {
+            Yii::$app->user->switchIdentity($owner);
+            $space = new Space();
+            $space->scenario = Space::SCENARIO_CREATE;
+            $space->name = 'Nachbargemeinden';
+            $space->description = 'Neuigkeiten und Termine aus Aub und Ippesheim (aus Heimat-Info).';
+            $space->color = '#2b4a5f';
+            $space->visibility = Space::VISIBILITY_NONE;
+            $space->join_policy = Space::JOIN_POLICY_NONE;
+            $space->auto_add_new_members = 0;
+            if (!$space->save()) {
+                $this->stderr('! ' . json_encode($space->getErrors(), JSON_UNESCAPED_UNICODE) . "\n");
+                return ExitCode::DATAERR;
+            }
+            if ($space->url !== 'nachbargemeinden') {
+                $space->updateAttributes(['url' => 'nachbargemeinden']);
+            }
+            $this->stdout("+ {$space->name}\n");
+        }
+        $space->visibility = Space::VISIBILITY_NONE;
+        $space->join_policy = Space::JOIN_POLICY_NONE;
+        $space->default_content_visibility = 0;
+        $space->save(false);
+        if (!$space->moduleManager->isEnabled('nachbarn')) {
+            $space->moduleManager->enable('nachbarn');
+            $this->stdout("+ nachbarn im Space {$space->name}\n");
+        }
+        $start = $space->createUrl('/nachbarn/index/index');
+        $space->getSettings()->set('indexUrl', $start);
+        $space->getSettings()->set('indexGuestUrl', $start);
+        $this->actionKeineBeitraege('nachbargemeinden');
+        $space->permissionManager->setGroupState(Space::USERGROUP_MEMBER,
+            new \humhub\modules\space\permissions\InviteUsers(), \humhub\libs\BasePermission::STATE_DENY);
+        foreach (array_filter(array_map('trim', explode(',', $mitglieder))) as $name) {
+            $u = User::findOne(['username' => $name]);
+            if ($u === null) {
+                $this->stderr("! Konto $name nicht gefunden\n");
+                continue;
+            }
+            if (!$space->isMember($u->id)) {
+                $space->addMember($u->id, 1, true);
+                $this->stdout("+ Mitglied {$u->displayName}\n");
+            }
+        }
+        $this->stdout('Mitglieder: ' . implode(', ', array_map(fn($m) => $m->user->displayName,
+            \humhub\modules\space\models\Membership::findAll(['space_id' => $space->id]))) . "\nStartseite: $start\n");
+        Yii::$app->cache->flush();
+        return ExitCode::OK;
+    }
+
     public function actionVorschlaege($ownerUsername = 'admin')
     {
         $space = Space::findOne(['url' => 'vorschlaege']);
