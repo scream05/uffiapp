@@ -1,0 +1,10 @@
+{
+  "id": "nachbarnhelfen",
+  "name": "Nachbarn helfen",
+  "description": "Nachbarschaftshilfe nach dem Muster „Ich suche – ich biete“: kurze Gesuche und Angebote, Kontakt per persönlicher Nachricht.",
+  "keywords": ["nachbarschaftshilfe", "suche", "biete", "senioren", "fahrten"],
+  "version": "0.1.0",
+  "humhub": {
+    "minVersion": "1.19"
+  }
+}

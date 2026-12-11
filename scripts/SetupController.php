@@ -2366,6 +2366,74 @@ class SetupController extends Controller
         return ExitCode::OK;
     }
 
+    /**
+     * Space „Nachbarn helfen“ (Modul nachbarnhelfen, Probebetrieb): setup/nachbarnhelfen [mitglieder] [koordination]
+     * Privat (nur Mitglieder sehen ihn), Beitritt nur auf Einladung, keine Beiträge, Startseite = Seite des Moduls.
+     * Inhaber: admin; mitglieder (Benutzernamen, Komma) werden still hinzugefügt (ohne Benachrichtigung),
+     * koordination (Benutzernamen, Komma) werden Space-Admins (Meldungen sehen, löschen, Testpersonen einladen). Idempotent.
+     */
+    public function actionNachbarnhelfen($mitglieder = '', $koordination = '')
+    {
+        $owner = User::findOne(['username' => 'admin']);
+        $space = Space::findOne(['url' => 'nachbarn-helfen']);
+        if ($space === null) {
+            Yii::$app->user->switchIdentity($owner);
+            $space = new Space();
+            $space->scenario = Space::SCENARIO_CREATE;
+            $space->name = 'Nachbarn helfen';
+            $space->description = 'Ich suche – ich biete: Nachbarschaftshilfe unter Nachbarn (Probebetrieb).';
+            $space->color = '#4f6c08';
+            $space->visibility = Space::VISIBILITY_NONE;
+            $space->join_policy = Space::JOIN_POLICY_NONE;
+            $space->auto_add_new_members = 0;
+            if (!$space->save()) {
+                $this->stderr('! ' . json_encode($space->getErrors(), JSON_UNESCAPED_UNICODE) . "\n");
+                return ExitCode::DATAERR;
+            }
+            if ($space->url !== 'nachbarn-helfen') {
+                $space->updateAttributes(['url' => 'nachbarn-helfen']);
+            }
+            $this->stdout("+ {$space->name}\n");
+        }
+        $space->visibility = Space::VISIBILITY_NONE;
+        $space->join_policy = Space::JOIN_POLICY_NONE;
+        $space->default_content_visibility = 0;
+        $space->save(false);
+        if (!$space->moduleManager->isEnabled('nachbarnhelfen')) {
+            $space->moduleManager->enable('nachbarnhelfen');
+            $this->stdout("+ nachbarnhelfen im Space {$space->name}\n");
+        }
+        $start = $space->createUrl('/nachbarnhelfen/index/index');
+        $space->getSettings()->set('indexUrl', $start);
+        $space->getSettings()->set('indexGuestUrl', $start);
+        $this->actionKeineBeitraege('nachbarn-helfen');
+        $space->permissionManager->setGroupState(Space::USERGROUP_MEMBER,
+            new \humhub\modules\space\permissions\InviteUsers(), \humhub\libs\BasePermission::STATE_DENY);
+        $namen = fn($liste) => array_filter(array_map('trim', explode(',', $liste)));
+        foreach (array_unique(array_merge($namen($mitglieder), $namen($koordination))) as $name) {
+            $u = User::findOne(['username' => $name]);
+            if ($u === null) {
+                $this->stderr("! Konto $name nicht gefunden\n");
+                continue;
+            }
+            if (!$space->isMember($u->id)) {
+                $space->addMember($u->id, 1, true);
+                $this->stdout("+ Mitglied {$u->displayName}\n");
+            }
+            if (in_array($name, $namen($koordination), true)) {
+                $m = $space->getMembership($u->id);
+                if ($m->group_id !== Space::USERGROUP_ADMIN && $m->group_id !== Space::USERGROUP_OWNER) {
+                    $m->updateAttributes(['group_id' => Space::USERGROUP_ADMIN]);
+                    $this->stdout("+ Koordination (Space-Admin) {$u->displayName}\n");
+                }
+            }
+        }
+        $this->stdout('Mitglieder: ' . implode(', ', array_map(fn($m) => $m->user->displayName . " ({$m->group_id})",
+            \humhub\modules\space\models\Membership::findAll(['space_id' => $space->id]))) . "\nStartseite: $start\n");
+        Yii::$app->cache->flush();
+        return ExitCode::OK;
+    }
+
     public function actionVorschlaege($ownerUsername = 'admin')
     {
         $space = Space::findOne(['url' => 'vorschlaege']);
