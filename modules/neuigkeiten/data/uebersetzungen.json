@@ -1,4 +1,31 @@
 {
+    "app-icon-blatt-am-bogen": {
+        "en": {
+            "titel": "New app icon",
+            "text": "The Uffi-App icon has a fresh new look: the green arc around the u now grows into a leaf. If you already have the app on your home screen, you might still see the old icon there until you add it again.",
+            "quelle": "573c69a87c3914bbcdee36d31f36be6f7afda386"
+        },
+        "uk": {
+            "titel": "Нова іконка застосунку",
+            "text": "Іконка Uffi-App має новий вигляд: зелена дуга навколо літери u тепер переходить у листок. Якщо ти вже додав(ла) застосунок на головний екран, там, можливо, ще певний час буде стара іконка, доки ти не додаси його знову.",
+            "quelle": "573c69a87c3914bbcdee36d31f36be6f7afda386"
+        },
+        "ar": {
+            "titel": "أيقونة جديدة للتطبيق",
+            "text": "أصبح لأيقونة تطبيق Uffi مظهر جديد: القوس الأخضر حول حرف u صار الآن يتحوّل إلى ورقة شجر. إذا كنت قد أضفت التطبيق إلى الشاشة الرئيسية، فقد تبقى الأيقونة القديمة ظاهرة هناك إلى أن تضيفه من جديد.",
+            "quelle": "573c69a87c3914bbcdee36d31f36be6f7afda386"
+        },
+        "tr": {
+            "titel": "Yeni uygulama simgesi",
+            "text": "Uffi-App'in simgesi yeni bir görünüme kavuştu: u harfinin etrafındaki yeşil yay artık bir yaprağa dönüşüyor. Uygulamayı ana ekranına zaten eklediysen, onu yeniden ekleyene kadar orada eski simgeyi görmeye devam edebilirsin.",
+            "quelle": "573c69a87c3914bbcdee36d31f36be6f7afda386"
+        },
+        "ru": {
+            "titel": "Новый значок приложения",
+            "text": "У значка Uffi-App новый вид: зелёная дуга вокруг буквы «u» теперь перетекает в листок. Если ты уже добавил(а) приложение на главный экран, там, возможно, ещё какое-то время будет старый значок — пока ты не добавишь приложение заново.",
+            "quelle": "573c69a87c3914bbcdee36d31f36be6f7afda386"
+        }
+    },
     "maengel-buergermeldung": {
         "en": {
             "titel": "Issue Reporter: Reports Without Names",

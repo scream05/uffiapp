@@ -10,6 +10,9 @@
  * link   optional [Space-URL oder null, Route] für den Knopf „Ansehen“
  */
 return [
+    ['id' => 'app-icon-blatt-am-bogen', 'datum' => '2026-12-11', 'art' => 'besser', 'popup' => false,
+        'titel' => 'Neues App-Symbol',
+        'text' => 'Das Symbol der Uffi-App hat einen neuen Look: Der grüne Bogen um das u wächst jetzt in ein Blatt hinein. Hast du die App schon auf dem Startbildschirm, siehst du dort eventuell noch das alte Symbol, bis du sie neu hinzufügst.'],
     ['id' => 'maengel-buergermeldung', 'datum' => '2026-12-10', 'art' => 'besser', 'popup' => false,
         'titel' => 'Mängelmelder: Meldungen ohne Namen',
         'text' => 'Zum Schutz deiner Daten steht bei Mängelmeldungen jetzt „Bürgermeldung“ statt des Namens der meldenden Person – bei deinen eigenen „Deine Meldung“. Wer gemeldet hat, sehen nur noch der Bauhof und die Administration.',
