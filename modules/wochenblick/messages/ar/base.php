@@ -21,7 +21,7 @@ return [
     // Ansicht
     'Einstellungen' => 'الإعدادات',
     // Inhalt (Mail und Seite)
-    'Das steht in Uffenheim an ({von} bis {bis}):' => 'ما يجري في Uffenheim ({von} – {bis}):',
+    'Das steht in {ort} an ({von} bis {bis}):' => 'ما يجري في {ort} ({von} – {bis}):',
     'Wetter am Wochenende' => 'طقس عطلة نهاية الأسبوع',
     '{mm} mm Regen' => 'أمطار {mm} مم',
     'Veranstaltungen' => 'الفعاليات',

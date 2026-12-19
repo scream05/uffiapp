@@ -152,12 +152,12 @@ class Buergerinfo
         $name = $k ? $k->getName() : $content->createdBy->displayName;
         // Rahmen in der Sprache der meldenden Person, die Nachricht des Bauhofs selbst bleibt wie geschrieben
         $baue = function () use ($name, $content, $mangel, $text) {
-            $t = fn($s, $p = []) => Yii::t('MaengelmelderModule.base', $s, $p);
+            $t = fn($s, $p = []) => \humhub\modules\designwahl\components\Gemeinde::t('MaengelmelderModule.base', $s, $p);
             return [$t('Hallo {name},', ['name' => $name]) . "\n\n"
                 . $t('der Bauhof hat eine Nachricht zu deiner Mängelmeldung Nr. {nr} ({kategorie}, {ort}):', [
                     'nr' => $content->id, 'kategorie' => self::module()->kategorieLabel($mangel->kategorie), 'ort' => $mangel->getOrt()])
                 . "\n\n$text\n\n" . $t('Du kannst einfach auf diese E-Mail antworten; deine Antwort geht an den Bauhof.') . "\n\n--\n"
-                . $t('Uffni.App – Betreiber: Rund um Uffni e. V. (in Gründung), 97215 Uffenheim – kein Angebot der Stadt Uffenheim.'),
+                . $t('{plattform} – Betreiber: {betreiber} (in Gründung), {betreiber_ort} – kein Angebot der {ort_voll}.'),
                 $t('Nachricht vom Bauhof zu deiner Mängelmeldung Nr. {nr}', ['nr' => $content->id])];
         };
         [$mail, $betreff] = $k ? $k->inSprache($baue) : $baue();

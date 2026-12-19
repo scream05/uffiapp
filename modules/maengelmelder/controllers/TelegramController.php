@@ -161,6 +161,6 @@ class TelegramController extends Controller
         $hinweis = $this->module->bauhofKanal() === 'telegram'
             ? 'Ab jetzt bekommst du deine Aufträge hier über Telegram.'
             : 'Sobald der Bauhof auf Telegram umstellt, bekommst du deine Aufträge hier.';
-        Telegram::sendeText($chatId, "Hallo {$m->name}! 👷 Deine Telegram-Verbindung mit dem Bauhof Uffenheim steht. $hinweis");
+        Telegram::sendeText($chatId, "Hallo {$m->name}! 👷 Deine Telegram-Verbindung mit dem Bauhof " . \humhub\modules\designwahl\components\Gemeinde::name() . " steht. $hinweis");
     }
 }

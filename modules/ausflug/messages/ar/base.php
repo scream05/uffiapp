@@ -2,7 +2,7 @@
 
 return [
     'Ansicht' => 'العرض',
-    '{anzahl} Einträge auf der Karte. Entfernungen in Luftlinie ab dem Marktplatz Uffenheim.' => '{anzahl} من الإدخالات على الخريطة. المسافات بخط مستقيم من ساحة السوق في أوفنهايم.',
+    '{anzahl} Einträge auf der Karte. Entfernungen in Luftlinie ab dem {mitte} {ort}.' => '{anzahl} من الإدخالات على الخريطة. المسافات بخط مستقيم من ساحة السوق في {ort}.',
     'Auf OpenStreetMap öffnen (Route planen)' => 'فتح في OpenStreetMap (تخطيط المسار)',
     'Ausflugstipps & Touren' => 'نصائح للرحلات والجولات',
     'Beschreibung gekürzt.' => 'تم اختصار الوصف.',
@@ -19,7 +19,7 @@ return [
     'Karte' => 'الخريطة',
     'Keine Einträge gefunden.' => 'لم يتم العثور على إدخالات.',
     '{km} km entfernt' => 'على بعد {km} كم',
-    '{km} km von Uffenheim (Luftlinie)' => '{km} كم من أوفنهايم (بخط مستقيم)',
+    '{km} km von {ort} (Luftlinie)' => '{km} كم من {ort} (بخط مستقيم)',
     'läuft bis {datum}' => 'مستمر حتى {datum}',
     'Liste' => 'القائمة',
     '{m} m bergauf' => 'صعود {m} م',
@@ -47,7 +47,7 @@ return [
     'Weiter' => 'التالي',
     'Zurück' => 'رجوع',
     'Läuft bereits: Ausstellungen, Märkte und mehr' => 'جارية حاليًا: معارض وأسواق والمزيد',
-    'Sehenswertes, Touren, Veranstaltungen und mehr im Umkreis von 50 km um Uffenheim – aus den offenen Daten der BayernCloud Tourismus, dazu Familientipps aus dem Blog {blog}. Termine aus Uffenheim selbst findest du unter {termine}.' => 'معالم سياحية وجولات وفعاليات والمزيد في محيط 50 كم حول أوفنهايم – من البيانات المفتوحة لـ BayernCloud Tourismus، بالإضافة إلى نصائح للعائلات من مدونة {blog}. تجد مواعيد أوفنهايم نفسها تحت {termine}.',
+    'Sehenswertes, Touren, Veranstaltungen und mehr im Umkreis von 50 km um {ort} – aus den offenen Daten der BayernCloud Tourismus, dazu Familientipps aus dem Blog {blog}. Termine aus {ort} selbst findest du unter {termine}.' => 'معالم سياحية وجولات وفعاليات والمزيد في محيط 50 كم حول {ort} – من البيانات المفتوحة لـ BayernCloud Tourismus، بالإضافة إلى نصائح للعائلات من مدونة {blog}. تجد مواعيد {ort} نفسها تحت {termine}.',
     'ca. {km} km Fahrstrecke' => 'حوالي {km} كم بالطريق',
     'Familientipp' => 'نصيحة للعائلات',
     'Adresse und Kontakt (BayernCloud)' => 'العنوان ومعلومات الاتصال (BayernCloud)',

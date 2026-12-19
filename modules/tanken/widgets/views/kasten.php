@@ -5,7 +5,7 @@ use humhub\modules\tanken\components\Spritpreise;
 
 /** @var array $daten */
 /** @var array $liste */
-$t = fn($s, $p = []) => Yii::t('TankenModule.base', $s, $p);
+$t = fn($s, $p = []) => \humhub\modules\designwahl\components\Gemeinde::t('TankenModule.base', $s, $p);
 $tiefst = array_map(fn($k) => Spritpreise::tiefst($liste, $k), array_combine(array_keys(Spritpreise::SORTEN), array_keys(Spritpreise::SORTEN)));
 ?>
 <style <?= Html::nonce() ?>>
@@ -20,7 +20,7 @@ $tiefst = array_map(fn($k) => Spritpreise::tiefst($liste, $k), array_combine(arr
     #tanken-kasten .tk-fuss { font-size: 0.8em; color: var(--hh-text-color-soft, #777); margin: 8px 0 0; }
 </style>
 <div class="panel panel-default" id="tanken-kasten">
-    <div class="panel-heading"><i class="fa fa-car"></i> <strong><?= $t('Spritpreise in Uffenheim') ?></strong></div>
+    <div class="panel-heading"><i class="fa fa-car"></i> <strong><?= $t('Spritpreise in {ort}') ?></strong></div>
     <div class="panel-body">
         <table>
             <thead><tr><th><span class="visually-hidden"><?= $t('Tankstelle') ?></span></th><th>E5</th><th>E10</th><th>Diesel</th></tr></thead>

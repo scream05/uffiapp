@@ -36,7 +36,7 @@ $now = time();
     </div>
 
     <div class="panel panel-default">
-        <div class="panel-heading"><?= Yii::t('NotdienstModule.base', '<strong>Apotheken-Notdienst</strong> rund um Uffenheim') ?></div>
+        <div class="panel-heading"><?= \humhub\modules\designwahl\components\Gemeinde::t('NotdienstModule.base', '<strong>Apotheken-Notdienst</strong> rund um {ort}') ?></div>
         <div class="panel-body">
             <?php if ($stale): ?>
                 <div class="alert alert-warning">
@@ -61,7 +61,7 @@ $now = time();
                 </div>
             <?php endforeach ?>
             <p class="nd-hint" style="margin-top:15px">
-                <?= Yii::t('NotdienstModule.base', 'Entfernung über die Straße ab Uffenheim. Vor dem Losfahren am besten kurz anrufen.') ?>
+                <?= \humhub\modules\designwahl\components\Gemeinde::t('NotdienstModule.base', 'Entfernung über die Straße ab {ort}. Vor dem Losfahren am besten kurz anrufen.') ?>
                 <?= Yii::t('NotdienstModule.base', 'Weitere Tage und andere Orte: {link}.', ['link' => Html::a(Yii::t('NotdienstModule.base', 'Notdienstsuche der Kammer'), $module->suchUrl, ['target' => '_blank', 'rel' => 'noopener'])]) ?>
                 <?php if ($data !== null): ?><?= Yii::t('NotdienstModule.base', 'Stand: {zeit}.', ['zeit' => Notdienst::zeit($data['abgerufen'])]) ?><?php endif ?>
             </p>

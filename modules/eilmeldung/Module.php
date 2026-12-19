@@ -8,6 +8,14 @@ use humhub\modules\user\models\User;
 
 class Module extends \humhub\components\Module
 {
+    /** Leere Vorgaben (Space, Konto) kommen aus dem Gemeinde-Profil (modules/designwahl/gemeinden) */
+    public function init()
+    {
+        parent::init();
+        $this->spaceUrl = $this->spaceUrl ?: \humhub\modules\designwahl\components\Gemeinde::space('rathaus');
+        $this->ars = $this->ars ?: (string)\humhub\modules\designwahl\components\Gemeinde::get('ars_kreis', '');
+    }
+
     /** /eilmeldung zeigt die Liste */
     public $defaultRoute = 'index';
 
@@ -25,10 +33,10 @@ class Module extends \humhub\components\Module
     public string $gruppe = 'Eilmeldungen';
 
     /** Space, in dessen Menü „Eilmeldungen“ steht (URL bleibt beim Umbenennen gleich) */
-    public string $spaceUrl = 'rathaus-uffenheim';
+    public string $spaceUrl = '';
 
     /** Amtlicher Regionalschlüssel des Landkreises Neustadt a.d.Aisch-Bad Windsheim (NINA, Kreisebene) */
-    public string $ars = '095750000000';
+    public string $ars = ''; // leer = „ars_kreis“ aus dem Gemeinde-Profil
 
     /**
      * Ab welcher Schwere eine NINA-Warnung als Eilmeldung kommt: Wetterwarnungen des DWD erst ab „Severe“

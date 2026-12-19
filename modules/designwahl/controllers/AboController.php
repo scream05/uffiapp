@@ -45,7 +45,7 @@ class AboController extends Controller
                 $termine = Yii::$app->getModule('calendar')->get(CalendarService::class)->getCalendarItems(
                     new DateTime('-30 days'), new DateTime('+1 year'), [], $space, null, true,
                 );
-                $ics = CalendarUtils::generateIcal($termine, 'Veranstaltungen in Uffenheim');
+                $ics = CalendarUtils::generateIcal($termine, 'Veranstaltungen in ' . \humhub\modules\designwahl\components\Gemeinde::name());
             } finally {
                 $user->setIdentity($identity);
                 $user->enableSession = $enableSession;

@@ -16,7 +16,7 @@ $ul = 'list-style:none;padding:0;margin:0';
 $leer = !$d['termine'] && !$d['abfuhr'] && !$d['spiele'] && !$d['wetter'] && !$d['mb'] && !$d['gutscheine'] && !($d['sitzungen'] ?? []);
 ?>
 <div style="font-size:15px;line-height:1.45">
-    <p style="margin:0 0 4px"><?= Html::encode(Yii::t('WochenblickModule.base', 'Das steht in Uffenheim an ({von} bis {bis}):', ['von' => Ueberblick::tag($d['von']), 'bis' => Ueberblick::tag($d['bis'])])) ?></p>
+    <p style="margin:0 0 4px"><?= Html::encode(\humhub\modules\designwahl\components\Gemeinde::t('WochenblickModule.base', 'Das steht in {ort} an ({von} bis {bis}):', ['von' => Ueberblick::tag($d['von']), 'bis' => Ueberblick::tag($d['bis'])])) ?></p>
 
     <?php if ($d['wetter']): ?>
         <div style="<?= $h ?>"><?= Html::encode(Yii::t('WochenblickModule.base', 'Wetter am Wochenende')) ?></div>

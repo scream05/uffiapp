@@ -2,7 +2,7 @@
 
 return [
     'Ansicht' => 'View',
-    '{anzahl} Einträge auf der Karte. Entfernungen in Luftlinie ab dem Marktplatz Uffenheim.' => '{anzahl} entries on the map. Distances as the crow flies from Uffenheim market square.',
+    '{anzahl} Einträge auf der Karte. Entfernungen in Luftlinie ab dem {mitte} {ort}.' => '{anzahl} entries on the map. Distances as the crow flies from {ort} market square.',
     'Auf OpenStreetMap öffnen (Route planen)' => 'Open in OpenStreetMap (plan route)',
     'Ausflugstipps & Touren' => 'Day trip tips & tours',
     'Beschreibung gekürzt.' => 'Description shortened.',
@@ -19,7 +19,7 @@ return [
     'Karte' => 'Map',
     'Keine Einträge gefunden.' => 'No entries found.',
     '{km} km entfernt' => '{km} km away',
-    '{km} km von Uffenheim (Luftlinie)' => '{km} km from Uffenheim (as the crow flies)',
+    '{km} km von {ort} (Luftlinie)' => '{km} km from {ort} (as the crow flies)',
     'läuft bis {datum}' => 'runs until {datum}',
     'Liste' => 'List',
     '{m} m bergauf' => '{m} m ascent',
@@ -47,7 +47,7 @@ return [
     'Weiter' => 'Next',
     'Zurück' => 'Back',
     'Läuft bereits: Ausstellungen, Märkte und mehr' => 'Already running: exhibitions, markets and more',
-    'Sehenswertes, Touren, Veranstaltungen und mehr im Umkreis von 50 km um Uffenheim – aus den offenen Daten der BayernCloud Tourismus, dazu Familientipps aus dem Blog {blog}. Termine aus Uffenheim selbst findest du unter {termine}.' => 'Sights, tours, events and more within 50 km of Uffenheim – from the open data of BayernCloud Tourismus, plus family tips from the blog {blog}. Events in Uffenheim itself can be found under {termine}.',
+    'Sehenswertes, Touren, Veranstaltungen und mehr im Umkreis von 50 km um {ort} – aus den offenen Daten der BayernCloud Tourismus, dazu Familientipps aus dem Blog {blog}. Termine aus {ort} selbst findest du unter {termine}.' => 'Sights, tours, events and more within 50 km of {ort} – from the open data of BayernCloud Tourismus, plus family tips from the blog {blog}. Events in {ort} itself can be found under {termine}.',
     'ca. {km} km Fahrstrecke' => 'approx. {km} km by road',
     'Familientipp' => 'Family tip',
     'Adresse und Kontakt (BayernCloud)' => 'Address and contact (BayernCloud)',

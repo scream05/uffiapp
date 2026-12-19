@@ -6,11 +6,19 @@ use humhub\modules\user\models\User;
 
 class Module extends \humhub\components\Module
 {
+    /** Leere Vorgaben (Space, Konto) kommen aus dem Gemeinde-Profil (modules/designwahl/gemeinden) */
+    public function init()
+    {
+        parent::init();
+        $this->spaceUrl = $this->spaceUrl ?: \humhub\modules\designwahl\components\Gemeinde::space('rathaus');
+        $this->freigabeSpaces = $this->freigabeSpaces ?: [\humhub\modules\designwahl\components\Gemeinde::space('rathaus')];
+    }
+
     /** /stadtrat leitet in den Space weiter */
     public $defaultRoute = 'index';
 
     /** Space, in dem die Seite „Stadtrat“ läuft (URL bleibt beim Umbenennen gleich) */
-    public string $spaceUrl = 'rathaus-uffenheim';
+    public string $spaceUrl = '';
 
     /**
      * Wer Seite und Kasten sieht (Benutzernamen); null = alle, auch Gäste.
@@ -22,7 +30,7 @@ class Module extends \humhub\components\Module
      * Vier-Augen-Freigabe (components/Freigabe.php) für Beiträge in diesen Spaces (URLs).
      * Ein-/Ausschalten und strenger Modus: /app/yii stadtrat/vieraugen [an|aus|strikt|normal]. Seit 03.12.2026.
      */
-    public array $freigabeSpaces = ['rathaus-uffenheim'];
+    public array $freigabeSpaces = [''];
 
     /** Ratsinformationssystem der VG Uffenheim (komuna/KIC): öffentliche Gast-Schnittstelle */
     public string $api = 'https://risapi3.komuna.net/';

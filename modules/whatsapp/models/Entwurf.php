@@ -53,7 +53,11 @@ class Entwurf extends ActiveRecord
     public const QUELLE_STADT = 'stadt';
 
     /** Konto, unter dem Termine der Stadt-Website erscheinen (wie beim RSS-Import) */
-    public const STADT_KONTO = 'stadt-uffenheim';
+    /** Konto der Stadt-/Gemeinde-Website (Rolle „stadt“ im Gemeinde-Profil) */
+    public static function stadtKonto(): ?string
+    {
+        return \humhub\modules\designwahl\components\Gemeinde::konto('stadt');
+    }
 
     private const TZ = 'Europe/Berlin';
 
@@ -188,7 +192,7 @@ class Entwurf extends ActiveRecord
         $entry->content->visibility = $stadt ? Content::VISIBILITY_PUBLIC : $space->getDefaultContentVisibility();
         if ($stadt) {
             // Verfasser wie beim bisherigen Import; die UID verbindet den Termin mit uffenheim.de (spätere Änderungen)
-            $konto = \humhub\modules\user\models\User::findOne(['username' => self::STADT_KONTO]);
+            $konto = \humhub\modules\user\models\User::findOne(['username' => self::stadtKonto()]);
             if ($konto !== null) {
                 $entry->content->created_by = $konto->id;
             }

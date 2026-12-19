@@ -12,13 +12,13 @@ use humhub\modules\eilmeldung\Module;
 use yii\helpers\Html;
 
 $this->title = Yii::t('EilmeldungModule.base', 'Eilmeldung schreiben');
-$t = fn($s, $p = []) => Yii::t('EilmeldungModule.base', $s, $p);
+$t = fn($s, $p = []) => \humhub\modules\designwahl\components\Gemeinde::t('EilmeldungModule.base', $s, $p);
 ?>
 <div class="panel panel-default">
         <div class="panel-heading"><strong><?= Html::encode($this->title) ?></strong>
             <?= Html::a($t('Alle Eilmeldungen'), ['/eilmeldung/index'], ['class' => 'float-end pull-right small']) ?></div>
         <div class="panel-body">
-            <p><?= $t('Für Dinge, die viele in Uffenheim sofort wissen müssen: Straßensperrung, Wasserrohrbruch oder Abschaltung, Stromausfall, Unwetterschäden. Die Meldung steht oben auf der Startseite, bis sie abläuft oder du sie beendest, und geht als Push-Nachricht an {n} Konten.', ['n' => $empfaenger]) ?></p>
+            <p><?= $t('Für Dinge, die viele in {ort} sofort wissen müssen: Straßensperrung, Wasserrohrbruch oder Abschaltung, Stromausfall, Unwetterschäden. Die Meldung steht oben auf der Startseite, bis sie abläuft oder du sie beendest, und geht als Push-Nachricht an {n} Konten.', ['n' => $empfaenger]) ?></p>
             <?php if ($module->empfaenger !== null): ?>
                 <p class="alert alert-info"><?= $t('Testbetrieb: Die Push-Nachricht geht vorerst nur an {liste}.', ['liste' => Html::encode(implode(', ', $module->empfaenger))]) ?></p>
             <?php endif ?>

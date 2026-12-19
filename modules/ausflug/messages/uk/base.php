@@ -2,7 +2,7 @@
 
 return [
     'Ansicht' => 'Вигляд',
-    '{anzahl} Einträge auf der Karte. Entfernungen in Luftlinie ab dem Marktplatz Uffenheim.' => '{anzahl} записів на карті. Відстані по прямій від ринкової площі Уффенгайма.',
+    '{anzahl} Einträge auf der Karte. Entfernungen in Luftlinie ab dem {mitte} {ort}.' => '{anzahl} записів на карті. Відстані по прямій від ринкової площі {ort_gen}.',
     'Auf OpenStreetMap öffnen (Route planen)' => 'Відкрити в OpenStreetMap (прокласти маршрут)',
     'Ausflugstipps & Touren' => 'Поради для поїздок і маршрути',
     'Beschreibung gekürzt.' => 'Опис скорочено.',
@@ -19,7 +19,7 @@ return [
     'Karte' => 'Карта',
     'Keine Einträge gefunden.' => 'Нічого не знайдено.',
     '{km} km entfernt' => '{km} км звідси',
-    '{km} km von Uffenheim (Luftlinie)' => '{km} км від Уффенгайма (по прямій)',
+    '{km} km von {ort} (Luftlinie)' => '{km} км від {ort_gen} (по прямій)',
     'läuft bis {datum}' => 'триває до {datum}',
     'Liste' => 'Список',
     '{m} m bergauf' => '{m} м підйому',
@@ -47,7 +47,7 @@ return [
     'Weiter' => 'Далі',
     'Zurück' => 'Назад',
     'Läuft bereits: Ausstellungen, Märkte und mehr' => 'Вже триває: виставки, ярмарки та інше',
-    'Sehenswertes, Touren, Veranstaltungen und mehr im Umkreis von 50 km um Uffenheim – aus den offenen Daten der BayernCloud Tourismus, dazu Familientipps aus dem Blog {blog}. Termine aus Uffenheim selbst findest du unter {termine}.' => 'Пам’ятки, маршрути, заходи та багато іншого в радіусі 50 км від Уффенгайма – з відкритих даних BayernCloud Tourismus, а також поради для родин із блогу {blog}. Заходи в самому Уффенгаймі ти знайдеш у розділі {termine}.',
+    'Sehenswertes, Touren, Veranstaltungen und mehr im Umkreis von 50 km um {ort} – aus den offenen Daten der BayernCloud Tourismus, dazu Familientipps aus dem Blog {blog}. Termine aus {ort} selbst findest du unter {termine}.' => 'Пам’ятки, маршрути, заходи та багато іншого в радіусі 50 км від {ort_gen} – з відкритих даних BayernCloud Tourismus, а також поради для родин із блогу {blog}. Заходи в самому {ort_pre} ти знайдеш у розділі {termine}.',
     'ca. {km} km Fahrstrecke' => 'близько {km} км дорогою',
     'Familientipp' => 'Порада для родин',
     'Adresse und Kontakt (BayernCloud)' => 'Адреса та контакти (BayernCloud)',

@@ -149,7 +149,7 @@ class Notdienst
         }
         $lines[] = "- Zahnärztlicher Notdienst: {$module->zahnarztUrl}";
         $lines[] = '';
-        $lines[] = '### Apotheken-Notdienst (nächstgelegene dienstbereite Apotheken ab Uffenheim, Entfernung Straßenweg; '
+        $lines[] = '### Apotheken-Notdienst (nächstgelegene dienstbereite Apotheken ab ' . \humhub\modules\designwahl\components\Gemeinde::name() . ', Entfernung Straßenweg; '
             . 'Daten der Bayerischen Landesapothekerkammer, Suche: ' . $module->suchUrl . ')';
         if (self::isStale()) {
             $lines[] = '(Aktuelle Daten fehlen – auf die Notdienstsuche der Kammer verweisen.)';

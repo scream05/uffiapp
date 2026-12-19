@@ -1,0 +1,214 @@
+<?php
+
+namespace humhub\modules\designwahl\components;
+
+use Yii;
+
+/**
+ * Gemeinde-Profil dieser Instanz: alles, was die App an einen Ort bindet (Name, Mittelpunkt, Gemeindegrenze,
+ * Kartenbereiche, Spaces, Systemkonten, Betreiber). Eine Instanz = eine Gemeinde = eigene Datenbank.
+ *
+ * Profil: modules/designwahl/gemeinden/<slug>/gemeinde.json (+ gebiet.json), Auswahl über die Umgebungsvariable
+ * GEMEINDE (Vorgabe „uffenheim“). Python-Skripte auf dem Host lesen dieselbe Datei über scripts/gemeinde.py.
+ *
+ * Texte mit Ortsnamen: Gemeinde::t('Kategorie', 'Wetter in {ort}') oder Yii::t(…, $p + Gemeinde::platzhalter()).
+ * Platzhalter: {ort} (Name), {ort_gen}/{ort_pre} (Beugung für ru/uk, sonst wie {ort}), {ort_art} (Stadt/Gemeinde/Markt),
+ * {ort_voll} („Stadt Uffenheim“, je Sprache aus „namen.<sprache>.voll“), {ort_adj} („Uffenheimer“), {plattform},
+ * {betreiber} (Vereinsname), {betreiber_voll} (mit Zusatz „in Gründung“), {betreiber_ort} (PLZ und Ort des Vereins).
+ */
+class Gemeinde
+{
+    private static ?array $profil = null;
+    private static ?array $gebiet = null;
+
+    public static function slug(): string
+    {
+        $s = (string)(getenv('GEMEINDE') ?: 'uffenheim');
+        return preg_match('/^[a-z0-9-]{2,40}$/', $s) ? $s : 'uffenheim';
+    }
+
+    /** Ordner des Profils (gemeinde.json, gebiet.json, später Wappen usw.) */
+    public static function ordner(): string
+    {
+        return dirname(__DIR__) . '/gemeinden/' . self::slug();
+    }
+
+    public static function profil(): array
+    {
+        if (self::$profil === null) {
+            $p = json_decode((string)@file_get_contents(self::ordner() . '/gemeinde.json'), true);
+            if (!is_array($p) || empty($p['name'])) {
+                throw new \RuntimeException('Gemeinde-Profil fehlt oder ist ungültig: ' . self::ordner() . '/gemeinde.json');
+            }
+            self::$profil = $p;
+        }
+        return self::$profil;
+    }
+
+    /** Wert per Pfad, z. B. get('plattform.mail') oder get('spaces.rathaus') */
+    public static function get(string $pfad, $vorgabe = null)
+    {
+        $w = self::profil();
+        foreach (explode('.', $pfad) as $teil) {
+            if (!is_array($w) || !array_key_exists($teil, $w)) {
+                return $vorgabe;
+            }
+            $w = $w[$teil];
+        }
+        return $w;
+    }
+
+    public static function name(): string
+    {
+        return self::profil()['name'];
+    }
+
+    /** „Stadt“, „Gemeinde“ oder „Markt“ */
+    public static function art(): string
+    {
+        return self::get('art', 'Gemeinde');
+    }
+
+    /** „Stadt Uffenheim“ */
+    public static function nameVoll(): string
+    {
+        return self::art() . ' ' . self::name();
+    }
+
+    public static function adjektiv(): string
+    {
+        return self::get('adjektiv', self::name() . 'er');
+    }
+
+    /** Ortsmitte (für Entfernungen, Wetter, Suche im Umkreis): ['lat' => …, 'lng' => …, 'name' => …] */
+    public static function mitte(): array
+    {
+        return self::get('mitte');
+    }
+
+    /** Mitte der Karte des Gemeindegebiets (kann von der Ortsmitte abweichen) */
+    public static function karteMitte(): array
+    {
+        return self::get('karte_mitte', self::mitte());
+    }
+
+    public static function ortsteile(): array
+    {
+        return self::get('ortsteile', []);
+    }
+
+    /** Gemeindegrenze als Liste [lat, lng] */
+    public static function gebiet(): array
+    {
+        return self::$gebiet ??= json_decode((string)file_get_contents(self::ordner() . '/' . self::get('gebiet.datei', 'gebiet.json')), true)['ring'];
+    }
+
+    /** Rechteck um die Gemeindegrenze (Vorprüfung, Kartenausschnitt) */
+    public static function gebietRechteck(): array
+    {
+        return self::get('gebiet.rechteck');
+    }
+
+    /** Liegt der Punkt in der Gemeinde (Gemeindegrenze mit allen Ortsteilen)? */
+    public static function enthaelt(float $lat, float $lng): bool
+    {
+        $r = self::gebietRechteck();
+        if ($lat < $r['south'] || $lat > $r['north'] || $lng < $r['west'] || $lng > $r['east']) {
+            return false;
+        }
+        $ring = self::gebiet();
+        $innen = false;
+        for ($i = 0, $j = count($ring) - 1; $i < count($ring); $j = $i++) {
+            [$aLat, $aLng] = $ring[$i];
+            [$bLat, $bLng] = $ring[$j];
+            if (($aLat > $lat) !== ($bLat > $lat) && $lng < ($bLng - $aLng) * ($lat - $aLat) / ($bLat - $aLat) + $aLng) {
+                $innen = !$innen;
+            }
+        }
+        return $innen;
+    }
+
+    /** Erlaubter Bereich für Kartenkacheln: nah (ab Zoom 15), mittel (13–14), weit (9–12) */
+    public static function kacheln(string $stufe): array
+    {
+        return self::get("kacheln.$stufe");
+    }
+
+    public static function umkreisKm(): int
+    {
+        return (int)self::get('umkreis_km', 50);
+    }
+
+    /** URL eines Spaces nach Rolle (z. B. „rathaus“) */
+    public static function space(string $rolle, ?string $vorgabe = null): ?string
+    {
+        return self::get("spaces.$rolle", $vorgabe);
+    }
+
+    /** „@rathaus“ → URL des Spaces mit dieser Rolle; alles andere unverändert (für Tabellen im Code) */
+    public static function spaceUrl(?string $url): ?string
+    {
+        return $url !== null && str_starts_with($url, '@') ? self::space(substr($url, 1)) : $url;
+    }
+
+    /** Benutzername eines Systemkontos nach Rolle (z. B. „stadt“) */
+    public static function konto(string $rolle, ?string $vorgabe = null): ?string
+    {
+        return self::get("konten.$rolle", $vorgabe);
+    }
+
+    public static function plattform(string $feld): string
+    {
+        return (string)self::get("plattform.$feld", '');
+    }
+
+    /** Ortsname in einer Sprache und Beugung (nom/gen/pre, voll = „Stadt Uffenheim“); ohne Eintrag die deutsche Form */
+    public static function nameIn(?string $sprache = null, string $fall = 'nom'): string
+    {
+        $sprache = substr($sprache ?? (Yii::$app->language ?? 'de'), 0, 2);
+        $n = self::get("namen.$sprache");
+        $deutsch = $fall === 'voll' ? self::nameVoll() : self::name();
+        if (!is_array($n)) {
+            return $deutsch;
+        }
+        return $n[$fall] ?? ($fall === 'voll' ? $deutsch : ($n['nom'] ?? $deutsch));
+    }
+
+    /** „Rund um Uffni e. V. (in Gründung)“ */
+    public static function betreiberVoll(): string
+    {
+        $z = self::plattform('betreiber_zusatz');
+        return self::plattform('betreiber') . ($z !== '' ? " ($z)" : '');
+    }
+
+    /** Platzhalter für Texte mit Ortsbezug (siehe Klassenkommentar) */
+    public static function platzhalter(?string $sprache = null): array
+    {
+        return [
+            'ort' => self::nameIn($sprache),
+            'ort_gen' => self::nameIn($sprache, 'gen'),
+            'ort_pre' => self::nameIn($sprache, 'pre'),
+            'ort_art' => self::art(),
+            'ort_voll' => self::nameIn($sprache, 'voll'),
+            'ort_adj' => self::adjektiv(),
+            'plattform' => self::plattform('name'),
+            'betreiber' => self::plattform('betreiber'),
+            'betreiber_voll' => self::betreiberVoll(),
+            'betreiber_ort' => self::plattform('ort'),
+        ];
+    }
+
+    /**
+     * Yii::t mit den Orts-Platzhaltern. Ohne Übersetzung erscheint der deutsche Text – dann auch der deutsche Ortsname
+     * (sonst stünde „Wichtiges für ganz Уффенхайм“ in der russischen Oberfläche).
+     */
+    public static function t(string $kategorie, string $text, array $p = [], ?string $sprache = null): string
+    {
+        $sprache ??= Yii::$app->language;
+        $namen = $sprache;
+        if (!str_starts_with((string)$sprache, 'de') && Yii::t($kategorie, $text, [], $sprache) === $text) {
+            $namen = 'de'; // keine Übersetzung vorhanden
+        }
+        return Yii::t($kategorie, $text, $p + self::platzhalter($namen), $sprache);
+    }
+}

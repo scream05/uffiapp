@@ -2,7 +2,7 @@
 
 return [
     'Ansicht' => 'Görünüm',
-    '{anzahl} Einträge auf der Karte. Entfernungen in Luftlinie ab dem Marktplatz Uffenheim.' => 'Haritada {anzahl} kayıt. Mesafeler Uffenheim pazar meydanından kuş uçuşu.',
+    '{anzahl} Einträge auf der Karte. Entfernungen in Luftlinie ab dem {mitte} {ort}.' => 'Haritada {anzahl} kayıt. Mesafeler {ort} pazar meydanından kuş uçuşu.',
     'Auf OpenStreetMap öffnen (Route planen)' => 'OpenStreetMap’te aç (rota planla)',
     'Ausflugstipps & Touren' => 'Gezi önerileri ve turlar',
     'Beschreibung gekürzt.' => 'Açıklama kısaltıldı.',
@@ -19,7 +19,7 @@ return [
     'Karte' => 'Harita',
     'Keine Einträge gefunden.' => 'Kayıt bulunamadı.',
     '{km} km entfernt' => '{km} km uzakta',
-    '{km} km von Uffenheim (Luftlinie)' => 'Uffenheim’dan {km} km (kuş uçuşu)',
+    '{km} km von {ort} (Luftlinie)' => '{ort}’dan {km} km (kuş uçuşu)',
     'läuft bis {datum}' => '{datum} tarihine kadar sürüyor',
     'Liste' => 'Liste',
     '{m} m bergauf' => '{m} m tırmanış',
@@ -47,7 +47,7 @@ return [
     'Weiter' => 'İleri',
     'Zurück' => 'Geri',
     'Läuft bereits: Ausstellungen, Märkte und mehr' => 'Devam edenler: sergiler, pazarlar ve daha fazlası',
-    'Sehenswertes, Touren, Veranstaltungen und mehr im Umkreis von 50 km um Uffenheim – aus den offenen Daten der BayernCloud Tourismus, dazu Familientipps aus dem Blog {blog}. Termine aus Uffenheim selbst findest du unter {termine}.' => 'Uffenheim çevresinde 50 km içindeki görülecek yerler, turlar, etkinlikler ve daha fazlası – BayernCloud Tourismus açık verilerinden, ayrıca {blog} blogundan aile önerileri. Uffenheim\'ın kendi etkinliklerini {termine} altında bulabilirsin.',
+    'Sehenswertes, Touren, Veranstaltungen und mehr im Umkreis von 50 km um {ort} – aus den offenen Daten der BayernCloud Tourismus, dazu Familientipps aus dem Blog {blog}. Termine aus {ort} selbst findest du unter {termine}.' => '{ort} çevresinde 50 km içindeki görülecek yerler, turlar, etkinlikler ve daha fazlası – BayernCloud Tourismus açık verilerinden, ayrıca {blog} blogundan aile önerileri. {ort}\'ın kendi etkinliklerini {termine} altında bulabilirsin.',
     'ca. {km} km Fahrstrecke' => 'yolla yaklaşık {km} km',
     'Familientipp' => 'Aile önerisi',
     'Adresse und Kontakt (BayernCloud)' => 'Adres ve iletişim (BayernCloud)',

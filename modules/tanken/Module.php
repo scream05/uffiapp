@@ -7,9 +7,17 @@ class Module extends \humhub\components\Module
     /** Space, in dem die Seite „Spritpreise“ läuft (URL bleibt beim Umbenennen gleich) */
     public string $spaceUrl = 'gewerbe';
 
-    /** Mittelpunkt der Suche: Uffenheim, Marktplatz */
-    public float $lat = 49.5448;
-    public float $lng = 10.2305;
+    /** Mittelpunkt der Suche: Ortsmitte aus dem Gemeinde-Profil (0 = Profil) */
+    public float $lat = 0;
+    public float $lng = 0;
+
+    public function init()
+    {
+        parent::init();
+        $m = \humhub\modules\designwahl\components\Gemeinde::mitte();
+        $this->lat = $this->lat ?: (float)$m['lat'];
+        $this->lng = $this->lng ?: (float)$m['lng'];
+    }
 
     /** Umkreis der Abfrage in km (Tankerkönig: höchstens 25); die Seite bietet kleinere Umkreise zur Auswahl */
     public int $radius = 15;

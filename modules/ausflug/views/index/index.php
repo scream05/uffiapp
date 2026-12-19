@@ -16,11 +16,12 @@ use humhub\modules\ausflug\components\Daten;
 use humhub\modules\ausflug\Module;
 use yii\helpers\Url;
 
-$t = fn(string $text, array $p = []) => Yii::t('AusflugModule.base', $text, $p);
+$t = fn(string $text, array $p = []) => \humhub\modules\designwahl\components\Gemeinde::t('AusflugModule.base', $text, $p);
 $proSeite = 40;
 $seiten = max(1, (int)ceil(count($eintraege) / $proSeite));
 $seite = min($seite, $seiten);
 $farbe = Module::RUBRIKEN[$rubrik][2];
+$mitte = \humhub\modules\designwahl\components\Gemeinde::mitte();
 $url = fn(array $p = []) => Url::to(array_merge(['/ausflug/index/index'], array_filter(array_merge(
     ['rubrik' => $rubrik, 'q' => $q, 'km' => $km ?: null, 'ansicht' => $ansicht === 'karte' ? 'karte' : null], $p),
     fn($v) => $v !== null && $v !== '')));
@@ -30,7 +31,7 @@ $url = fn(array $p = []) => Url::to(array_merge(['/ausflug/index/index'], array_
     <div class="panel panel-default">
         <div class="panel-heading"><i class="fa fa-map-signs" aria-hidden="true"></i> <strong><?= $t('Ausflugstipps & Touren') ?></strong></div>
         <div class="panel-body" style="--af-farbe: <?= Html::encode($farbe) ?>">
-            <p><?= $t('Sehenswertes, Touren, Veranstaltungen und mehr im Umkreis von 50 km um Uffenheim – aus den offenen Daten der BayernCloud Tourismus, dazu Familientipps aus dem Blog {blog}. Termine aus Uffenheim selbst findest du unter {termine}.', [
+            <p><?= $t('Sehenswertes, Touren, Veranstaltungen und mehr im Umkreis von 50 km um {ort} – aus den offenen Daten der BayernCloud Tourismus, dazu Familientipps aus dem Blog {blog}. Termine aus {ort} selbst findest du unter {termine}.', [
                     'blog' => Html::a(Module::BLOG_NAME, Module::BLOG_URL, ['target' => '_blank', 'rel' => 'noopener']),
                     'termine' => Html::a($t('Termine'), \humhub\modules\designwahl\Module::zielUrl('veranstaltungen', '/calendar/view/index') ?? Url::to(['/calendar/global/index']))]) ?></p>
 
@@ -82,15 +83,15 @@ $url = fn(array $p = []) => Url::to(array_merge(['/ausflug/index/index'], array_
                 ], $eintraege);
                 ?>
                 <div id="af-karte" class="af-karte" role="region" aria-label="<?= Html::encode($t('Karte')) ?>"></div>
-                <p class="help-block" style="margin-top:8px"><?= $t('{anzahl} Einträge auf der Karte. Entfernungen in Luftlinie ab dem Marktplatz Uffenheim.', ['anzahl' => count($punkte)]) ?></p>
+                <p class="help-block" style="margin-top:8px"><?= $t('{anzahl} Einträge auf der Karte. Entfernungen in Luftlinie ab dem {mitte} {ort}.', ['anzahl' => count($punkte), 'mitte' => $mitte['name'] ?? 'Ortskern']) ?></p>
                 <?= $this->render('_karte') ?>
                 <script <?= Html::nonce() ?>>
                 ausflugReady(function () {
                     var el = document.getElementById('af-karte');
                     if (!el || el._leaflet_id) return;
                     var map = ausflugKarte(el, <?= json_encode(max(array_column($eintraege, 'km') ?: [0]) > 18) ?>), punkte = <?= json_encode($punkte, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>, gruppe = [];
-                    L.circleMarker([49.5446, 10.2337], {radius: 6, color: '#fff', weight: 2, fillColor: '#222', fillOpacity: 1})
-                        .bindTooltip('Uffenheim').addTo(map);
+                    L.circleMarker([<?= (float)$mitte['lat'] ?>, <?= (float)$mitte['lng'] ?>], {radius: 6, color: '#fff', weight: 2, fillColor: '#222', fillOpacity: 1})
+                        .bindTooltip(<?= json_encode(\humhub\modules\designwahl\components\Gemeinde::name(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>).addTo(map);
                     punkte.forEach(function (p) {
                         gruppe.push(L.circleMarker([p.lat, p.lng], {radius: 8, color: '#fff', weight: 2, fillColor: <?= json_encode($farbe) ?>, fillOpacity: .95})
                             .bindPopup('<strong><a href="' + ausflugEsc(p.url) + '">' + ausflugEsc(p.name) + '</a></strong><br>' + ausflugEsc(p.info))
@@ -99,7 +100,7 @@ $url = fn(array $p = []) => Url::to(array_merge(['/ausflug/index/index'], array_
                     if (gruppe.length) {
                         map.fitBounds(L.featureGroup(gruppe).getBounds().pad(0.1), {maxZoom: 14});
                     } else {
-                        map.setView([49.5446, 10.2337], 10);
+                        map.setView([<?= (float)$mitte['lat'] ?>, <?= (float)$mitte['lng'] ?>], 10);
                     }
                 });
                 </script>

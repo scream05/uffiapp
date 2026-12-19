@@ -137,7 +137,7 @@ class Context
                 . ($lines ? implode("\n", $lines) : '(keine Termine)');
         }
 
-        $space = Space::findOne(['url' => 'rathaus-uffenheim']);
+        $space = Space::findOne(['url' => \humhub\modules\designwahl\components\Gemeinde::space('rathaus')]);
         if ($space !== null) {
             $lines = [];
             $posts = Post::find()->contentContainer($space)->andWhere(self::oeffentlich())

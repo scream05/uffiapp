@@ -17,7 +17,7 @@ $verein = Html::encode($kurs->verein->name);
 <div lang="de" dir="ltr">
 <p><strong>Verantwortlich</strong> für die Anmeldedaten zu diesem Kurs ist der Verein <?= $verein ?>
     (Kontakt: <?= Html::mailto(Html::encode($kurs->kontakt_email), $kurs->kontakt_email) ?>).
-    Die Uffni.App (Betreiber: Rund um Uffni e. V. (in Gründung), Am Hessbach 13, 97215 Uffenheim)
+    Die <?= Html::encode(\humhub\modules\designwahl\components\Gemeinde::plattform('name')) ?> (Betreiber: <?= Html::encode(\humhub\modules\designwahl\components\Gemeinde::betreiberVoll() . ', ' . \humhub\modules\designwahl\components\Gemeinde::plattform('strasse') . ', ' . \humhub\modules\designwahl\components\Gemeinde::plattform('ort')) ?>)
     stellt die Anmeldung technisch bereit und verarbeitet die Daten nur im Auftrag und nach Weisung von <?= $verein ?> (Auftragsverarbeitung, Art. 28 DSGVO).</p>
 <p><strong>Welche Daten:</strong> Vor- und Nachname und Geburtsdatum des Kindes, freiwillige Angaben zum Schwimmstand,
     Name, E-Mail-Adresse und Telefonnummer(n) der/des Erziehungsberechtigten, Mitgliedschaft, Zahlart und Zahlungsstatus,

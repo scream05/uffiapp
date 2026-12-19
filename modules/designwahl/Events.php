@@ -529,9 +529,9 @@ JS, ['DN_ABBRECHEN' => json_encode(Yii::t('DesignwahlModule.base', 'Abbrechen'),
             }
         }
         $space = $controller instanceof \humhub\modules\content\components\ContentContainerController ? $controller->contentContainer : null;
-        if ($bild === null && $space instanceof \humhub\modules\space\models\Space && isset(widgets\DesignNeu::SPACE_SYMBOLE[$space->url])) {
+        if ($bild === null && $space instanceof \humhub\modules\space\models\Space && widgets\DesignNeu::spaceSymbol($space->url) !== null) {
             [, $url] = Yii::$app->assetManager->publish('@designwahl/resources/spaces');
-            $bild = Url::to($url . '/' . widgets\DesignNeu::SPACE_SYMBOLE[$space->url] . '.png', true);
+            $bild = Url::to($url . '/' . widgets\DesignNeu::spaceSymbol($space->url) . '.png', true);
         }
         if ($titel !== null) {
             $view->registerMetaTag(['property' => 'og:title', 'content' => mb_substr($titel, 0, 90)], 'og:title');

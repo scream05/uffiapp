@@ -204,7 +204,7 @@ class Inhalt
         }
         $name = \humhub\modules\kiAssistent\components\Uebersetzer::SPRACHEN[$sprache];
         $system = "You are a professional translator. You translate the public course page of a German sports club in "
-            . "Uffenheim (Bavaria) into {$name}. Readers are parents, many of them new in Germany, looking for swimming "
+            . \humhub\modules\designwahl\components\Gemeinde::name() . " (Bavaria) into {$name}. Readers are parents, many of them new in Germany, looking for swimming "
             . "courses for their children.\n"
             . "Input: a JSON array of German strings (headings, keywords, roles, course data and longer Markdown texts). "
             . "Output: ONLY a JSON array of the same length with the {$name} translations in the same order. "

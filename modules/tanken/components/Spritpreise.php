@@ -200,10 +200,10 @@ class Spritpreise
     {
         $daten = self::daten();
         $m = self::modul();
-        $kopf = "## Spritpreise rund um Uffenheim (Seite in der Community: " . Url::to(['/tanken/index'], true) . ")\n"
+        $kopf = "## Spritpreise rund um " . \humhub\modules\designwahl\components\Gemeinde::name() . " (Seite in der Community: " . Url::to(['/tanken/index'], true) . ")\n"
             . "Daten: Markttransparenzstelle für Kraftstoffe (MTS-K) über Tankerkönig, Lizenz CC BY 4.0. Angaben ohne Gewähr; "
             . "Preise ändern sich oft mehrmals täglich – nenne immer die Uhrzeit „Stand“, nenne nur Preise geöffneter Tankstellen als aktuell, "
-            . "bewerte keine Marken. Entfernung = Luftlinie ab Uffenheim Marktplatz.\n";
+            . "bewerte keine Marken. Entfernung = Luftlinie ab " . \humhub\modules\designwahl\components\Gemeinde::name() . ' ' . (\humhub\modules\designwahl\components\Gemeinde::mitte()['name'] ?? 'Ortsmitte') . ".\n";
         if ($daten === null) {
             return $kopf . '(Aktuelle Preise sind gerade nicht abrufbar – auf die Seite oder eine Spritpreis-App verweisen.)';
         }

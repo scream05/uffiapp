@@ -74,7 +74,7 @@ class Module extends \humhub\components\Module
         if ($spaceUrl === null) {
             return \yii\helpers\Url::to([$route]);
         }
-        $space = Space::findOne(['url' => $spaceUrl]);
+        $space = Space::findOne(['url' => \humhub\modules\designwahl\components\Gemeinde::spaceUrl($spaceUrl)]);
         return $space ? $space->createUrl($route) : null;
     }
 

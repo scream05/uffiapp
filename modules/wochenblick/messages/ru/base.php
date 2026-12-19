@@ -21,7 +21,7 @@ return [
     // Ansicht
     'Einstellungen' => 'Настройки',
     // Inhalt (Mail und Seite)
-    'Das steht in Uffenheim an ({von} bis {bis}):' => 'Что происходит в Uffenheim ({von} – {bis}):',
+    'Das steht in {ort} an ({von} bis {bis}):' => 'Что происходит в {ort} ({von} – {bis}):',
     'Wetter am Wochenende' => 'Погода на выходных',
     '{mm} mm Regen' => 'дождь {mm} мм',
     'Veranstaltungen' => 'Мероприятия',

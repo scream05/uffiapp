@@ -11,7 +11,7 @@ use humhub\modules\tanken\components\Spritpreise;
 /** @var array $liste */
 /** @var array|null $verlauf */
 
-$t = fn($s, $p = []) => Yii::t('TankenModule.base', $s, $p);
+$t = fn($s, $p = []) => \humhub\modules\designwahl\components\Gemeinde::t('TankenModule.base', $s, $p);
 $this->title = $t('Spritpreise');
 $link = fn($label, $param, $aktiv) => Html::a($label, ['/tanken/index'] + array_merge(['sorte' => $sorte, 'umkreis' => $umkreis, 'nach' => $nachPreis ? 'preis' : 'km'], $param),
     ['class' => 'btn btn-sm ' . ($aktiv ? 'btn-primary' : 'btn-default')]);
@@ -44,7 +44,7 @@ $tiefst = Spritpreise::tiefst($liste, $sorte);
 </style>
 <div class="<?= $this->context->contentContainer ? '' : 'container' ?>">
     <div class="panel panel-default">
-        <div class="panel-heading"><?= $t('<strong>Spritpreise</strong> rund um Uffenheim') ?></div>
+        <div class="panel-heading"><?= $t('<strong>Spritpreise</strong> rund um {ort}') ?></div>
         <div class="panel-body">
             <?php if ($daten === null): ?>
                 <div class="alert alert-warning"><?= $t('Die Preise sind gerade nicht abrufbar. Bitte versuch es in ein paar Minuten noch einmal.') ?></div>
@@ -87,7 +87,7 @@ $tiefst = Spritpreise::tiefst($liste, $sorte);
     </div>
 
     <div class="panel panel-default">
-        <div class="panel-heading"><?= $t('<strong>Wann ist Tanken günstig?</strong> {sorte} in Uffenheim', ['sorte' => Html::encode(Spritpreise::SORTEN[$sorte])]) ?></div>
+        <div class="panel-heading"><?= $t('<strong>Wann ist Tanken günstig?</strong> {sorte} in {ort}', ['sorte' => Html::encode(Spritpreise::SORTEN[$sorte])]) ?></div>
         <div class="panel-body">
             <?php if ($verlauf === null): ?>
                 <p class="tk-klein"><?= $t('Wir sammeln dafür gerade noch Preise. Nach ein paar Tagen steht hier, zu welcher Uhrzeit es meist am günstigsten ist.') ?></p>

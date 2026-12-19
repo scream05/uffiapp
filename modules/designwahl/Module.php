@@ -2,6 +2,7 @@
 
 namespace humhub\modules\designwahl;
 
+use humhub\modules\designwahl\components\Gemeinde;
 use Yii;
 
 /**
@@ -54,7 +55,7 @@ class Module extends \humhub\components\Module
     public const MEHR = [
         'vereine' => ['Vereine', 'users', 'vereine-and-ehrenamt', '/vereine/verein/index', 'tuerkis'],
         'gewerbe' => ['Gewerbe', 'shopping-bag', 'gewerbe', '/gewerbe/betrieb/index', 'gruen'],
-        'rathaus' => ['Rathaus', 'university', 'rathaus-uffenheim', '/space/space/home', 'bordeaux'],
+        'rathaus' => ['Rathaus', 'university', '@rathaus', '/space/space/home', 'bordeaux'], // @… = Space-Rolle im Gemeinde-Profil
         'notdienste' => ['Notdienste', 'medkit', null, '/notdienst/index', 'rot'],
         'ausflug' => ['Ausflugstipps', 'map-signs', null, '/ausflug/index/index', 'gruen'],
         'uffi' => ['Uffi', 'comments', null, '/ki-assistent/chat', 'blau'], // Menüpunkt des Moduls ki-assistent (öffnet das Chatfenster)
@@ -160,9 +161,10 @@ class Module extends \humhub\components\Module
         return isset(self::DESIGNS[$value]) ? $value : $this->getStandard();
     }
 
-    /** URL eines Ziels oder null, wenn der Space fehlt */
+    /** URL eines Ziels oder null, wenn der Space fehlt ($spaceUrl auch als Rolle „@rathaus“) */
     public static function zielUrl(?string $spaceUrl, string $route): ?string
     {
+        $spaceUrl = Gemeinde::spaceUrl($spaceUrl);
         if ($spaceUrl === null) {
             return \yii\helpers\Url::to([$route]);
         }
@@ -177,6 +179,7 @@ class Module extends \humhub\components\Module
         if ($moduleId !== null && ($c->module->id ?? null) !== $moduleId) {
             return false;
         }
+        $spaceUrl = Gemeinde::spaceUrl($spaceUrl);
         if ($spaceUrl === null) {
             return $moduleId !== null;
         }

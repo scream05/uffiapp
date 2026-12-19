@@ -1,0 +1,102 @@
+{
+  "slug": "uffenheim",
+  "name": "Uffenheim",
+  "art": "Stadt",
+  "adjektiv": "Uffenheimer",
+  "plz": "97215",
+  "ags": "09575168",
+  "landkreis": "Neustadt an der Aisch-Bad Windsheim",
+  "ars_kreis": "095750000000",
+  "bundesland": "Bayern",
+  "zeitzone": "Europe/Berlin",
+  "website": "https://www.uffenheim.de",
+  "mitte": {
+    "lat": 49.5446,
+    "lng": 10.2337,
+    "name": "Marktplatz"
+  },
+  "karte_mitte": {
+    "lat": 49.5455,
+    "lng": 10.2293
+  },
+  "ortsteile": [
+    "Brackenlohr",
+    "Custenlohr",
+    "Langensteinach",
+    "Pfeinach",
+    "Rudolzhofen",
+    "Uttenhofen",
+    "Wallmersbach",
+    "Welbhausen"
+  ],
+  "gebiet": {
+    "datei": "gebiet.json",
+    "rechteck": {
+      "south": 49.47,
+      "west": 10.13,
+      "north": 49.565,
+      "east": 10.3
+    }
+  },
+  "kacheln": {
+    "nah": {
+      "south": 49.46,
+      "west": 10.1,
+      "north": 49.62,
+      "east": 10.36
+    },
+    "mittel": {
+      "south": 49.35,
+      "west": 9.95,
+      "north": 49.75,
+      "east": 10.55
+    },
+    "weit": {
+      "south": 49.08,
+      "west": 9.52,
+      "north": 50.01,
+      "east": 10.95
+    }
+  },
+  "umkreis_km": 50,
+  "namen": {
+    "_hinweis": "Ortsname je Sprache: nom/gen/pre = Beugung (ru/uk), voll = Form in „kein Angebot der Stadt …“",
+    "en": {
+      "voll": "Town of Uffenheim"
+    },
+    "ru": {
+      "nom": "Уффенхайм",
+      "gen": "Уффенхайма",
+      "pre": "Уффенхайме",
+      "voll": "города Уффенхайм"
+    },
+    "uk": {
+      "nom": "Уффенгайм",
+      "gen": "Уффенгайма",
+      "pre": "Уффенгаймі",
+      "voll": "міста Уффенгайм"
+    },
+    "ar": {
+      "nom": "أوفنهايم",
+      "voll": "مدينة أوفنهايم"
+    },
+    "tr": {
+      "voll": "Uffenheim Belediyesi"
+    }
+  },
+  "spaces": {
+    "rathaus": "rathaus-uffenheim"
+  },
+  "konten": {
+    "stadt": "stadt-uffenheim"
+  },
+  "plattform": {
+    "name": "Uffni.App",
+    "url": "https://uffni.app",
+    "betreiber": "Rund um Uffni e. V.",
+    "betreiber_zusatz": "in Gründung",
+    "strasse": "Am Hessbach 13",
+    "ort": "97215 Uffenheim",
+    "mail": "app@rundumuffni.de"
+  }
+}

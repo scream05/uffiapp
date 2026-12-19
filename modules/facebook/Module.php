@@ -9,11 +9,18 @@ namespace humhub\modules\facebook;
  */
 class Module extends \humhub\components\Module
 {
+    /** Leere Vorgaben (Space, Konto) kommen aus dem Gemeinde-Profil (modules/designwahl/gemeinden) */
+    public function init()
+    {
+        parent::init();
+        $this->space = $this->space ?: \humhub\modules\designwahl\components\Gemeinde::space('rathaus');
+    }
+
     /** Version der Graph-API von Meta (wie im WhatsApp-Modul) */
     public string $graphVersion = 'v23.0';
 
     /** Ziel-Space und Konto, unter dem die Beiträge erscheinen */
-    public string $space = 'rathaus-uffenheim'; // URL des Space, bleibt beim Umbenennen gleich
+    public string $space = ''; // URL des Space, bleibt beim Umbenennen gleich
     public string $konto = 'stadt-uffenheim-fb';
 
     /** Beim ersten Abruf nur Beiträge der letzten so vielen Tage übernehmen */

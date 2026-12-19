@@ -161,11 +161,12 @@ class Ueberblick
         return $out;
     }
 
-    /** Wetter Samstag und Sonntag (DWD-MOSMIX über Bright Sky, Punkt Uffenheim): [[tag, symbol, text, min, max, regen mm]] */
+    /** Wetter Samstag und Sonntag (DWD-MOSMIX über Bright Sky, Ortsmitte aus dem Gemeinde-Profil): [[tag, symbol, text, min, max, regen mm]] */
     private static function wetter(string $samstag): array
     {
         $daten = Yii::$app->cache->getOrSet('wochenblick-wetter-' . $samstag, function () use ($samstag) {
-            $url = 'https://api.brightsky.dev/weather?lat=49.5447&lon=10.2333&tz=Europe/Berlin&date=' . $samstag
+            $mitte = \humhub\modules\designwahl\components\Gemeinde::mitte();
+            $url = 'https://api.brightsky.dev/weather?lat=' . $mitte['lat'] . '&lon=' . $mitte['lng'] . '&tz=Europe/Berlin&date=' . $samstag
                 . '&last_date=' . date('Y-m-d', strtotime($samstag . ' +2 days'));
             $ch = curl_init($url);
             curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 8, CURLOPT_USERAGENT => 'rundumuffni.de']);

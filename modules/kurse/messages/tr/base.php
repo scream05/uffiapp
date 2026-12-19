@@ -215,7 +215,7 @@ return [
     'Schau bald wieder vorbei oder schreib uns: {email}.' => 'Yakında tekrar uğra veya bize yaz: {email}',
     'Schau bald wieder vorbei.' => 'Yakında tekrar uğra.',
     'Schon angemeldet: {kurs}' => 'Zaten kayıtlı: {kurs}',
-    'Schwimmkurse und andere Angebote der Uffenheimer Vereine. Die Anmeldung geht ohne Konto – du bekommst eine Mail zum Bestätigen.' => 'Uffenheim derneklerinin yüzme kursları ve diğer etkinlikleri. Kayıt için hesap gerekmez – onaylaman için bir e-posta alırsın.',
+    'Schwimmkurse und andere Angebote der {ort_adj} Vereine. Die Anmeldung geht ohne Konto – du bekommst eine Mail zum Bestätigen.' => '{ort} derneklerinin yüzme kursları ve diğer etkinlikleri. Kayıt için hesap gerekmez – onaylaman için bir e-posta alırsın.',
     'Seitenmenü' => 'Yan menü',
     'Senden' => 'Gönder',
     'So erreichst du uns' => 'Bize ulaşmak için',

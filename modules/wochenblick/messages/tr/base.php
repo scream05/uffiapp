@@ -21,7 +21,7 @@ return [
     // Ansicht
     'Einstellungen' => 'Ayarlar',
     // Inhalt (Mail und Seite)
-    'Das steht in Uffenheim an ({von} bis {bis}):' => 'Uffenheim\'da neler var ({von} – {bis}):',
+    'Das steht in {ort} an ({von} bis {bis}):' => '{ort}\'da neler var ({von} – {bis}):',
     'Wetter am Wochenende' => 'Hafta sonu hava durumu',
     '{mm} mm Regen' => '{mm} mm yağmur',
     'Veranstaltungen' => 'Etkinlikler',

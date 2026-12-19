@@ -19,7 +19,7 @@ class EilmeldungCategory extends NotificationCategory
 
     public function getDescription()
     {
-        return Yii::t('EilmeldungModule.base', 'Wichtiges für ganz Uffenheim: Straßensperrungen, Wasser, Strom, Unwetter und amtliche Warnungen.');
+        return \humhub\modules\designwahl\components\Gemeinde::t('EilmeldungModule.base', 'Wichtiges für ganz {ort}: Straßensperrungen, Wasser, Strom, Unwetter und amtliche Warnungen.');
     }
 
     /** Glocke und Push ja, E-Mail nur, wenn man es selbst einschaltet */

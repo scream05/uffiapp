@@ -17,9 +17,9 @@ use Yii;
  */
 class DesignNeu extends Widget
 {
-    /** Eigene Space-Symbole (resources/spaces/*.svg) je Space-URL */
+    /** Eigene Space-Symbole (resources/spaces/*.svg) je Space-URL (@… = Rolle im Gemeinde-Profil); Zugriff über spaceSymbol() */
     public const SPACE_SYMBOLE = [
-        'rathaus-uffenheim' => 'rathaus',
+        '@rathaus' => 'rathaus',
         'veranstaltungen' => 'veranstaltungen',
         'mangelmelder' => 'maengelmelder',
         'vereine-and-ehrenamt' => 'vereine',
@@ -33,6 +33,19 @@ class DesignNeu extends Widget
         'mitteilungsblatt' => 'vereine',
         'gastmeldung' => 'maengelmelder', // „Bürgermeldung“: Gastmeldungen und Absender anonymer Benachrichtigungen
     ];
+
+    /** Symbol (Dateiname ohne Endung) für einen Space oder null */
+    public static function spaceSymbol(string $spaceUrl): ?string
+    {
+        static $tabelle = null;
+        if ($tabelle === null) {
+            $tabelle = [];
+            foreach (self::SPACE_SYMBOLE as $url => $symbol) {
+                $tabelle[\humhub\modules\designwahl\components\Gemeinde::spaceUrl($url) ?? $url] = $symbol;
+            }
+        }
+        return $tabelle[$spaceUrl] ?? null;
+    }
 
     public function run()
     {
@@ -110,7 +123,7 @@ class DesignNeu extends Widget
                 'Hallo,' => Yii::t('DesignwahlModule.base', 'Hallo,'),
                 'Guten Abend,' => Yii::t('DesignwahlModule.base', 'Guten Abend,'),
                 'Vorhersage für heute und morgen' => Yii::t('DesignwahlModule.base', 'Vorhersage für heute und morgen'),
-                'Wetter in Uffenheim: {text}, {grad} Grad. Vorhersage öffnen' => Yii::t('DesignwahlModule.base', 'Wetter in Uffenheim: {text}, {grad} Grad. Vorhersage öffnen'),
+                'Wetter in {ort}: {text}, {grad} Grad. Vorhersage öffnen' => \humhub\modules\designwahl\components\Gemeinde::t('DesignwahlModule.base', 'Wetter in {ort}: {text}, {grad} Grad. Vorhersage öffnen'),
                 'Regen bis {prozent} %' => Yii::t('DesignwahlModule.base', 'Regen bis {prozent} %'),
                 'Regen kaum' => Yii::t('DesignwahlModule.base', 'Regen kaum'),
                 '{menge} l/m²' => Yii::t('DesignwahlModule.base', '{menge} l/m²'),
@@ -121,7 +134,7 @@ class DesignNeu extends Widget
                 'Gemessen in {station} um {zeit} Uhr' => Yii::t('DesignwahlModule.base', 'Gemessen in {station} um {zeit} Uhr'),
                 '{von} bis {bis} Uhr' => Yii::t('DesignwahlModule.base', '{von} bis {bis} Uhr'),
                 '{von} Uhr' => Yii::t('DesignwahlModule.base', '{von} Uhr'),
-                'Keine Wetterwarnungen für Uffenheim' => Yii::t('DesignwahlModule.base', 'Keine Wetterwarnungen für Uffenheim'),
+                'Keine Wetterwarnungen für {ort}' => \humhub\modules\designwahl\components\Gemeinde::t('DesignwahlModule.base', 'Keine Wetterwarnungen für {ort}'),
                 'Heute' => Yii::t('DesignwahlModule.base', 'Heute'),
                 'Stündliche Vorhersage' => Yii::t('DesignwahlModule.base', 'Stündliche Vorhersage'),
                 'Morgen, {datum}' => Yii::t('DesignwahlModule.base', 'Morgen, {datum}'),
@@ -144,9 +157,10 @@ class DesignNeu extends Widget
     private function spaceSymbole(string $baseUrl): void
     {
         $css = '';
-        $spaces = Space::find()->select(['id', 'url'])->where(['url' => array_keys(self::SPACE_SYMBOLE)])->all();
+        $urls = array_map(fn($u) => \humhub\modules\designwahl\components\Gemeinde::spaceUrl($u) ?? $u, array_keys(self::SPACE_SYMBOLE));
+        $spaces = Space::find()->select(['id', 'url'])->where(['url' => $urls])->all();
         foreach ($spaces as $space) {
-            $svg = $baseUrl . '/spaces/' . self::SPACE_SYMBOLE[$space->url] . '.svg';
+            $svg = $baseUrl . '/spaces/' . self::spaceSymbol($space->url) . '.svg';
             $css .= "html.design-neu img.space-profile-image-{$space->id}{display:inline-block!important;object-position:-9999px 0;"
                 . "background:url(\"{$svg}\") center/cover no-repeat;border-radius:50%!important}"
                 . "html.design-neu .space-profile-acronym-{$space->id}{display:none!important}";

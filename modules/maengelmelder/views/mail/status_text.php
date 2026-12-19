@@ -11,7 +11,7 @@
  * @var string $kontaktMail
  * @var bool $gast
  */
-$t = fn($s, $p = []) => Yii::t('MaengelmelderModule.base', $s, $p);
+$t = fn($s, $p = []) => \humhub\modules\designwahl\components\Gemeinde::t('MaengelmelderModule.base', $s, $p);
 ?>
 <?= $t('Hallo {name},', ['name' => $name]) ?>
 
@@ -40,5 +40,5 @@ $t = fn($s, $p = []) => Yii::t('MaengelmelderModule.base', $s, $p);
 
 
 --
-<?= $t('Uffni.App – Betreiber: Rund um Uffni e. V. (in Gründung), 97215 Uffenheim – kein Angebot der Stadt Uffenheim.') ?>
+<?= $t('{plattform} – Betreiber: {betreiber} (in Gründung), {betreiber_ort} – kein Angebot der {ort_voll}.') ?>
 

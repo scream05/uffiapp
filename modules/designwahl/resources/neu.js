@@ -83,7 +83,7 @@
                     + '<span class="dn-wetter-grad">' + w.temperatur + '°</span>'
                     + '<span class="dn-wetter-text">' + esc(w.text) + '</span>';
                 feld.title = t('Vorhersage für heute und morgen');
-                feld.setAttribute('aria-label', t('Wetter in Uffenheim: {text}, {grad} Grad. Vorhersage öffnen', {text: w.text, grad: w.temperatur}));
+                feld.setAttribute('aria-label', t('Wetter in {ort}: {text}, {grad} Grad. Vorhersage öffnen', {text: w.text, grad: w.temperatur}));
                 feld.hidden = false;
             })
             .catch(function () { /* ohne Wetter weiter */ });
@@ -138,7 +138,7 @@
                     + '<p>' + esc(w.text) + '</p></details>';
             }).join('');
         } else if (d.warnungen) {
-            h += '<p class="dn-wf-ruhig"><i class="fa fa-check-circle" aria-hidden="true"></i>' + esc(t('Keine Wetterwarnungen für Uffenheim')) + '</p>';
+            h += '<p class="dn-wf-ruhig"><i class="fa fa-check-circle" aria-hidden="true"></i>' + esc(t('Keine Wetterwarnungen für {ort}')) + '</p>';
         }
         h += tagKarte(esc(t('Heute')), d.heute, false);
         if (d.stunden.length) {

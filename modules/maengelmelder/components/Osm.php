@@ -2,6 +2,7 @@
 
 namespace humhub\modules\maengelmelder\components;
 
+use humhub\modules\designwahl\components\Gemeinde;
 use Yii;
 
 /**
@@ -10,17 +11,25 @@ use Yii;
  */
 class Osm
 {
-    private const UA = 'uffni.app Maengelmelder (app@rundumuffni.de)';
+    /** User-Agent für OpenStreetMap: Plattform-Adresse und Kontakt aus dem Gemeinde-Profil */
+    public static function ua(string $dienst = 'Maengelmelder'): string
+    {
+        return preg_replace('~^https?://~', '', Gemeinde::plattform('url')) . " $dienst (" . Gemeinde::plattform('mail') . ')';
+    }
+
     private const TILE_URL = 'https://tile.openstreetmap.org/%d/%d/%d.png';
     private const CACHE_DAYS = 30;
-    /** Nur Kacheln rund um Uffenheim (kein offener Proxy): Zoom 13–14 */
-    private const TILE_BOUNDS = ['south' => 49.35, 'west' => 9.95, 'north' => 49.75, 'east' => 10.55];
-    /** Übersichtszoom 9–12: Umkreis 50 km für die Ausflugstipps (modules/ausflug), wenige hundert Kacheln */
+    /** Erlaubte Kachelbereiche (kein offener Proxy) aus dem Gemeinde-Profil („kacheln“): mittel = Zoom 13–14 rund um den Ort,
+     * weit = Zoom 9–12 im Umkreis der Ausflugstipps (modules/ausflug), nah = ab Zoom 15 nur das Gemeindegebiet mit Ortsteilen
+     * (sonst wären es Hunderttausende Kacheln) */
     private const WEIT_ZOOM = 12;
-    private const WEIT_BOUNDS = ['south' => 49.08, 'west' => 9.52, 'north' => 50.01, 'east' => 10.95];
-    /** Ab dieser Zoomstufe nur das Stadtgebiet mit Ortsteilen (sonst wären es Hunderttausende Kacheln) */
     private const NAH_ZOOM = 15;
-    public const NAH_BOUNDS = ['south' => 49.46, 'west' => 10.10, 'north' => 49.62, 'east' => 10.36];
+
+    /** Bereich ab Zoom 15 (Gemeindegebiet mit etwas Rand), auch Suchgebiet für Adressen */
+    public static function nahBounds(): array
+    {
+        return Gemeinde::kacheln('nah');
+    }
     /** Höchstens so viele Abrufe bei openstreetmap.org pro Stunde (Tile Usage Policy, Schutz vor Sperre) */
     private const OSM_PRO_STUNDE = 2000;
     /** Zwischenspeicher höchstens so groß; darüber werden neue Kacheln geliefert, aber nicht mehr gespeichert */
@@ -38,7 +47,7 @@ class Osm
         $east = ($x + 1) / $n * 360 - 180;
         $north = rad2deg(atan(sinh(M_PI * (1 - 2 * $y / $n))));
         $south = rad2deg(atan(sinh(M_PI * (1 - 2 * ($y + 1) / $n))));
-        $b = $z >= self::NAH_ZOOM ? self::NAH_BOUNDS : ($z <= self::WEIT_ZOOM ? self::WEIT_BOUNDS : self::TILE_BOUNDS);
+        $b = Gemeinde::kacheln($z >= self::NAH_ZOOM ? 'nah' : ($z <= self::WEIT_ZOOM ? 'weit' : 'mittel'));
         if ($east < $b['west'] || $west > $b['east'] || $north < $b['south'] || $south > $b['north']) {
             return null;
         }
@@ -90,8 +99,9 @@ class Osm
         if ($query === '') {
             return null;
         }
-        if (!preg_match('/uffenheim|brackenlohr|custenlohr|langensteinach|rudolzhofen|uttenhofen|wallmersbach|welbhausen|pfeinach/i', $query)) {
-            $query .= ', Uffenheim';
+        $orte = array_map(fn($o) => preg_quote(mb_strtolower($o), '/'), array_merge([Gemeinde::name()], Gemeinde::ortsteile()));
+        if (!preg_match('/' . implode('|', $orte) . '/iu', $query)) {
+            $query .= ', ' . Gemeinde::name();
         }
         $json = self::get('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=de&accept-language=de&bounded=1'
             . '&viewbox=' . $bounds['west'] . ',' . $bounds['north'] . ',' . $bounds['east'] . ',' . $bounds['south']
@@ -157,7 +167,7 @@ class Osm
         $ch = curl_init($url);
         curl_setopt_array($ch, [
             CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_USERAGENT => self::UA,
+            CURLOPT_USERAGENT => self::ua(),
             CURLOPT_TIMEOUT => 8,
             CURLOPT_FOLLOWLOCATION => true,
         ]);

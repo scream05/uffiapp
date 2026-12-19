@@ -67,7 +67,7 @@ echo $this->render('_stil');
 <div class="panel panel-default">
     <div class="panel-heading"><strong><?= Yii::t('KurseModule.base', 'Kurse der Vereine') ?></strong></div>
     <div class="panel-body">
-        <p class="help-block"><?= Yii::t('KurseModule.base', 'Schwimmkurse und andere Angebote der Uffenheimer Vereine. Die Anmeldung geht ohne Konto – du bekommst eine Mail zum Bestätigen.') ?></p>
+        <p class="help-block"><?= \humhub\modules\designwahl\components\Gemeinde::t('KurseModule.base', 'Schwimmkurse und andere Angebote der {ort_adj} Vereine. Die Anmeldung geht ohne Konto – du bekommst eine Mail zum Bestätigen.') ?></p>
         <?php if (!$kurse): ?>
             <p class="text-muted"><?= Yii::t('KurseModule.base', 'Gerade sind keine Kurse ausgeschrieben.') ?></p>
         <?php endif ?>

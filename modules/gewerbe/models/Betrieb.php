@@ -246,7 +246,7 @@ class Betrieb extends ActiveRecord implements ViewableInterface
             ]));
             try {
                 foreach ($versuche as $versuch) {
-                    if (($hit = Osm::searchThrottled($versuch, Osm::NAH_BOUNDS) ?: null) !== null) {
+                    if (($hit = Osm::searchThrottled($versuch, Osm::nahBounds()) ?: null) !== null) {
                         break;
                     }
                 }

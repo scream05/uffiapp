@@ -215,7 +215,7 @@ return [
     'Schau bald wieder vorbei oder schreib uns: {email}.' => 'Загляни сюда снова в ближайшее время или напиши нам: {email}.',
     'Schau bald wieder vorbei.' => 'Загляни сюда снова в ближайшее время.',
     'Schon angemeldet: {kurs}' => 'Уже записан(а): {kurs}',
-    'Schwimmkurse und andere Angebote der Uffenheimer Vereine. Die Anmeldung geht ohne Konto – du bekommst eine Mail zum Bestätigen.' => 'Курсы плавания и другие занятия от клубов Уффенхайма. Записаться можно без учётной записи – ты получишь письмо для подтверждения.',
+    'Schwimmkurse und andere Angebote der {ort_adj} Vereine. Die Anmeldung geht ohne Konto – du bekommst eine Mail zum Bestätigen.' => 'Курсы плавания и другие занятия от клубов {ort_gen}. Записаться можно без учётной записи – ты получишь письмо для подтверждения.',
     'Seitenmenü' => 'Меню страницы',
     'Senden' => 'Отправить',
     'So erreichst du uns' => 'Как с нами связаться',

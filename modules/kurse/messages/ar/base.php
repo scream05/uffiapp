@@ -215,7 +215,7 @@ return [
     'Schau bald wieder vorbei oder schreib uns: {email}.' => 'عُد قريبًا أو راسلنا: {email}.',
     'Schau bald wieder vorbei.' => 'عُد إلينا قريبًا.',
     'Schon angemeldet: {kurs}' => 'مسجَّل بالفعل: {kurs}',
-    'Schwimmkurse und andere Angebote der Uffenheimer Vereine. Die Anmeldung geht ohne Konto – du bekommst eine Mail zum Bestätigen.' => 'دورات سباحة وأنشطة أخرى من أندية أوفنهايم. التسجيل لا يحتاج إلى حساب – ستصلك رسالة بريد إلكتروني للتأكيد.',
+    'Schwimmkurse und andere Angebote der {ort_adj} Vereine. Die Anmeldung geht ohne Konto – du bekommst eine Mail zum Bestätigen.' => 'دورات سباحة وأنشطة أخرى من أندية {ort}. التسجيل لا يحتاج إلى حساب – ستصلك رسالة بريد إلكتروني للتأكيد.',
     'Seitenmenü' => 'قائمة الصفحة',
     'Senden' => 'إرسال',
     'So erreichst du uns' => 'للتواصل معنا',

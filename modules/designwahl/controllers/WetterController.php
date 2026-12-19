@@ -15,12 +15,19 @@ use Yii;
  */
 class WetterController extends Controller
 {
-    private const URL = 'https://api.brightsky.dev/current_weather?lat=49.5447&lon=10.2333&tz=Europe/Berlin';
-
-    private const BREITE = 49.5447;
-    private const LAENGE = 10.2333;
     private const ZONE = 'Europe/Berlin';
     private const API = 'https://api.brightsky.dev/';
+
+    /** Wetterpunkt = Ortsmitte aus dem Gemeinde-Profil */
+    private static function breite(): float
+    {
+        return (float)\humhub\modules\designwahl\components\Gemeinde::mitte()['lat'];
+    }
+
+    private static function laenge(): float
+    {
+        return (float)\humhub\modules\designwahl\components\Gemeinde::mitte()['lng'];
+    }
 
     // Niederschlag und Gewitter gehen beim Tagessymbol vor
     private const NASS = ['thunderstorm', 'hail', 'snow', 'sleet', 'rain'];
@@ -97,7 +104,7 @@ class WetterController extends Controller
     public function actionIndex()
     {
         $wetter = Yii::$app->cache->getOrSet('designwahl-wetter', function () {
-            $ch = curl_init(self::URL);
+            $ch = curl_init(self::API . 'current_weather?lat=' . self::breite() . '&lon=' . self::laenge() . '&tz=' . self::ZONE);
             curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 5, CURLOPT_USERAGENT => 'rundumuffni.de']);
             $data = json_decode((string)curl_exec($ch), true);
             curl_close($ch);
@@ -130,7 +137,7 @@ class WetterController extends Controller
         $daten = Yii::$app->cache->getOrSet('designwahl-wetter-vorhersage-v2', function () {
             $zone = new \DateTimeZone(self::ZONE);
             $heute = new \DateTimeImmutable('today', $zone);
-            $ort = 'lat=' . self::BREITE . '&lon=' . self::LAENGE . '&tz=' . self::ZONE;
+            $ort = 'lat=' . self::breite() . '&lon=' . self::laenge() . '&tz=' . self::ZONE;
             $wetter = $this->holen('weather?' . $ort . '&date=' . $heute->format('Y-m-d')
                 . '&last_date=' . $heute->modify('+2 days')->format('Y-m-d'));
             if (empty($wetter['weather'])) {
@@ -194,7 +201,7 @@ class WetterController extends Controller
         }
         $temp = array_column($h, 'temperature');
         $tags = array_filter($h, fn($k) => $k >= 8 && $k <= 19, ARRAY_FILTER_USE_KEY);
-        $sonne = date_sun_info($datum->setTime(12, 0)->getTimestamp(), self::BREITE, self::LAENGE);
+        $sonne = date_sun_info($datum->setTime(12, 0)->getTimestamp(), self::breite(), self::laenge());
         $zeiten = [];
         foreach (['Morgens' => [6, 10], 'Mittags' => [11, 14], 'Nachmittags' => [15, 18], 'Abends' => [19, 22]] as $name => [$von, $bis]) {
             $teil = array_filter($h, fn($k) => $k >= $von && $k <= $bis, ARRAY_FILTER_USE_KEY);

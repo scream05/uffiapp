@@ -12,12 +12,20 @@ use Yii;
  */
 class Module extends \humhub\components\Module
 {
+    /** Leere Vorgaben (Space, Konto) kommen aus dem Gemeinde-Profil (modules/designwahl/gemeinden) */
+    public function init()
+    {
+        parent::init();
+        $this->space = $this->space ?: \humhub\modules\designwahl\components\Gemeinde::space('rathaus');
+        $this->konto = $this->konto ?: \humhub\modules\designwahl\components\Gemeinde::konto('stadt');
+    }
+
     /** Seite der Stadt mit der Liste der Ausgaben */
     public string $quelle = 'https://www.uffenheim.de/rathaus-buergerservice/service/mitteilungsblatt';
 
     /** Space mit Menüpunkt und Beitrag zu jeder neuen Ausgabe, Verfasser wie beim Website-Import */
-    public string $space = 'rathaus-uffenheim'; // URL des Space, bleibt beim Umbenennen gleich
-    public string $konto = 'stadt-uffenheim';
+    public string $space = ''; // URL des Space, bleibt beim Umbenennen gleich
+    public string $konto = '';
 
     /** Ablage für PDF und Titelbild (humhub-data/mitteilungsblatt; nicht in der täglichen Sicherung, die nimmt nur config/modules/themes/uploads) */
     public string $ablage = '/data/mitteilungsblatt';

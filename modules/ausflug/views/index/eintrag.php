@@ -9,7 +9,7 @@ use humhub\modules\ausflug\components\Daten;
 use humhub\modules\ausflug\Module;
 use yii\helpers\Url;
 
-$t = fn(string $text, array $p = []) => Yii::t('AusflugModule.base', $text, $p);
+$t = fn(string $text, array $p = []) => \humhub\modules\designwahl\components\Gemeinde::t('AusflugModule.base', $text, $p);
 $f = Yii::$app->formatter;
 [, $icon, $farbe] = Module::RUBRIKEN[$e['rubrik']] ?? ['', 'map-marker', '#3d5a06'];
 $adresse = trim(implode(', ', array_filter([$e['strasse'] ?? '', trim(($e['plz'] ?? '') . ' ' . ($e['ort'] ?? ''))])));
@@ -31,7 +31,7 @@ $osm = sprintf('https://www.openstreetmap.org/?mlat=%F&mlon=%F#map=15/%F/%F', $e
                 <?= Html::encode(implode(' · ', array_filter([
                     !empty($e['ort_name']) && $e['ort_name'] !== $e['name'] && $e['ort_name'] !== ($e['ort'] ?? '') ? $e['ort_name'] : '',
                     $e['ort'] ?? '',
-                    $t('{km} km von Uffenheim (Luftlinie)', ['km' => $f->asDecimal($e['km'], 1)]),
+                    $t('{km} km von {ort} (Luftlinie)', ['km' => $f->asDecimal($e['km'], 1)]),
                     !empty($e['fahrt_km']) ? $t('ca. {km} km Fahrstrecke', ['km' => $f->asDecimal($e['fahrt_km'], 0)]) : '',
                 ]))) ?>
             </div>

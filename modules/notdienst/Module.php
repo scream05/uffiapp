@@ -4,8 +4,15 @@ namespace humhub\modules\notdienst;
 
 class Module extends \humhub\components\Module
 {
+    /** Leere Vorgaben (Space, Konto) kommen aus dem Gemeinde-Profil (modules/designwahl/gemeinden) */
+    public function init()
+    {
+        parent::init();
+        $this->spaceUrl = $this->spaceUrl ?: \humhub\modules\designwahl\components\Gemeinde::space('rathaus');
+    }
+
     /** Space, in dessen Menü die Notdienst-Seite verlinkt wird */
-    public string $spaceUrl = 'rathaus-uffenheim'; // URL des Space, bleibt beim Umbenennen gleich
+    public string $spaceUrl = ''; // URL des Space, bleibt beim Umbenennen gleich
 
     /** Notrufnummern oben auf der Seite und für den KI-Assistenten: [Bezeichnung, Nummer, Hinweis] */
     public array $notrufe = [

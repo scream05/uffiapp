@@ -24,6 +24,9 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from gemeinde import G  # noqa: E402  Gemeinde-Profil (modules/designwahl/gemeinden)
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KEY_FILE = os.path.join(ROOT, 'secrets', 'bayerncloud_api_key')
 # Datenordner gehört www-data → Schreiben über den Container (Host liest humhub-data/bayerncloud/daten.json)
@@ -34,10 +37,10 @@ ROH_CACHE = os.environ.get('BCT_ROH_CACHE')
 API = 'https://data.bayerncloud.digital/api/v4/endpoints/'
 UA = 'UffiApp-Ausflugstipps/1.0 (uffni.app)'
 
-# Mittelpunkt Uffenheim (Marktplatz) und Umkreis
-LAT, LNG = 49.5446, 10.2337
-UMKREIS_M = 50000
-MAX_KM = 55           # BayernCloud filtert Touren nach dem Verlauf; Start weiter weg → weglassen
+# Ortsmitte und Umkreis aus dem Gemeinde-Profil
+LAT, LNG = G.lat, G.lng
+UMKREIS_M = G.umkreis_km * 1000
+MAX_KM = G.umkreis_km + 5  # BayernCloud filtert Touren nach dem Verlauf; Start weiter weg → weglassen
 SEITE = 100
 PAUSE = 1.0           # Sekunden zwischen Abrufen (AGB: schonend abrufen)
 VERANSTALTUNG_TAGE = 120

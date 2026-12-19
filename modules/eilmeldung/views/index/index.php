@@ -31,7 +31,7 @@ $karte = function ($e, bool $laeuft) use ($module) {
                 <?= Html::a(Yii::t('EilmeldungModule.base', 'Neue Eilmeldung'), Url::to(['/eilmeldung/verwalten']), ['class' => 'btn btn-primary btn-sm float-end pull-right']) ?>
             <?php endif ?></div>
         <div class="panel-body">
-            <p class="text-muted"><?= Yii::t('EilmeldungModule.base', 'Wichtiges für ganz Uffenheim: Straßensperrungen, Wasser, Strom, Unwetter und amtliche Warnungen aus der Warn-App NINA für den Landkreis. Mit Konto kommen neue Eilmeldungen als Push-Nachricht (abbestellen unter {link}).', [
+            <p class="text-muted"><?= \humhub\modules\designwahl\components\Gemeinde::t('EilmeldungModule.base', 'Wichtiges für ganz {ort}: Straßensperrungen, Wasser, Strom, Unwetter und amtliche Warnungen aus der Warn-App NINA für den Landkreis. Mit Konto kommen neue Eilmeldungen als Push-Nachricht (abbestellen unter {link}).', [
                     'link' => Html::a(Yii::t('EilmeldungModule.base', 'Benachrichtigungen'), ['/notification/user'])]) ?></p>
             <?php if (!$aktiv): ?>
                 <p><strong><?= Yii::t('EilmeldungModule.base', 'Gerade gibt es keine Eilmeldungen.') ?></strong></p>

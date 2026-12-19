@@ -34,7 +34,7 @@ $modul = Yii::$app->getModule('kurse');
         <h2>1. Wer ist verantwortlich?</h2>
         <p>Verantwortlich für diese Kursseite und die Kursanmeldungen ist <strong><?= $name ?></strong><?= $email !== '' ? ' (E-Mail: ' . Html::mailto(Html::encode($email), $email) . ')' : '' ?>.
             <?= $seite->impressum_url ? 'Anschrift und Vertretung findest du im ' . Html::a('Impressum', $seite->impressum_url, ['rel' => 'noopener']) . '.' : '' ?></p>
-        <p>Die Seite läuft technisch auf der Bürgerplattform „Uffni.App“, Betreiber: Rund um Uffni e. V. (in Gründung), Am Hessbach 13, 97215 Uffenheim.
+        <p>Die Seite läuft technisch auf der Bürgerplattform „<?= Html::encode(\humhub\modules\designwahl\components\Gemeinde::plattform('name')) ?>“, Betreiber: <?= Html::encode(\humhub\modules\designwahl\components\Gemeinde::betreiberVoll() . ', ' . \humhub\modules\designwahl\components\Gemeinde::plattform('strasse') . ', ' . \humhub\modules\designwahl\components\Gemeinde::plattform('ort')) ?>.
             Der Betreiber verarbeitet die Daten nur im Auftrag und nach Weisung von <?= $name ?> (Auftragsverarbeitung, Art. 28 DSGVO)
             und nutzt sie nicht für eigene Zwecke – auch nicht für politische Arbeit oder für Werbung.</p>
 

@@ -215,7 +215,7 @@ return [
     'Schau bald wieder vorbei oder schreib uns: {email}.' => 'Check back soon or write to us: {email}.',
     'Schau bald wieder vorbei.' => 'Check back soon.',
     'Schon angemeldet: {kurs}' => 'Already registered: {kurs}',
-    'Schwimmkurse und andere Angebote der Uffenheimer Vereine. Die Anmeldung geht ohne Konto – du bekommst eine Mail zum Bestätigen.' => 'Swimming courses and other activities from Uffenheim’s clubs. You can register without an account – you’ll receive an email to confirm.',
+    'Schwimmkurse und andere Angebote der {ort_adj} Vereine. Die Anmeldung geht ohne Konto – du bekommst eine Mail zum Bestätigen.' => 'Swimming courses and other activities from {ort}’s clubs. You can register without an account – you’ll receive an email to confirm.',
     'Seitenmenü' => 'Page menu',
     'Senden' => 'Send',
     'So erreichst du uns' => 'How to reach us',

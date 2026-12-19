@@ -2,7 +2,7 @@
 
 return [
     'Ansicht' => 'Вид',
-    '{anzahl} Einträge auf der Karte. Entfernungen in Luftlinie ab dem Marktplatz Uffenheim.' => '{anzahl} записей на карте. Расстояния по прямой от рыночной площади Уффенхайма.',
+    '{anzahl} Einträge auf der Karte. Entfernungen in Luftlinie ab dem {mitte} {ort}.' => '{anzahl} записей на карте. Расстояния по прямой от рыночной площади {ort_gen}.',
     'Auf OpenStreetMap öffnen (Route planen)' => 'Открыть в OpenStreetMap (построить маршрут)',
     'Ausflugstipps & Touren' => 'Идеи для поездок и маршруты',
     'Beschreibung gekürzt.' => 'Описание сокращено.',
@@ -19,7 +19,7 @@ return [
     'Karte' => 'Карта',
     'Keine Einträge gefunden.' => 'Ничего не найдено.',
     '{km} km entfernt' => '{km} км отсюда',
-    '{km} km von Uffenheim (Luftlinie)' => '{km} км от Уффенхайма (по прямой)',
+    '{km} km von {ort} (Luftlinie)' => '{km} км от {ort_gen} (по прямой)',
     'läuft bis {datum}' => 'идёт до {datum}',
     'Liste' => 'Список',
     '{m} m bergauf' => '{m} м подъёма',
@@ -47,7 +47,7 @@ return [
     'Weiter' => 'Далее',
     'Zurück' => 'Назад',
     'Läuft bereits: Ausstellungen, Märkte und mehr' => 'Уже идут: выставки, ярмарки и другое',
-    'Sehenswertes, Touren, Veranstaltungen und mehr im Umkreis von 50 km um Uffenheim – aus den offenen Daten der BayernCloud Tourismus, dazu Familientipps aus dem Blog {blog}. Termine aus Uffenheim selbst findest du unter {termine}.' => 'Достопримечательности, маршруты, мероприятия и многое другое в радиусе 50 км от Уффенхайма – из открытых данных BayernCloud Tourismus, а также семейные советы из блога {blog}. Мероприятия в самом Уффенхайме ты найдёшь в разделе {termine}.',
+    'Sehenswertes, Touren, Veranstaltungen und mehr im Umkreis von 50 km um {ort} – aus den offenen Daten der BayernCloud Tourismus, dazu Familientipps aus dem Blog {blog}. Termine aus {ort} selbst findest du unter {termine}.' => 'Достопримечательности, маршруты, мероприятия и многое другое в радиусе 50 км от {ort_gen} – из открытых данных BayernCloud Tourismus, а также семейные советы из блога {blog}. Мероприятия в самом {ort_pre} ты найдёшь в разделе {termine}.',
     'ca. {km} km Fahrstrecke' => 'около {km} км по дороге',
     'Familientipp' => 'Совет для семей',
     'Adresse und Kontakt (BayernCloud)' => 'Адрес и контакты (BayernCloud)',

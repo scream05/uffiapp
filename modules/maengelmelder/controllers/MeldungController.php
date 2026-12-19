@@ -74,7 +74,7 @@ class MeldungController extends ContentContainerController
             if ($data['lat'] === '' || $data['lng'] === '') {
                 $errors['ort'] = Yii::t('MaengelmelderModule.base', 'Bitte den Ort auf der Karte markieren.');
             } elseif (!$this->module->inBounds($lat, $lng)) {
-                $errors['ort'] = Yii::t('MaengelmelderModule.base', 'Der markierte Ort liegt nicht im Stadtgebiet von Uffenheim.');
+                $errors['ort'] = \humhub\modules\designwahl\components\Gemeinde::t('MaengelmelderModule.base', 'Der markierte Ort liegt nicht im {ort_art}gebiet von {ort}.');
             }
             $kontakt->load(Yii::$app->request->post());
             if (!$kontakt->validate()) {
@@ -307,7 +307,7 @@ class MeldungController extends ContentContainerController
                 $errors['beschreibung'] = Yii::t('MaengelmelderModule.base', 'Bitte kurz beschreiben, was kaputt ist.');
             }
             if (!$this->module->inBounds($lat, $lng)) {
-                $errors['ort'] = Yii::t('MaengelmelderModule.base', 'Der markierte Ort liegt nicht im Stadtgebiet von Uffenheim.');
+                $errors['ort'] = \humhub\modules\designwahl\components\Gemeinde::t('MaengelmelderModule.base', 'Der markierte Ort liegt nicht im {ort_art}gebiet von {ort}.');
             }
             if (!$errors) {
                 $post = $mangel->post;
@@ -383,12 +383,12 @@ class MeldungController extends ContentContainerController
             return $this->asJson(['fehler' => Yii::t('MaengelmelderModule.base', 'Zu viele Suchen. Bitte später noch einmal oder den Ort in der Karte markieren.')]);
         }
         Yii::$app->cache->set($key, $n + 1, 3600);
-        $hit = Osm::searchThrottled($q, Osm::NAH_BOUNDS);
+        $hit = Osm::searchThrottled($q, Osm::nahBounds());
         if ($hit === false) {
             return $this->asJson(['fehler' => Yii::t('MaengelmelderModule.base', 'Die Suche ist gerade belegt. Bitte gleich noch einmal versuchen.')]);
         }
         if ($hit === null || !$this->module->inBounds((float)$hit[0], (float)$hit[1])) {
-            return $this->asJson(['fehler' => Yii::t('MaengelmelderModule.base', 'Diese Adresse haben wir in Uffenheim nicht gefunden. Bitte anders schreiben oder den Ort in der Karte markieren.')]);
+            return $this->asJson(['fehler' => \humhub\modules\designwahl\components\Gemeinde::t('MaengelmelderModule.base', 'Diese Adresse haben wir in {ort} nicht gefunden. Bitte anders schreiben oder den Ort in der Karte markieren.')]);
         }
         return $this->asJson(['lat' => $hit[0], 'lng' => $hit[1], 'name' => $hit[2]]);
     }

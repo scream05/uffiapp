@@ -52,7 +52,7 @@ class FacebookController extends Controller
         $user->profile->save(false);
 
         // Profilbild vom Website-Konto übernehmen
-        $web = User::findOne(['username' => 'stadt-uffenheim']);
+        $web = User::findOne(['username' => \humhub\modules\designwahl\components\Gemeinde::konto('stadt')]);
         $bild = $web?->getProfileImage();
         if ($bild && $bild->hasImage() && is_file($bild->getPath('_org'))) {
             $user->getProfileImage()->setNew($bild->getPath('_org'));

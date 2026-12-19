@@ -3,6 +3,7 @@
 namespace humhub\modules\maengelmelder;
 
 use humhub\modules\content\components\ContentContainerModule;
+use humhub\modules\designwahl\components\Gemeinde;
 use humhub\modules\space\models\Space;
 use Yii;
 
@@ -10,14 +11,21 @@ class Module extends ContentContainerModule
 {
     public $resourcesPath = 'resources';
 
-    /** Kartenmitte (Marktplatz Uffenheim) */
-    public float $centerLat = 49.5455;
-    public float $centerLng = 10.2293;
+    public function init()
+    {
+        parent::init();
+        $m = Gemeinde::karteMitte();
+        $this->centerLat = $this->centerLat ?: (float)$m['lat'];
+        $this->centerLng = $this->centerLng ?: (float)$m['lng'];
+        $this->bounds = $this->bounds ?: Gemeinde::gebietRechteck();
+    }
 
-    /** Rechteck um das Stadtgebiet (Kartenausschnitt, Vorprüfung); maßgeblich ist die Gemeindegrenze in data/stadtgebiet.json */
-    public array $bounds = ['south' => 49.47, 'west' => 10.13, 'north' => 49.565, 'east' => 10.30];
+    /** Kartenmitte des Gemeindegebiets (aus dem Gemeinde-Profil, siehe init()) */
+    public float $centerLat = 0;
+    public float $centerLng = 0;
 
-    private ?array $stadtgebiet = null;
+    /** Rechteck um das Gemeindegebiet (Kartenausschnitt, Vorprüfung); maßgeblich ist die Gemeindegrenze im Profil */
+    public array $bounds = [];
 
     /** Umkreis in Metern, in dem beim Melden offene Meldungen angezeigt werden */
     public int $nearRadius = 75;
@@ -205,28 +213,15 @@ class Module extends ContentContainerModule
         return \humhub\modules\user\models\User::findOne(['username' => $this->gastKonto, 'status' => \humhub\modules\user\models\User::STATUS_ENABLED]);
     }
 
-    /** Liegt der Punkt im Stadtgebiet von Uffenheim (Gemeindegrenze mit allen Ortsteilen)? */
+    /** Liegt der Punkt im Gemeindegebiet (Gemeindegrenze mit allen Ortsteilen)? */
     public function inBounds(float $lat, float $lng): bool
     {
-        if ($lat < $this->bounds['south'] || $lat > $this->bounds['north']
-            || $lng < $this->bounds['west'] || $lng > $this->bounds['east']) {
-            return false;
-        }
-        $ring = $this->getStadtgebiet();
-        $innen = false;
-        for ($i = 0, $j = count($ring) - 1; $i < count($ring); $j = $i++) {
-            [$aLat, $aLng] = $ring[$i];
-            [$bLat, $bLng] = $ring[$j];
-            if (($aLat > $lat) !== ($bLat > $lat) && $lng < ($bLng - $aLng) * ($lat - $aLat) / ($bLat - $aLat) + $aLng) {
-                $innen = !$innen;
-            }
-        }
-        return $innen;
+        return Gemeinde::enthaelt($lat, $lng);
     }
 
-    /** Gemeindegrenze als Liste [lat, lng] (OpenStreetMap, ODbL) */
+    /** Gemeindegrenze als Liste [lat, lng] (OpenStreetMap, ODbL; Datei im Gemeinde-Profil) */
     public function getStadtgebiet(): array
     {
-        return $this->stadtgebiet ??= json_decode(file_get_contents(__DIR__ . '/data/stadtgebiet.json'), true)['ring'];
+        return Gemeinde::gebiet();
     }
 }

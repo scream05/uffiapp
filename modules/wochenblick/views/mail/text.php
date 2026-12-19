@@ -7,7 +7,7 @@
 use humhub\modules\wochenblick\components\Ueberblick;
 use yii\helpers\Url;
 
-$z = [Yii::t('WochenblickModule.base', 'Das steht in Uffenheim an ({von} bis {bis}):', ['von' => Ueberblick::tag($d['von']), 'bis' => Ueberblick::tag($d['bis'])])];
+$z = [\humhub\modules\designwahl\components\Gemeinde::t('WochenblickModule.base', 'Das steht in {ort} an ({von} bis {bis}):', ['von' => Ueberblick::tag($d['von']), 'bis' => Ueberblick::tag($d['bis'])])];
 if ($d['wetter']) {
     $z[] = "\n" . Yii::t('WochenblickModule.base', 'Wetter am Wochenende');
     foreach ($d['wetter'] as [$tag, $symbol, $text, $min, $max, $regen]) {

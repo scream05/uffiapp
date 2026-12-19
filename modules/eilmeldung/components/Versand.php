@@ -12,7 +12,10 @@ use Yii;
 class Versand
 {
     /** Import- und Systemkonten bekommen keine Push-Nachricht */
-    private const OHNE = ['stadt-uffenheim', 'mitteilungsblatt', 'gastmeldung', 'facebook'];
+    private static function ohne(): array
+    {
+        return array_filter([\humhub\modules\designwahl\components\Gemeinde::konto('stadt'), 'mitteilungsblatt', 'gastmeldung', 'facebook']);
+    }
 
     public static function module(): Module
     {
@@ -21,7 +24,7 @@ class Versand
 
     public static function empfaenger(): \humhub\modules\user\components\ActiveQueryUser
     {
-        $q = User::find()->active()->andWhere(['not in', 'user.username', self::OHNE]);
+        $q = User::find()->active()->andWhere(['not in', 'user.username', self::ohne()]);
         $liste = self::module()->empfaenger;
         return $liste === null ? $q : $q->andWhere(['user.username' => $liste]);
     }
@@ -60,7 +63,7 @@ class Versand
                 . ($e->text ? "\n  " . mb_substr(trim(preg_replace('/\s+/u', ' ', $e->text)), 0, 500) : '')
                 . ' – ' . $e->getUrl(true);
         }
-        return "## Eilmeldungen für Uffenheim (Sperrungen, Wasser, Strom, Unwetter; Seite: " . \yii\helpers\Url::to(['/eilmeldung/index'], true) . ")\n"
+        return "## Eilmeldungen für " . \humhub\modules\designwahl\components\Gemeinde::name() . " (Sperrungen, Wasser, Strom, Unwetter; Seite: " . \yii\helpers\Url::to(['/eilmeldung/index'], true) . ")\n"
             . ($lines ? implode("\n", $lines) : '- Derzeit keine Eilmeldungen.');
     }
 }

@@ -26,7 +26,7 @@ $sprache = str_starts_with(Yii::$app->language, 'de') ? [] : ['sprache' => Yii::
                 <h1 class="dn-hero-titel"><span class="dn-hero-gruss"><?= Yii::t('DesignwahlModule.base', 'Hallo') ?></span> <strong><?= Html::encode($vorname) ?></strong></h1>
             <?php else: ?>
                 <div class="dn-hero-kopf">
-                    <h1 class="dn-hero-titel"><?= Yii::t('DesignwahlModule.base', 'Willkommen in {ort}', ['ort' => '<strong class="dn-hero-ort">Uffenheim</strong>']) ?></h1>
+                    <h1 class="dn-hero-titel"><?= Yii::t('DesignwahlModule.base', 'Willkommen in {ort}', ['ort' => '<strong class="dn-hero-ort">' . \humhub\modules\designwahl\components\Gemeinde::name() . '</strong>']) ?></h1>
                     <button type="button" class="dn-hero-klapp" aria-expanded="true" aria-controls="dn-hero-mehr"
                             aria-label="<?= Yii::t('DesignwahlModule.base', 'Hinweis einklappen') ?>" title="<?= Yii::t('DesignwahlModule.base', 'Hinweis einklappen') ?>"><i class="fa fa-chevron-up" aria-hidden="true"></i></button>
                 </div>
@@ -36,7 +36,7 @@ $sprache = str_starts_with(Yii::$app->language, 'de') ? [] : ['sprache' => Yii::
                     <a class="dn-hero-knopf" href="<?= Html::encode(Url::to(['/user/auth/login'])) ?>" data-pjax-prevent><?= Yii::t('DesignwahlModule.base', 'Konto anlegen') ?></a>
                     <a class="dn-hero-knopf dn-hero-knopf-hell" href="<?= Html::encode(Url::to(['/user/auth/login'])) ?>" data-pjax-prevent><?= Yii::t('DesignwahlModule.base', 'Anmelden') ?></a>
                 </p>
-                <p class="dn-hero-klein"><?= Yii::t('DesignwahlModule.base', 'Betreiber: Rund um Uffni e. V. (in Gründung), 97215 Uffenheim – kein Angebot der Stadt Uffenheim.') ?></p>
+                <p class="dn-hero-klein"><?= \humhub\modules\designwahl\components\Gemeinde::t('DesignwahlModule.base', 'Betreiber: {betreiber} (in Gründung), {betreiber_ort} – kein Angebot der {ort_voll}.') ?></p>
                 </div>
             <?php endif ?>
         </div>
@@ -69,12 +69,12 @@ $sprache = str_starts_with(Yii::$app->language, 'de') ? [] : ['sprache' => Yii::
     </div>
 </div>
 
-<div class="dn-mehr dn-wetterfach" id="dn-wetterfach" role="dialog" aria-modal="true" aria-label="<?= Yii::t('DesignwahlModule.base', 'Wetter in Uffenheim') ?>" hidden>
+<div class="dn-mehr dn-wetterfach" id="dn-wetterfach" role="dialog" aria-modal="true" aria-label="<?= \humhub\modules\designwahl\components\Gemeinde::t('DesignwahlModule.base', 'Wetter in {ort}') ?>" hidden>
     <div class="dn-mehr-hinter" data-dn-wetter-zu></div>
     <div class="dn-mehr-fach">
         <div class="dn-mehr-griff" aria-hidden="true"></div>
         <div class="dn-mehr-kopf">
-            <strong><?= Yii::t('DesignwahlModule.base', 'Wetter in Uffenheim') ?></strong>
+            <strong><?= \humhub\modules\designwahl\components\Gemeinde::t('DesignwahlModule.base', 'Wetter in {ort}') ?></strong>
             <button type="button" class="dn-mehr-zu" data-dn-wetter-zu aria-label="<?= Yii::t('DesignwahlModule.base', 'Schließen') ?>"><i class="fa fa-times"></i></button>
         </div>
         <div class="dn-wf-inhalt" aria-live="polite"></div>

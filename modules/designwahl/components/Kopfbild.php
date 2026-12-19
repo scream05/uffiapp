@@ -14,23 +14,26 @@ use humhub\modules\space\models\Space;
  */
 class Kopfbild
 {
-    /** Spaces, in denen jeder Beitrag mit dem Space-Bild erscheint */
-    private const SPACES = ['rathaus-uffenheim', 'gewerbe', 'vorschlaege'];
+    /** Spaces, in denen jeder Beitrag mit dem Space-Bild erscheint (@… = Rolle im Gemeinde-Profil) */
+    private const SPACES = ['@rathaus', 'gewerbe', 'vorschlaege'];
 
-    /** Import- und Systemkonten ohne eigenes Profilbild (Website der Stadt, Mitteilungsblatt, Gastmeldungen) */
-    private const KONTEN = ['stadt-uffenheim', 'mitteilungsblatt', 'gastmeldung'];
+    /** Import- und Systemkonten ohne eigenes Profilbild (Website der Stadt/Gemeinde, Mitteilungsblatt, Gastmeldungen) */
+    private static function konten(): array
+    {
+        return array_filter([Gemeinde::konto('stadt'), 'mitteilungsblatt', 'gastmeldung']);
+    }
 
     /** Space, dessen Bild den Kopf dieses Beitrags ersetzt, sonst null (dann bleibt alles wie im Kern) */
     public static function space(ContentActiveRecord $model, $widget): ?Space
     {
         $space = $model->content->container;
-        if (!$space instanceof Space || (!$space->image->exists() && !isset(DesignNeu::SPACE_SYMBOLE[$space->url]))) {
+        if (!$space instanceof Space || (!$space->image->exists() && DesignNeu::spaceSymbol($space->url) === null)) {
             return null;
         }
         $autor = $model->content->createdBy;
         if ($widget instanceof WallStreamModuleEntryWidget // Termine, Umfragen …: Typ-Symbol statt Profilbild
-            || in_array($space->url, self::SPACES, true)
-            || ($autor !== null && in_array($autor->username, self::KONTEN, true))) {
+            || in_array($space->url, array_map([Gemeinde::class, 'spaceUrl'], self::SPACES), true)
+            || ($autor !== null && in_array($autor->username, self::konten(), true))) {
             return $space;
         }
         return null;
