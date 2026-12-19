@@ -2,6 +2,7 @@
 
 namespace humhub\modules\designwahl\components;
 
+use humhub\components\captcha\AltchaCaptchaValidator;
 use humhub\modules\user\models\Invite;
 use Yii;
 use yii\base\ActionEvent;
@@ -88,14 +89,33 @@ class CaptchaSchutz
     {
         $invite = new Invite();
         $invite->scenario = Invite::SCENARIO_INVITE;
-        if (!$invite->load(Yii::$app->request->post()) || $invite->validate(['captcha'])) {
+        if (!$invite->load(Yii::$app->request->post()) || self::loesungGueltig((string)$invite->captcha)) {
             return;
         }
+        $invite->addError('captcha', Yii::t('base', 'We couldn\'t verify that you\'re human. Please check the box again.'));
         $controller = $event->action->controller;
         Yii::$app->response->data = Yii::$app->request->isAjax
             ? $controller->renderAjax('register_modal', ['invite' => $invite])
             : $controller->render('register', ['invite' => $invite]);
         $event->isValid = false;
+    }
+
+    /**
+     * Prüft Signatur und Ablauf einer Altcha-Lösung, ohne sie zu verbrauchen. Den Verbrauch merkt sich erst der Validator
+     * des Kerns bei der eigentlichen Registrierung – würde er schon hier merken, wäre die Lösung dort „schon benutzt“.
+     */
+    private static function loesungGueltig(string $wert): bool
+    {
+        $json = base64_decode($wert, true);
+        $daten = $json === false ? null : json_decode($json, true);
+        if (!is_array($daten)) {
+            return false;
+        }
+        try {
+            return (bool)(new \AltchaOrg\Altcha\Altcha(AltchaCaptchaValidator::getHmacKey()))->verifySolution($daten, true);
+        } catch (\Throwable) {
+            return false;
+        }
     }
 
     private static function limit(string $route): void
