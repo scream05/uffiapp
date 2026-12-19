@@ -11,4 +11,14 @@ class ChatAsset extends AssetBundle
     public $css = ['ki-chat.css'];
     public $js = ['ki-chat.js'];
     public $depends = ['humhub\assets\AppAsset'];
+
+    /** Bild des Assistenten: eigenes aus dem Gemeinde-Profil (gemeinden/<slug>/assistent.svg), sonst der Uffenheimer Löwe */
+    public static function avatarUrl(\yii\web\View $view): string
+    {
+        $eigen = \humhub\modules\designwahl\components\Gemeinde::assistentBild();
+        if ($eigen !== null) {
+            return \Yii::$app->assetManager->publish($eigen)[1];
+        }
+        return self::register($view)->baseUrl . '/avatar.svg';
+    }
 }

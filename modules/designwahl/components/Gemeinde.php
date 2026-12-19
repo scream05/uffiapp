@@ -222,6 +222,20 @@ class Gemeinde
         return $n[$fall] ?? ($fall === 'voll' ? $deutsch : ($n['nom'] ?? $deutsch));
     }
 
+    /** Name des KI-Assistenten (Uffenheim: „Uffi“) in einer Sprache; ohne Eintrag der deutsche/lateinische Name */
+    public static function assistent(?string $sprache = null): string
+    {
+        $sprache = substr($sprache ?? (Yii::$app->language ?? 'de'), 0, 2);
+        return (string)(self::get("assistent.namen.$sprache") ?: self::get('assistent.name', 'Uffi'));
+    }
+
+    /** Eigenes Bild des Assistenten (gemeinden/<slug>/assistent.svg) oder null = Standardbild des Moduls */
+    public static function assistentBild(): ?string
+    {
+        $pfad = self::ordner() . '/assistent.svg';
+        return is_file($pfad) ? $pfad : null;
+    }
+
     /** „Rund um Uffni e. V. (in Gründung)“ */
     public static function betreiberVoll(): string
     {
@@ -278,6 +292,8 @@ class Gemeinde
             'betreiber' => self::plattform('betreiber'),
             'betreiber_voll' => self::betreiberVoll(),
             'betreiber_ort' => self::plattform('ort'),
+            'assistent' => self::assistent($sprache),
+            'assistent_de' => self::assistent('de'), // lateinischer Name (manche Übersetzungen und die Hilfeseiten schreiben ihn so)
         ];
     }
 

@@ -9,19 +9,19 @@ use humhub\helpers\Html;
 use yii\helpers\Url;
 
 ?>
-<button type="button" class="ki-fab" id="ki-fab" title="<?= Yii::t('KiAssistentModule.base', 'Uffi fragen – zum Verschieben ziehen') ?>" aria-label="<?= Yii::t('KiAssistentModule.base', 'Uffi, den KI-Assistenten, öffnen') ?>"
+<button type="button" class="ki-fab" id="ki-fab" title="<?= \humhub\modules\designwahl\components\Gemeinde::t('KiAssistentModule.base', '{assistent} fragen – zum Verschieben ziehen') ?>" aria-label="<?= \humhub\modules\designwahl\components\Gemeinde::t('KiAssistentModule.base', '{assistent}, den KI-Assistenten, öffnen') ?>"
         aria-controls="ki-panel" aria-expanded="false">
     <img src="<?= Html::encode($avatar) ?>" alt="">
 </button>
-<div class="ki-panel" id="ki-panel" role="dialog" aria-label="<?= Yii::t('KiAssistentModule.base', 'Uffi – KI-Assistent') ?>">
+<div class="ki-panel" id="ki-panel" role="dialog" aria-label="<?= \humhub\modules\designwahl\components\Gemeinde::t('KiAssistentModule.base', '{assistent} – KI-Assistent') ?>">
     <div class="ki-panel-head">
         <img src="<?= Html::encode($avatar) ?>" alt="">
-        <div class="ki-title" tabindex="-1"><strong>Uffi</strong><small><?= Yii::t('KiAssistentModule.base', 'KI-Assistent') ?></small></div>
+        <div class="ki-title" tabindex="-1"><strong><?= \yii\helpers\Html::encode(\humhub\modules\designwahl\components\Gemeinde::assistent('de')) ?></strong><small><?= Yii::t('KiAssistentModule.base', 'KI-Assistent') ?></small></div>
         <a href="<?= Url::to(['/ki-assistent/chat']) ?>" title="<?= Yii::t('KiAssistentModule.base', 'Als Seite öffnen') ?>" aria-label="<?= Yii::t('KiAssistentModule.base', 'Als Seite öffnen') ?>"><i class="fa fa-expand" aria-hidden="true"></i></a>
         <button type="button" class="ki-close" title="<?= Yii::t('KiAssistentModule.base', 'Schließen') ?>" aria-label="<?= Yii::t('KiAssistentModule.base', 'Schließen') ?>"><i class="fa fa-times"></i></button>
     </div>
-    <div class="ki-messages" role="log" aria-live="polite" aria-relevant="additions" aria-label="<?= Yii::t('KiAssistentModule.base', 'Gespräch mit Uffi') ?>">
-        <p class="ki-hello" dir="auto"><?= \humhub\modules\designwahl\components\Gemeinde::t('KiAssistentModule.base', 'Hallo, ich bin Uffi! Ich beantworte Fragen zu {ort}: Abfuhrtermine, Veranstaltungen, Vereine, Rathaus und Formulare. Ich kann auch eine Mängelmeldung vorbereiten. Meine Antworten kommen von Claude (Anthropic) und sind unverbindlich.') ?></p>
+    <div class="ki-messages" role="log" aria-live="polite" aria-relevant="additions" aria-label="<?= \humhub\modules\designwahl\components\Gemeinde::t('KiAssistentModule.base', 'Gespräch mit {assistent}') ?>">
+        <p class="ki-hello" dir="auto"><?= \humhub\modules\designwahl\components\Gemeinde::t('KiAssistentModule.base', 'Hallo, ich bin {assistent}! Ich beantworte Fragen zu {ort}: Abfuhrtermine, Veranstaltungen, Vereine, Rathaus und Formulare. Ich kann auch eine Mängelmeldung vorbereiten. Meine Antworten kommen von Claude (Anthropic) und sind unverbindlich.') ?></p>
     </div>
     <?php if (!$ageConfirmed): ?>
         <?= Html::beginForm(['/ki-assistent/chat/confirm-age'], 'post', ['class' => 'ki-age']) ?>

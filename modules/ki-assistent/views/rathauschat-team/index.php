@@ -9,6 +9,8 @@
 
 use humhub\helpers\Html;
 
+$this->registerJs('window.rathauschatTeamAssistent = ' . json_encode(\humhub\modules\designwahl\components\Gemeinde::assistent('de'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) . ';', \yii\web\View::POS_HEAD);
+
 $urls = [];
 foreach (['liste', 'anwesenheit', 'oeffnen', 'annehmen', 'senden', 'vorschlag', 'beenden', 'abmelden'] as $a) {
     $urls[$a] = $space->createUrl('/ki-assistent/rathauschat-team/' . $a);
@@ -29,7 +31,7 @@ foreach (['liste', 'anwesenheit', 'oeffnen', 'annehmen', 'senden', 'vorschlag', 
                 nur für Systemadmins (Freigabe: <code>/app/yii rathauschat/freigabe 1</code>).</div>
         <?php endif ?>
         <p class="rct-info text-muted small">Solange diese Seite offen ist und „Ich bin da“ gewählt ist, kommen Bürger in die Warteschlange.
-            Sonst nimmt der Chat Nachrichten an, und Uffi antwortet automatisch (wenn der Bürger der KI zugestimmt hat).</p>
+            Sonst nimmt der Chat Nachrichten an, und <?= \yii\helpers\Html::encode(\humhub\modules\designwahl\components\Gemeinde::assistent('de')) ?> antwortet automatisch (wenn der Bürger der KI zugestimmt hat).</p>
         <div class="rct-raster">
             <div class="rct-listen" aria-live="polite">
                 <h4>Warteschlange <span class="badge" data-zahl="wartend">0</span></h4>

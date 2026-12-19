@@ -91,7 +91,7 @@ class ChatController extends Controller
         $key = $this->module->getApiKey();
         if ($key === null) {
             Yii::error('KI-Assistent: kein KI-Schlüssel hinterlegt (' . $this->module->getApiKeyDatei() . ')', 'ki-assistent');
-            return $this->asJson(['error' => Yii::t('KiAssistentModule.base', 'Uffi ist gerade nicht erreichbar. Bitte versuch es später noch einmal.')]);
+            return $this->asJson(['error' => \humhub\modules\designwahl\components\Gemeinde::t('KiAssistentModule.base', '{assistent} ist gerade nicht erreichbar. Bitte versuch es später noch einmal.')]);
         }
         if (($grund = $this->module->reserve()) !== null) {
             return $this->asJson(['error' => $grund]);
@@ -104,7 +104,7 @@ class ChatController extends Controller
             } catch (\Throwable $e) {
                 // Nur die Fehlermeldung protokollieren, nie den Inhalt der Frage
                 Yii::error('KI-Assistent: ' . $e->getMessage(), 'ki-assistent');
-                return ['error' => Yii::t('KiAssistentModule.base', 'Uffi ist gerade nicht erreichbar. Bitte versuch es später noch einmal.')];
+                return ['error' => \humhub\modules\designwahl\components\Gemeinde::t('KiAssistentModule.base', '{assistent} ist gerade nicht erreichbar. Bitte versuch es später noch einmal.')];
             }
             $this->module->addUsage($in, $out);
             // „memo“ hängt der Browser an den Verlauf an, damit die KI später weiß, welche Aktionen schon liefen
@@ -186,9 +186,9 @@ class ChatController extends Controller
             foreach ($calls as [$id, $name, $args]) {
                 if ($senden !== null) {
                     $senden(['status' => match ($name) {
-                        'verzeichnis_suchen' => Yii::t('KiAssistentModule.base', 'Uffi sucht im Verzeichnis …'),
-                        'stadtwissen_suchen' => Yii::t('KiAssistentModule.base', 'Uffi sucht noch einmal nach …'),
-                        default => Yii::t('KiAssistentModule.base', 'Uffi bereitet die Aktion vor …'),
+                        'verzeichnis_suchen' => \humhub\modules\designwahl\components\Gemeinde::t('KiAssistentModule.base', '{assistent} sucht im Verzeichnis …'),
+                        'stadtwissen_suchen' => \humhub\modules\designwahl\components\Gemeinde::t('KiAssistentModule.base', '{assistent} sucht noch einmal nach …'),
+                        default => \humhub\modules\designwahl\components\Gemeinde::t('KiAssistentModule.base', '{assistent} bereitet die Aktion vor …'),
                     }]);
                 }
                 [$result, $card] = Aktionen::run($name, $args);
@@ -260,7 +260,7 @@ class ChatController extends Controller
     {
         $file = Formulare::file((string)$token);
         if ($file === null) {
-            throw new \yii\web\NotFoundHttpException(Yii::t('KiAssistentModule.base', 'Das Formular ist nicht mehr verfügbar. Bitte bei Uffi neu erstellen.'));
+            throw new \yii\web\NotFoundHttpException(\humhub\modules\designwahl\components\Gemeinde::t('KiAssistentModule.base', 'Das Formular ist nicht mehr verfügbar. Bitte bei {assistent} neu erstellen.'));
         }
         Yii::$app->response->headers->set('Cache-Control', 'no-store');
         return Yii::$app->response->sendFile($file[0], $file[1], ['mimeType' => 'application/pdf', 'inline' => false]);
@@ -282,7 +282,7 @@ class ChatController extends Controller
     {
         $g = \humhub\modules\designwahl\components\Gemeinde::class;
         $p = [
-            '{ORT}' => $g::name(), '{ART}' => $g::art(), '{ADJ}' => $g::adjektiv(), '{REGION}' => (string)$g::get('region', 'Bayern'),
+            '{NAME}' => $g::assistent('de'), '{ORT}' => $g::name(), '{ART}' => $g::art(), '{ADJ}' => $g::adjektiv(), '{REGION}' => (string)$g::get('region', 'Bayern'),
             '{KERNORT}' => (string)$g::get('kernort', 'Ortsmitte'), '{UMKREIS}' => (string)$g::umkreisKm(),
             '{LANDKREIS}' => (string)$g::get('landkreis_kurz', (string)$g::get('landkreis', '')),
             '{APP}' => $g::plattform('url'), '{BETREIBER}' => $g::plattform('betreiber'), '{BETREIBER_ZUSATZ}' => $g::plattform('betreiber_zusatz'),
@@ -300,7 +300,7 @@ class ChatController extends Controller
         $embed = fn($q) => Embeddings::suche($q);
         $name = Yii::$app->name;
         $prompt = <<<TXT
-Du bist Uffi, der KI-Assistent von „{$name}“, dem Bürger- und Vereinsnetzwerk für {ORT} ({REGION}) unter {APP}.
+Du bist {NAME}, der KI-Assistent von „{$name}“, dem Bürger- und Vereinsnetzwerk für {ORT} ({REGION}) unter {APP}.
 Betreiber der Plattform ist ehrenamtlich der Verein „{BETREIBER}“ ({BETREIBER_ZUSATZ}), {BETREIBER_ANSCHRIFT}, E-Mail {BETREIBER_MAIL} – nicht die {VERWALTUNG}. Mehr steht im Impressum.
 
 Regeln:

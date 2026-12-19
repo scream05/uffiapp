@@ -269,7 +269,7 @@ class Rathauschat
         $frage = end($verlauf)['text'];
         $verlauf[count($verlauf) - 1]['text'] = "[Hinweis der Plattform, nicht vom Nutzer: Diese Nachricht kam über den Rathaus-Chat ("
             . self::stelleDeutsch($g->stelle) . "). Gerade ist dort niemand erreichbar; die Nachricht liegt dem Rathaus vor und wird "
-            . "dort zu den Öffnungszeiten beantwortet. Beantworte als Uffi, was du aus den Daten sicher beantworten kannst, und sag "
+            . "dort zu den Öffnungszeiten beantwortet. Beantworte als " . \humhub\modules\designwahl\components\Gemeinde::assistent('de') . ", was du aus den Daten sicher beantworten kannst, und sag "
             . "kurz, dass das Rathaus sich zusätzlich meldet. Kannst du nichts beitragen, sag nur das. Knöpfe und Formulare kannst du "
             . "hier nicht anzeigen, nenne Links als Text.]\n\n" . $frage;
         try {
@@ -382,7 +382,7 @@ class Rathauschat
         $letzteFrage = '';
         foreach (RcNachricht::find()->where(['gespraech_id' => $g->id])->andWhere(['in', 'von', ['buerger', 'team', 'ki']])
                      ->orderBy(['id' => SORT_DESC])->limit(12)->all() as $n) {
-            array_unshift($zeilen, ['buerger' => 'Bürger', 'team' => 'Rathaus', 'ki' => 'Uffi (automatisch)'][$n->von] . ': ' . $n->text);
+            array_unshift($zeilen, ['buerger' => 'Bürger', 'team' => 'Rathaus', 'ki' => \humhub\modules\designwahl\components\Gemeinde::assistent('de') . ' (automatisch)'][$n->von] . ': ' . $n->text);
             if ($n->von === 'buerger' && $letzteFrage === '') {
                 $letzteFrage = $n->text;
             }
@@ -452,7 +452,7 @@ TXT;
                 . Yii::t('KiAssistentModule.base', '{mitarbeiter} ({stelle}) hat dir im Rathaus-Chat geantwortet:',
                     ['mitarbeiter' => self::anzeigename($mitarbeiter), 'stelle' => self::stellen()[$g->stelle] ?? $g->stelle])
                 . "\n\n" . $text . "\n\n"
-                . Yii::t('KiAssistentModule.base', 'Du kannst im selben Browser im Rathaus-Chat weiterschreiben (Uffi öffnen → „Mit dem Rathaus chatten“). Bitte antworte nicht auf diese Mail.')
+                . \humhub\modules\designwahl\components\Gemeinde::t('KiAssistentModule.base', 'Du kannst im selben Browser im Rathaus-Chat weiterschreiben ({assistent} öffnen → „Mit dem Rathaus chatten“). Bitte antworte nicht auf diese Mail.')
                 . "\n\n" . Url::to(['/ki-assistent/chat'], true) . '#rathauschat';
             Yii::$app->language = $sprache;
             if (self::mail($an, $betreff, $inhalt)) {

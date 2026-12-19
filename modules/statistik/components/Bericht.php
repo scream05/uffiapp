@@ -264,7 +264,7 @@ class Bericht
             '/user/auth/login' => $t('Anmeldung'), '/user/registration' => $t('Registrierung'),
             '/spaces' => $t('Space-Verzeichnis'), '/people' => $t('Personen'), '/u/*' => $t('Profilseiten (zusammengefasst)'),
             '/calendar/global' => $t('Kalender'), '/search' => $t('Suche'), '/mail/mail/index' => $t('Nachrichten'),
-            '/notification/overview' => $t('Benachrichtigungen'), '/ki-assistent' => 'Uffi', '/ki-assistent/chat' => 'Uffi',
+            '/notification/overview' => $t('Benachrichtigungen'), '/ki-assistent' => \humhub\modules\designwahl\components\Gemeinde::assistent('de'), '/ki-assistent/chat' => \humhub\modules\designwahl\components\Gemeinde::assistent('de'),
             '/eilmeldung/index' => $t('Eilmeldungen'), '/uebersicht/einstellungen/index' => $t('Startseite einrichten'),
             '/user/account/edit' => $t('Profil bearbeiten'), '/user/account/edit-settings' => $t('Kontoeinstellungen'),
             '/user/account/change-password' => $t('Passwort ändern'), '/user/account/delete' => $t('Konto löschen'),

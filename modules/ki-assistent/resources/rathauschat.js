@@ -65,7 +65,7 @@
         ansicht.className = 'rc-ansicht';
         ansicht.hidden = true;
         ansicht.innerHTML = '<div class="rc-leiste"><button type="button" class="rc-zurueck"><i class="fa fa-arrow-left" aria-hidden="true"></i> '
-            + esc(t('Zurück zu Uffi')) + '</button><strong class="rc-titel"><i class="fa fa-university" aria-hidden="true"></i> '
+            + esc(t('Zurück zu {assistent}')) + '</button><strong class="rc-titel"><i class="fa fa-university" aria-hidden="true"></i> '
             + esc(t('Rathaus-Chat')) + '</strong></div><div class="rc-inhalt"></div>';
         var einstieg = document.createElement('div');
         einstieg.className = 'rc-einstieg';
@@ -119,7 +119,7 @@
                 inhalt.innerHTML = '<div class="rc-lage">' + lageText + (l.oeffnung ? '<br><small>' + esc(l.oeffnung) + '</small>' : '') + '</div>'
                     + '<p class="rc-erklaerung">' + esc(besetzt ? t('Schreib direkt mit Mitarbeitenden der {ort_art}verwaltung {ort}.')
                         : t('Hinterlass deine Nachricht – das Rathaus antwortet zu den Öffnungszeiten.')
-                          + (l.ki ? ' ' + t('Uffi antwortet dir sofort automatisch, soweit er kann.') : '')) + '</p>'
+                          + (l.ki ? ' ' + t('{assistent} antwortet dir sofort automatisch, soweit er kann.') : '')) + '</p>'
                     + '<form class="rc-start">'
                     + '<label class="form-label">' + esc(t('Worum geht es?')) + '</label><select class="form-select form-control" name="stelle" required>' + stellen + '</select>'
                     + '<label class="form-label">' + esc(t('Wie dürfen wir dich ansprechen?')) + '</label><input class="form-control" name="name" maxlength="80" value="' + esc(l.name) + '" autocomplete="name">'
@@ -135,7 +135,7 @@
                     e.preventDefault();
                     var knopf = f.querySelector('button[type=submit]');
                     knopf.disabled = true;
-                    knopf.textContent = besetzt ? t('Verbinde …') : (l.ki ? t('Uffi schaut nach …') : t('Sende …'));
+                    knopf.textContent = besetzt ? t('Verbinde …') : (l.ki ? t('{assistent} schaut nach …') : t('Sende …'));
                     post(cfg.urls.starten, {stelle: f.stelle.value, name: f.name.value, text: f.text.value,
                         email: f.email ? f.email.value : '', modus: besetzt ? 'live' : 'nachricht'})
                         .then(function (d) {
@@ -165,7 +165,7 @@
                 sendet = true;
                 feld.value = '';
                 var warte = zustand && zustand.status !== 'aktiv' && zustand.status !== 'wartend';
-                statusZeile(warte ? t('Uffi schaut nach …') : null);
+                statusZeile(warte ? t('{assistent} schaut nach …') : null);
                 post(cfg.urls.senden, {token: token(), text: text, seit: seit}).then(function (d) {
                     if (d.error) { feld.value = text; alert(d.error); return; }
                     verarbeiten(d);
@@ -232,7 +232,7 @@
                 } else {
                     div.className = 'ki-msg rc-msg ' + (n.von === 'buerger' ? 'ki-msg-user' : 'ki-msg-model rc-' + n.von);
                     div.setAttribute('dir', 'auto');
-                    var wer = n.von === 'team' ? (n.name || t('Rathaus')) + ' · ' + t('Rathaus') : n.von === 'ki' ? t('Uffi (KI, automatische Antwort)') : '';
+                    var wer = n.von === 'team' ? (n.name || t('Rathaus')) + ' · ' + t('Rathaus') : n.von === 'ki' ? t('{assistent} (KI, automatische Antwort)') : '';
                     div.innerHTML = (wer ? '<small class="rc-wer">' + esc(wer) + '</small>' : '') + render(n.text) + '<small class="rc-zeit">' + esc(n.zeit) + '</small>';
                 }
                 verlauf.appendChild(div);

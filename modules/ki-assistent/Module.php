@@ -283,7 +283,7 @@ class Module extends \humhub\components\Module
     {
         $mutex = \Yii::$app->mutex;
         if (!$mutex->acquire('ki-assistent-limit', 5)) {
-            return \Yii::t('KiAssistentModule.base', 'Uffi ist gerade sehr gefragt. Bitte versuch es gleich noch einmal.');
+            return \humhub\modules\designwahl\components\Gemeinde::t('KiAssistentModule.base', '{assistent} ist gerade sehr gefragt. Bitte versuch es gleich noch einmal.');
         }
         try {
             [$requests, $in, $out, $guests] = $this->getUsage();
@@ -292,11 +292,11 @@ class Module extends \humhub\components\Module
                 if (\Yii::$app->cache->add('ki-pause-gemeldet-' . date('Y-m'), 1, 32 * 86400)) {
                     \Yii::warning("KI-Assistent: Monatsgrenze erreicht ($requests Anfragen, $in Eingabe- / $out Ausgabe-Tokens), Uffi pausiert bis zum Monatsende", 'ki-assistent');
                 }
-                return \Yii::t('KiAssistentModule.base', 'Uffi macht für diesen Monat Pause – das Kontingent ist aufgebraucht. Ab dem 1. geht es weiter.');
+                return \humhub\modules\designwahl\components\Gemeinde::t('KiAssistentModule.base', '{assistent} macht für diesen Monat Pause – das Kontingent ist aufgebraucht. Ab dem 1. geht es weiter.');
             }
             $gast = \Yii::$app->user->isGuest;
             if ($gast && $guests >= $this->guestMonthlyLimit) {
-                return \Yii::t('KiAssistentModule.base', 'Ohne Konto ist Uffis Kontingent für diesen Monat aufgebraucht. Mit einem kostenlosen Konto geht es weiter.');
+                return \humhub\modules\designwahl\components\Gemeinde::t('KiAssistentModule.base', 'Ohne Konto ist {assistent}s Kontingent für diesen Monat aufgebraucht. Mit einem kostenlosen Konto geht es weiter.');
             }
             $cache = \Yii::$app->cache;
             $stunde = 'ki-stunde-' . $this->ident() . '-' . date('YmdH');

@@ -37,9 +37,9 @@ class Rundgang extends Widget
             ['home', $t('Schön, dass du da bist!'),
                 $tg('Hier findest du alles aus {ort} und den Ortsteilen: Neues aus dem Rathaus, Termine, Abfuhr, Vereine und Geschäfte. In der Navigationsleiste geht es zu Termine, Abfuhr und Mangel melden, unter „Mehr“ zu Vereinen, Gewerbe, Rathaus, Notdiensten und Ausflugstipps. Was in der Navigationsleiste steht, kannst du dort unter „Navigationsleiste anpassen“ selbst bestimmen.'),
                 null, null, false],
-            ['comments', $t('Frag Uffi'),
-                $tg('Uffi ist unser KI-Assistent. Er beantwortet Fragen zu {ort} rund um die Uhr – von Öffnungszeiten über Formulare bis zur nächsten Abfuhr. Du findest ihn unten rechts auf jeder Seite.'),
-                $t('Uffi ausprobieren'), Url::to(['/ki-assistent/chat']), true],
+            ['comments', $tg('Frag {assistent}'),
+                $tg('{assistent} ist unser KI-Assistent. Er beantwortet Fragen zu {ort} rund um die Uhr – von Öffnungszeiten über Formulare bis zur nächsten Abfuhr. Du findest ihn unten rechts auf jeder Seite.'),
+                $tg('{assistent} ausprobieren'), Url::to(['/ki-assistent/chat']), true],
             ['trash', $t('Nie mehr die Tonne vergessen'),
                 $t('Sag uns, ob du in der Kernstadt oder einem Ortsteil wohnst und welche Tonnen du hast. Wir erinnern dich am Vorabend oder am Morgen.'),
                 $t('Erinnerung einrichten'), (Yii::$app->hasModule('abfuhr') ? Url::to(['/abfuhr/einstellungen']) : null), false],
@@ -58,6 +58,6 @@ class Rundgang extends Widget
         if (!Yii::$app->hasModule('ki-assistent')) {
             return null;
         }
-        return \humhub\modules\kiAssistent\assets\ChatAsset::register($this->view)->baseUrl . '/avatar.svg';
+        return \humhub\modules\kiAssistent\assets\ChatAsset::avatarUrl($this->view);
     }
 }

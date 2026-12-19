@@ -28,6 +28,14 @@
   "uffi": {
     "regeln": "uffi-regeln.md"
   },
+  "assistent": {
+    "name": "Musti",
+    "namen": {
+      "ru": "Мусти",
+      "uk": "Мусті",
+      "ar": "موستي"
+    }
+  },
   "mitte": {
     "lat": 49.6,
     "lng": 10.1,

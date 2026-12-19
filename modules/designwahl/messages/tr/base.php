@@ -9,7 +9,7 @@ return [
     'Anmelden' => 'Giriş yap',
     'Registrieren' => 'Kaydol',
     'Passwort vergessen' => 'Şifremi unuttum',
-    'Uffi – KI-Assistent' => 'Uffi – Yapay zekâ asistanı',
+    '{assistent} – KI-Assistent' => '{assistent} – Yapay zekâ asistanı',
     'Datenschutzerklärung' => 'Gizlilik politikası',
     'Impressum' => 'Künye',
     'Nutzungsbedingungen' => 'Kullanım koşulları',

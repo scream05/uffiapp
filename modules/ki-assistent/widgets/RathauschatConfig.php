@@ -51,15 +51,15 @@ class RathauschatConfig extends Widget
             'Schreib direkt mit Mitarbeitenden der {ort_art}verwaltung {ort}.',
             'Sende …',
             'Senden',
-            'Uffi antwortet dir sofort automatisch, soweit er kann.',
-            'Uffi (KI, automatische Antwort)',
-            'Uffi schaut nach …',
+            '{assistent} antwortet dir sofort automatisch, soweit er kann.',
+            '{assistent} (KI, automatische Antwort)',
+            '{assistent} schaut nach …',
             'Verbinde …',
             'Verbindungsfehler',
             'Wie dürfen wir dich ansprechen?',
             'Worum geht es?',
             'Zum Rathaus-Chat',
-            'Zurück zu Uffi',
+            'Zurück zu {assistent}',
     ];
 
     public function run()

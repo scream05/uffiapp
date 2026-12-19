@@ -49,7 +49,7 @@ class Events
     {
         try {
             $event->sender->addEntry(new MenuLink([
-                'label' => 'Uffi',
+                'label' => \humhub\modules\designwahl\components\Gemeinde::assistent('de'),
                 'url' => Url::to(['/ki-assistent/chat']),
                 'icon' => 'comments',
                 'isActive' => Yii::$app->controller->module && Yii::$app->controller->module->id === 'ki-assistent'

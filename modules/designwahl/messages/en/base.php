@@ -9,7 +9,7 @@ return [
     'Anmelden' => 'Log in',
     'Registrieren' => 'Sign up',
     'Passwort vergessen' => 'Forgot password',
-    'Uffi – KI-Assistent' => 'Uffi – AI assistant',
+    '{assistent} – KI-Assistent' => '{assistent} – AI assistant',
     'Datenschutzerklärung' => 'Privacy policy',
     'Impressum' => 'Legal notice',
     'Nutzungsbedingungen' => 'Terms of use',

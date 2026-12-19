@@ -29,6 +29,15 @@
   "uffi": {
     "regeln": "uffi-regeln.md"
   },
+  "assistent": {
+    "_hinweis": "Platzhalter – Name und Bild (assistent.svg) wählt die Gemeinde",
+    "name": "Hemmi",
+    "namen": {
+      "ru": "Хемми",
+      "uk": "Геммі",
+      "ar": "هيمي"
+    }
+  },
   "mitte": {
     "lat": 49.56245,
     "lng": 10.09661,

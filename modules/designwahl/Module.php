@@ -73,6 +73,7 @@ class Module extends \humhub\components\Module
             'rathaus' => Yii::t('DesignwahlModule.base', 'Rathaus'),
             'notdienste' => Yii::t('DesignwahlModule.base', 'Notdienste'),
             'ausflug' => Yii::t('DesignwahlModule.base', 'Ausflugstipps'),
+            'uffi' => components\Gemeinde::assistent('de'), // Name des Assistenten aus dem Gemeinde-Profil
             default => self::LEISTE[$id][0] ?? self::MEHR[$id][0] ?? $id,
         };
     }
@@ -139,9 +140,12 @@ class Module extends \humhub\components\Module
         return $imSpace;
     }
 
-    /** Angezeigter Name eines Designs („Uffi frisch“ bleibt) */
+    /** Angezeigter Name eines Designs („Uffi frisch“ bleibt deutsch, mit dem Assistentennamen der Instanz) */
     public static function designText(string $design): string
     {
+        if ($design === 'neu') {
+            return components\Gemeinde::assistent('de') . ' frisch';
+        }
         return $design === 'klassisch' ? Yii::t('DesignwahlModule.base', 'Klassisch') : (self::DESIGNS[$design] ?? $design);
     }
 

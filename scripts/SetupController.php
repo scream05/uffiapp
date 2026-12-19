@@ -3077,7 +3077,7 @@ class SetupController extends Controller
             }
             $system = "You translate release notes (\"what's new\") of a German local community platform for the " . lcfirst(\humhub\modules\designwahl\components\Gemeinde::nameIn('en', 'voll')) . " "
                 . "(Bavaria) into {$sprache}. Input and output are JSON objects: id => {\"titel\": …, \"text\": …}. Translate titel and text, "
-                . "keep the ids, use the informal friendly form of address, keep names (Uffi, " . \humhub\modules\designwahl\components\Gemeinde::plattform('name') . ", " . \humhub\modules\designwahl\components\Gemeinde::name() . ", street, club and "
+                . "keep the ids, use the informal friendly form of address, keep names (" . \humhub\modules\designwahl\components\Gemeinde::assistent('de') . ", " . \humhub\modules\designwahl\components\Gemeinde::plattform('name') . ", " . \humhub\modules\designwahl\components\Gemeinde::name() . ", street, club and "
                 . "service names such as OpenStreetMap, Google Maps) unchanged. Output only the JSON object, no explanation, no code fence.";
             // Neutrale Schlüssel e1, e2 … statt der IDs: das Modell „verbesserte“ sonst die Schreibweise einer ID (20.12.2026)
             $schluessel = [];
@@ -3501,7 +3501,7 @@ class SetupController extends Controller
                 }
                 $system = "You translate an HTML help page of a German local community platform for the " . lcfirst(\humhub\modules\designwahl\components\Gemeinde::nameIn('en', 'voll')) . " (Bavaria) into {$sprache}. "
                     . "Translate only the visible text and the aria-label values. Keep every HTML tag, attribute, class, id, href and every placeholder "
-                    . "in double curly braces exactly as it is. Use the informal friendly form of address. Keep names unchanged: Uffi, " . \humhub\modules\designwahl\components\Gemeinde::plattform('name') . ", "
+                    . "in double curly braces exactly as it is. Use the informal friendly form of address. Keep names unchanged: " . \humhub\modules\designwahl\components\Gemeinde::assistent('de') . ", " . \humhub\modules\designwahl\components\Gemeinde::plattform('name') . ", "
                     . \humhub\modules\designwahl\components\Gemeinde::name() . ", HumHub, " . parse_url(\humhub\modules\designwahl\components\Gemeinde::plattform('url'), PHP_URL_HOST) . ", App Store, Google Play, Safari, Chrome, e-mail addresses. Translate feature and menu names such as „Mängelmelder“ (report a problem), „Ideen & Vorschläge“ (ideas & suggestions) and „Melden“ (report) like a localized app would. Button and menu labels "
                     . "of iOS/Android (e.g. „Zum Home-Bildschirm“, „App installieren“) use the official {$sprache} wording of those systems. "
                     . "The placeholders {{ort}}, {{ort_gen}} and {{ort_pre}} stand for the town name (nominative, genitive, prepositional case); "

@@ -176,7 +176,7 @@ window.kiChat = function (root, opts) {
         if (opts.onAsk) opts.onAsk();
         add('user', esc(q));
         history.push({role: 'user', text: q});
-        var pending = add('model', '<div class="ki-status"><em>' + esc(t('Uffi überlegt …')) + '</em></div>');
+        var pending = add('model', '<div class="ki-status"><em>' + esc(t('{assistent} überlegt …')) + '</em></div>');
         var data = new FormData();
         data.append('history', JSON.stringify(history));
         data.append('stream', '1');
@@ -185,7 +185,7 @@ window.kiChat = function (root, opts) {
         var text = '', status = '', res = null, frame = null;
         function zeigen() {
             frame = null;
-            pending.innerHTML = (text ? render(text) : '') + (status || !text ? '<div class="ki-status"><em>' + esc(status || t('Uffi überlegt …')) + '</em></div>' : '');
+            pending.innerHTML = (text ? render(text) : '') + (status || !text ? '<div class="ki-status"><em>' + esc(status || t('{assistent} überlegt …')) + '</em></div>' : '');
             if (!(opts.pageScroll && opts.pageScroll())) box.scrollTop = box.scrollHeight;
         }
         function zeile(line) {

@@ -11,7 +11,7 @@ use yii\helpers\Url;
 ?>
 <div class="container">
     <div class="panel panel-default">
-        <div class="panel-heading"><strong>Uffi: Bewertungen</strong>
+        <div class="panel-heading"><strong><?= \yii\helpers\Html::encode(\humhub\modules\designwahl\components\Gemeinde::assistent('de')) ?>: Bewertungen</strong>
             <span class="text-muted">(👍 <?= (int)($stats[1] ?? 0) ?> · 👎 <?= (int)($stats[-1] ?? 0) ?>, gespeichert <?= \humhub\modules\kiAssistent\models\Feedback::KEEP_DAYS ?> Tage)</span>
         </div>
         <div class="panel-body">

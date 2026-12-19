@@ -123,7 +123,7 @@
             } else {
                 div.className = 'rct-msg rct-' + n.von;
                 div.setAttribute('dir', 'auto');
-                var wer = {buerger: 'Bürger', team: n.name || 'Rathaus', ki: 'Uffi (automatisch, KI)'}[n.von];
+                var wer = {buerger: 'Bürger', team: n.name || 'Rathaus', ki: (window.rathauschatTeamAssistent || 'Uffi') + ' (automatisch, KI)'}[n.von];
                 div.innerHTML = '<small>' + esc(wer) + ' · ' + esc(n.zeit) + '</small>' + render(n.text);
             }
             $('.rct-nachrichten').appendChild(div);

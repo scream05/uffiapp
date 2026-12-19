@@ -21,7 +21,7 @@ $this->registerJs('window.kiChatDomains = ' . json_encode(Yii::$app->getModule('
 <div class="container ki-page">
     <div class="panel panel-default">
         <div class="panel-heading">
-            <h1 style="font-size:inherit;margin:0;font-weight:inherit"><strong>Uffi</strong> <span class="text-muted">· <?= Yii::t('KiAssistentModule.base', 'KI-Assistent') ?></span></h1>
+            <h1 style="font-size:inherit;margin:0;font-weight:inherit"><strong><?= \yii\helpers\Html::encode(\humhub\modules\designwahl\components\Gemeinde::assistent('de')) ?></strong> <span class="text-muted">· <?= Yii::t('KiAssistentModule.base', 'KI-Assistent') ?></span></h1>
         </div>
         <div class="panel-body">
             <style <?= Html::nonce() ?>>
@@ -34,7 +34,7 @@ $this->registerJs('window.kiChatDomains = ' . json_encode(Yii::$app->getModule('
             <details id="ki-info" open>
                 <summary><?= Yii::t('KiAssistentModule.base', 'KI-Antworten von {anbieter} – unverbindlich. Persönliche Daten nur für Formulare angeben.', ['anbieter' => Yii::$app->getModule('ki-assistent')->getAnbieterName()]) ?> <u><?= Yii::t('KiAssistentModule.base', 'Mehr') ?></u></summary>
                 <p class="help-block" style="margin-top:6px">
-                    <?= \humhub\modules\designwahl\components\Gemeinde::t('KiAssistentModule.base', 'Beantwortet Fragen zu Abfuhrterminen, Veranstaltungen, Vereinen, Nachrichten und Informationen der Stadt, bereitet Mängelmeldungen vor, trägt Termine in deinen Kalender ein und füllt ausgewählte Antragsformulare der Stadt mit dir aus. Deine Nachrichten – bei Formularen auch deine Angaben wie Name und Anschrift – werden zur Beantwortung an Claude von Anthropic ({modell}) übermittelt und hier nicht gespeichert; ein ausgefülltes Formular ist eine Stunde lang abrufbar und wird dann gelöscht. Bewertest du eine Antwort mit 👍/👎, speichern wir Frage und Antwort ohne deinen Namen, um Uffi zu verbessern. Antworten sind keine verbindliche Auskunft der {ort_voll}.', ['modell' => Html::encode($model)]) ?>
+                    <?= \humhub\modules\designwahl\components\Gemeinde::t('KiAssistentModule.base', 'Beantwortet Fragen zu Abfuhrterminen, Veranstaltungen, Vereinen, Nachrichten und Informationen der Stadt, bereitet Mängelmeldungen vor, trägt Termine in deinen Kalender ein und füllt ausgewählte Antragsformulare der Stadt mit dir aus. Deine Nachrichten – bei Formularen auch deine Angaben wie Name und Anschrift – werden zur Beantwortung an Claude von Anthropic ({modell}) übermittelt und hier nicht gespeichert; ein ausgefülltes Formular ist eine Stunde lang abrufbar und wird dann gelöscht. Bewertest du eine Antwort mit 👍/👎, speichern wir Frage und Antwort ohne deinen Namen, um {assistent} zu verbessern. Antworten sind keine verbindliche Auskunft der {ort_voll}.', ['modell' => Html::encode($model)]) ?>
                 </p>
                 <?php if (Yii::$app->user->isAdmin()): ?>
                 <p class="help-block" id="ki-usage">
@@ -52,7 +52,7 @@ $this->registerJs('window.kiChatDomains = ' . json_encode(Yii::$app->getModule('
             <?php if (!$ageConfirmed): ?>
                 <div class="alert alert-info">
                     <?= Html::beginForm(['confirm-age'], 'post', ['class' => 'ki-zustimmung']) ?>
-                    <p><?= Yii::t('KiAssistentModule.base', 'Uffi steht nur Personen ab 18 Jahren zur Verfügung.') ?>
+                    <p><?= \humhub\modules\designwahl\components\Gemeinde::t('KiAssistentModule.base', '{assistent} steht nur Personen ab 18 Jahren zur Verfügung.') ?>
                         <?= Yii::$app->user->isGuest ? Yii::t('KiAssistentModule.base', 'Bitte bestätige dein Alter.') : Yii::t('KiAssistentModule.base', 'Bitte bestätige einmalig dein Alter.') ?></p>
                     <div class="checkbox">
                         <label><input type="checkbox" name="adult" value="1" required> <?= Yii::t('KiAssistentModule.base', 'Ich bin mindestens 18 Jahre alt.') ?></label>
@@ -67,7 +67,7 @@ $this->registerJs('window.kiChatDomains = ' . json_encode(Yii::$app->getModule('
                 </div>
             <?php endif ?>
             <?php $enabled = $configured && $ageConfirmed ?>
-            <div id="ki-messages" class="ki-messages" role="log" aria-live="polite" aria-relevant="additions" aria-label="<?= Yii::t('KiAssistentModule.base', 'Gespräch mit Uffi') ?>"></div>
+            <div id="ki-messages" class="ki-messages" role="log" aria-live="polite" aria-relevant="additions" aria-label="<?= \humhub\modules\designwahl\components\Gemeinde::t('KiAssistentModule.base', 'Gespräch mit {assistent}') ?>"></div>
             <?php // Eingabefeld erst nach Bestätigung von Alter + Einwilligung zeigen (08.12.2026) ?>
             <form id="ki-form" class="ki-form"<?= $ageConfirmed ? '' : ' hidden' ?>>
                 <div class="input-group">

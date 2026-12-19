@@ -59,6 +59,15 @@
     "_hinweis": "Ortsspezifische Regeln für Uffis Systemprompt (Markdown-Liste, eine Regel je Zeile mit „- “); Platzhalter wie im Prompt.",
     "regeln": "uffi-regeln.md"
   },
+  "assistent": {
+    "_hinweis": "Name des KI-Assistenten je Sprache (ru/uk/ar in der Zielschrift) und optional eigenes Bild assistent.svg in diesem Ordner; Uffi ist der Löwe aus dem Uffenheimer Wappen",
+    "name": "Uffi",
+    "namen": {
+      "ru": "Уффи",
+      "uk": "Уффі",
+      "ar": "أوفي"
+    }
+  },
   "mitte": {
     "lat": 49.5446,
     "lng": 10.2337,

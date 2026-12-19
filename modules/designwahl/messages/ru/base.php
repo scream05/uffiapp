@@ -9,7 +9,7 @@ return [
     'Anmelden' => 'Войти',
     'Registrieren' => 'Зарегистрироваться',
     'Passwort vergessen' => 'Забыли пароль',
-    'Uffi – KI-Assistent' => 'Uffi – ИИ-ассистент',
+    '{assistent} – KI-Assistent' => '{assistent_de} – ИИ-ассистент',
     'Datenschutzerklärung' => 'Политика конфиденциальности',
     'Impressum' => 'Выходные данные',
     'Nutzungsbedingungen' => 'Условия использования',

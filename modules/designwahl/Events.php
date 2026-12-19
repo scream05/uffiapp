@@ -265,7 +265,7 @@ class Events
             'user/auth' => Yii::t('DesignwahlModule.base', 'Anmelden'),
             'user/registration' => Yii::t('DesignwahlModule.base', 'Registrieren'),
             'user/password-recovery' => Yii::t('DesignwahlModule.base', 'Passwort vergessen'),
-            'ki-assistent/chat' => Yii::t('DesignwahlModule.base', 'Uffi – KI-Assistent'),
+            'ki-assistent/chat' => \humhub\modules\designwahl\components\Gemeinde::t('DesignwahlModule.base', '{assistent} – KI-Assistent'),
             default => null,
         };
     }

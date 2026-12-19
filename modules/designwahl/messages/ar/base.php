@@ -9,7 +9,7 @@ return [
     'Anmelden' => 'تسجيل الدخول',
     'Registrieren' => 'إنشاء حساب',
     'Passwort vergessen' => 'نسيت كلمة المرور',
-    'Uffi – KI-Assistent' => 'Uffi – المساعد الذكي',
+    '{assistent} – KI-Assistent' => '{assistent_de} – المساعد الذكي',
     'Datenschutzerklärung' => 'سياسة الخصوصية',
     'Impressum' => 'بيانات الناشر',
     'Nutzungsbedingungen' => 'شروط الاستخدام',

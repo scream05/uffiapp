@@ -9,7 +9,7 @@ use yii\helpers\Url;
  * @var \humhub\components\View $this
  */
 
-$t = fn($s, $p = []) => Yii::t('KiAssistentModule.base', $s, $p);
+$t = fn($s, $p = []) => \humhub\modules\designwahl\components\Gemeinde::t('KiAssistentModule.base', $s, $p);
 $aktiv = $modul->getAnbieter();
 $standard = $modul->getAnbieterStandard();
 $gewaehlt = (string)$modul->settings->get('anbieter') !== '';
@@ -34,7 +34,7 @@ $(".ki-testen").on("click", function () {
 <div class="panel panel-default">
     <div class="panel-heading"><strong><?= $t('KI-Anbieter') ?></strong></div>
     <div class="panel-body">
-        <p><?= $t('Hier wählst du, welcher KI-Anbieter für die ganze Plattform arbeitet: Uffi, Übersetzen, WhatsApp-Auslesen, Stadtrat und Mitteilungsblatt. Die Änderung gilt sofort.') ?></p>
+        <p><?= $t('Hier wählst du, welcher KI-Anbieter für die ganze Plattform arbeitet: {assistent}, Übersetzen, WhatsApp-Auslesen, Stadtrat und Mitteilungsblatt. Die Änderung gilt sofort.') ?></p>
         <p class="help-block"><?= $t('Die API-Schlüssel liegen als Datei auf dem Server (Verzeichnis secrets/) und werden hier weder angezeigt noch eingegeben. Ein Anbieter ohne Schlüssel lässt sich nicht auswählen.') ?></p>
 
         <?= Html::beginForm(['/ki-assistent/admin/index'], 'post') ?>
