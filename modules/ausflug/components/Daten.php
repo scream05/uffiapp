@@ -4,7 +4,10 @@ namespace humhub\modules\ausflug\components;
 
 use Yii;
 
-/** Lesen der von scripts/bayerncloud.py geschriebenen Datei (im Cache, solange sie sich nicht ändert) */
+/**
+ * Lesen der von scripts/bayerncloud.py (BayernCloud) und scripts/ausflugsziele.py (Blog „Ausflugsziele Uffenheim“)
+ * geschriebenen Dateien (im Cache, solange sie sich nicht ändern). „stand“ = Stand der BayernCloud.
+ */
 class Daten
 {
     private static ?array $daten = null;
@@ -14,26 +17,39 @@ class Daten
         if (self::$daten !== null) {
             return self::$daten;
         }
-        $datei = Yii::$app->getModule('ausflug')->datei;
-        $mtime = @filemtime($datei);
-        if (!$mtime) {
-            return self::$daten = ['stand' => null, 'eintraege' => []];
+        $modul = Yii::$app->getModule('ausflug');
+        $mtime = @filemtime($modul->datei);
+        $mtimeWp = (int)@filemtime($modul->dateiBlog);
+        if (!$mtime && !$mtimeWp) {
+            return self::$daten = ['stand' => null, 'eintraege' => [], 'versteckt' => []];
         }
-        $key = 'ausflug-daten-' . $mtime;
+        $key = 'ausflug-daten-' . (int)$mtime . '-' . $mtimeWp;
         $d = Yii::$app->cache->get($key);
         if (!is_array($d)) {
-            $d = json_decode((string)@file_get_contents($datei), true);
-            if (!is_array($d) || !isset($d['eintraege'])) {
-                return self::$daten = ['stand' => null, 'eintraege' => []];
+            $bc = $mtime ? json_decode((string)@file_get_contents($modul->datei), true) : null;
+            $wp = $mtimeWp ? json_decode((string)@file_get_contents($modul->dateiBlog), true) : null;
+            $d = ['stand' => $bc['stand'] ?? ($wp['stand'] ?? null), 'stand_blog' => $wp['stand'] ?? null,
+                'eintraege' => [], 'versteckt' => []];
+            foreach ($bc['eintraege'] ?? [] as $e) {
+                $d['eintraege'][$e['id']] = $e;
             }
-            $nachId = [];
-            foreach ($d['eintraege'] as $e) {
-                $nachId[$e['id']] = $e;
+            // Blog-Einträge (Familien-Ausflugsziele); gleicher Ort aus der BayernCloud wird in den Listen ausgeblendet
+            foreach ($wp['eintraege'] ?? [] as $e) {
+                $d['eintraege'][$e['id']] = $e;
+                if (!empty($e['bc'])) {
+                    $d['versteckt'][$e['bc']] = $e['id'];
+                }
             }
-            $d['eintraege'] = $nachId;
             Yii::$app->cache->set($key, $d, 86400 * 3);
         }
         return self::$daten = $d;
+    }
+
+    /** Blog-Eintrag, der denselben Ort wie dieser BayernCloud-Eintrag beschreibt (oder null) */
+    public static function blogZu(string $bcId): ?array
+    {
+        $id = self::alle()['versteckt'][$bcId] ?? null;
+        return $id ? self::eintrag($id) : null;
     }
 
     public static function eintrag(string $id): ?array
@@ -58,14 +74,18 @@ class Daten
     {
         $q = mb_strtolower(trim($q));
         $out = [];
+        $versteckt = self::alle()['versteckt'];
         foreach (self::alle()['eintraege'] as $e) {
+            if (isset($versteckt[$e['id']])) {
+                continue;
+            }
             if ($rubrik !== '' && $e['rubrik'] !== $rubrik) {
                 continue;
             }
             if ($maxKm > 0 && $e['km'] > $maxKm) {
                 continue;
             }
-            if ($q !== '' && !str_contains(mb_strtolower($e['name'] . ' ' . ($e['ort'] ?? '') . ' ' . ($e['ort_name'] ?? '') . ' ' . $e['text']), $q)) {
+            if ($q !== '' && !str_contains(mb_strtolower($e['name'] . ' ' . ($e['ort'] ?? '') . ' ' . ($e['ort_name'] ?? '') . ' ' . implode(' ', $e['merkmale'] ?? []) . ' ' . $e['text']), $q)) {
                 continue;
             }
             if (($e['rubrik'] === 'veranstaltungen') && strtotime($e['ende']) < time()) {
@@ -93,7 +113,11 @@ class Daten
     public static function anzahl(): array
     {
         $n = [];
+        $versteckt = self::alle()['versteckt'];
         foreach (self::alle()['eintraege'] as $e) {
+            if (isset($versteckt[$e['id']])) {
+                continue;
+            }
             if ($e['rubrik'] === 'veranstaltungen' && strtotime($e['ende']) < time()) {
                 continue;
             }

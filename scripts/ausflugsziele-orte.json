@@ -1,0 +1,329 @@
+{
+ "658": {
+  "lat": 49.640851,
+  "lng": 10.341893,
+  "genau": true,
+  "hinweis": "Start am Schenkensee"
+ },
+ "648": {
+  "lat": 49.519763,
+  "lng": 10.376249,
+  "genau": true
+ },
+ "629": {
+  "lat": 49.681924,
+  "lng": 10.442172,
+  "genau": true
+ },
+ "614": {
+  "lat": 49.41,
+  "lng": 10.2781,
+  "genau": true
+ },
+ "605": {
+  "lat": 49.5445,
+  "lng": 10.2514,
+  "genau": true,
+  "hinweis": "Wald östlich des Heßbachs"
+ },
+ "591": {
+  "lat": 49.5446,
+  "lng": 10.2337,
+  "genau": false,
+  "hinweis": "Uffenheim"
+ },
+ "586": {
+  "lat": 49.364353,
+  "lng": 10.18494,
+  "genau": true
+ },
+ "582": {
+  "lat": 49.30662,
+  "lng": 10.558595,
+  "genau": true
+ },
+ "576": {
+  "lat": 49.49453,
+  "lng": 9.789487,
+  "genau": true
+ },
+ "571": {
+  "lat": 49.733425,
+  "lng": 10.170897,
+  "genau": true
+ },
+ "488": {
+  "lat": 49.6742,
+  "lng": 10.459879,
+  "genau": true
+ },
+ "484": {
+  "lat": 49.71134,
+  "lng": 10.30698,
+  "genau": true,
+  "hinweis": "Start an der Bildeiche"
+ },
+ "480": {
+  "lat": 49.666384,
+  "lng": 10.350334,
+  "genau": true
+ },
+ "475": {
+  "lat": 49.629046,
+  "lng": 10.34304,
+  "genau": true
+ },
+ "471": {
+  "lat": 49.720768,
+  "lng": 10.00034,
+  "genau": true
+ },
+ "466": {
+  "lat": 49.390523,
+  "lng": 10.218502,
+  "genau": true
+ },
+ "461": {
+  "lat": 49.347491,
+  "lng": 10.322354,
+  "genau": true
+ },
+ "456": {
+  "lat": 49.63896,
+  "lng": 10.59688,
+  "genau": false,
+  "hinweis": "Münchsteinach"
+ },
+ "452": {
+  "lat": 49.547996,
+  "lng": 10.662267,
+  "genau": true
+ },
+ "448": {
+  "lat": 49.37927,
+  "lng": 10.17537,
+  "genau": true
+ },
+ "444": {
+  "lat": 49.435279,
+  "lng": 10.043695,
+  "genau": true
+ },
+ "439": {
+  "lat": 49.46982,
+  "lng": 9.792277,
+  "genau": true
+ },
+ "433": {
+  "lat": 49.70876,
+  "lng": 10.21777,
+  "genau": false,
+  "hinweis": "Mainbernheim"
+ },
+ "428": {
+  "lat": 49.724085,
+  "lng": 10.274168,
+  "genau": true
+ },
+ "424": {
+  "lat": 49.659416,
+  "lng": 10.24248,
+  "genau": false,
+  "hinweis": "Markt Herrnsheim"
+ },
+ "420": {
+  "lat": 49.67285,
+  "lng": 10.14981,
+  "genau": true
+ },
+ "416": {
+  "lat": 49.78084,
+  "lng": 10.06425,
+  "genau": true
+ },
+ "412": {
+  "lat": 49.70535,
+  "lng": 10.02457,
+  "genau": true,
+  "hinweis": "Start am Rathaus"
+ },
+ "407": {
+  "lat": 49.705808,
+  "lng": 10.041654,
+  "genau": true
+ },
+ "402": {
+  "lat": 49.55251,
+  "lng": 10.06199,
+  "genau": false,
+  "hinweis": "Aub"
+ },
+ "398": {
+  "lat": 49.557464,
+  "lng": 10.299812,
+  "genau": true
+ },
+ "394": {
+  "lat": 49.51021,
+  "lng": 9.972468,
+  "genau": true
+ },
+ "383": {
+  "lat": 49.511186,
+  "lng": 9.967158,
+  "genau": true
+ },
+ "379": {
+  "lat": 49.58608,
+  "lng": 10.13756,
+  "genau": true
+ },
+ "374": {
+  "lat": 49.602025,
+  "lng": 10.139056,
+  "genau": true
+ },
+ "370": {
+  "lat": 49.63328,
+  "lng": 10.00202,
+  "genau": false,
+  "hinweis": "Gaukönigshofen"
+ },
+ "366": {
+  "lat": 49.640495,
+  "lng": 9.997139,
+  "genau": true
+ },
+ "362": {
+  "lat": 49.67131,
+  "lng": 10.09128,
+  "genau": true
+ },
+ "358": {
+  "lat": 49.66435,
+  "lng": 10.06475,
+  "genau": false,
+  "hinweis": "Ochsenfurt"
+ },
+ "354": {
+  "lat": 49.543537,
+  "lng": 10.225376,
+  "genau": true
+ },
+ "350": {
+  "lat": 49.540601,
+  "lng": 10.246563,
+  "genau": true
+ },
+ "346": {
+  "lat": 49.532672,
+  "lng": 10.121815,
+  "genau": true
+ },
+ "342": {
+  "lat": 49.796081,
+  "lng": 9.925957,
+  "genau": true,
+  "hinweis": "Abfahrt am Alten Kranen"
+ },
+ "338": {
+  "lat": 49.781201,
+  "lng": 10.457648,
+  "genau": true
+ },
+ "334": {
+  "lat": 49.848837,
+  "lng": 10.466717,
+  "genau": true
+ },
+ "330": {
+  "lat": 49.25884,
+  "lng": 10.243775,
+  "genau": true
+ },
+ "325": {
+  "lat": 49.410818,
+  "lng": 10.278951,
+  "genau": true
+ },
+ "318": {
+  "lat": 49.436563,
+  "lng": 10.380771,
+  "genau": true
+ },
+ "312": {
+  "lat": 49.32788,
+  "lng": 10.52202,
+  "genau": false,
+  "hinweis": "Schmalenbach (Lehrberg)"
+ },
+ "305": {
+  "lat": 49.446009,
+  "lng": 10.318294,
+  "genau": true
+ },
+ "302": {
+  "lat": 49.377,
+  "lng": 10.179,
+  "genau": false,
+  "hinweis": "Rothenburg ob der Tauber"
+ },
+ "293": {
+  "lat": 49.690964,
+  "lng": 10.657298,
+  "genau": true
+ },
+ "289": {
+  "lat": 49.602321,
+  "lng": 10.435771,
+  "genau": false,
+  "hinweis": "Sugenheim"
+ },
+ "272": {
+  "lat": 49.614115,
+  "lng": 10.512711,
+  "genau": false,
+  "hinweis": "Langenfeld"
+ },
+ "260": {
+  "lat": 49.559801,
+  "lng": 10.541424,
+  "genau": true
+ },
+ "246": {
+  "lat": 49.483549,
+  "lng": 10.652259,
+  "genau": true
+ },
+ "235": {
+  "lat": 49.565202,
+  "lng": 10.436691,
+  "genau": false,
+  "hinweis": "Rüdisbronn"
+ },
+ "133": {
+  "lat": 49.511776,
+  "lng": 10.3304,
+  "genau": true
+ },
+ "119": {
+  "lat": 49.511788,
+  "lng": 10.408405,
+  "genau": true
+ },
+ "110": {
+  "lat": 49.500572,
+  "lng": 10.401404,
+  "genau": true
+ },
+ "69": {
+  "lat": 49.495066,
+  "lng": 10.791649,
+  "genau": true
+ },
+ "56": {
+  "lat": 49.587997,
+  "lng": 10.250369,
+  "genau": true
+ }
+}

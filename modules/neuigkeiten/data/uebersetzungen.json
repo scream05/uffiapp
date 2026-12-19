@@ -1,4 +1,58 @@
 {
+    "ausflug-familientipps": {
+        "en": {
+            "titel": "Family tips in the excursion tips",
+            "text": "Over 60 excursion destinations for families from the blog \"Ausflugsziele Uffenheim\" – playgrounds, children's hiking trails, swimming pools and animal parks – are now in the excursion tips, complete with a map. Uffi knows them too.",
+            "quelle": "b409b4558a094bcab3b45e7af22807e43ac6497c"
+        },
+        "uk": {
+            "titel": "Поради для сімей у розділі «Поради для поїздок»",
+            "text": "Понад 60 місць для сімейних вилазок із блогу «Ausflugsziele Uffenheim» — ігрові майданчики, дитячі пішохідні маршрути, басейни та зоопарки — тепер з'явилися з картою в розділі порад для поїздок. Uffi теж про них знає.",
+            "quelle": "b409b4558a094bcab3b45e7af22807e43ac6497c"
+        },
+        "ar": {
+            "titel": "نصائح للعائلات ضمن نصائح الرحلات",
+            "text": "أكثر من 60 وجهة للرحلات العائلية من مدونة „Ausflugsziele Uffenheim“ – ملاعب أطفال ومسارات مشي للأطفال ومسابح وحدائق حيوانات – صارت الآن متوفرة مع خريطة ضمن نصائح الرحلات. وUffi يعرفها أيضًا.",
+            "quelle": "b409b4558a094bcab3b45e7af22807e43ac6497c"
+        },
+        "tr": {
+            "titel": "Gezi önerilerinde aile ipuçları",
+            "text": "„Ausflugsziele Uffenheim“ blogundan aileler için 60'tan fazla gezi noktası – oyun alanları, çocuk yürüyüş parkurları, yüzme havuzları ve hayvanat parkları – artık haritayla birlikte gezi önerilerinde. Uffi de bunları biliyor.",
+            "quelle": "b409b4558a094bcab3b45e7af22807e43ac6497c"
+        },
+        "ru": {
+            "titel": "Советы для семей в разделе «Идеи для поездок»",
+            "text": "Более 60 мест для семейных поездок из блога «Ausflugsziele Uffenheim» – игровые площадки, детские пешие тропы, бассейны и зоопарки – теперь доступны с картой в разделе «Идеи для поездок». Uffi их тоже знает.",
+            "quelle": "b409b4558a094bcab3b45e7af22807e43ac6497c"
+        }
+    },
+    "adresse-uffni-app": {
+        "en": {
+            "titel": "New address: uffni.app",
+            "text": "The Uffni.App can now be reached at uffni.app. The old address community.rundumuffni.de still redirects here. If you have the app on your home screen, it's best to add it again via uffni.app, log in there once, and allow notifications again if needed.",
+            "quelle": "934d1fb4b9858845889809854e2bcd6f804190b9"
+        },
+        "uk": {
+            "titel": "Нова адреса: uffni.app",
+            "text": "Uffni.App тепер доступна за адресою uffni.app. Стара адреса community.rundumuffni.de, як і раніше, перенаправляє сюди. Якщо ти додав(-ла) застосунок на головний екран, найкраще додай його заново через uffni.app, увійди там один раз і за потреби знову дозволь сповіщення.",
+            "quelle": "934d1fb4b9858845889809854e2bcd6f804190b9"
+        },
+        "ar": {
+            "titel": "عنوان جديد: uffni.app",
+            "text": "صار بإمكانك الآن الوصول إلى Uffni.App عبر uffni.app. العنوان القديم community.rundumuffni.de ما زال يحوّلك إلى هنا. إذا كان التطبيق على شاشتك الرئيسية، فالأفضل أن تضيفه من جديد عبر uffni.app، وأن تسجّل الدخول هناك مرة واحدة، وأن تسمح بالإشعارات مجددًا عند الحاجة.",
+            "quelle": "934d1fb4b9858845889809854e2bcd6f804190b9"
+        },
+        "tr": {
+            "titel": "Yeni adres: uffni.app",
+            "text": "Uffni.App artık uffni.app adresinden ulaşılabilir. Eski adres community.rundumuffni.de seni buraya yönlendirmeye devam ediyor. Uygulamayı ana ekranına eklediysen, en iyisi uffni.app üzerinden yeniden ekle, orada bir kez giriş yap ve gerekirse bildirimlere tekrar izin ver.",
+            "quelle": "934d1fb4b9858845889809854e2bcd6f804190b9"
+        },
+        "ru": {
+            "titel": "Новый адрес: uffni.app",
+            "text": "Uffni.App теперь доступно по адресу uffni.app. Старый адрес community.rundumuffni.de по-прежнему перенаправляет сюда. Если ты добавил(а) приложение на главный экран, лучше добавь его заново через uffni.app, один раз войди там в свой аккаунт и при необходимости снова разреши уведомления.",
+            "quelle": "934d1fb4b9858845889809854e2bcd6f804190b9"
+        }
+    },
     "leiste-anpassen": {
         "en": {
             "titel": "Your navigation bar, your order",

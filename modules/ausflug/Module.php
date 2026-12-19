@@ -5,13 +5,19 @@ namespace humhub\modules\ausflug;
 use Yii;
 
 /**
- * Ausflugstipps & Touren aus der BayernCloud Tourismus. Den Abruf macht scripts/bayerncloud.py auf dem Host
+ * Ausflugstipps & Touren aus der BayernCloud Tourismus und dem Blog „Ausflugsziele Uffenheim“ (Familien-Ausflugsziele). Den Abruf macht scripts/bayerncloud.py auf dem Host
  * (Schlüssel bleibt außerhalb des Containers, Cron täglich 3:05), das Modul liest nur /data/bayerncloud/daten.json.
  * Fehlt die Datei oder ist sie alt, zeigt die Seite einen Hinweis – der Rest der App ist nicht betroffen.
  */
 class Module extends \humhub\components\Module
 {
     public string $datei = '/data/bayerncloud/daten.json';
+
+    /** Familien-Ausflugsziele aus dem Blog ausflugszieleuff.wordpress.com (scripts/ausflugsziele.py, Cron 3:15) */
+    public string $dateiBlog = '/data/bayerncloud/ausflugsziele.json';
+
+    public const BLOG_NAME = 'Ausflugsziele Uffenheim';
+    public const BLOG_URL = 'https://ausflugszieleuff.wordpress.com';
 
     /** Ab so vielen Stunden ohne neuen Abruf gilt der Stand als veraltet (Hinweis auf der Seite) */
     public int $veraltetNachStunden = 72;

@@ -30,7 +30,8 @@ $url = fn(array $p = []) => Url::to(array_merge(['/ausflug/index/index'], array_
     <div class="panel panel-default">
         <div class="panel-heading"><i class="fa fa-map-signs" aria-hidden="true"></i> <strong><?= $t('Ausflugstipps & Touren') ?></strong></div>
         <div class="panel-body" style="--af-farbe: <?= Html::encode($farbe) ?>">
-            <p><?= $t('Sehenswertes, Touren, Veranstaltungen und mehr im Umkreis von 50 km um Uffenheim – aus den offenen Daten der BayernCloud Tourismus. Termine aus Uffenheim selbst findest du unter {termine}.', [
+            <p><?= $t('Sehenswertes, Touren, Veranstaltungen und mehr im Umkreis von 50 km um Uffenheim – aus den offenen Daten der BayernCloud Tourismus, dazu Familientipps aus dem Blog {blog}. Termine aus Uffenheim selbst findest du unter {termine}.', [
+                    'blog' => Html::a(Module::BLOG_NAME, Module::BLOG_URL, ['target' => '_blank', 'rel' => 'noopener']),
                     'termine' => Html::a($t('Termine'), \humhub\modules\designwahl\Module::zielUrl('veranstaltungen', '/calendar/view/index') ?? Url::to(['/calendar/global/index']))]) ?></p>
 
             <?php if ($stand === null): ?>
@@ -123,7 +124,11 @@ $url = fn(array $p = []) => Url::to(array_merge(['/ausflug/index/index'], array_
                             <?php if (!empty($e['kurz'])): ?>
                                 <p class="af-kurz"><?= Html::encode($e['kurz']) ?></p>
                             <?php endif ?>
-                            <div class="af-lizenz"><?= Html::encode(implode(' · ', array_filter([$e['urheber'] ? '© ' . $e['urheber'] : '', $e['lizenz']]))) ?></div>
+                            <?php if (($e['quelle'] ?? '') === 'wp'): ?>
+                                <div class="af-lizenz"><span class="af-familie"><i class="fa fa-child" aria-hidden="true"></i> <?= $t('Familientipp') ?></span> · <?= Html::encode(Module::BLOG_NAME) ?></div>
+                            <?php else: ?>
+                                <div class="af-lizenz"><?= Html::encode(implode(' · ', array_filter([$e['urheber'] ? '© ' . $e['urheber'] : '', $e['lizenz']]))) ?></div>
+                            <?php endif ?>
                         </div>
                     <?php endforeach ?>
                 </div>
@@ -139,6 +144,8 @@ $url = fn(array $p = []) => Url::to(array_merge(['/ausflug/index/index'], array_
             <div class="af-quelle">
                 <?= $t('Quelle: {link} – offene Daten der Tourismusorganisationen in Bayern. Lizenz und Urheber stehen bei jedem Eintrag; Beschreibungen sind teils gekürzt. Angaben ohne Gewähr, bitte Termine und Öffnungszeiten beim Anbieter prüfen.', [
                     'link' => Html::a('BayernCloud Tourismus', 'https://data.bayerncloud.digital', ['target' => '_blank', 'rel' => 'noopener'])]) ?>
+                <?= $t('Einträge mit „Familientipp“ stammen aus dem Blog {blog}.', [
+                    'blog' => Html::a(Module::BLOG_NAME, Module::BLOG_URL, ['target' => '_blank', 'rel' => 'noopener'])]) ?>
                 <?php if ($stand): ?>
                     <?= $t('Stand: {datum}.', ['datum' => Yii::$app->formatter->asDatetime($stand, 'dd.MM.yyyy HH:mm')]) ?>
                 <?php endif ?>

@@ -10,6 +10,10 @@
  * link   optional [Space-URL oder null, Route] für den Knopf „Ansehen“
  */
 return [
+    ['id' => 'ausflug-familientipps', 'datum' => '2026-12-19', 'art' => 'besser', 'popup' => false,
+        'link' => [null, '/ausflug/index/index'],
+        'titel' => 'Familientipps in den Ausflugstipps',
+        'text' => 'Über 60 Ausflugsziele für Familien aus dem Blog „Ausflugsziele Uffenheim“ – Spielplätze, Kinderwanderwege, Bäder und Tierparks – stehen jetzt mit Karte in den Ausflugstipps. Auch Uffi kennt sie.'],
     ['id' => 'adresse-uffni-app', 'datum' => '2026-12-19', 'art' => 'besser', 'popup' => false,
         'titel' => 'Neue Adresse: uffni.app',
         'text' => 'Die Uffni.App ist jetzt unter uffni.app zu erreichen. Die alte Adresse community.rundumuffni.de führt weiter hierher. Hast du die App auf dem Startbildschirm, füge sie am besten über uffni.app neu hinzu, melde dich dort einmal an und erlaube bei Bedarf wieder Mitteilungen.'],

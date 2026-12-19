@@ -1133,19 +1133,25 @@ def main():
 
 
 AUSFLUG_DATEI = os.path.join(os.path.dirname(ROOT), 'humhub-data', 'bayerncloud', 'daten.json')
+AUSFLUG_BLOG = os.path.join(os.path.dirname(ROOT), 'humhub-data', 'bayerncloud', 'ausflugsziele.json')  # scripts/ausflugsziele.py
 AUSFLUG_RUBRIK = {'sehenswert': 'Sehenswürdigkeit', 'touren': 'Tour (Wandern/Rad)', 'veranstaltungen': 'Veranstaltung',
                   'natur': 'Natur', 'familie': 'Spielplatz', 'freizeit': 'Freizeit', 'einkehren': 'Einkehren (Gastronomie)',
                   'uebernachten': 'Unterkunft', 'mobilitaet': 'Mobilität/Ladestation'}
 
 
 def community_ausflug():
-    """Ausflugstipps aus der BayernCloud Tourismus (scripts/bayerncloud.py, offene Lizenzen) als [(rel, titel, url, text)].
+    """Ausflugstipps aus der BayernCloud Tourismus (scripts/bayerncloud.py, offene Lizenzen) und dem Blog
+    „Ausflugsziele Uffenheim“ (scripts/ausflugsziele.py) als [(rel, titel, url, text)].
     Nur Einträge, die gerade in der App stehen; Lizenz und Urheber stehen in jedem Text (Namensnennung)."""
+    blog = json.load(open(AUSFLUG_BLOG, encoding='utf-8')) if os.path.exists(AUSFLUG_BLOG) else {'eintraege': []}
+    found = community_ausflug_blog(blog)
     if not os.path.exists(AUSFLUG_DATEI):
-        return []
+        return found
     d = json.load(open(AUSFLUG_DATEI, encoding='utf-8'))
-    found = []
+    doppelt = {e['bc'] for e in blog.get('eintraege', []) if e.get('bc')}
     for e in d.get('eintraege', []):
+        if e['id'] in doppelt:  # gleicher Ort steht schon als Familientipp aus dem Blog drin
+            continue
         art = AUSFLUG_RUBRIK.get(e['rubrik'], 'Ausflugstipp')
         ort = e.get('ort') or ''
         km = f"{e['km']:.1f}".replace('.', ',')
@@ -1178,6 +1184,35 @@ def community_ausflug():
                       f"(Stand {d.get('stand', '')[:10]}). Angaben ohne Gewähr."]
         slug = re.sub(r'[^a-z0-9]+', '-', e['name'].lower().translate(str.maketrans({'ä': 'ae', 'ö': 'oe', 'ü': 'ue', 'ß': 'ss'}))).strip('-')[:60]
         found.append((f"community/ausflug/{e['rubrik']}/{slug}-{e['id'][:8]}.md", titel,
+                      f"https://uffni.app/ausflug/index/eintrag?id={e['id']}", '\n'.join(lines)))
+    return found
+
+
+def community_ausflug_blog(d):
+    """Familien-Ausflugsziele aus dem Blog „Ausflugsziele Uffenheim“ (ausflugszieleuff.wordpress.com, vom Betreiber
+    der Uffni.App) als [(rel, titel, url, text)]"""
+    found = []
+    for e in d.get('eintraege', []):
+        art = AUSFLUG_RUBRIK.get(e['rubrik'], 'Ausflugstipp')
+        km = f"{e['km']:.1f}".replace('.', ',')
+        titel = f"Familien-Ausflugstipp ({art}): {e['name']}, {km} km von Uffenheim"
+        lage = 'in Uffenheim' if e['km'] < 2.5 else 'im Umkreis von Uffenheim (außerhalb der Stadt)'
+        lines = [f"Ausflugsziel für Familien mit Kindern {lage}, {km} km Luftlinie vom Marktplatz Uffenheim"
+                 + (f", ca. {e['fahrt_km']:.0f} km Fahrstrecke" if e.get('fahrt_km') else '') + '.']
+        if e.get('merkmale'):
+            lines.append('Merkmale: ' + ', '.join(e['merkmale']))
+        if not e.get('lage_genau'):
+            lines.append(f"Lage nur ungefähr ({e.get('lage_hinweis') or 'Ortsmitte'}).")
+        elif e.get('lage_hinweis'):
+            lines.append(f"Lage: {e['lage_hinweis']}.")
+        if e.get('text'):
+            lines += ['', e['text'][:800] + (' …' if len(e['text']) > 800 else '')]
+        if e.get('links'):
+            lines += ['', *[f'- Link: {u}' for _, u in e['links']]]
+        lines += ['', f"Quelle: Blog „{d.get('quelle', 'Ausflugsziele Uffenheim')}“, Beitrag vom {e['datum']} "
+                      f"({e['beitrag']}). Öffnungszeiten und Preise können sich geändert haben. Angaben ohne Gewähr."]
+        slug = re.sub(r'[^a-z0-9]+', '-', e['name'].lower().translate(str.maketrans({'ä': 'ae', 'ö': 'oe', 'ü': 'ue', 'ß': 'ss'}))).strip('-')[:60]
+        found.append((f"community/ausflug/{e['rubrik']}/{slug}-{e['id']}.md", titel,
                       f"https://uffni.app/ausflug/index/eintrag?id={e['id']}", '\n'.join(lines)))
     return found
 

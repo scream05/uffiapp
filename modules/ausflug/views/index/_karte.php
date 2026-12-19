@@ -21,7 +21,7 @@ window.ausflugKarte = function (el, weit) {
     L.tileLayer(<?= $j($tileUrl) ?>, {
         minZoom: 9, maxZoom: max,
         attribution: <?= $j('&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · '
-            . Yii::t('AusflugModule.base', 'Daten: {link}', ['link' => '<a href="https://data.bayerncloud.digital" target="_blank" rel="noopener">BayernCloud Tourismus</a>'])) ?>
+            . Yii::t('AusflugModule.base', 'Daten: {link}', ['link' => '<a href="https://data.bayerncloud.digital" target="_blank" rel="noopener">BayernCloud Tourismus</a>, <a href="' . \humhub\modules\ausflug\Module::BLOG_URL . '" target="_blank" rel="noopener">' . \humhub\modules\ausflug\Module::BLOG_NAME . '</a>'])) ?>
     }).addTo(map);
     var c = map.getContainer();
     [['.leaflet-control-zoom-in', <?= $j(Yii::t('AusflugModule.base', 'Vergrößern')) ?>], ['.leaflet-control-zoom-out', <?= $j(Yii::t('AusflugModule.base', 'Verkleinern')) ?>]].forEach(function (z) {
