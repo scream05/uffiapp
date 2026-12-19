@@ -389,7 +389,7 @@ class Rathauschat
         }
         $sprache = ['de' => 'Deutsch', 'en' => 'Englisch', 'uk' => 'Ukrainisch', 'ar' => 'Arabisch', 'tr' => 'Türkisch', 'ru' => 'Russisch'][$g->sprache] ?? 'Deutsch';
         $regeln = <<<TXT
-Du hilfst Mitarbeitenden der Stadtverwaltung Uffenheim ({stelle}), im Rathaus-Chat auf Bürgeranfragen zu antworten.
+Du hilfst Mitarbeitenden der {VERWALTUNG} {ORT} ({stelle}), im Rathaus-Chat auf Bürgeranfragen zu antworten.
 Schreibe EINEN Antwortvorschlag, den die Mitarbeiterin bzw. der Mitarbeiter prüft, ändert und selbst absendet.
 - Kurz, freundlich, sachlich, 1–5 Sätze. Kein Gruß mit Namen der Mitarbeitenden, keine Unterschrift.
 - Anrede: Duzt der Bürger, duze; siezt er oder ist es unklar, sieze.
@@ -402,6 +402,7 @@ Schreibe EINEN Antwortvorschlag, den die Mitarbeiterin bzw. der Mitarbeiter prü
 Daten:
 TXT;
         $regeln = str_replace(['{stelle}', '{sprache}'], [self::stelleDeutsch($g->stelle), $sprache], $regeln);
+        $regeln = strtr($regeln, \humhub\modules\kiAssistent\controllers\ChatController::ortsPlatzhalter());
         $system = [$regeln . "\n" . Context::stabil() . "\n\n" . Wissen::immer(),
             Context::aktuell() . "\n\n" . Wissen::forQuestion(Suchfrage::deutsch($letzteFrage), fn($q) => Embeddings::suche($q), false)];
         [$text, $in, $out] = $modul->ki()->ask($system, [['role' => 'user', 'text' => "Bisheriger Chat:\n" . implode("\n", $zeilen)
@@ -446,7 +447,7 @@ TXT;
             }
             $sprache = Yii::$app->language;
             Yii::$app->language = $g->sprache === 'en' ? 'en-US' : $g->sprache;
-            $betreff = Yii::t('KiAssistentModule.base', 'Antwort vom Rathaus Uffenheim');
+            $betreff = \humhub\modules\designwahl\components\Gemeinde::t('KiAssistentModule.base', 'Antwort vom Rathaus {ort}');
             $inhalt = Yii::t('KiAssistentModule.base', 'Hallo {name},', ['name' => $g->name]) . "\n\n"
                 . Yii::t('KiAssistentModule.base', '{mitarbeiter} ({stelle}) hat dir im Rathaus-Chat geantwortet:',
                     ['mitarbeiter' => self::anzeigename($mitarbeiter), 'stelle' => self::stellen()[$g->stelle] ?? $g->stelle])

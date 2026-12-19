@@ -6,7 +6,7 @@ return [
     'Jetzt geöffnet' => 'Şu an açık',
     'Tel.' => 'Tel.',
     'An Feiertagen geschlossen.' => 'Resmî tatillerde kapalı.',
-    'Angaben ohne Gewähr, Stand Oktober 2026. Quellen: uffenheim.de und Landkreis Neustadt a.d.Aisch-Bad Windsheim. Sonderschließungen (z. B. an Brückentagen) kennen wir nicht immer.' => 'Bilgiler garanti edilmez, Ekim 2026 itibarıyla. Kaynaklar: uffenheim.de ve Neustadt a.d.Aisch-Bad Windsheim ilçesi. Özel kapanışları (ör. köprü günlerinde) her zaman bilemiyoruz.',
+    'Angaben ohne Gewähr, Stand Oktober 2026. Quellen: {website} und Landkreis Neustadt a.d.Aisch-Bad Windsheim. Sonderschließungen (z. B. an Brückentagen) kennen wir nicht immer.' => 'Bilgiler garanti edilmez, Ekim 2026 itibarıyla. Kaynaklar: {website} ve Neustadt a.d.Aisch-Bad Windsheim ilçesi. Özel kapanışları (ör. köprü günlerinde) her zaman bilemiyoruz.',
     'geöffnet bis {zeit} Uhr' => '{zeit} saatine kadar açık',
     'öffnet um {zeit} Uhr' => '{zeit} saatinde açılıyor',
     'öffnet morgen um {zeit} Uhr' => 'yarın {zeit} saatinde açılıyor',

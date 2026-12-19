@@ -41,13 +41,13 @@ $markieren = function (string $text) use ($q): string {
 </style>
 <div class="<?= $this->context->contentContainer ? '' : 'container' ?>">
     <div class="panel panel-default">
-        <div class="panel-heading"><?= Yii::t('MitteilungsblattModule.base', '<strong>Mitteilungsblatt</strong> der Stadt Uffenheim') ?></div>
+        <div class="panel-heading"><?= \humhub\modules\designwahl\components\Gemeinde::t('MitteilungsblattModule.base', '<strong>Mitteilungsblatt</strong> der {ort_voll}') ?></div>
         <div class="panel-body">
             <p class="mb-hinweis">
                 <?= Yii::t('MitteilungsblattModule.base', 'Erscheint alle 14 Tage und wird an alle Haushalte verteilt.') ?>
                 <?php if ($hinweis): ?><br><?= Html::encode($hinweis) ?><?php endif ?>
                 <?php if ($termineUrl): ?> <?= Html::a(Yii::t('MitteilungsblattModule.base', 'Alle Termine'), $termineUrl, ['target' => '_blank', 'rel' => 'noopener']) ?><?php endif ?>
-                <br>Quelle: <?= Html::a('uffenheim.de', $quelle, ['target' => '_blank', 'rel' => 'noopener']) ?>
+                <br>Quelle: <?= Html::a(Html::encode(preg_replace('/^www\./', '', (string)parse_url($quelle, PHP_URL_HOST))), $quelle, ['target' => '_blank', 'rel' => 'noopener']) ?>
             </p>
             <form method="get" action="<?= $this->context->url('/mitteilungsblatt/index') ?>" class="d-flex gap-2" role="search">
                 <input type="search" name="q" value="<?= Html::encode($q) ?>" class="form-control"

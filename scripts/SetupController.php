@@ -12,6 +12,18 @@ use yii\console\ExitCode;
 
 class SetupController extends Controller
 {
+    /** Spaces der Grundstruktur mit den Angaben aus dem Gemeinde-Profil (SPACES nennt die Uffenheimer Werte) */
+    private static function spaces(): array
+    {
+        $g = \humhub\modules\designwahl\components\Gemeinde::class;
+        $ersetzen = ['rathaus-uffenheim' => $g::space('rathaus'), 'Uffenheims' => $g::name() . 's', 'Uffenheim' => $g::name()];
+        $spaces = self::SPACES;
+        array_walk_recursive($spaces, function (&$v) use ($ersetzen) {
+            $v = is_string($v) ? strtr($v, $ersetzen) : $v;
+        });
+        return $spaces;
+    }
+
     private const SPACES = [
         [
             'name' => 'Rathaus Uffenheim',
@@ -150,7 +162,7 @@ class SetupController extends Controller
         }
         Yii::$app->user->switchIdentity($owner);
 
-        foreach (self::SPACES as $def) {
+        foreach (self::spaces() as $def) {
             if (Space::findOne(['name' => $def['name']]) || (isset($def['url']) && Space::findOne(['url' => $def['url']]))) {
                 $this->stdout("= {$def['name']} (existiert)\n");
                 continue;
@@ -431,7 +443,7 @@ class SetupController extends Controller
 
         // Alle Bürger als Mitglieder (für die Abfuhr-Erinnerung), nicht die Import-Konten und nicht das Konto für Gastmeldungen
         foreach (User::find()->active()->all() as $user) {
-            $import = in_array($user->username, [self::RSS_USER, self::FB_USER, self::MB_USER, 'gastmeldung'], true);
+            $import = in_array($user->username, [self::rssUser(), self::fbUser(), self::MB_USER, 'gastmeldung'], true);
             if (!$import && !$space->isMember($user->id)) {
                 $space->addMember($user->id, 1, false);
                 $this->stdout("+ Mitglied {$user->username}\n");
@@ -526,13 +538,24 @@ class SetupController extends Controller
         return ExitCode::OK;
     }
 
-    private const RSS_URL = 'https://www.uffenheim.de/nachrichten/rss';
-    private const RSS_USER = 'stadt-uffenheim';
+    /** Nachrichten-Feed der Gemeinde-Website und Konto, unter dem die Beiträge erscheinen (Gemeinde-Profil) */
+    private static function rssUrl(): string
+    {
+        return (string)\humhub\modules\designwahl\components\Gemeinde::get('quellen.rss_nachrichten', '');
+    }
+
+    private static function rssUser(): string
+    {
+        return (string)\humhub\modules\designwahl\components\Gemeinde::konto('stadt');
+    }
 
     /** Spaces, die nur Mitglieder sehen – setup/gastzugang macht sie nicht öffentlich */
     private const PRIVATE_SPACES = ['rundumuffni-ev', 'rathaus-chat', 'nachbargemeinden'];
     /** Konto der Facebook-Übernahme (modules/facebook, Module::$konto) */
-    private const FB_USER = 'stadt-uffenheim-fb';
+    private static function fbUser(): string
+    {
+        return (string)\humhub\modules\designwahl\components\Gemeinde::konto('facebook');
+    }
     /** Verfasser der aus dem Mitteilungsblatt übernommenen Vereinsbeiträge (setup/mb-vereinsbeitraege) */
     private const MB_USER = 'mitteilungsblatt';
 
@@ -566,7 +589,7 @@ class SetupController extends Controller
             $konto->profile->scenario = 'editAdmin';
             $konto->profile->firstname = 'Mitteilungsblatt';
             $konto->profile->lastname = '(Vereinsbeiträge)';
-            $konto->profile->about = 'Beiträge der Vereine aus dem Mitteilungsblatt der Stadt Uffenheim. '
+            $konto->profile->about = 'Beiträge der Vereine aus dem Mitteilungsblatt der ' . \humhub\modules\designwahl\components\Gemeinde::nameVoll() . '. '
                 . 'Dieses Konto wird nicht betreut – Fragen bitte an den jeweiligen Verein.';
             $konto->profile->save();
             $this->stdout("+ Konto " . self::MB_USER . "\n");
@@ -674,23 +697,23 @@ class SetupController extends Controller
      */
     public function actionRssuser($avatar = null)
     {
-        $user = User::findOne(['username' => self::RSS_USER]);
+        $user = User::findOne(['username' => self::rssUser()]);
         if ($user === null) {
             $user = new User(['scenario' => 'editAdmin']);
-            $user->username = self::RSS_USER;
-            $user->email = 'stadt-uffenheim@website.invalid';
+            $user->username = self::rssUser();
+            $user->email = self::rssUser() . '@website.invalid';
             $user->status = User::STATUS_ENABLED;
             if (!$user->save()) {
                 $this->stderr('Konto: ' . json_encode($user->getErrors()) . "\n");
                 return ExitCode::UNSPECIFIED_ERROR;
             }
-            $this->stdout("+ Konto " . self::RSS_USER . "\n");
+            $this->stdout("+ Konto " . self::rssUser() . "\n");
         }
         $user->profile->scenario = 'editAdmin';
-        $user->profile->firstname = 'Stadt Uffenheim';
+        $user->profile->firstname = \humhub\modules\designwahl\components\Gemeinde::nameVoll();
         $user->profile->lastname = '(Website)';
-        $user->profile->about = 'Nachrichten von www.uffenheim.de, automatisch übernommen. '
-            . 'Dieses Konto wird nicht betreut – Fragen bitte direkt an die Stadtverwaltung.';
+        $user->profile->about = 'Nachrichten von ' . \humhub\modules\designwahl\components\Gemeinde::websiteHost() . ', automatisch übernommen. '
+            . 'Dieses Konto wird nicht betreut – Fragen bitte direkt an die ' . \humhub\modules\designwahl\components\Gemeinde::verwaltung('stelle') . '.';
         if (!$user->profile->save()) {
             $this->stderr('Profil: ' . json_encode($user->profile->getErrors()) . "\n");
             return ExitCode::UNSPECIFIED_ERROR;
@@ -724,7 +747,7 @@ class SetupController extends Controller
         Yii::$app->getModule('activity')->settings->user($user)->set('mailSummaryInterval', 0);
 
         $spaceIds = [];
-        foreach (['rathaus-uffenheim', 'veranstaltungen'] as $url) {
+        foreach ([\humhub\modules\designwahl\components\Gemeinde::space('rathaus'), 'veranstaltungen'] as $url) {
             $s = Space::findOne(['url' => $url]);
             $spaceIds[] = $s->id;
             if (!$s->isMember($user->id)) {
@@ -732,7 +755,7 @@ class SetupController extends Controller
                 $this->stdout("+ Mitglied in {$s->name}\n");
             }
         }
-        $space = Space::findOne(['url' => 'rathaus-uffenheim']);
+        $space = Space::findOne(['url' => \humhub\modules\designwahl\components\Gemeinde::space('rathaus')]);
         // Neue Konten landen automatisch in mehreren Spaces; das Konto gehört nur ins Rathaus und
         // zu den Veranstaltungen. Mitgliedschaft direkt löschen und die „ist beigetreten“-Aktivitäten entfernen.
         foreach (\humhub\modules\space\models\Membership::find()->where(['user_id' => $user->id])
@@ -746,7 +769,7 @@ class SetupController extends Controller
         }
 
         $posts = \humhub\modules\post\models\Post::find()->contentContainer($space)
-            ->andWhere(['like', 'post.message', 'uffenheim.de/nachrichten/artikel/'])->all();
+            ->andWhere(['like', 'post.message', \humhub\modules\designwahl\components\Gemeinde::webName() . '/nachrichten/artikel/'])->all();
         foreach ($posts as $post) {
             if ($post->content->created_by != $user->id) {
                 $post->content->updateAttributes(['created_by' => $user->id]);
@@ -767,28 +790,33 @@ class SetupController extends Controller
      * Beim ersten Import und für Artikel älter als 7 Tage gibt es keine Benachrichtigungen.
      * setup/rss stadt-uffenheim 1  zeigt die Beiträge nur an, ohne zu speichern.
      */
-    public function actionRss($ownerUsername = self::RSS_USER, $dryRun = 0)
+    public function actionRss($ownerUsername = null, $dryRun = 0)
     {
+        $ownerUsername ??= self::rssUser();
+        if (self::rssUrl() === '') {
+            $this->stdout("Kein Nachrichten-Feed im Gemeinde-Profil (quellen.rss_nachrichten) – nichts zu tun\n");
+            return ExitCode::OK;
+        }
         $owner = User::findOne(['username' => $ownerUsername]);
         if ($owner === null) {
             $this->stderr("Konto $ownerUsername fehlt, zuerst setup/rssuser ausführen\n");
             return ExitCode::DATAERR;
         }
         Yii::$app->user->switchIdentity($owner);
-        $space = Space::findOne(['url' => 'rathaus-uffenheim']);
+        $space = Space::findOne(['url' => \humhub\modules\designwahl\components\Gemeinde::space('rathaus')]);
         if ($space === null) {
             $this->stderr("Space fehlt, zuerst setup/spaces ausführen\n");
             return ExitCode::DATAERR;
         }
 
-        $xml = @simplexml_load_string($this->download(self::RSS_URL));
+        $xml = @simplexml_load_string($this->download(self::rssUrl()));
         if ($xml === false || !isset($xml->entry)) {
             $this->stderr(date('Y-m-d H:i:s') . ": Feed nicht lesbar\n");
             return ExitCode::UNAVAILABLE;
         }
 
         $imported = fn() => \humhub\modules\post\models\Post::find()->contentContainer($space)
-            ->andWhere(['like', 'post.message', 'uffenheim.de/nachrichten/artikel/']);
+            ->andWhere(['like', 'post.message', \humhub\modules\designwahl\components\Gemeinde::webName() . '/nachrichten/artikel/']);
         $firstRun = !$imported()->exists();
 
         // Älteste zuerst, damit neuere Artikel im Stream oben stehen
@@ -801,7 +829,7 @@ class SetupController extends Controller
             [$text, $images] = $this->htmlToMarkdown((string)$entry->content, $link);
             $message = '**' . trim(html_entity_decode((string)$entry->title, ENT_QUOTES | ENT_HTML5)) . "**\n\n"
                 . ($text !== '' ? $text . "\n\n" : '')
-                . '[Artikel auf uffenheim.de](' . $link . ')';
+                . '[Artikel auf ' . \humhub\modules\designwahl\components\Gemeinde::webName() . '](' . $link . ')';
             if ($dryRun) {
                 $this->stdout("----- $date\n$message\n" . implode("\n", $images) . "\n");
                 continue;
@@ -843,8 +871,16 @@ class SetupController extends Controller
         return $failed ? ExitCode::SOFTWARE : ExitCode::OK;
     }
 
-    private const EVENTS_URL = 'https://www.uffenheim.de/erleben/veranstaltungen/veranstaltungskalender/rss';
-    private const EVENT_UID = 'uffenheim-de-';
+    /** Veranstaltungs-Feed der Gemeinde-Website (Gemeinde-Profil) und Kennung der übernommenen Termine (uid), z. B. „uffenheim-de-“ */
+    private static function eventsUrl(): string
+    {
+        return (string)\humhub\modules\designwahl\components\Gemeinde::get('quellen.rss_veranstaltungen', '');
+    }
+
+    private static function eventUid(): string
+    {
+        return \humhub\modules\designwahl\components\Gemeinde::websiteKennung();
+    }
     /**
      * Termine von uffenheim.de, die wir nicht übernehmen (gewerblich, Entscheidung des Betreibers) – Muster auf den
      * Titel. Der Import überspringt sie und löscht schon vorhandene Treffer (auch vergangene).
@@ -964,9 +1000,9 @@ class SetupController extends Controller
      */
     public function actionVeranstaltungen($dryRun = 0)
     {
-        $owner = User::findOne(['username' => self::RSS_USER]);
+        $owner = User::findOne(['username' => self::rssUser()]);
         if ($owner === null) {
-            $this->stderr("Konto " . self::RSS_USER . " fehlt, zuerst setup/rssuser ausführen\n");
+            $this->stderr("Konto " . self::rssUser() . " fehlt, zuerst setup/rssuser ausführen\n");
             return ExitCode::DATAERR;
         }
         Yii::$app->user->switchIdentity($owner);
@@ -976,7 +1012,7 @@ class SetupController extends Controller
             return ExitCode::DATAERR;
         }
 
-        $xml = @simplexml_load_string($this->download(self::EVENTS_URL));
+        $xml = @simplexml_load_string($this->download(self::eventsUrl()));
         if ($xml === false || !isset($xml->entry)) {
             $this->stderr("Feed nicht lesbar\n");
             return ExitCode::UNAVAILABLE;
@@ -1000,7 +1036,7 @@ class SetupController extends Controller
             if (self::eventIgnored($title)) {
                 continue;
             }
-            $events[self::EVENT_UID . substr(sha1($link), 0, 20)] = [
+            $events[self::eventUid() . substr(sha1($link), 0, 20)] = [
                 'link' => $link,
                 'title' => $title,
                 'start' => date('Y-m-d H:i:s', $start),
@@ -1016,7 +1052,7 @@ class SetupController extends Controller
         }
 
         $query = fn() => \humhub\modules\calendar\models\CalendarEntry::find()->contentContainer($space)
-            ->andWhere(['like', 'calendar_entry.uid', self::EVENT_UID . '%', false]);
+            ->andWhere(['like', 'calendar_entry.uid', self::eventUid() . '%', false]);
         $stats = ['eingang' => 0, 'geändert' => 0, 'gelöscht' => 0];
         $this->neueEntwuerfe = [];
 
@@ -1141,7 +1177,7 @@ class SetupController extends Controller
             } else {
                 $entry->refresh();
                 $pruefe = fn($ok, $text) => $ok ? $this->stdout("ok   $text\n") : $fehler[] = $text;
-                $pruefe($entry->content->createdBy->username === self::RSS_USER, 'Verfasser ' . $entry->content->createdBy->username);
+                $pruefe($entry->content->createdBy->username === self::rssUser(), 'Verfasser ' . $entry->content->createdBy->username);
                 $pruefe($entry->uid === $entwurf->uid, "UID $entry->uid");
                 $pruefe($entry->content->visibility == \humhub\modules\content\models\Content::VISIBILITY_PUBLIC, 'öffentlich');
                 $lokal = (new \DateTime($entry->start_datetime, new \DateTimeZone(Yii::$app->timeZone)))
@@ -1380,7 +1416,7 @@ class SetupController extends Controller
     {
         $words = function ($title) {
             preg_match_all('/\p{L}{4,}/u', mb_strtolower($title), $m);
-            return array_values(array_diff(array_unique($m[0]), ['uffenheim']));
+            return array_values(array_diff(array_unique($m[0]), [mb_strtolower(\humhub\modules\designwahl\components\Gemeinde::name())]));
         };
         $own = $words($ev['title']);
         if ($own === []) {
@@ -1388,7 +1424,7 @@ class SetupController extends Controller
         }
         $candidates = \humhub\modules\calendar\models\CalendarEntry::find()->contentContainer($space)
             ->andWhere(['calendar_entry.start_datetime' => $ev['start']])
-            ->andWhere(['or', ['calendar_entry.uid' => null], ['not like', 'calendar_entry.uid', self::EVENT_UID . '%', false]])->all();
+            ->andWhere(['or', ['calendar_entry.uid' => null], ['not like', 'calendar_entry.uid', self::eventUid() . '%', false]])->all();
         foreach ($candidates as $entry) {
             $other = $words($entry->title);
             if ($other !== [] && count(array_intersect($own, $other)) / min(count($own), count($other)) >= 0.6) {
@@ -1471,13 +1507,13 @@ class SetupController extends Controller
         foreach ($xp->query('.//img', $article) as $img) {
             $src = $img->getAttribute('data-src') ?: $img->getAttribute('src');
             if ($src !== '' && !str_contains($src, '/_assets/')) {
-                $images[] = preg_match('#^https?://#', $src) ? $src : 'https://www.uffenheim.de/' . ltrim($src, '/');
+                $images[] = preg_match('#^https?://#', $src) ? $src : \humhub\modules\designwahl\components\Gemeinde::get('website') . '/' . ltrim($src, '/');
                 $this->merkeBildtext(end($images), $img);
             }
         }
         $description = trim($description
             . ($organizer !== '' ? "\n\n**Veranstalter:** $organizer" : '')
-            . "\n\n[Veranstaltung auf uffenheim.de]($link)");
+            . "\n\n[Veranstaltung auf " . \humhub\modules\designwahl\components\Gemeinde::webName() . "]($link)");
         return [$location, $description, array_values(array_unique($images))];
     }
 
@@ -1697,9 +1733,9 @@ class SetupController extends Controller
     public function actionRathausTermin()
     {
         Yii::$app->user->switchIdentity(User::findOne(['username' => 'admin']));
-        $space = Space::findOne(['url' => 'rathaus-uffenheim']);
+        $space = Space::findOne(['url' => \humhub\modules\designwahl\components\Gemeinde::space('rathaus')]);
         if ($space === null) {
-            $this->stderr("Space Rathaus Uffenheim fehlt\n");
+            $this->stderr("Rathaus-Space fehlt\n");
             return ExitCode::DATAERR;
         }
         if (!$space->moduleManager->isEnabled('custom_pages')) {
@@ -1707,6 +1743,10 @@ class SetupController extends Controller
             $this->stdout("+ custom_pages im Space {$space->name}\n");
         }
         $url = Yii::$app->getModule('ki-assistent')->terminlandUrl;
+        if ($url === '') {
+            $this->stdout("Keine Online-Terminbuchung im Gemeinde-Profil (verwaltung.termin_url) – nichts zu tun\n");
+            return ExitCode::OK;
+        }
         $title = 'Termin im Rathaus';
         $page = \humhub\modules\custom_pages\models\CustomPage::find()->contentContainer($space)
             ->andWhere(['custom_pages_page.title' => $title])->one();
@@ -1721,7 +1761,7 @@ class SetupController extends Controller
         $page->in_new_window = 1;
         $page->sort_order = 5;
         $page->visibility = \humhub\modules\custom_pages\models\CustomPage::VISIBILITY_PUBLIC;
-        $page->abstract = 'Online-Terminbuchung der Stadt Uffenheim (Terminland) für Einwohnermeldeamt, Passamt, Standesamt, Gewerbeamt, Ordnungsamt und Fundsachen.';
+        $page->abstract = 'Online-Terminbuchung der ' . \humhub\modules\designwahl\components\Gemeinde::nameVoll() . ' (Terminland) für ' . preg_replace('/, ([^,]+)$/', ' und $1', implode(', ', Yii::$app->getModule('ki-assistent')->terminlandAemter)) . '.';
         if (!$page->save()) {
             $this->stderr('Menüpunkt: ' . json_encode($page->getErrors(), JSON_UNESCAPED_UNICODE) . "\n");
             return ExitCode::UNSPECIFIED_ERROR;
@@ -1761,7 +1801,7 @@ class SetupController extends Controller
             return ExitCode::OK;
         }
         $admin = User::findOne(['username' => 'admin']);
-        $space = Space::findOne(['url' => 'rathaus-uffenheim']);
+        $space = Space::findOne(['url' => \humhub\modules\designwahl\components\Gemeinde::space('rathaus')]);
         Yii::$app->user->switchIdentity($admin);
         $vorhanden = \humhub\modules\post\models\Post::find()->contentContainer($space)
             ->andWhere(['like', 'post.message', 'Neu in der App: das Mitteilungsblatt'])->exists();
@@ -1835,7 +1875,7 @@ class SetupController extends Controller
         if ($group === null) {
             $group = new \humhub\modules\user\models\Group();
             $group->name = $name;
-            $group->description = 'Dürfen im Space „Rathaus Uffenheim“ Eilmeldungen schreiben (Startseite + Push an alle).';
+            $group->description = 'Dürfen im Space „Rathaus ' . \humhub\modules\designwahl\components\Gemeinde::name() . '“ Eilmeldungen schreiben (Startseite + Push an alle).';
             $group->show_at_registration = 0;
             $group->show_at_directory = 0;
             if (!$group->save()) {
@@ -1880,9 +1920,9 @@ class SetupController extends Controller
      */
     public function actionPushRathaus()
     {
-        $rathaus = Space::findOne(['url' => 'rathaus-uffenheim']);
+        $rathaus = Space::findOne(['url' => \humhub\modules\designwahl\components\Gemeinde::space('rathaus')]);
         if ($rathaus === null) {
-            $this->stderr("Space rathaus-uffenheim nicht gefunden\n");
+            $this->stderr("Rathaus-Space nicht gefunden\n");
             return ExitCode::DATAERR;
         }
         Yii::$app->notification->setSpaces([$rathaus->guid]);
@@ -1935,7 +1975,7 @@ class SetupController extends Controller
         // Text der Ablehnungs-Mail (wird hier nur erzeugt, nicht verschickt)
         $b->begruendung = 'Beispiel-Begründung';
         $this->stdout("--- Ablehnungs-Mail (Vorschau) ---\n" . Yii::$app->view->renderFile('@vereine/views/mail/abgelehnt_text.php', [
-            'beitrag' => $b, 'name' => $autor->displayName, 'link' => $b->verein->getUrl(true), 'kontaktMail' => 'app@rundumuffni.de',
+            'beitrag' => $b, 'name' => $autor->displayName, 'link' => $b->verein->getUrl(true), 'kontaktMail' => \humhub\modules\designwahl\components\Gemeinde::plattform('mail'),
         ]) . "---\n");
         if ($behalten) {
             $this->stdout("Behalten – entfernen mit: setup/vereinsbeitrag-entfernen {$b->id}\n");
@@ -1964,7 +2004,7 @@ class SetupController extends Controller
         $uebersicht = Yii::$app->getModule('uebersicht');
         $neu = 0;
         foreach (User::find()->active()->all() as $user) {
-            if (in_array($user->username, [self::RSS_USER, self::FB_USER, 'gastmeldung'], true) || $space->isMember($user->id)) {
+            if (in_array($user->username, [self::rssUser(), self::fbUser(), 'gastmeldung'], true) || $space->isMember($user->id)) {
                 continue;
             }
             $space->addMember($user->id, 1, true);
@@ -2091,7 +2131,7 @@ class SetupController extends Controller
         $user->set('auth.needApproval', 0);
         $this->stdout("Gastzugang an, Registrierung ohne Freigabe\n");
 
-        $konten = User::find()->select('id')->where(['username' => ['admin', self::RSS_USER, self::FB_USER]])->column();
+        $konten = User::find()->select('id')->where(['username' => ['admin', self::rssUser(), self::fbUser()]])->column();
         $arten = [
             \humhub\modules\post\models\Post::class,
             \humhub\modules\calendar\models\CalendarEntry::class,
@@ -2241,7 +2281,7 @@ class SetupController extends Controller
         $space = Space::findOne(['url' => 'gewerbe']);
         if ($space === null) {
             // Nur diesen Space anlegen – nicht actionSpaces(), das bewusst gelöschte Spaces wieder anlegen würde
-            $def = current(array_filter(self::SPACES, fn($d) => ($d['url'] ?? '') === 'gewerbe'));
+            $def = current(array_filter(self::spaces(), fn($d) => ($d['url'] ?? '') === 'gewerbe'));
             $owner = User::findOne(['username' => $ownerUsername]);
             if ($owner === null) {
                 $this->stderr("User $ownerUsername not found\n");
@@ -3033,9 +3073,9 @@ class SetupController extends Controller
                 $this->stdout("$lang: nichts zu tun\n");
                 continue;
             }
-            $system = "You translate release notes (\"what's new\") of a German local community platform for the town of Uffenheim "
+            $system = "You translate release notes (\"what's new\") of a German local community platform for the " . lcfirst(\humhub\modules\designwahl\components\Gemeinde::nameIn('en', 'voll')) . " "
                 . "(Bavaria) into {$sprache}. Input and output are JSON objects: id => {\"titel\": …, \"text\": …}. Translate titel and text, "
-                . "keep the ids, use the informal friendly form of address, keep names (Uffi, Uffni.App, Uffenheim, street, club and "
+                . "keep the ids, use the informal friendly form of address, keep names (Uffi, " . \humhub\modules\designwahl\components\Gemeinde::plattform('name') . ", " . \humhub\modules\designwahl\components\Gemeinde::name() . ", street, club and "
                 . "service names such as OpenStreetMap, Google Maps) unchanged. Output only the JSON object, no explanation, no code fence.";
             [$antwort, $in, $out] = $claude->ask($system, [['role' => 'user', 'text' => json_encode($offen, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT)]]);
             $ki->addUebersetzungUsage($in, $out);
@@ -3096,7 +3136,7 @@ class SetupController extends Controller
     {
         $F = \humhub\modules\file\models\File::class;
         $leer = fn() => $F::find()->where(['like', 'mime_type', 'image/%', false])->andWhere(['or', ['title' => null], ['title' => '']]);
-        $stadt = \humhub\modules\user\models\User::findOne(['username' => 'stadt-uffenheim']);
+        $stadt = \humhub\modules\user\models\User::findOne(['username' => \humhub\modules\designwahl\components\Gemeinde::konto('stadt')]);
         $gesetzt = [];
         $setze = function ($file, string $text) use ($probelauf, &$gesetzt) {
             $text = mb_substr(trim(preg_replace('/\s+/u', ' ', $text)), 0, 250);
@@ -3164,7 +3204,7 @@ class SetupController extends Controller
         $ki = Yii::$app->getModule('ki-assistent');
         $client = $ki->ki();
         $system = 'Du schreibst Bildbeschreibungen (Alternativtexte für Screenreader) für Bilder auf einer Bürgerplattform '
-            . "für Uffenheim (Mittelfranken). Trag die Beschreibung ins Werkzeug bildbeschreibung ein, ohne Anführungszeichen.\n\nRegeln:\n"
+            . "für " . \humhub\modules\designwahl\components\Gemeinde::name() . " (" . \humhub\modules\designwahl\components\Gemeinde::get('region', 'Bayern') . "). Trag die Beschreibung ins Werkzeug bildbeschreibung ein, ohne Anführungszeichen.\n\nRegeln:\n"
             . "- Deutsch, kurz und sachlich: Fotos ein Satz mit höchstens 140 Zeichen, Plakate und Grafiken höchstens 200 Zeichen.\n"
             . "- Nicht mit „Bild“, „Foto“, „Fotografie“ oder „Das Bild zeigt“ beginnen. Fotos ohne Vorsatz; nur Plakate und Flyer mit „Plakat:“ und gezeichnete oder digitale Grafiken (Logos, Infografiken, Förderhinweise) mit „Grafik:“ beginnen, nie mit „Foto:“.\n"
             . "- Nur das Wesentliche, keine Details zu Farben, Hintergrund oder Bildaufbau, wenn sie für den Inhalt nichts bedeuten.\n"
@@ -3304,7 +3344,7 @@ class SetupController extends Controller
         $admin = User::findOne(['id' => 1]);
         $normal = User::find()->active()->andWhere(['not in', 'id', (new \yii\db\Query())->select('user_id')->from('group_user')
             ->where(['group_id' => \humhub\modules\user\models\Group::find()->select('id')->where(['or', ['is_admin_group' => 1], ['name' => 'Bauhof']])])])
-            ->andWhere(['not', ['username' => ['gastmeldung', 'stadt-uffenheim', 'mitteilungsblatt']]])->one();
+            ->andWhere(['not', ['username' => ['gastmeldung', \humhub\modules\designwahl\components\Gemeinde::konto('stadt'), 'mitteilungsblatt']]])->one();
         Yii::$app->user->switchIdentity($admin);
         $m = $eintraege('mangelmelder');
         $pruefe('Admin: Mängelmelder mit „Mangel melden“, „Karte“, „Bauhof“', in_array('Mangel melden', $m) && in_array('Karte', $m)
@@ -3346,7 +3386,7 @@ class SetupController extends Controller
             $pruefe('Nichtssagende Dateinamen erkannt', !$nichts, implode(', ', $nichts));
 
             $space = \humhub\modules\space\models\Space::findOne(['url' => 'veranstaltungen']);
-            $autor = User::find()->active()->andWhere(['not', ['id' => 1]])->andWhere(['username' => ['gastmeldung', 'stadt-uffenheim', 'mitteilungsblatt']])->one()
+            $autor = User::find()->active()->andWhere(['not', ['id' => 1]])->andWhere(['username' => ['gastmeldung', \humhub\modules\designwahl\components\Gemeinde::konto('stadt'), 'mitteilungsblatt']])->one()
                 ?? User::findOne(['id' => 1]);
             $fremd = User::find()->active()->andWhere(['not', ['id' => $autor->id]])->andWhere(['not', ['id' => 1]])
                 ->andWhere(['not in', 'id', (new \yii\db\Query())->select('user_id')->from('group_user')->where(['is_group_manager' => 1])])
@@ -3438,10 +3478,10 @@ class SetupController extends Controller
                     $this->stdout("$lang/$seite: aktuell\n");
                     continue;
                 }
-                $system = "You translate an HTML help page of a German local community platform for the town of Uffenheim (Bavaria) into {$sprache}. "
+                $system = "You translate an HTML help page of a German local community platform for the " . lcfirst(\humhub\modules\designwahl\components\Gemeinde::nameIn('en', 'voll')) . " (Bavaria) into {$sprache}. "
                     . "Translate only the visible text and the aria-label values. Keep every HTML tag, attribute, class, id, href and every placeholder "
-                    . "in double curly braces exactly as it is. Use the informal friendly form of address. Keep names unchanged: Uffi, Uffni.App, "
-                    . "Uffenheim, HumHub, uffni.app, App Store, Google Play, Safari, Chrome, e-mail addresses. Translate feature and menu names such as „Mängelmelder“ (report a problem), „Ideen & Vorschläge“ (ideas & suggestions) and „Melden“ (report) like a localized app would. Button and menu labels "
+                    . "in double curly braces exactly as it is. Use the informal friendly form of address. Keep names unchanged: Uffi, " . \humhub\modules\designwahl\components\Gemeinde::plattform('name') . ", "
+                    . \humhub\modules\designwahl\components\Gemeinde::name() . ", HumHub, " . parse_url(\humhub\modules\designwahl\components\Gemeinde::plattform('url'), PHP_URL_HOST) . ", App Store, Google Play, Safari, Chrome, e-mail addresses. Translate feature and menu names such as „Mängelmelder“ (report a problem), „Ideen & Vorschläge“ (ideas & suggestions) and „Melden“ (report) like a localized app would. Button and menu labels "
                     . "of iOS/Android (e.g. „Zum Home-Bildschirm“, „App installieren“) use the official {$sprache} wording of those systems. "
                     . "Output only the translated HTML, no explanation, no code fence.";
                 [$antwort, $in, $out] = $claude->ask($system, [['role' => 'user', 'text' => $de]]);
@@ -3504,7 +3544,7 @@ class SetupController extends Controller
             $this->stderr("Space Vereine & Ehrenamt oder Veranstaltungen fehlt\n");
             return ExitCode::DATAERR;
         }
-        foreach (self::SPACES as $def) {
+        foreach (self::spaces() as $def) {
             if ($def['name'] === $space->name && $space->description !== $def['description']) {
                 $space->updateAttributes(['description' => $def['description']]);
                 $this->stdout("~ Beschreibung {$space->name}\n");
@@ -4779,7 +4819,7 @@ class SetupController extends Controller
             // dazu Kommentar und „Gefällt mir“ bei einem fremden Beitrag
             Yii::$app->user->switchIdentity($u);
             // im Space (Beiträge auf der eigenen Profilseite löscht der Kern ohnehin mit dem Konto)
-            $post = new \humhub\modules\post\models\Post(\humhub\modules\space\models\Space::findOne(['url' => 'rathaus-uffenheim']));
+            $post = new \humhub\modules\post\models\Post(\humhub\modules\space\models\Space::findOne(['url' => \humhub\modules\designwahl\components\Gemeinde::space('rathaus')]));
             $post->message = 'Löschtest';
             $post->save() || throw new \Exception('Beitrag: ' . json_encode($post->getErrors()));
             $k1 = new \humhub\modules\comment\models\Comment(['message' => 'Löschtest', 'content_id' => $post->content->id]);

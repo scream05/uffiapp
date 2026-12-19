@@ -6,7 +6,7 @@ return [
     'Jetzt geöffnet' => 'Open now',
     'Tel.' => 'Tel.',
     'An Feiertagen geschlossen.' => 'Closed on public holidays.',
-    'Angaben ohne Gewähr, Stand Oktober 2026. Quellen: uffenheim.de und Landkreis Neustadt a.d.Aisch-Bad Windsheim. Sonderschließungen (z. B. an Brückentagen) kennen wir nicht immer.' => 'No guarantee, as of October 2026. Sources: uffenheim.de and the district of Neustadt a.d.Aisch-Bad Windsheim. We do not always know about special closures (e.g. on bridge days).',
+    'Angaben ohne Gewähr, Stand Oktober 2026. Quellen: {website} und Landkreis Neustadt a.d.Aisch-Bad Windsheim. Sonderschließungen (z. B. an Brückentagen) kennen wir nicht immer.' => 'No guarantee, as of October 2026. Sources: {website} and the district of Neustadt a.d.Aisch-Bad Windsheim. We do not always know about special closures (e.g. on bridge days).',
     'geöffnet bis {zeit} Uhr' => 'open until {zeit}',
     'öffnet um {zeit} Uhr' => 'opens at {zeit}',
     'öffnet morgen um {zeit} Uhr' => 'opens tomorrow at {zeit}',

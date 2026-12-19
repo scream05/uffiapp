@@ -29,7 +29,7 @@ $heute = SpieltagKasten::widget(['zeilen' => 0]);
 <div class="panel panel-default">
     <div class="panel-body">
         <h1 style="margin:0 0 4px;font-size:1.4em"><i class="fa fa-trophy"></i> <?= Yii::t('VereineModule.base', 'Sport') ?></h1>
-        <p class="text-muted" style="margin:0"><?= Yii::t('VereineModule.base', 'Spiele, Ergebnisse und Tabellen der Uffenheimer Vereine – täglich von den Verbänden abgeglichen.') ?></p>
+        <p class="text-muted" style="margin:0"><?= \humhub\modules\designwahl\components\Gemeinde::t('VereineModule.base', 'Spiele, Ergebnisse und Tabellen der {ort_adj} Vereine – täglich von den Verbänden abgeglichen.') ?></p>
     </div>
 </div>
 

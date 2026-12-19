@@ -103,7 +103,7 @@ class VereinController extends ContentContainerController
     /** Neuer Verein: Vorschlag von Nutzern (Freigabe durch Admin), direkt aktiv bei „Vereine verwalten“ */
     public function actionCreate()
     {
-        $verein = new Verein(['ortsteil' => 'Uffenheim']);
+        $verein = new Verein(['ortsteil' => \humhub\modules\designwahl\components\Gemeinde::name()]);
         $nachricht = '';
         if ($verein->load(Yii::$app->request->post())) {
             $verein->status = Module::canManageAll() ? Verein::STATUS_AKTIV : Verein::STATUS_VORGESCHLAGEN;

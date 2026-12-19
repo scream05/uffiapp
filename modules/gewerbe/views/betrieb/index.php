@@ -35,9 +35,9 @@ $url = fn(array $p = []) => $space->createUrl('/gewerbe/betrieb/index', array_fi
 <?php endif ?>
 
 <div class="panel panel-default">
-    <div class="panel-heading"><strong><?= Yii::t('GewerbeModule.base', 'Gewerbe &amp; Einkaufen in Uffenheim') ?></strong></div>
+    <div class="panel-heading"><strong><?= \humhub\modules\designwahl\components\Gemeinde::t('GewerbeModule.base', 'Gewerbe &amp; Einkaufen in {ort}') ?></strong></div>
     <div class="panel-body">
-        <p class="help-block"><?= Yii::t('GewerbeModule.base', 'Geschäfte, Handwerk, Gastronomie und Dienstleister aus Uffenheim und den Ortsteilen.') ?>
+        <p class="help-block"><?= \humhub\modules\designwahl\components\Gemeinde::t('GewerbeModule.base', 'Geschäfte, Handwerk, Gastronomie und Dienstleister aus {ort} und den Ortsteilen.') ?>
             <?= Yii::t('GewerbeModule.base', 'Du hast einen Betrieb? Trag ihn kostenlos ein und pflege deine Seite selbst.') ?></p>
 
         <?= $this->render('_ansicht', ['aktiv' => 'liste', 'q' => $q, 'kategorie' => $kategorie, 'ortsteil' => $ortsteil]) ?>

@@ -73,8 +73,9 @@ class Ris
             'from' => date('Y-m-d', strtotime("-{$m->tageZurueck} days")), 'until' => date('Y-m-d', strtotime("+{$m->tageVoraus} days"))]);
         $ids = [];
         foreach ($liste['items'] ?? [] as $eintrag) {
-            if (($eintrag['clientname'] ?? 'Stadt Uffenheim') !== 'Stadt Uffenheim') {
-                continue; // nur der Mandant Stadt Uffenheim
+            $mandant = (string)\humhub\modules\designwahl\components\Gemeinde::get('ris.mandant', \humhub\modules\designwahl\components\Gemeinde::nameVoll());
+            if (($eintrag['clientname'] ?? $mandant) !== $mandant) {
+                continue; // nur der eigene Mandant
             }
             $id = (int)$eintrag['id'];
             $ids[] = $id;
@@ -173,7 +174,7 @@ class Ris
         };
         $kommend = array_map(fn($s) => $zeile($s, true), Sitzung::kommende()->limit(6)->all());
         $vorbei = array_map(fn($s) => $zeile($s, false), Sitzung::vergangene()->limit(3)->all());
-        return "## Stadtrat und Ausschüsse der Stadt Uffenheim (Sitzungstermine und öffentliche Tagesordnungen aus dem Ratsinformationssystem "
+        return "## Stadtrat und Ausschüsse der " . \humhub\modules\designwahl\components\Gemeinde::nameVoll() . " (Sitzungstermine und öffentliche Tagesordnungen aus dem Ratsinformationssystem "
             . self::module()->risUrl . "; Seite in der Community: " . self::url(null, true) . ")\n"
             . "Sitzungen sind öffentlich, Zuhören ist ohne Anmeldung möglich. Beschlüsse und Sitzungsunterlagen stehen nicht im öffentlichen RIS; "
             . "die Niederschriften öffentlicher Sitzungen dürfen Gemeindebürger im Rathaus einsehen (Art. 54 Abs. 3 GO). "

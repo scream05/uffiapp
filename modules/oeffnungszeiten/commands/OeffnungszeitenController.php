@@ -122,7 +122,7 @@ class OeffnungszeitenController extends Controller
         return Yii::$app->mailer->compose()
             ->setFrom([Yii::$app->settings->get('mailerSystemEmailAddress') => Yii::$app->settings->get('mailerSystemEmailName')])
             ->setTo($admin->email)
-            ->setSubject('Uffni.App: Öffnungszeiten geändert (' . count($meldungen) . ')')
+            ->setSubject(\humhub\modules\designwahl\components\Gemeinde::plattform('name') . ': Öffnungszeiten geändert (' . count($meldungen) . ')')
             ->setTextBody($text)
             ->send();
     }

@@ -10,7 +10,7 @@ use humhub\helpers\Html;
 use humhub\modules\nachbarnhelfen\Module;
 use humhub\modules\ui\icon\widgets\Icon;
 
-$t = fn(string $text, array $p = []) => Yii::t('NachbarnhelfenModule.base', $text, $p);
+$t = fn(string $text, array $p = []) => \humhub\modules\designwahl\components\Gemeinde::t('NachbarnhelfenModule.base', $text, $p);
 $fehler = fn(string $attr) => $eintrag->hasErrors($attr)
     ? '<div class="nh-fehler" role="alert">' . Html::encode($eintrag->getFirstError($attr)) . '</div>' : '';
 $name = fn(string $attr) => Html::getInputName($eintrag, $attr);
@@ -81,7 +81,7 @@ $name = fn(string $attr) => Html::getInputName($eintrag, $attr);
 
         <div class="nh-feld">
             <label class="nh-titel" for="nh-ort"><?= Html::encode($t('Ortsteil')) ?></label>
-            <?= Html::dropDownList($name('ortsteil'), $eintrag->ortsteil, array_combine(Module::ORTSTEILE, Module::ORTSTEILE), ['id' => 'nh-ort']) ?>
+            <?= Html::dropDownList($name('ortsteil'), $eintrag->ortsteil, array_combine(Module::ortsteile(), Module::ortsteile()), ['id' => 'nh-ort']) ?>
             <?= $fehler('ortsteil') ?>
         </div>
 

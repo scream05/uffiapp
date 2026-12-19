@@ -359,7 +359,7 @@ class Betrieb extends ActiveRecord implements ViewableInterface
         if (!$this->adresse) {
             return null;
         }
-        $q = $this->adresse . (preg_match('/\d{5}/', $this->adresse) ? '' : ', ' . ($this->ortsteil === 'Region' ? 'Uffenheim' : $this->ortsteil));
+        $q = $this->adresse . (preg_match('/\d{5}/', $this->adresse) ? '' : ', ' . ($this->ortsteil === 'Region' ? \humhub\modules\designwahl\components\Gemeinde::name() : $this->ortsteil));
         return 'https://www.openstreetmap.org/search?query=' . rawurlencode($q);
     }
 }

@@ -13,7 +13,7 @@ use Yii;
  */
 class Logo
 {
-    private const UA = 'uffni.app Gewerbeverzeichnis (https://uffni.app; Kontakt siehe Impressum)';
+
 
     /** @return string|null Fehler/Grund, null bei Erfolg */
     public static function holen(Betrieb $betrieb): ?string
@@ -221,7 +221,7 @@ class Logo
                 CURLOPT_FOLLOWLOCATION => false,
                 CURLOPT_TIMEOUT => 15,
                 CURLOPT_CONNECTTIMEOUT => 8,
-                CURLOPT_USERAGENT => self::UA,
+                CURLOPT_USERAGENT => parse_url(\humhub\modules\designwahl\components\Gemeinde::plattform('url'), PHP_URL_HOST) . ' Gewerbeverzeichnis (' . \humhub\modules\designwahl\components\Gemeinde::plattform('url') . '; Kontakt siehe Impressum)',
                 CURLOPT_PROTOCOLS => CURLPROTO_HTTP | CURLPROTO_HTTPS,
                 CURLOPT_RESOLVE => [trim($p['host'], '[]') . ':' . $port . ':' . implode(',', array_map(fn($ip) => str_contains($ip, ':') ? "[$ip]" : $ip, $ips))],
                 CURLOPT_WRITEFUNCTION => function ($ch, $chunk) use (&$daten, $max) {

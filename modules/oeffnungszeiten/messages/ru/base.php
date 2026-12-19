@@ -6,7 +6,7 @@ return [
     'Jetzt geöffnet' => 'Сейчас открыто',
     'Tel.' => 'Тел.',
     'An Feiertagen geschlossen.' => 'В праздничные дни закрыто.',
-    'Angaben ohne Gewähr, Stand Oktober 2026. Quellen: uffenheim.de und Landkreis Neustadt a.d.Aisch-Bad Windsheim. Sonderschließungen (z. B. an Brückentagen) kennen wir nicht immer.' => 'Без гарантии, по состоянию на октябрь 2026 года. Источники: uffenheim.de и район Нойштадт-ан-дер-Айш – Бад-Виндсхайм. Об особых днях закрытия (напр. между праздниками и выходными) мы знаем не всегда.',
+    'Angaben ohne Gewähr, Stand Oktober 2026. Quellen: {website} und Landkreis Neustadt a.d.Aisch-Bad Windsheim. Sonderschließungen (z. B. an Brückentagen) kennen wir nicht immer.' => 'Без гарантии, по состоянию на октябрь 2026 года. Источники: {website} и район Нойштадт-ан-дер-Айш – Бад-Виндсхайм. Об особых днях закрытия (напр. между праздниками и выходными) мы знаем не всегда.',
     'geöffnet bis {zeit} Uhr' => 'открыто до {zeit}',
     'öffnet um {zeit} Uhr' => 'открывается в {zeit}',
     'öffnet morgen um {zeit} Uhr' => 'открывается завтра в {zeit}',

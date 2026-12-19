@@ -21,7 +21,7 @@ class Module extends ContentContainerModule
     public string $calendarType = 'Vereine & Sport';
 
     /** Antwortadresse der Ablehnungs-Mails */
-    public string $kontaktMail = 'app@rundumuffni.de';
+    public string $kontaktMail = ''; // leer = Mail des Betreibers aus dem Gemeinde-Profil
 
     public array $categories = [
         'Sport',
@@ -38,10 +38,19 @@ class Module extends ContentContainerModule
         'Sonstiges',
     ];
 
-    public array $ortsteile = [
-        'Uffenheim', 'Brackenlohr', 'Custenlohr', 'Langensteinach', 'Rudolzhofen', 'Uttenhofen', 'Wallmersbach',
-        'Welbhausen', 'Region',
-    ];
+    /** Auswahl „Ort“ der Vereine (leer = Ortsteile aus dem Gemeinde-Profil + „Region“) */
+    public array $ortsteile = [];
+
+    public function init()
+    {
+        parent::init();
+        if ($this->ortsteile === []) {
+            $this->ortsteile = array_merge(array_keys(\humhub\modules\designwahl\components\Gemeinde::ortsteilMitten()), ['Region']);
+        }
+        if ($this->kontaktMail === '') {
+            $this->kontaktMail = \humhub\modules\designwahl\components\Gemeinde::plattform('mail');
+        }
+    }
 
     public function getContentContainerTypes()
     {

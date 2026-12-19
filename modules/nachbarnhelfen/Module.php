@@ -27,18 +27,22 @@ class Module extends ContentContainerModule
     /** Höchstens so viele offene Einträge je Konto */
     public int $maxOffen = 10;
 
-    /** Ortsteile laut uffenheim.de (Nachbarschaftshilfe, Stand 12/2026) */
-    public const ORTSTEILE = ['Uffenheim', 'Brackenlohr', 'Custenlohr', 'Hinterpfeinach', 'Kleinharbach', 'Langensteinach',
-        'Rudolzhofen', 'Uttenhofen', 'Vorderpfeinach', 'Wallmersbach', 'Welbhausen'];
+    /** Ortsteile einschließlich Weilern (Gemeinde-Profil: ortsteile_fein, sonst Hauptort + Ortsteile) */
+    public static function ortsteile(): array
+    {
+        $g = \humhub\modules\designwahl\components\Gemeinde::class;
+        return (array)$g::get('ortsteile_fein', []) ?: array_merge([$g::name()], $g::ortsteile());
+    }
 
     public const KATEGORIEN = ['fahrten', 'einkauf', 'haus', 'technik', 'gesellschaft', 'tiere', 'leihen'];
 
     public const WANN = ['einmalig', 'regelmaessig', 'flexibel'];
 
-    /** Offizielle Nachbarschaftshilfe der Stadt (öffentliche Angaben von uffenheim.de) */
-    public const NBH_TELEFON = '0151 62800111';
-    public const NBH_MAIL = 'nachbarschaftshilfe@uffenheim.de';
-    public const NBH_URL = 'https://www.uffenheim.de/leben/gesundheit-soziales/nachbarschaftshilfe';
+    /** Organisierte Nachbarschaftshilfe der Gemeinde (Gemeinde-Profil: nachbarschaftshilfe.name/telefon/mail/url; leer = keine) */
+    public static function nbh(string $feld): string
+    {
+        return (string)\humhub\modules\designwahl\components\Gemeinde::get("nachbarschaftshilfe.$feld", '');
+    }
 
     public function getContentContainerTypes()
     {

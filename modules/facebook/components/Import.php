@@ -158,7 +158,8 @@ class Import
         foreach ($b['attachments']['data'] ?? [] as $a) {
             $texte .= ' ' . ($a['unshimmed_url'] ?? $a['url'] ?? '');
         }
-        if (!preg_match_all('#uffenheim\.de/nachrichten/artikel/[^\s"\')?&]+#i', $texte, $m)) {
+        $host = preg_quote(preg_replace('/^www\./', '', \humhub\modules\designwahl\components\Gemeinde::websiteHost()), '#');
+        if ($host === '' || !preg_match_all('#' . $host . '/nachrichten/artikel/[^\s"\')?&]+#i', $texte, $m)) {
             return false;
         }
         foreach (array_unique($m[0]) as $pfad) {

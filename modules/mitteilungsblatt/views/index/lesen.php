@@ -50,7 +50,7 @@ $pdfLang = in_array(Yii::$app->language, ['de', 'en-US', 'uk', 'ar', 'tr', 'ru']
         <button type="button" class="btn btn-primary mb-schliessen"><i class="fa fa-compress"></i> <?= Yii::t('MitteilungsblattModule.base', 'Schließen') ?></button>
     </div>
     <p class="text-muted" style="margin-top:8px;font-size:.85em">
-        Herausgeberin: Stadt Uffenheim. <?= Html::a('Original auf uffenheim.de', $ausgabe->quelle_url, ['target' => '_blank', 'rel' => 'noopener']) ?>
+        Herausgeberin: <?= Html::encode(\humhub\modules\designwahl\components\Gemeinde::nameVoll()) ?>. <?= Html::a('Original auf ' . Html::encode(parse_url($ausgabe->quelle_url, PHP_URL_HOST) ? preg_replace('/^www\./', '', parse_url($ausgabe->quelle_url, PHP_URL_HOST)) : ''), $ausgabe->quelle_url, ['target' => '_blank', 'rel' => 'noopener']) ?>
     </p>
 </div></div>
 <script <?= Html::nonce() ?>>

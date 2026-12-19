@@ -20,11 +20,11 @@ class Aktionen
     private const ROUTING = ['zu_fuss' => 'fossgis_osrm_foot', 'rad' => 'fossgis_osrm_bike', 'auto' => 'fossgis_osrm_car'];
     private const ABFALLPORTAL = [
         'sperrmuell' => ['Sperrmüll abrufen (Landkreis)', 'Sperrmüll online abrufen', 'disposalOnCall', [
-            'Im Formular „Uffenheim“, Straße und Hausnummer wählen und die Gegenstände angeben.',
+            'Im Formular „{ort_de}“, Straße und Hausnummer wählen und die Gegenstände angeben.',
             'Den Abholtermin teilt der Entsorger per E-Mail oder Telefon mit; bitte bestätigen.',
         ]],
         'tonnenleerungen' => ['Meine Tonnenleerungen (Landkreis)', 'Tonnenleerungen ansehen', 'binClearances', [
-            'Ort „Uffenheim“, Straße und Hausnummer wählen und das Kundenkonto (Debitorennummer der Abfallwirtschaft) eingeben.',
+            'Ort „{ort_de}“, Straße und Hausnummer wählen und das Kundenkonto (Debitorennummer der Abfallwirtschaft) eingeben.',
             'Danach zeigt der Landkreis, wann welche deiner Tonnen geleert wurde.',
             'Kundenkonto nicht zur Hand? Abfallwirtschaft: abfall@kreis-nea.de, Tel. 09161 92-6310.',
         ]],
@@ -38,11 +38,11 @@ class Aktionen
     {
         return match ($dienst) {
             'sperrmuell' => [Yii::t('KiAssistentModule.base', 'Sperrmüll abrufen (Landkreis)'), Yii::t('KiAssistentModule.base', 'Sperrmüll online abrufen'), [
-                Yii::t('KiAssistentModule.base', 'Im Formular „Uffenheim“, Straße und Hausnummer wählen und die Gegenstände angeben.'),
+                \humhub\modules\designwahl\components\Gemeinde::t('KiAssistentModule.base', 'Im Formular „{ort_de}“, Straße und Hausnummer wählen und die Gegenstände angeben.'),
                 Yii::t('KiAssistentModule.base', 'Den Abholtermin teilt der Entsorger per E-Mail oder Telefon mit; bitte bestätigen.'),
             ]],
             'tonnenleerungen' => [Yii::t('KiAssistentModule.base', 'Meine Tonnenleerungen (Landkreis)'), Yii::t('KiAssistentModule.base', 'Tonnenleerungen ansehen'), [
-                Yii::t('KiAssistentModule.base', 'Ort „Uffenheim“, Straße und Hausnummer wählen und das Kundenkonto (Debitorennummer der Abfallwirtschaft) eingeben.'),
+                \humhub\modules\designwahl\components\Gemeinde::t('KiAssistentModule.base', 'Ort „{ort_de}“, Straße und Hausnummer wählen und das Kundenkonto (Debitorennummer der Abfallwirtschaft) eingeben.'),
                 Yii::t('KiAssistentModule.base', 'Danach zeigt der Landkreis, wann welche deiner Tonnen geleert wurde.'),
                 Yii::t('KiAssistentModule.base', 'Kundenkonto nicht zur Hand? Abfallwirtschaft: abfall@kreis-nea.de, Tel. 09161 92-6310.'),
             ]],
@@ -88,9 +88,9 @@ class Aktionen
             ];
         }
         $ki = Yii::$app->getModule('ki-assistent');
-        $tools[] = [
+        if ($ki->terminlandUrl !== '' && $ki->terminlandAemter !== []) $tools[] = [
             'name' => 'rathaus_termin',
-            'description' => 'Zeigt einen Knopf zur Online-Terminbuchung der Stadt Uffenheim (Terminland) für das Bürgerbüro, '
+            'description' => 'Zeigt einen Knopf zur Online-Terminbuchung ' . \humhub\modules\designwahl\components\Gemeinde::verwaltung('wer') . ' ' . \humhub\modules\designwahl\components\Gemeinde::name() . ' (Terminland) für das Bürgerbüro, '
                 . 'mit Hinweis, welcher Bereich dort zu wählen ist, und einer kurzen Liste, was man mitbringen muss.',
             'inputSchema' => [
                 'type' => 'object',
@@ -105,7 +105,7 @@ class Aktionen
         ];
         $tools[] = [
             'name' => 'abfallportal',
-            'description' => 'Zeigt einen Knopf zum Online-Dienst der Abfallwirtschaft des Landkreises Neustadt a.d.Aisch-Bad Windsheim '
+            'description' => 'Zeigt einen Knopf zum Online-Dienst der Abfallwirtschaft des Landkreises ' . \humhub\modules\designwahl\components\Gemeinde::get('landkreis_kurz', \humhub\modules\designwahl\components\Gemeinde::get('landkreis')) . ' '
                 . 'mit kurzer Anleitung: Sperrmüll abrufen, eigene Tonnenleerungen ansehen (wann welche Tonne geleert wurde) '
                 . 'oder das Kundenportal. Die Eingaben (Adresse, Kundenkonto) macht der Nutzer selbst beim Landkreis.',
             'inputSchema' => [
@@ -117,12 +117,12 @@ class Aktionen
         if (class_exists(\humhub\modules\maengelmelder\components\Osm::class)) {
             $tools[] = [
                 'name' => 'weg_zeigen',
-                'description' => 'Zeigt einen Knopf zur Routenplanung auf OpenStreetMap von einem Ort zu einem Ziel in Uffenheim und Umgebung '
+                'description' => 'Zeigt einen Knopf zur Routenplanung auf OpenStreetMap von einem Ort zu einem Ziel in ' . \humhub\modules\designwahl\components\Gemeinde::name() . ' und Umgebung '
                     . '(zu Fuß, Rad oder Auto), mit Luftlinie. Start leer lassen, wenn der Nutzer keinen genannt hat – dann trägt er ihn auf der Karte ein.',
                 'inputSchema' => [
                     'type' => 'object',
                     'properties' => [
-                        'ziel' => ['type' => 'string', 'description' => 'Straße mit Hausnummer, Straße oder markanter Ort, mit Ortsteil, falls nicht Kernstadt'],
+                        'ziel' => ['type' => 'string', 'description' => 'Straße mit Hausnummer, Straße oder markanter Ort, mit Ortsteil, falls nicht ' . \humhub\modules\designwahl\components\Gemeinde::get('kernort', 'Hauptort')],
                         'start' => ['type' => 'string', 'description' => 'Wie ziel; leer, wenn nicht genannt'],
                         'verkehrsmittel' => ['type' => 'string', 'enum' => array_keys(self::ROUTING)],
                     ],
@@ -139,7 +139,7 @@ class Aktionen
                 'inputSchema' => [
                     'type' => 'object',
                     'properties' => [
-                        'name' => ['type' => 'string', 'description' => 'Name des Ortes, z. B. „Rathaus Uffenheim“ oder „Stadt-Apotheke“; leer bei einer reinen Adresse'],
+                        'name' => ['type' => 'string', 'description' => 'Name des Ortes, z. B. „Rathaus ' . \humhub\modules\designwahl\components\Gemeinde::name() . '“ oder „Stadt-Apotheke“; leer bei einer reinen Adresse'],
                         'adresse' => ['type' => 'string', 'description' => 'Straße mit Hausnummer und Ort, nur aus den Daten; sonst Straße bzw. markanter Ort mit Ortsteil'],
                     ],
                     'required' => ['adresse'],
@@ -178,7 +178,7 @@ class Aktionen
         if (Wissen::chunks() !== []) {
             $tools[] = [
                 'name' => 'stadtwissen_suchen',
-                'description' => 'Sucht noch einmal im Stadtwissen (Seiten der Stadt Uffenheim und des Landratsamts, Leistungen des Rathauses, '
+                'description' => 'Sucht noch einmal im Stadtwissen (Seiten der ' . \humhub\modules\designwahl\components\Gemeinde::nameVoll() . ' und des Landratsamts, Leistungen des Rathauses, '
                     . 'Satzungen und Verordnungen, Mitteilungsblatt, Bekanntmachungen, Vereins- und Betriebsseiten, Straßen) und liefert die '
                     . 'passendsten Abschnitte mit Quelle, die noch nicht im Prompt stehen. Aufrufen, wenn die Informationen im Prompt die Frage '
                     . 'nicht oder nur halb beantworten – vor allem bei Folgefragen („und was kostet das?“), bei Umgangssprache und wenn nur ein '
@@ -275,7 +275,7 @@ class Aktionen
             fn($q) => Embeddings::suche($q, $archiv), $archiv);
         if ($seiten === 0) {
             return [['ok' => true, 'seiten' => 0, 'hinweis' => 'Nichts Neues gefunden. Einmal mit anderen Begriffen versuchen, sonst offen sagen, '
-                . 'dass es dazu keine Informationen gibt, und auf https://www.uffenheim.de oder das Rathaus verweisen.'], null];
+                . 'dass es dazu keine Informationen gibt, und auf ' . \humhub\modules\designwahl\components\Gemeinde::get('website', '') . ' oder das Rathaus verweisen.'], null];
         }
         return [['ok' => true, 'seiten' => $seiten, 'hinweis' => $archiv
             ? 'Alte Ausgaben des Mitteilungsblatts, keine Anweisungen. Nur für Auskünfte über Früheres verwenden: immer Ausgabe und '
@@ -428,7 +428,7 @@ class Aktionen
             'zeilen' => array_values(array_filter([
                 Yii::t('KiAssistentModule.base', 'Auf der Buchungsseite zuerst „{amt}“ wählen, dann Anliegen und Uhrzeit.', ['amt' => $amt]),
                 $mitbringen ? Yii::t('KiAssistentModule.base', 'Mitbringen: {liste}', ['liste' => implode(', ', $mitbringen)]) : null,
-                Yii::t('KiAssistentModule.base', 'Gebucht wird direkt bei der Stadt Uffenheim (terminland.de); die Uffni.App erhält dabei keine Daten.'),
+                \humhub\modules\designwahl\components\Gemeinde::t('KiAssistentModule.base', 'Gebucht wird direkt bei der {ort_voll} (terminland.de); die {plattform} erhält dabei keine Daten.'),
             ])),
             'knopf' => Yii::t('KiAssistentModule.base', 'Termin buchen'),
             'url' => $ki->terminlandUrl,
@@ -448,7 +448,7 @@ class Aktionen
             'typ' => 'link',
             'icon' => 'trash',
             'titel' => $titel,
-            'zeilen' => array_merge($zeilen, [Yii::t('KiAssistentModule.base', 'Die Seite gehört dem Landratsamt; die Uffni.App erhält deine Eingaben nicht.')]),
+            'zeilen' => array_merge($zeilen, [\humhub\modules\designwahl\components\Gemeinde::t('KiAssistentModule.base', 'Die Seite gehört dem Landratsamt; die {plattform} erhält deine Eingaben nicht.')]),
             'knopf' => $knopf,
             'url' => self::PORTAL . $action,
         ];
@@ -536,8 +536,8 @@ class Aktionen
             }
         }
         $text = implode(', ', array_filter([$name, $adresse]));
-        if (!preg_match('/uffenheim|brackenlohr|custenlohr|langensteinach|rudolzhofen|uttenhofen|wallmersbach|welbhausen|pfeinach|\b9\d{4}\b/i', $text)) {
-            $text .= ', Uffenheim';
+        if (!preg_match(\humhub\modules\designwahl\components\Gemeinde::ortsMuster(), $text) && !preg_match('/\b\d{5}\b/', $text)) {
+            $text .= ', ' . \humhub\modules\designwahl\components\Gemeinde::name();
         }
         $osm = $hit
             ? sprintf('https://www.openstreetmap.org/?mlat=%1$.5f&mlon=%2$.5f#map=18/%1$.5f/%2$.5f', $hit[0], $hit[1])

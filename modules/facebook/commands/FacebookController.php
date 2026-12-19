@@ -36,7 +36,7 @@ class FacebookController extends Controller
         if ($user === null) {
             $user = new User(['scenario' => 'editAdmin']);
             $user->username = $m->konto;
-            $user->email = 'stadt-uffenheim@facebook.invalid';
+            $user->email = $m->konto . '@facebook.invalid';
             $user->status = User::STATUS_ENABLED;
             if (!$user->save()) {
                 $this->stderr('Konto: ' . json_encode($user->getErrors()) . "\n");
@@ -45,10 +45,10 @@ class FacebookController extends Controller
             $this->stdout("+ Konto {$m->konto}\n");
         }
         $user->profile->scenario = 'editAdmin';
-        $user->profile->firstname = 'Stadt Uffenheim';
+        $user->profile->firstname = \humhub\modules\designwahl\components\Gemeinde::nameVoll();
         $user->profile->lastname = '(Facebook)';
-        $user->profile->about = 'Beiträge der Facebook-Seite der Stadt Uffenheim, mit Zustimmung der Stadt automatisch übernommen. '
-            . 'Dieses Konto wird nicht betreut – Fragen bitte direkt an die Stadtverwaltung.';
+        $user->profile->about = 'Beiträge der Facebook-Seite der ' . \humhub\modules\designwahl\components\Gemeinde::nameVoll() . ', mit Zustimmung ' . \humhub\modules\designwahl\components\Gemeinde::verwaltung('wer') . ' automatisch übernommen. '
+            . 'Dieses Konto wird nicht betreut – Fragen bitte direkt an die ' . \humhub\modules\designwahl\components\Gemeinde::verwaltung('stelle') . '.';
         $user->profile->save(false);
 
         // Profilbild vom Website-Konto übernehmen

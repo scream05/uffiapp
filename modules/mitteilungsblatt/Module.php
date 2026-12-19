@@ -18,10 +18,11 @@ class Module extends \humhub\components\Module
         parent::init();
         $this->space = $this->space ?: \humhub\modules\designwahl\components\Gemeinde::space('rathaus');
         $this->konto = $this->konto ?: \humhub\modules\designwahl\components\Gemeinde::konto('stadt');
+        $this->quelle = $this->quelle ?: (string)\humhub\modules\designwahl\components\Gemeinde::get('quellen.mitteilungsblatt', '');
     }
 
     /** Seite der Stadt mit der Liste der Ausgaben */
-    public string $quelle = 'https://www.uffenheim.de/rathaus-buergerservice/service/mitteilungsblatt';
+    public string $quelle = ''; // leer = quellen.mitteilungsblatt aus dem Gemeinde-Profil
 
     /** Space mit Menüpunkt und Beitrag zu jeder neuen Ausgabe, Verfasser wie beim Website-Import */
     public string $space = ''; // URL des Space, bleibt beim Umbenennen gleich

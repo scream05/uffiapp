@@ -21,7 +21,7 @@ return [
     // Ansicht
     'Einstellungen' => 'الإعدادات',
     // Inhalt (Mail und Seite)
-    'Das steht in {ort} an ({von} bis {bis}):' => 'ما يجري في {ort} ({von} – {bis}):',
+    'Das steht in {ort} an ({von} bis {bis}):' => 'ما يجري في {ort_de} ({von} – {bis}):',
     'Wetter am Wochenende' => 'طقس عطلة نهاية الأسبوع',
     '{mm} mm Regen' => 'أمطار {mm} مم',
     'Veranstaltungen' => 'الفعاليات',

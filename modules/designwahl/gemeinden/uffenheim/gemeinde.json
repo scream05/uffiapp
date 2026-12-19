@@ -6,10 +6,59 @@
   "plz": "97215",
   "ags": "09575168",
   "landkreis": "Neustadt an der Aisch-Bad Windsheim",
+  "landkreis_kurz": "Neustadt a.d.Aisch-Bad Windsheim",
+  "region": "Mittelfranken",
   "ars_kreis": "095750000000",
   "bundesland": "Bayern",
   "zeitzone": "Europe/Berlin",
   "website": "https://www.uffenheim.de",
+  "link_domains": [
+    "rundumuffni.de",
+    "uffenheim.de",
+    "stadtwerke-uffenheim.de"
+  ],
+  "verwaltung": {
+    "_hinweis": "Wer die Verwaltungsarbeit macht (bei VG-Mitgliedern die Verwaltungsgemeinschaft). „wer“ steht nach „der/bei“: „Formulare der Stadt“, „bei der Stadt“.",
+    "wer": "der Stadt",
+    "stelle": "Stadtverwaltung",
+    "telefon": "09842 207-0",
+    "formulare_url": "https://www.uffenheim.de/rathaus-buergerservice/buergerservice/formulare-a-z",
+    "termin_url": "https://www.terminland.de/uffenheim/?m=38075",
+    "termin_aemter": [
+      "Einwohnermeldeamt",
+      "Passamt",
+      "Standesamt",
+      "Gewerbeamt",
+      "Ordnungsamt",
+      "Fundsachen"
+    ]
+  },
+  "ris": {
+    "_hinweis": "Ratsinformationssystem (komuna): Gast-Adresse, Organisationsschlüssel, Mandant (Nummer und clientname der Einträge), vg = Name der Verwaltungsgemeinschaft für den Quellenhinweis (leer = keine VG)",
+    "url": "https://ris.komuna.net/vguffenheim",
+    "org_key": "RIS52",
+    "mandant_id": 757,
+    "mandant": "Stadt Uffenheim",
+    "vg": "Uffenheim"
+  },
+  "quellen": {
+    "_hinweis": "Seiten der Gemeinde, die regelmäßig abgerufen werden (leer = Abruf aus)",
+    "mitteilungsblatt": "https://www.uffenheim.de/rathaus-buergerservice/service/mitteilungsblatt",
+    "rss_nachrichten": "https://www.uffenheim.de/nachrichten/rss",
+    "rss_veranstaltungen": "https://www.uffenheim.de/erleben/veranstaltungen/veranstaltungskalender/rss"
+  },
+  "nachbarschaftshilfe": {
+    "_hinweis": "Organisierte Nachbarschaftshilfe der Gemeinde (öffentliche Angaben); leer = keine",
+    "name": "Nachbarschaftshilfe Uffenheim",
+    "telefon": "0151 62800111",
+    "mail": "nachbarschaftshilfe@uffenheim.de",
+    "url": "https://www.uffenheim.de/leben/gesundheit-soziales/nachbarschaftshilfe"
+  },
+  "kernort": "Kernstadt",
+  "uffi": {
+    "_hinweis": "Ortsspezifische Regeln für Uffis Systemprompt (Markdown-Liste, eine Regel je Zeile mit „- “); Platzhalter wie im Prompt.",
+    "regeln": "uffi-regeln.md"
+  },
   "mitte": {
     "lat": 49.5446,
     "lng": 10.2337,
@@ -26,6 +75,54 @@
     "Pfeinach",
     "Rudolzhofen",
     "Uttenhofen",
+    "Wallmersbach",
+    "Welbhausen"
+  ],
+  "ortsteil_mitten": {
+    "_hinweis": "Ortsmitten (OSM) für die Zuordnung von Betrieben; Reihenfolge = Auswahlliste im Gewerbeverzeichnis, erster Eintrag = Hauptort",
+    "Uffenheim": [
+      49.5448,
+      10.2305
+    ],
+    "Brackenlohr": [
+      49.5456,
+      10.1751
+    ],
+    "Custenlohr": [
+      49.5135,
+      10.2433
+    ],
+    "Langensteinach": [
+      49.4966,
+      10.1785
+    ],
+    "Rudolzhofen": [
+      49.5242,
+      10.2711
+    ],
+    "Uttenhofen": [
+      49.5435,
+      10.2673
+    ],
+    "Wallmersbach": [
+      49.5224,
+      10.174
+    ],
+    "Welbhausen": [
+      49.5277,
+      10.212
+    ]
+  },
+  "ortsteile_fein": [
+    "Uffenheim",
+    "Brackenlohr",
+    "Custenlohr",
+    "Hinterpfeinach",
+    "Kleinharbach",
+    "Langensteinach",
+    "Rudolzhofen",
+    "Uttenhofen",
+    "Vorderpfeinach",
     "Wallmersbach",
     "Welbhausen"
   ],
@@ -88,7 +185,8 @@
     "rathaus": "rathaus-uffenheim"
   },
   "konten": {
-    "stadt": "stadt-uffenheim"
+    "stadt": "stadt-uffenheim",
+    "facebook": "stadt-uffenheim-fb"
   },
   "plattform": {
     "name": "Uffni.App",

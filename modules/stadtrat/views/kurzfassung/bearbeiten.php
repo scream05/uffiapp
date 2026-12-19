@@ -10,7 +10,7 @@ use humhub\modules\stadtrat\components\Ris;
 /** @var bool $hatPdf */
 /** @var bool $hatAudio */
 // Nur für die Redaktion (Admins): bleibt bewusst deutsch, daher ohne Übersetzung (nur Platzhalter/Plural auflösen)
-$t = fn($x, $p = []) => Yii::$app->i18n->format($x, $p, 'de');
+$t = fn($x, $p = []) => Yii::$app->i18n->format($x, $p + \humhub\modules\designwahl\components\Gemeinde::platzhalter('de'), 'de');
 $hatText = $k->kurz !== null;
 // Name des eingestellten KI-Anbieters (umschaltbar) – nicht fest „Claude“ schreiben
 $ki = Yii::$app->getModule('ki-assistent')?->getAnbieterName() ?? 'KI';
@@ -126,11 +126,11 @@ $knopf = fn($tun, $label, $klasse = 'btn-light btn-default', $extra = []) => Htm
             <?php if ($k->istFreigegeben()): ?>
                 <h2>5. <?= $t('Beitrag in der Übersicht') ?></h2>
                 <?php if (($beitragUrl = Erklaert::beitragUrl($k)) !== null): ?>
-                    <p class="small"><i class="fa fa-check text-success"></i> <?= $t('Die Kurzfassung steht als Beitrag im Space „Rathaus Uffenheim“ und damit in der Übersicht.') ?>
+                    <p class="small"><i class="fa fa-check text-success"></i> <?= $t('Die Kurzfassung steht als Beitrag im Space „Rathaus {ort}“ und damit in der Übersicht.') ?>
                         <?= Html::a($t('Beitrag ansehen'), $beitragUrl) ?></p>
                     <p class="text-muted small"><?= $t('Spätere Änderungen an der Kurzfassung ändern den Beitrag nicht – ihn bei Bedarf direkt bearbeiten.') ?></p>
                 <?php else: ?>
-                    <p class="text-muted small"><?= $t('Teilt die Kurzfassung als öffentlichen Beitrag im Space „Rathaus Uffenheim“ unter deinem Namen, mit Hinweis auf die Niederschrift. So sehen alle sie in ihrer Übersicht.') ?></p>
+                    <p class="text-muted small"><?= $t('Teilt die Kurzfassung als öffentlichen Beitrag im Space „Rathaus {ort}“ unter deinem Namen, mit Hinweis auf die Niederschrift. So sehen alle sie in ihrer Übersicht.') ?></p>
                     <details style="margin:6px 0"><summary class="small"><?= $t('Vorschau des Beitragstexts') ?></summary><div class="sr-pruefung"><?= Html::encode(Erklaert::beitragText($k)) ?></div></details>
                     <div class="sr-knoepfe"><?= $knopf('beitrag', $t('Als Beitrag in der Übersicht teilen'), 'btn-primary', ['data-confirm' => $t('Kurzfassung jetzt als öffentlichen Beitrag in der Übersicht teilen?')]) ?></div>
                 <?php endif ?>

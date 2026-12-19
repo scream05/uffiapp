@@ -5,7 +5,7 @@ use humhub\modules\oeffnungszeiten\components\Zeiten;
 
 /** @var array $orte */
 
-$t = fn(string $text, array $p = []) => Yii::t('OeffnungszeitenModule.base', $text, $p);
+$t = fn(string $text, array $p = []) => \humhub\modules\designwahl\components\Gemeinde::t('OeffnungszeitenModule.base', $text, $p);
 $feiertag = Zeiten::feiertag(date('Y-m-d'));
 ?>
 <style <?= Html::nonce() ?>>
@@ -74,7 +74,7 @@ $feiertag = Zeiten::feiertag(date('Y-m-d'));
                 </div>
             <?php endforeach ?>
             <p class="oez-hinweis" style="margin-top:14px">
-                <?= $t('Angaben ohne Gewähr, Stand Oktober 2026. Quellen: uffenheim.de und Landkreis Neustadt a.d.Aisch-Bad Windsheim. Sonderschließungen (z. B. an Brückentagen) kennen wir nicht immer.') ?>
+                <?= $t('Angaben ohne Gewähr, Stand Oktober 2026. Quellen: {website} und Landkreis Neustadt a.d.Aisch-Bad Windsheim. Sonderschließungen (z. B. an Brückentagen) kennen wir nicht immer.') ?>
             </p>
         </div>
     </div>

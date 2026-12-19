@@ -17,7 +17,10 @@ use yii\helpers\Url;
 /** @var \humhub\modules\stadtrat\models\Kurzfassung[] $erklaert sitzung_id => veröffentlichte Kurzfassung */
 /** @var bool $darfBearbeiten */
 
-$t = fn($s, $p = []) => Yii::t('StadtratModule.base', $s, $p);
+// Name der Verwaltungsgemeinschaft; heißt sie wie die eigene Gemeinde, in der übersetzten Form (ru/uk/ar)
+$vg = (string)\humhub\modules\designwahl\components\Gemeinde::get('ris.vg', '');
+$vg = $vg === \humhub\modules\designwahl\components\Gemeinde::name() ? \humhub\modules\designwahl\components\Gemeinde::nameIn() : $vg;
+$t = fn($s, $p = []) => \humhub\modules\designwahl\components\Gemeinde::t('StadtratModule.base', $s, $p + ['vg' => $vg]);
 $this->title = $t('Stadtrat');
 // Tagesordnungen, Hinweise und Kurzfassungen kommen nur auf Deutsch (RIS bzw. Redaktion)
 $deutsch = str_starts_with((string)Yii::$app->language, 'de');
@@ -75,7 +78,7 @@ $sitzung = function ($s, bool $offen) use ($t, $module, $erklaert) {
             <?php else: ?>
                 <p class="sr-klein" style="margin:6px 0"><?= $t('Die Tagesordnung ist noch nicht veröffentlicht. Sie erscheint meist etwa eine Woche vor der Sitzung.') ?></p>
             <?php endif ?>
-            <?php if ($k): ?><div class="sr-klein" style="margin-top:6px"><?= $t('Kurzfassung in einfacher Sprache, ohne Gewähr. Verbindlich ist die Niederschrift der Stadt Uffenheim.') ?></div><?php endif ?>
+            <?php if ($k): ?><div class="sr-klein" style="margin-top:6px"><?= $t('Kurzfassung in einfacher Sprache, ohne Gewähr. Verbindlich ist die Niederschrift der {ort_voll}.') ?></div><?php endif ?>
             <div class="sr-klein" style="margin-top:6px"><?= Html::a($t('Im Ratsinformationssystem ansehen'), $module->sitzungUrl($s->id), ['target' => '_blank', 'rel' => 'noopener']) ?></div>
         </div>
     </details>
@@ -141,7 +144,7 @@ $sitzung = function ($s, bool $offen) use ($t, $module, $erklaert) {
         <?php endif ?>
 
         <p class="sr-klein" style="margin-top:18px">
-            <?= $t('Quelle: {link} der Verwaltungsgemeinschaft Uffenheim, unverändert übernommen und ohne Bewertung (nur bei Bauanträgen ohne genaue Adresse). Verbindlich sind die Bekanntmachungen der Stadt. Beschlüsse und Unterlagen stehen dort nicht öffentlich; die Niederschriften öffentlicher Sitzungen können Gemeindebürgerinnen und -bürger im Rathaus einsehen (Art. 54 Abs. 3 Gemeindeordnung).', [
+            <?= $t('Quelle: {link} der Verwaltungsgemeinschaft {vg}, unverändert übernommen und ohne Bewertung (nur bei Bauanträgen ohne genaue Adresse). Verbindlich sind die Bekanntmachungen der Stadt. Beschlüsse und Unterlagen stehen dort nicht öffentlich; die Niederschriften öffentlicher Sitzungen können Gemeindebürgerinnen und -bürger im Rathaus einsehen (Art. 54 Abs. 3 Gemeindeordnung).', [
                 'link' => Html::a($t('Ratsinformationssystem'), $module->risUrl, ['target' => '_blank', 'rel' => 'noopener'])]) ?>
             <?php if ($stand): ?><?= $t('Stand: {zeit}', ['zeit' => $deutsch ? date('j.n.Y, G:i', strtotime($stand)) : Yii::$app->formatter->asDatetime($stand, 'short')]) ?><?php endif ?>
         </p>

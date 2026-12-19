@@ -2,7 +2,7 @@
 
 return [
     'Mitteilungsblatt' => 'Belediye bülteni',
-    '<strong>Mitteilungsblatt</strong> der Stadt Uffenheim' => 'Uffenheim <strong>Belediye bülteni</strong>',
+    '<strong>Mitteilungsblatt</strong> der {ort_voll}' => '{ort} <strong>Belediye bülteni</strong>',
     'Erscheint alle 14 Tage und wird an alle Haushalte verteilt.' => '14 günde bir çıkar ve tüm hanelere dağıtılır.',
     'Alle Termine' => 'Tüm tarihler',
     'In allen Ausgaben suchen, z. B. Kirchweih, Sperrung, Bauplatz' => 'Tüm sayılarda ara, ör. Kirchweih, Sperrung, Bauplatz',
@@ -63,7 +63,7 @@ return [
     '{n} von {m} Ausgaben durchgesehen.' => '{m} sayıdan {n} tanesi incelendi.',
     'Öffentliche Zustellung' => 'Kamuya açık tebligat',
     'Original im Amtsblatt' => 'Resmî gazetedeki orijinal',
-    'Rechtsverbindlich ist allein die Bekanntmachung im Amtsblatt der Stadt Uffenheim (Mitteilungsblatt) bzw. an der Amtstafel im Rathaus. Maßgeblich für Fristen ist das Original.' => 'Hukuken bağlayıcı olan yalnızca Uffenheim şehrinin resmî gazetesindeki (Mitteilungsblatt) veya belediye binasındaki ilan panosundaki duyurudur. Süreler için orijinal esastır.',
+    'Rechtsverbindlich ist allein die Bekanntmachung im Amtsblatt der {ort_voll} (Mitteilungsblatt) bzw. an der Amtstafel im Rathaus. Maßgeblich für Fristen ist das Original.' => 'Hukuken bağlayıcı olan yalnızca {ort} şehrinin resmî gazetesindeki (Mitteilungsblatt) veya belediye binasındaki ilan panosundaki duyurudur. Süreler için orijinal esastır.',
     'Satzung' => 'Tüzük (Satzung)',
     'Sonstiges' => 'Diğer',
     '<strong>Amtliche Bekanntmachungen</strong> der Stadt Uffenheim' => 'Uffenheim şehrinin <strong>resmî duyuruları</strong>',
@@ -76,5 +76,5 @@ return [
     'Fälligkeiten, Fundsachen, Schließtage, Vermietungen u. Ä. – stehen im Amtsblatt oft bei den Bekanntmachungen' => 'Vade tarihleri, kayıp eşya, kapalı günler, kiralamalar vb. – resmî gazetede genellikle duyuruların arasında yer alır',
     'Zurück zu den Bekanntmachungen' => 'Duyurulara geri dön',
     'Zurück zur Suche' => 'Aramaya geri dön',
-    '<strong>Amtliche Bekanntmachungen</strong> der Stadt Uffenheim – nichtamtliche Übersicht' => 'Uffenheim şehrinin <strong>resmî duyuruları</strong> – resmî olmayan genel bakış',
+    '<strong>Amtliche Bekanntmachungen</strong> der {ort_voll} – nichtamtliche Übersicht' => '{ort} şehrinin <strong>resmî duyuruları</strong> – resmî olmayan genel bakış',
 ];

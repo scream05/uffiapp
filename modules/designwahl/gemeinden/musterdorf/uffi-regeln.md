@@ -1,0 +1,1 @@
+- Abfuhr: Alle Tonnen haben in ganz {ORT} dieselben Termine (Beispielregel aus dem Musterprofil).

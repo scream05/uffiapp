@@ -21,6 +21,13 @@ use yii\helpers\Url;
  */
 class Abruf
 {
+    /** Protokoll und Host der Quellseite (für relative Links) */
+    private static function basis(): string
+    {
+        $q = (string)Yii::$app->getModule('mitteilungsblatt')->quelle;
+        return parse_url($q, PHP_URL_SCHEME) . '://' . parse_url($q, PHP_URL_HOST);
+    }
+
     /** @var callable(string): void */
     private $log;
 
@@ -118,7 +125,7 @@ class Abruf
                 'jahr' => (int)$j[1],
                 'nr' => (int)$n[1],
                 'datum' => preg_match('/(\d\d)\.(\d\d)\.(\d{4})/', $datum, $d) ? "$d[3]-$d[2]-$d[1]" : date('Y-m-d'),
-                'url' => preg_match('#^https?://#', $href) ? $href : 'https://www.uffenheim.de' . $href,
+                'url' => preg_match('#^https?://#', $href) ? $href : self::basis() . $href,
             ];
         }
         $text = preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5));
@@ -126,7 +133,7 @@ class Abruf
         // Terminliste „Termine_Mitteilungsblatt_2026.pdf“ (Redaktionsschluss und Erscheinungstag)
         $termine = trim($xp->evaluate('string(//a[contains(@href, ".pdf") and contains(translate(@href, "TERMIN", "termin"), "termine")]/@href)'));
         if ($termine !== '' && !preg_match('#^https?://#', $termine)) {
-            $termine = 'https://www.uffenheim.de' . $termine;
+            $termine = self::basis() . $termine;
         }
         return [$liste, $hinweis, $termine !== '' ? $termine : null];
     }

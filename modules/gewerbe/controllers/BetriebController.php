@@ -110,7 +110,7 @@ class BetriebController extends ContentContainerController
     /** Neuer Betrieb: Eintrag durch Inhaber (Freigabe durch Admin), direkt aktiv bei „Gewerbe verwalten“ */
     public function actionCreate()
     {
-        $betrieb = new Betrieb(['ortsteil' => 'Uffenheim']);
+        $betrieb = new Betrieb(['ortsteil' => \humhub\modules\designwahl\components\Gemeinde::name()]);
         $nachricht = '';
         if ($betrieb->load(Yii::$app->request->post())) {
             $betrieb->status = Module::canManageAll() ? Betrieb::STATUS_AKTIV : Betrieb::STATUS_VORGESCHLAGEN;

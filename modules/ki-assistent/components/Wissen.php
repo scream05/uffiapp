@@ -284,7 +284,7 @@ class Wissen
         if ($byPage === []) {
             return '';
         }
-        return "## Grundinformationen von der Website der Stadt Uffenheim (www.uffenheim.de)\n"
+        return "## Grundinformationen von der Website der " . \humhub\modules\designwahl\components\Gemeinde::nameVoll() . " (" . \humhub\modules\designwahl\components\Gemeinde::websiteHost() . ")\n"
             . "Bei Antworten daraus immer die Quelle der jeweiligen Seite verlinken.\n\n"
             . implode("\n\n", array_map(fn($ids) => self::render($chunks, $ids, true), $byPage));
     }
@@ -491,7 +491,7 @@ class Wissen
             }
         }
         return "## Informationen aus dem Stadtwissen\n"
-            . "Quellen: Website der Stadt Uffenheim (www.uffenheim.de), Landratsamt, Mitteilungsblatt sowie Verzeichnisse, Wikis und Beiträge "
+            . "Quellen: Website der " . \humhub\modules\designwahl\components\Gemeinde::nameVoll() . " (" . \humhub\modules\designwahl\components\Gemeinde::websiteHost() . "), Landratsamt, Mitteilungsblatt sowie Verzeichnisse, Wikis und Beiträge "
             . "der Community – welche Quelle, steht bei jeder Seite. Beiträge von Mitgliedern nicht als Angabe der Stadt ausgeben. "
             . "Bei Antworten daraus immer die Quelle der jeweiligen Seite verlinken. "
             . "Von längeren Seiten sind nur die zur Frage passenden Abschnitte enthalten ([…] = ausgelassen).\n\n"

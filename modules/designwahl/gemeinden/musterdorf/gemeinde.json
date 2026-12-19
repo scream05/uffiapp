@@ -1,0 +1,135 @@
+{
+  "_hinweis": "Vorlage und Testprofil mit erfundenen Werten (Musterdorf gibt es nicht). Für eine neue Gemeinde diesen Ordner kopieren, alle Werte ersetzen, gebiet.json aus OSM erzeugen (Gemeindegrenze) und die Instanz mit GEMEINDE=<ordnername> starten.",
+  "slug": "musterdorf",
+  "name": "Musterdorf",
+  "art": "Gemeinde",
+  "adjektiv": "Musterdorfer",
+  "plz": "99999",
+  "ags": "09999999",
+  "landkreis": "Musterkreis",
+  "landkreis_kurz": "Musterkreis",
+  "region": "Musterfranken",
+  "ars_kreis": "099990000000",
+  "bundesland": "Bayern",
+  "zeitzone": "Europe/Berlin",
+  "website": "https://www.musterdorf.example",
+  "link_domains": [
+    "musterdorf.example"
+  ],
+  "verwaltung": {
+    "wer": "der Verwaltungsgemeinschaft",
+    "stelle": "Verwaltungsgemeinschaft",
+    "telefon": "09999 1234-0",
+    "formulare_url": "",
+    "termin_url": "",
+    "termin_aemter": []
+  },
+  "kernort": "Ortsmitte",
+  "uffi": {
+    "regeln": "uffi-regeln.md"
+  },
+  "mitte": {
+    "lat": 49.6,
+    "lng": 10.1,
+    "name": "Dorfplatz"
+  },
+  "karte_mitte": {
+    "lat": 49.6,
+    "lng": 10.1
+  },
+  "ortsteile": [
+    "Unterbeispiel",
+    "Oberbeispiel"
+  ],
+  "gebiet": {
+    "datei": "gebiet.json",
+    "rechteck": {
+      "south": 49.58,
+      "west": 10.07,
+      "north": 49.62,
+      "east": 10.13
+    }
+  },
+  "kacheln": {
+    "nah": {
+      "south": 49.56,
+      "west": 10.03,
+      "north": 49.64,
+      "east": 10.17
+    },
+    "mittel": {
+      "south": 49.4,
+      "west": 9.8,
+      "north": 49.8,
+      "east": 10.4
+    },
+    "weit": {
+      "south": 49.1,
+      "west": 9.4,
+      "north": 50.1,
+      "east": 10.8
+    }
+  },
+  "umkreis_km": 30,
+  "namen": {
+    "en": {
+      "voll": "Municipality of Musterdorf"
+    },
+    "tr": {
+      "voll": "Musterdorf Belediyesi"
+    }
+  },
+  "spaces": {
+    "rathaus": "rathaus-musterdorf"
+  },
+  "konten": {
+    "stadt": "gemeinde-musterdorf",
+    "facebook": "gemeinde-musterdorf-fb"
+  },
+  "plattform": {
+    "name": "Muster-App",
+    "url": "https://muster.example",
+    "betreiber": "Musterverein e. V.",
+    "betreiber_zusatz": "gemeinnützig",
+    "strasse": "Musterstraße 1",
+    "ort": "99999 Musterdorf",
+    "mail": "app@muster.example"
+  },
+  "ortsteil_mitten": {
+    "Musterdorf": [
+      49.6,
+      10.1
+    ],
+    "Unterbeispiel": [
+      49.59,
+      10.08
+    ],
+    "Oberbeispiel": [
+      49.61,
+      10.12
+    ]
+  },
+  "ris": {
+    "url": "",
+    "org_key": "",
+    "mandant_id": 0,
+    "mandant": "",
+    "vg": ""
+  },
+  "ortsteile_fein": [
+    "Musterdorf",
+    "Unterbeispiel",
+    "Oberbeispiel"
+  ],
+  "quellen": {
+    "mitteilungsblatt": "",
+    "rss_nachrichten": "",
+    "rss_veranstaltungen": ""
+  },
+  "nachbarschaftshilfe": {
+    "name": "",
+    "telefon": "",
+    "mail": "",
+    "url": ""
+  }
+}

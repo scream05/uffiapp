@@ -6,7 +6,7 @@ return [
     'Jetzt geöffnet' => 'مفتوح الآن',
     'Tel.' => 'هاتف',
     'An Feiertagen geschlossen.' => 'مغلق في العطل الرسمية.',
-    'Angaben ohne Gewähr, Stand Oktober 2026. Quellen: uffenheim.de und Landkreis Neustadt a.d.Aisch-Bad Windsheim. Sonderschließungen (z. B. an Brückentagen) kennen wir nicht immer.' => 'دون ضمان، حسب حالة أكتوبر 2026. المصادر: uffenheim.de ومقاطعة نويشتات آن دير آيش – باد فيندسهايم. لا نعرف دائمًا بالإغلاقات الخاصة (مثل أيام الجسر بين العطل).',
+    'Angaben ohne Gewähr, Stand Oktober 2026. Quellen: {website} und Landkreis Neustadt a.d.Aisch-Bad Windsheim. Sonderschließungen (z. B. an Brückentagen) kennen wir nicht immer.' => 'دون ضمان، حسب حالة أكتوبر 2026. المصادر: {website} ومقاطعة نويشتات آن دير آيش – باد فيندسهايم. لا نعرف دائمًا بالإغلاقات الخاصة (مثل أيام الجسر بين العطل).',
     'geöffnet bis {zeit} Uhr' => 'مفتوح حتى {zeit}',
     'öffnet um {zeit} Uhr' => 'يفتح الساعة {zeit}',
     'öffnet morgen um {zeit} Uhr' => 'يفتح غدًا الساعة {zeit}',

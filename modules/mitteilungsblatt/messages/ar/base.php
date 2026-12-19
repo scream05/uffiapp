@@ -2,7 +2,7 @@
 
 return [
     'Mitteilungsblatt' => 'نشرة المدينة',
-    '<strong>Mitteilungsblatt</strong> der Stadt Uffenheim' => '<strong>نشرة مدينة</strong> Uffenheim',
+    '<strong>Mitteilungsblatt</strong> der {ort_voll}' => '<strong>نشرة مدينة</strong> {ort_de}',
     'Erscheint alle 14 Tage und wird an alle Haushalte verteilt.' => 'تصدر كل 14 يومًا وتُوزَّع على جميع المنازل.',
     'Alle Termine' => 'كل المواعيد',
     'In allen Ausgaben suchen, z. B. Kirchweih, Sperrung, Bauplatz' => 'ابحث في كل الأعداد، مثلًا Kirchweih أو Sperrung أو Bauplatz',
@@ -63,7 +63,7 @@ return [
     '{n} von {m} Ausgaben durchgesehen.' => 'تم فحص {n} من {m} عدداً.',
     'Öffentliche Zustellung' => 'التبليغ العلني',
     'Original im Amtsblatt' => 'الأصل في الجريدة الرسمية',
-    'Rechtsverbindlich ist allein die Bekanntmachung im Amtsblatt der Stadt Uffenheim (Mitteilungsblatt) bzw. an der Amtstafel im Rathaus. Maßgeblich für Fristen ist das Original.' => 'الملزم قانونياً هو الإعلان في الجريدة الرسمية لمدينة أوفنهايم (Mitteilungsblatt) أو على لوحة الإعلانات في دار البلدية فقط. الأصل هو المرجع للمهل.',
+    'Rechtsverbindlich ist allein die Bekanntmachung im Amtsblatt der {ort_voll} (Mitteilungsblatt) bzw. an der Amtstafel im Rathaus. Maßgeblich für Fristen ist das Original.' => 'الملزم قانونياً هو الإعلان في الجريدة الرسمية ل{ort_voll} (Mitteilungsblatt) أو على لوحة الإعلانات في دار البلدية فقط. الأصل هو المرجع للمهل.',
     'Satzung' => 'نظام بلدي (Satzung)',
     'Sonstiges' => 'أخرى',
     '<strong>Amtliche Bekanntmachungen</strong> der Stadt Uffenheim' => '<strong>الإعلانات الرسمية</strong> لمدينة أوفنهايم',
@@ -76,5 +76,5 @@ return [
     'Fälligkeiten, Fundsachen, Schließtage, Vermietungen u. Ä. – stehen im Amtsblatt oft bei den Bekanntmachungen' => 'مواعيد الاستحقاق، المفقودات، أيام الإغلاق، الإيجارات ونحوها – تُنشر غالباً بين الإعلانات في الجريدة الرسمية',
     'Zurück zu den Bekanntmachungen' => 'العودة إلى الإعلانات',
     'Zurück zur Suche' => 'العودة إلى البحث',
-    '<strong>Amtliche Bekanntmachungen</strong> der Stadt Uffenheim – nichtamtliche Übersicht' => '<strong>الإعلانات الرسمية</strong> لمدينة أوفنهايم – نظرة عامة غير رسمية',
+    '<strong>Amtliche Bekanntmachungen</strong> der {ort_voll} – nichtamtliche Übersicht' => '<strong>الإعلانات الرسمية</strong> ل{ort_voll} – نظرة عامة غير رسمية',
 ];

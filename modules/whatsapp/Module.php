@@ -40,7 +40,7 @@ class Module extends ContentContainerModule
 
     public function getContentContainerDescription($container)
     {
-        return 'Veranstaltungen aus der WhatsApp-Community und von uffenheim.de prüfen und in den Kalender übernehmen.';
+        return 'Veranstaltungen aus der WhatsApp-Community und von ' . \humhub\modules\designwahl\components\Gemeinde::webName() . ' prüfen und in den Kalender übernehmen.';
     }
 
     public function getNotifications()

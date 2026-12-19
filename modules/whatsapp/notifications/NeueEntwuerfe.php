@@ -23,7 +23,7 @@ class NeueEntwuerfe extends BaseNotification
     {
         if ($this->source instanceof Entwurf) {
             $weitere = Entwurf::find()->where(['gruppe' => $this->source->gruppe])->count() - 1;
-            return ($this->source->istStadt() ? 'uffenheim.de' : 'WhatsApp-Community') . ': „' . $this->source->titel . '“'
+            return ($this->source->istStadt() ? \humhub\modules\designwahl\components\Gemeinde::webName() : 'WhatsApp-Community') . ': „' . $this->source->titel . '“'
                 . ($weitere > 0 ? " und $weitere weitere" : '') . ' wartet auf Freigabe.';
         }
         return 'WhatsApp-Community: Einreichung ohne erkannten Termin – bitte ansehen.';

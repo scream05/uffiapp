@@ -92,7 +92,7 @@ class IndexController extends ContentContainerController
         $this->aufraeumen();
         $art = in_array($art, ['suche', 'biete'], true) ? $art : '';
         $kategorie = in_array($kategorie, Module::KATEGORIEN, true) ? $kategorie : '';
-        $ortsteil = in_array($ortsteil, Module::ORTSTEILE, true) ? $ortsteil : '';
+        $ortsteil = in_array($ortsteil, Module::ortsteile(), true) ? $ortsteil : '';
 
         $query = Eintrag::find()->with('user')
             ->where(['status' => 'offen'])->andWhere(['>=', 'laeuft_bis', date('Y-m-d')])
@@ -128,7 +128,7 @@ class IndexController extends ContentContainerController
         $e = new Eintrag();
         $e->art = in_array($art, ['suche', 'biete'], true) ? $art : 'suche';
         $e->wann = 'einmalig';
-        $e->ortsteil = 'Uffenheim';
+        $e->ortsteil = \humhub\modules\designwahl\components\Gemeinde::name();
         $e->fuer_andere = 0;
 
         $offen = Eintrag::find()->where(['created_by' => Yii::$app->user->id, 'status' => 'offen'])

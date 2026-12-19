@@ -11,9 +11,9 @@ $space = $this->context->contentContainer;
 ?>
 <?= $this->render('_stil') ?>
 <div class="panel panel-default">
-    <div class="panel-heading"><strong><?= Yii::t('GewerbeModule.base', 'Gutscheine aus Uffenheim') ?></strong></div>
+    <div class="panel-heading"><strong><?= \humhub\modules\designwahl\components\Gemeinde::t('GewerbeModule.base', 'Gutscheine aus {ort}') ?></strong></div>
     <div class="panel-body">
-        <p class="help-block"><?= Yii::t('GewerbeModule.base', 'Rabatte der Betriebe aus Uffenheim und den Ortsteilen.') ?>
+        <p class="help-block"><?= \humhub\modules\designwahl\components\Gemeinde::t('GewerbeModule.base', 'Rabatte der Betriebe aus {ort} und den Ortsteilen.') ?>
             <?= Yii::t('GewerbeModule.base', 'So geht\'s: Gutschein antippen, im Laden an der Kasse den QR-Code auf dem Aufsteller mit der Handykamera scannen und die Bestätigung vorzeigen.') ?>
             <?= Yii::t('GewerbeModule.base', 'Kostenlos, du brauchst nur ein Konto.') ?></p>
         <?php if ($gutscheine): ?>
@@ -50,7 +50,7 @@ $space = $this->context->contentContainer;
                 <?php endforeach ?>
             </div>
         <?php else: ?>
-            <p class="text-muted" style="margin:0"><?= Yii::t('GewerbeModule.base', 'Du hast einen Betrieb in Uffenheim? Übernimm seine Seite im {link}, dann kannst du selbst Gutscheine anlegen – kostenlos.',
+            <p class="text-muted" style="margin:0"><?= \humhub\modules\designwahl\components\Gemeinde::t('GewerbeModule.base', 'Du hast einen Betrieb in {ort}? Übernimm seine Seite im {link}, dann kannst du selbst Gutscheine anlegen – kostenlos.',
                 ['link' => Html::a(Yii::t('GewerbeModule.base', 'Gewerbeverzeichnis'), $space->createUrl('/gewerbe/betrieb/index'))]) ?></p>
         <?php endif ?>
     </div>

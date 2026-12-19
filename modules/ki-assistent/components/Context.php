@@ -132,7 +132,7 @@ class Context
         $space = Space::findOne(['url' => 'veranstaltungen']);
         if ($space !== null) {
             $lines = self::veranstaltungen($today, date('Y-m-d', strtotime('+' . self::TAGE_IM_PROMPT . ' days')));
-            $parts[] = "## Veranstaltungen (nächste " . self::TAGE_IM_PROMPT . " Tage: Veranstaltungskalender von uffenheim.de und Termine der Vereine; "
+            $parts[] = "## Veranstaltungen (nächste " . self::TAGE_IM_PROMPT . " Tage: Veranstaltungskalender von " . preg_replace('/^www\./', '', \humhub\modules\designwahl\components\Gemeinde::websiteHost()) . " und Termine der Vereine; "
                 . "spätere Termine und Suche nach Art/Ort/Veranstalter mit verzeichnis_suchen, Bereich veranstaltungen)\n"
                 . ($lines ? implode("\n", $lines) : '(keine Termine)');
         }
@@ -146,7 +146,7 @@ class Context
                 $lines[] = '- ' . self::date($p->content->created_at, false) . ' – ' . Url::to($p->content->getUrl(), true)
                     . "\n  " . self::plain($p->message, 700);
             }
-            $parts[] = "## Aktuelle Nachrichten der Stadt Uffenheim (neueste zuerst)\n"
+            $parts[] = "## Aktuelle Nachrichten der " . \humhub\modules\designwahl\components\Gemeinde::nameVoll() . " (neueste zuerst)\n"
                 . ($lines ? implode("\n", $lines) : '(keine Nachrichten)');
         }
 
@@ -258,7 +258,7 @@ class Context
     {
         $gruppen = [];
         foreach ($models as $m) {
-            $gruppen[$m->kategorie ?: 'Sonstiges'][] = $m->name . ($m->ortsteil && $m->ortsteil !== 'Uffenheim' ? " ({$m->ortsteil})" : '');
+            $gruppen[$m->kategorie ?: 'Sonstiges'][] = $m->name . ($m->ortsteil && $m->ortsteil !== \humhub\modules\designwahl\components\Gemeinde::name() ? " ({$m->ortsteil})" : '');
         }
         ksort($gruppen);
         return implode("\n", array_map(fn($k, $namen) => "- $k: " . implode(', ', $namen), array_keys($gruppen), $gruppen));

@@ -332,7 +332,7 @@ class Zeiten
                     $feiertage[] = date('d.m.Y', strtotime($datum)) . " $name";
                 }
             }
-            return "## Öffnungszeiten städtischer Einrichtungen in Uffenheim (für „hat … gerade offen?“ mit der aktuellen Uhrzeit rechnen)\n"
+            return "## Öffnungszeiten städtischer Einrichtungen in " . \humhub\modules\designwahl\components\Gemeinde::name() . " (für „hat … gerade offen?“ mit der aktuellen Uhrzeit rechnen)\n"
                 . 'Seite mit allen Zeiten und Anzeige „jetzt geöffnet“: ' . Url::to(['/oeffnungszeiten/index'], true) . "\n"
                 . implode("\n", $lines) . "\n"
                 . 'Nächste Feiertage: ' . implode(', ', $feiertage);

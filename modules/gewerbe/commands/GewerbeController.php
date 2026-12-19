@@ -251,9 +251,9 @@ class GewerbeController extends Controller
         $bekannt = array_flip(Betrieb::find()->select('osm_ref')->where(['not', ['osm_ref' => null]])->column()) + Betrieb::osmAusgeschlossen();
         $namen = array_flip(array_map([self::class, 'norm'], Betrieb::find()->select('name')->column()));
         $offen = array_filter(array_keys($elemente), fn($r) => !isset($bekannt[$r]) && OsmQuelle::art($elemente[$r]['tags']) !== null
-            && ($elemente[$r]['tags']['addr:city'] ?? '') === 'Uffenheim' && !isset($namen[self::norm($elemente[$r]['tags']['name'])]));
+            && ($elemente[$r]['tags']['addr:city'] ?? '') === \humhub\modules\designwahl\components\Gemeinde::name() && !isset($namen[self::norm($elemente[$r]['tags']['name'])]));
         $this->stdout(($probe ? 'Probelauf: ' : '') . "$geaendert aktualisiert, $hinweise mit Hinweis, " . count($offen)
-            . " Betriebe in OSM mit Uffenheimer Adresse noch nicht im Verzeichnis"
+            .  " Betriebe in OSM mit " . \humhub\modules\designwahl\components\Gemeinde::adjektiv() . " Adresse noch nicht im Verzeichnis"
             . ($offen ? ' (' . implode(', ', array_slice(array_map(fn($r) => $elemente[$r]['tags']['name'], $offen), 0, 10)) . ')' : '') . "\n");
         Yii::$app->cache->delete('ki-link-domains');
         return ExitCode::OK;
@@ -389,7 +389,7 @@ class GewerbeController extends Controller
                 continue;
             }
             $adresse = OsmQuelle::adresse($e['tags']);
-            if (!OsmQuelle::inUffenheim($e, $adresse)) {
+            if (!OsmQuelle::inGemeinde($e, $adresse)) {
                 continue;
             }
             $schluessel = self::norm($e['tags']['name']);
@@ -513,7 +513,7 @@ class GewerbeController extends Controller
     {
         $leer = ['gasthof', 'gasthaus', 'landgasthof', 'restaurant', 'hotel', 'cafe', 'café', 'cafè', 'konditorei', 'bäckerei',
             'backhaus', 'pizzeria', 'eiscafé', 'eiscafe', 'imbiss', 'zum', 'zur', 'zu', 'der', 'die', 'das', 'und', 'am', 'im',
-            'uffenheim', 'gmbh', 'co', 'kg', 'ferienwohnung', 'campingplatz', 'camping', 'döner', 'kebap', 'kebab'];
+            mb_strtolower(\humhub\modules\designwahl\components\Gemeinde::name()), 'gmbh', 'co', 'kg', 'ferienwohnung', 'campingplatz', 'camping', 'döner', 'kebap', 'kebab'];
         return array_values(array_diff(array_filter(explode(' ', self::norm($name)), fn($w) => mb_strlen($w) > 2), $leer));
     }
 

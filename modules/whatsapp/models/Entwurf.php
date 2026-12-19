@@ -148,7 +148,7 @@ class Entwurf extends ActiveRecord
             return [];
         }
         $words = fn($s) => array_filter(preg_split('/[^\p{L}\p{N}]+/u', mb_strtolower($s)), fn($w) => mb_strlen($w) >= 5
-            && !in_array($w, ['uffenheim', 'uffenheimer', 'veranstaltung', 'bürgerliste'], true)); // Allerweltswörter zählen nicht als Übereinstimmung
+            && !in_array($w, [mb_strtolower(\humhub\modules\designwahl\components\Gemeinde::name()), mb_strtolower(\humhub\modules\designwahl\components\Gemeinde::adjektiv()), 'veranstaltung', 'bürgerliste'], true)); // Allerweltswörter zählen nicht als Übereinstimmung
         $mine = $words($this->titel);
         $day = $start->format('Y-m-d');
         $found = [];
@@ -259,7 +259,7 @@ class Entwurf extends ActiveRecord
     /** Bild von uffenheim.de laden und anhängen (nur von dort, nur Rasterbilder) */
     private static function bildLaden(CalendarEntry $entry, string $url, ?string $text): void
     {
-        if (!preg_match('#^https://(www\.)?uffenheim\.de/#', $url)) {
+        if (!preg_match('#^https://(www\.)?' . preg_quote(\humhub\modules\designwahl\components\Gemeinde::webName(), '#') . '/#', $url)) {
             return;
         }
         $ch = curl_init($url);

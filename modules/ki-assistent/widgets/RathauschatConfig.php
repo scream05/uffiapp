@@ -48,7 +48,7 @@ class RathauschatConfig extends Widget
             '{n} warten vor dir',
             'Rathaus',
             'Rathaus-Chat',
-            'Schreib direkt mit Mitarbeitenden der Stadtverwaltung Uffenheim.',
+            'Schreib direkt mit Mitarbeitenden der {ort_art}verwaltung {ort}.',
             'Sende …',
             'Senden',
             'Uffi antwortet dir sofort automatisch, soweit er kann.',
@@ -75,7 +75,7 @@ class RathauschatConfig extends Widget
             }
             $texte = [];
             foreach (self::TEXTE as $k) {
-                $texte[$k] = Yii::t('KiAssistentModule.base', $k);
+                $texte[$k] = \humhub\modules\designwahl\components\Gemeinde::t('KiAssistentModule.base', $k);
             }
             $cfg = ['urls' => $urls, 'texte' => $texte, 'datenschutz' => Url::to(['/legal/page/view', 'pageKey' => 'privacy'])];
             $this->view->registerJs('window.rathauschatConfig = ' . json_encode($cfg, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) . ';',

@@ -18,7 +18,7 @@ use humhub\modules\nachbarnhelfen\Module;
 use humhub\modules\ui\icon\widgets\Icon;
 use yii\helpers\Url;
 
-$t = fn(string $text, array $p = []) => Yii::t('NachbarnhelfenModule.base', $text, $p);
+$t = fn(string $text, array $p = []) => \humhub\modules\designwahl\components\Gemeinde::t('NachbarnhelfenModule.base', $text, $p);
 $f = Yii::$app->formatter;
 $basis = '/nachbarnhelfen/index/';
 $liste = fn(array $p = []) => $space->createUrl($basis . 'index', array_filter($p + ['art' => $art, 'kategorie' => $kategorie, 'ortsteil' => $ortsteil]));
@@ -100,7 +100,7 @@ $kontaktErlaubt = function ($user) {
                 <?= Html::dropDownList('kategorie', $kategorie,
                     ['' => $t('Alle Kategorien')] + array_combine(Module::KATEGORIEN, array_map([Module::class, 'kategorieText'], Module::KATEGORIEN)),
                     ['aria-label' => $t('Kategorie')]) ?>
-                <?= Html::dropDownList('ortsteil', $ortsteil, ['' => $t('Alle Ortsteile')] + array_combine(Module::ORTSTEILE, Module::ORTSTEILE),
+                <?= Html::dropDownList('ortsteil', $ortsteil, ['' => $t('Alle Ortsteile')] + array_combine(Module::ortsteile(), Module::ortsteile()),
                     ['aria-label' => $t('Ortsteil')]) ?>
                 <button type="submit" class="btn btn-default"><?= Html::encode($t('Anzeigen')) ?></button>
             </form>
@@ -197,13 +197,15 @@ $kontaktErlaubt = function ($user) {
                 </div>
             <?php endif ?>
 
+            <?php if (Module::nbh('telefon') !== ''): ?>
             <div class="nh-karte nh-nbh">
-                <h2><?= Html::encode($t('Organisierte Hilfe: Nachbarschaftshilfe Uffenheim')) ?></h2>
-                <p><?= Html::encode($t('Die Nachbarschaftshilfe der Stadt vermittelt geprüfte, versicherte Helferinnen und Helfer – zum Beispiel für begleitete Fahrten oder Einkäufe. Bitte 2–3 Tage Vorlauf einplanen.')) ?></p>
-                <a class="nh-tel" href="tel:<?= Html::encode(str_replace(' ', '', Module::NBH_TELEFON)) ?>"><?= Icon::get('phone') ?> <?= Html::encode(Module::NBH_TELEFON) ?></a>
-                <p class="nh-klein"><?= Html::encode($t('auch per WhatsApp')) ?> · <?= Html::mailto(Html::encode(Module::NBH_MAIL), Module::NBH_MAIL) ?> ·
-                    <?= Html::a(Html::encode($t('mehr auf uffenheim.de')), Module::NBH_URL, ['target' => '_blank', 'rel' => 'noopener']) ?></p>
+                <h2><?= Html::encode($t('Organisierte Hilfe: {nbh}', ['nbh' => Module::nbh('name')])) ?></h2>
+                <p><?= Html::encode($t('Die Nachbarschaftshilfe der {ort_art} vermittelt geprüfte, versicherte Helferinnen und Helfer – zum Beispiel für begleitete Fahrten oder Einkäufe. Bitte 2–3 Tage Vorlauf einplanen.')) ?></p>
+                <a class="nh-tel" href="tel:<?= Html::encode(str_replace(' ', '', Module::nbh('telefon'))) ?>"><?= Icon::get('phone') ?> <?= Html::encode(Module::nbh('telefon')) ?></a>
+                <p class="nh-klein"><?= Html::encode($t('auch per WhatsApp')) ?> · <?= Html::mailto(Html::encode(Module::nbh('mail')), Module::nbh('mail')) ?> ·
+                    <?= Html::a(Html::encode($t('mehr auf {website}')), Module::nbh('url'), ['target' => '_blank', 'rel' => 'noopener']) ?></p>
             </div>
+            <?php endif ?>
 
             <div class="nh-karte">
                 <h2><?= Html::encode($t('So funktioniert’s')) ?></h2>

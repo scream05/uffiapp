@@ -31,10 +31,9 @@ class Module extends \humhub\components\Module
     /**
      * Links in Uffis Antworten sind nur zu diesen Seiten klickbar (Endung der Domain); alle anderen Adressen
      * erscheinen als Text. Schützt davor, dass eingeschleuste Texte (Beiträge, Meldungen) Phishing-Links empfehlen.
-     * Dazu kommen die Websites der Vereine aus dem Vereinsverzeichnis.
+     * Dazu kommen die Websites der Vereine aus dem Vereinsverzeichnis und vorne die Domains aus dem Gemeinde-Profil (link_domains).
      */
     public array $linkDomains = [
-        'rundumuffni.de', 'uffenheim.de', 'stadtwerke-uffenheim.de',
         'bayern.de', 'bund.de', 'gov.de', 'bayernportal.de', 'komuna.net', 'kreis-nea.de', 'terminland.de',
         'personalausweisportal.de', 'bundesjustizamt.de', 'bundespolizei.de', 'auswaertiges-amt.de', 'personenstandsrecht.de',
         'datenschutz-bayern.de', 'digitale-verwaltung.de', 'buergerdienste-online.de', 'little-bird.de', 'vvm-info.de',
@@ -45,12 +44,26 @@ class Module extends \humhub\components\Module
     /**
      * Online-Terminbuchung der Stadt (Bürgerbüro: Einwohnermeldeamt, Pass-, Standes-, Gewerbe-, Ordnungsamt, Fundsachen).
      * Die Buchung läuft bei der Stadt; wir verlinken nur. Ändert die Stadt die Adresse: hier anpassen und
-     * scripts/run-setup.sh rathaus-termin erneut ausführen (Menüpunkt im Space „Rathaus Uffenheim“).
+     * scripts/run-setup.sh rathaus-termin erneut ausführen (Menüpunkt im Rathaus-Space).
+     * Leer = aus dem Gemeinde-Profil (verwaltung.termin_url); ohne Terminbuchung bietet Uffi das Werkzeug nicht an.
      */
-    public string $terminlandUrl = 'https://www.terminland.de/uffenheim/?m=38075';
+    public string $terminlandUrl = '';
 
-    /** Bereiche, die man bei Terminland auswählen kann */
-    public array $terminlandAemter = ['Einwohnermeldeamt', 'Passamt', 'Standesamt', 'Gewerbeamt', 'Ordnungsamt', 'Fundsachen'];
+    /** Bereiche, die man bei Terminland auswählen kann (leer = verwaltung.termin_aemter aus dem Gemeinde-Profil) */
+    public array $terminlandAemter = [];
+
+    public function init()
+    {
+        parent::init();
+        $g = \humhub\modules\designwahl\components\Gemeinde::class;
+        $this->linkDomains = array_values(array_unique(array_merge((array)$g::get('link_domains', []), $this->linkDomains)));
+        if ($this->terminlandUrl === '') {
+            $this->terminlandUrl = (string)$g::verwaltung('termin_url');
+        }
+        if ($this->terminlandAemter === []) {
+            $this->terminlandAemter = (array)$g::verwaltung('termin_aemter');
+        }
+    }
 
     /** Wählbare KI-Anbieter (Schlüssel → Anzeigename) */
     public const ANBIETER = [

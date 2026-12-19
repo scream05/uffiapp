@@ -2,7 +2,7 @@
 
 return [
     'Mitteilungsblatt' => 'Town bulletin',
-    '<strong>Mitteilungsblatt</strong> der Stadt Uffenheim' => '<strong>Town bulletin</strong> of Uffenheim',
+    '<strong>Mitteilungsblatt</strong> der {ort_voll}' => '<strong>Town bulletin</strong> of {ort}',
     'Erscheint alle 14 Tage und wird an alle Haushalte verteilt.' => 'Comes out every 14 days and is delivered to all households.',
     'Alle Termine' => 'All dates',
     'In allen Ausgaben suchen, z. B. Kirchweih, Sperrung, Bauplatz' => 'Search all issues, e.g. Kirchweih, Sperrung, Bauplatz',
@@ -63,7 +63,7 @@ return [
     '{n} von {m} Ausgaben durchgesehen.' => '{n} of {m} issues checked.',
     'Öffentliche Zustellung' => 'Public service of documents',
     'Original im Amtsblatt' => 'Original in the gazette',
-    'Rechtsverbindlich ist allein die Bekanntmachung im Amtsblatt der Stadt Uffenheim (Mitteilungsblatt) bzw. an der Amtstafel im Rathaus. Maßgeblich für Fristen ist das Original.' => 'Only the notice in the official gazette of the town of Uffenheim (Mitteilungsblatt) or on the notice board in the town hall is legally binding. The original is decisive for deadlines.',
+    'Rechtsverbindlich ist allein die Bekanntmachung im Amtsblatt der {ort_voll} (Mitteilungsblatt) bzw. an der Amtstafel im Rathaus. Maßgeblich für Fristen ist das Original.' => 'Only the notice in the official gazette of the {ort_voll} (Mitteilungsblatt) or on the notice board in the town hall is legally binding. The original is decisive for deadlines.',
     'Satzung' => 'Bylaw (Satzung)',
     'Sonstiges' => 'Other',
     '<strong>Amtliche Bekanntmachungen</strong> der Stadt Uffenheim' => '<strong>Official notices</strong> of the town of Uffenheim',
@@ -76,5 +76,5 @@ return [
     'Fälligkeiten, Fundsachen, Schließtage, Vermietungen u. Ä. – stehen im Amtsblatt oft bei den Bekanntmachungen' => 'Due dates, lost property, closing days, rentals etc. – often printed among the notices in the gazette',
     'Zurück zu den Bekanntmachungen' => 'Back to the notices',
     'Zurück zur Suche' => 'Back to search',
-    '<strong>Amtliche Bekanntmachungen</strong> der Stadt Uffenheim – nichtamtliche Übersicht' => '<strong>Official notices</strong> of the town of Uffenheim – unofficial overview',
+    '<strong>Amtliche Bekanntmachungen</strong> der {ort_voll} – nichtamtliche Übersicht' => '<strong>Official notices</strong> of the {ort_voll} – unofficial overview',
 ];

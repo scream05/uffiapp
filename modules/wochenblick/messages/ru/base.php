@@ -21,7 +21,7 @@ return [
     // Ansicht
     'Einstellungen' => 'Настройки',
     // Inhalt (Mail und Seite)
-    'Das steht in {ort} an ({von} bis {bis}):' => 'Что происходит в {ort} ({von} – {bis}):',
+    'Das steht in {ort} an ({von} bis {bis}):' => 'Что происходит в {ort_de} ({von} – {bis}):',
     'Wetter am Wochenende' => 'Погода на выходных',
     '{mm} mm Regen' => 'дождь {mm} мм',
     'Veranstaltungen' => 'Мероприятия',

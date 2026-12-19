@@ -12,6 +12,10 @@ class Module extends \humhub\components\Module
         parent::init();
         $this->spaceUrl = $this->spaceUrl ?: \humhub\modules\designwahl\components\Gemeinde::space('rathaus');
         $this->freigabeSpaces = $this->freigabeSpaces ?: [\humhub\modules\designwahl\components\Gemeinde::space('rathaus')];
+        $g = \humhub\modules\designwahl\components\Gemeinde::class;
+        $this->orgKey = $this->orgKey ?: (string)$g::get('ris.org_key', '');
+        $this->risUrl = $this->risUrl ?: (string)$g::get('ris.url', '');
+        $this->mandant = $this->mandant ?: (int)$g::get('ris.mandant_id', 0);
     }
 
     /** /stadtrat leitet in den Space weiter */
@@ -34,11 +38,11 @@ class Module extends \humhub\components\Module
 
     /** Ratsinformationssystem der VG Uffenheim (komuna/KIC): öffentliche Gast-Schnittstelle */
     public string $api = 'https://risapi3.komuna.net/';
-    public string $orgKey = 'RIS52';
-    public string $risUrl = 'https://ris.komuna.net/vguffenheim';
+    public string $orgKey = ''; // leer = ris.org_key aus dem Gemeinde-Profil
+    public string $risUrl = ''; // leer = ris.url aus dem Gemeinde-Profil
 
-    /** Mandant „Stadt Uffenheim“ im RIS (die VG führt dort auch ihre Mitgliedsgemeinden) */
-    public int $mandant = 757;
+    /** Mandant der Gemeinde im RIS (die VG führt dort auch ihre Mitgliedsgemeinden); 0 = ris.mandant_id aus dem Profil */
+    public int $mandant = 0;
 
     /** Abgerufener Zeitraum: so viele Tage zurück und voraus */
     public int $tageZurueck = 400;

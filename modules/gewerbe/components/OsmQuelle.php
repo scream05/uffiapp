@@ -11,7 +11,10 @@ use Yii;
  */
 class OsmQuelle
 {
-    private const UA = 'uffni.app Gewerbeverzeichnis (app@rundumuffni.de)';
+    private static function ua(): string
+    {
+        return parse_url(\humhub\modules\designwahl\components\Gemeinde::plattform('url'), PHP_URL_HOST) . ' Gewerbeverzeichnis (' . \humhub\modules\designwahl\components\Gemeinde::plattform('mail') . ')';
+    }
     private const OVERPASS = 'https://overpass-api.de/api/interpreter';
     /** Stadtgebiet mit Ortsteilen und etwas Rand; ob ein Betrieb wirklich in Uffenheim liegt, entscheidet die Adresse */
     private const BBOX = '49.46,10.10,49.62,10.36';
@@ -24,12 +27,6 @@ class OsmQuelle
         '["tourism"~"^(hotel|guest_house|apartment|camp_site|chalet)$"]["name"]',
     ];
 
-    /** Ortsteile (Ortsmitte laut OpenStreetMap) – der nächstgelegene im Umkreis von 1,5 km */
-    public const ORTSTEILE = [
-        'Uffenheim' => [49.5448, 10.2305], 'Brackenlohr' => [49.5456, 10.1751], 'Custenlohr' => [49.5135, 10.2433],
-        'Langensteinach' => [49.4966, 10.1785], 'Rudolzhofen' => [49.5242, 10.2711], 'Uttenhofen' => [49.5435, 10.2673],
-        'Wallmersbach' => [49.5224, 10.1740], 'Welbhausen' => [49.5277, 10.2120],
-    ];
 
     /** Keine Betriebe im Sinne des Verzeichnisses (Behörden, Kirche, Vereine …) */
     private const OHNE = [
@@ -144,7 +141,7 @@ class OsmQuelle
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_POST => true,
             CURLOPT_POSTFIELDS => http_build_query(['data' => $abfrage]),
-            CURLOPT_USERAGENT => self::UA,
+            CURLOPT_USERAGENT => self::ua(),
             CURLOPT_TIMEOUT => 90,
         ]);
         $body = curl_exec($ch);
@@ -189,30 +186,34 @@ class OsmQuelle
         return $strasse . ($ort !== '' ? ", $ort" : '');
     }
 
-    /** Liegt das Objekt in der Stadt Uffenheim? Nach Adresse, sonst über Nominatim (gedrosselt) */
-    public static function inUffenheim(array $e, ?string &$adresse): bool
+    /** Liegt das Objekt in der Gemeinde (Profil)? Nach Adresse, sonst über Nominatim (gedrosselt) */
+    public static function inGemeinde(array $e, ?string &$adresse): bool
     {
         $t = $e['tags'];
-        // Die Postleitzahl 97215 haben auch Nachbargemeinden – nur der Ortsname zählt, sonst Nominatim fragen
+        $ort = \humhub\modules\designwahl\components\Gemeinde::name();
+        $plz = (string)\humhub\modules\designwahl\components\Gemeinde::get('plz', '');
+        // Die Postleitzahl haben oft auch Nachbargemeinden – nur der Ortsname zählt, sonst Nominatim fragen
         if (isset($t['addr:city'])) {
-            return $t['addr:city'] === 'Uffenheim' && ($t['addr:postcode'] ?? '97215') === '97215';
+            return $t['addr:city'] === $ort && ($t['addr:postcode'] ?? $plz) === $plz;
         }
         $treffer = Osm::addressThrottled((float)$e['lat'], (float)$e['lon']);
-        if (!is_string($treffer) || !str_ends_with($treffer, 'Uffenheim')) {
+        if (!is_string($treffer) || !str_ends_with($treffer, $ort)) {
             return false;
         }
         // Straßennummern („NEA 51“, „B 13“) sind keine brauchbare Adresse
         if ($adresse === null && str_contains($treffer, ',') && !preg_match('/^(NEA|B|St|A|K|ST)\s?\d/u', $treffer)) {
-            $adresse = str_replace(', Uffenheim', ', 97215 Uffenheim', $treffer);
+            $adresse = str_replace(", $ort", ", $plz $ort", $treffer);
         }
         return true;
     }
 
+    /** Nächstgelegener Ortsteil im Umkreis von 1,5 km (Ortsmitten aus dem Profil), sonst der Hauptort */
     public static function ortsteil(float $lat, float $lng): string
     {
-        $best = 'Uffenheim';
+        $mitten = \humhub\modules\designwahl\components\Gemeinde::ortsteilMitten();
+        $best = array_key_first($mitten);
         $min = 1.5;
-        foreach (self::ORTSTEILE as $name => [$la, $lo]) {
+        foreach ($mitten as $name => [$la, $lo]) {
             $km = sqrt((($lat - $la) * 111.2) ** 2 + (($lng - $lo) * 72.3) ** 2);
             if ($km < $min) {
                 [$best, $min] = [$name, $km];

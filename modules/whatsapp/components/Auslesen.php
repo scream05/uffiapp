@@ -38,7 +38,7 @@ class Auslesen
         $content[] = ['text' => "Begleittext der Nachricht:\n" . ($text !== '' ? $text : '(kein Text)')];
 
         $wochentage = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
-        $system = 'Du liest Veranstaltungen aus Beiträgen, die in der WhatsApp-Community von Uffenheim (Mittelfranken) '
+        $system = 'Du liest Veranstaltungen aus Beiträgen, die in der WhatsApp-Community von ' . \humhub\modules\designwahl\components\Gemeinde::name() . ' (' . \humhub\modules\designwahl\components\Gemeinde::get('region', 'Bayern') . ') '
             . 'geteilt wurden: meist ein Plakat oder Flyer als Bild, oft mit kurzem Text. Heute ist '
             . $wochentage[(int)date('w')] . ', der ' . date('d.m.Y') . ". Übertrage die Angaben ins Werkzeug termine_eintragen.\n\n"
             . "Regeln:\n"
@@ -48,7 +48,7 @@ class Auslesen
             . "- Einzelne, auseinanderliegende Termine (Reihe, Kurs, z. B. 18.10., 15.11. und 06.12.): je Datum ein eigener Eintrag mit gleichem Titel, Ort und gleicher Beschreibung, ohne ende_datum; in die Beschreibung „Weitere Termine: …“ mit den übrigen Daten.\n"
             . "- Verschiedene, voneinander unabhängige Veranstaltungen auf einem Bild (z. B. Jahresprogramm eines Vereins): je Veranstaltung ein Eintrag.\n"
             . "- „ab 19 Uhr“ ist der Beginn; Einlass nur, wenn kein Beginn genannt ist. Uhrzeiten als HH:MM (24 Std.).\n"
-            . "- Ort möglichst vollständig (Gebäude/Lokal, Straße, Ort); Ortsteile von Uffenheim mit „Uffenheim-“ voranstellen ist nicht nötig.\n"
+            . "- Ort möglichst vollständig (Gebäude/Lokal, Straße, Ort); Ortsteile von " . \humhub\modules\designwahl\components\Gemeinde::name() . " mit „" . \humhub\modules\designwahl\components\Gemeinde::name() . "-“ voranstellen ist nicht nötig.\n"
             . "- Beschreibung: kurzer, sachlicher Text auf Deutsch (Markdown erlaubt) aus Plakat und Text: Programm, Eintritt, Vorverkauf, Anmeldung, Kontakt der Veranstalter, Hinweise. Keine Telefonnummern oder Adressen von Privatpersonen außer als ausdrücklich angegebener Veranstalterkontakt.\n"
             . "- Titel kurz und aussagekräftig, ohne Datum.\n"
             . "- kategorie nur aus der Liste wählen, sonst weglassen. „Feste & Kerwa“: Kirchweih/Kerwa/Kärwa/Kirwa und alle Programmpunkte davon (Umzug, Tanz, Baumaufstellen, Kerwa-Montag usw.), Feste, Märkte, Häckerstuben und Weinstuben. „Kultur & Musik“: Konzerte, Theater, Kabarett, Kino, Gottesdienste und kirchliche Veranstaltungen, Museen. „Kinder & Familie“: auch Schulveranstaltungen. „Vereine & Sport“: Vereinsfeste, Versammlungen, Jubiläen, Sport. „Vorträge & Kurse“: Vorträge, Kurse und alles Übrige.\n"

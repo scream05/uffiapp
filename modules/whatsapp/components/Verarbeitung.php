@@ -21,11 +21,15 @@ use yii\base\Event;
 class Verarbeitung
 {
     /** Hinweis an Absender, die etwas anderes als Bild, PDF oder Text schicken oder nur „Hallo“ schreiben */
-    public const HILFE = "Hallo! Das ist die Termin-Nummer von rundumuffni.de 🗓️\n\n"
-        . "Leite uns einfach den Beitrag mit der Veranstaltung aus der WhatsApp-Community weiter – am besten das Plakat "
-        . "als Bild, gern mit Text. Wir lesen Datum, Uhrzeit und Ort aus und stellen den Termin nach kurzer Prüfung in den "
-        . "Kalender auf https://uffni.app.\n\nBilder und Texte, die du schickst, werden dafür von einer KI "
-        . "ausgewertet. Datenschutz: https://uffni.app/legal/page/view?pageKey=privacy";
+    public static function hilfe(): string
+    {
+        $g = \humhub\modules\designwahl\components\Gemeinde::class;
+        return "Hallo! Das ist die Termin-Nummer von " . $g::plattform('name') . " 🗓️\n\n"
+            . "Leite uns einfach den Beitrag mit der Veranstaltung aus der WhatsApp-Community weiter – am besten das Plakat "
+            . "als Bild, gern mit Text. Wir lesen Datum, Uhrzeit und Ort aus und stellen den Termin nach kurzer Prüfung in den "
+            . "Kalender auf " . $g::plattform('url') . ".\n\nBilder und Texte, die du schickst, werden dafür von einer KI "
+            . "ausgewertet. Datenschutz: " . $g::plattform('url') . "/legal/page/view?pageKey=privacy";
+    }
 
     /** Vor dem Speichern im Termin-Eingang; wer die Nachricht übernimmt, setzt $handled (z. B. Bauhof-Mitarbeiter) */
     public const EVENT_EMPFANGEN = 'empfangen';
@@ -238,7 +242,7 @@ class Verarbeitung
         // Nur „Hallo“, Sticker, Sprachnachricht o. Ä.: Hilfe statt KI-Auswertung
         if ($medien === [] && (mb_strlen($text) < 40 || !preg_match('/\d/', $text))) {
             $markieren(Nachricht::STATUS_IGNORIERT, 'Kein Plakat und kein Text mit Datum');
-            self::antworten($first->wa_id, self::HILFE, $log);
+            self::antworten($first->wa_id, self::hilfe(), $log);
             $log("· Gruppe {$first->gruppe}: kein Plakat/Datum, Hilfe gesendet");
             return;
         }
@@ -280,7 +284,7 @@ class Verarbeitung
         if ($entwuerfe) {
             $liste = implode("\n", array_map(fn(Entwurf $e) => '• ' . $e->titel . ' – ' . self::wann($e), $entwuerfe));
             self::antworten($first->wa_id, "Danke! Erkannt:\n$liste\n\nWir prüfen kurz und stellen "
-                . (count($entwuerfe) > 1 ? 'die Termine' : 'den Termin') . " dann in den Kalender von rundumuffni.de. "
+                . (count($entwuerfe) > 1 ? 'die Termine' : 'den Termin') . " dann in den Kalender von " . \humhub\modules\designwahl\components\Gemeinde::plattform('name') . ". "
                 . "Du bekommst eine Nachricht, sobald es so weit ist.", $log);
             self::benachrichtigen($entwuerfe[0], $space);
         } else {

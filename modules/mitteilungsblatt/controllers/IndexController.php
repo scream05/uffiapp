@@ -153,7 +153,7 @@ class IndexController extends ContentContainerController
     public function actionPdf($id, $download = 0)
     {
         $a = $this->ausgabe($id);
-        return Yii::$app->response->sendFile($a->pdfPfad, "Mitteilungsblatt-Uffenheim-{$a->name}.pdf", [
+        return Yii::$app->response->sendFile($a->pdfPfad, "Mitteilungsblatt-" . \humhub\modules\designwahl\components\Gemeinde::name() . "-{$a->name}.pdf", [
             'mimeType' => 'application/pdf',
             'inline' => !$download,
         ]);

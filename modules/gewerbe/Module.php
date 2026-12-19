@@ -15,7 +15,7 @@ class Module extends ContentContainerModule
     public $resourcesPath = 'resources';
 
     /** Antwortadresse für Mails an Verfasser (Ablehnung eines Beitrags) */
-    public string $kontaktMail = 'app@rundumuffni.de';
+    public string $kontaktMail = ''; // leer = Mail des Betreibers aus dem Gemeinde-Profil
 
     /** Gutscheine: so lange zeigt die Bestätigung nach dem Einlösen die Live-Ansicht */
     public int $bestaetigungMinuten = 15;
@@ -42,10 +42,19 @@ class Module extends ContentContainerModule
         'Sonstiges',
     ];
 
-    public array $ortsteile = [
-        'Uffenheim', 'Brackenlohr', 'Custenlohr', 'Langensteinach', 'Rudolzhofen', 'Uttenhofen', 'Wallmersbach',
-        'Welbhausen', 'Region',
-    ];
+    /** Auswahl „Ort“ der Betriebe (leer = Ortsteile aus dem Gemeinde-Profil + „Region“) */
+    public array $ortsteile = [];
+
+    public function init()
+    {
+        parent::init();
+        if ($this->ortsteile === []) {
+            $this->ortsteile = array_merge(array_keys(\humhub\modules\designwahl\components\Gemeinde::ortsteilMitten()), ['Region']);
+        }
+        if ($this->kontaktMail === '') {
+            $this->kontaktMail = \humhub\modules\designwahl\components\Gemeinde::plattform('mail');
+        }
+    }
 
     /** Branche zur Anzeige übersetzt (gespeichert und gefiltert wird immer der deutsche Wert) */
     public static function kategorieLabel(?string $kategorie): string

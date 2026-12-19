@@ -39,7 +39,7 @@ for ($i = count($socialRows); $i < min(Betrieb::MAX_SOCIAL, count($socialRows) +
         </div>
         <?= $form->field($betrieb, 'angebot')->textInput(['maxlength' => 500, 'placeholder' => Yii::t('GewerbeModule.base', 'z. B. Brot, Torten, Catering, Frühstück')])
             ->hint(Yii::t('GewerbeModule.base', 'Mit Komma getrennt; danach wird auch gesucht.')) ?>
-        <?= $form->field($betrieb, 'adresse')->textInput(['placeholder' => Yii::t('GewerbeModule.base', 'z. B. Marktplatz 1, 97215 Uffenheim'), 'autocomplete' => 'street-address']) ?>
+        <?= $form->field($betrieb, 'adresse')->textInput(['placeholder' => \humhub\modules\designwahl\components\Gemeinde::t('GewerbeModule.base', 'z. B. Marktplatz 1, {plz} {ort_de}'), 'autocomplete' => 'street-address']) ?>
         <fieldset class="form-group gw-zeiten-form">
             <legend style="font-size:1rem;font-weight:600;margin-bottom:4px"><?= Yii::t('GewerbeModule.base', 'Öffnungszeiten') ?></legend>
             <p class="help-block" style="margin-top:0"><?= Yii::t('GewerbeModule.base', 'Je Tag bis zu zwei Zeitspannen, z. B. 08:00–12:00 und 14:00–18:00. Leer = geschlossen.') ?>

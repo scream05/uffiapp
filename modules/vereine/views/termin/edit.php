@@ -41,7 +41,7 @@ $isNew = $form->entry->isNewRecord;
             <div class="col-xs-7 col-sm-4"><?= $f->field($form, 'ende_datum')->input('date')->hint(Yii::t('VereineModule.base', 'leer = gleicher Tag')) ?></div>
             <div class="col-xs-5 col-sm-2 termin-zeit"><?= $f->field($form, 'ende_zeit')->input('time')->hint(Yii::t('VereineModule.base', 'leer = 2 Std.')) ?></div>
         </div>
-        <?= $f->field($form, 'ort')->textInput(['maxlength' => 255, 'placeholder' => Yii::t('VereineModule.base', 'z. B. Sportheim Uffenheim, Am Sportplatz 1')]) ?>
+        <?= $f->field($form, 'ort')->textInput(['maxlength' => 255, 'placeholder' => \humhub\modules\designwahl\components\Gemeinde::t('VereineModule.base', 'z. B. Sportheim {ort_de}, Am Sportplatz 1')]) ?>
         <?= $f->field($form, 'beschreibung')->widget(RichTextField::class, [
             'placeholder' => Yii::t('VereineModule.base', 'Programm, Eintritt, Anmeldung …'),
             'exclude' => ['mention', 'oembed', 'upload'],

@@ -39,7 +39,7 @@ $logo = $isNew ? null : $verein->getLogo();
             'pluginOptions' => ['maxHeight' => '400px'],
         ]) ?>
         <?php if (!$isNew): ?><p class="help-block" style="margin-top:-8px"><?= Yii::t('VereineModule.base', 'Bilder kannst du direkt in den Text einfügen. Nur eigene Fotos oder Fotos mit Erlaubnis; bei Personen bitte deren Einverständnis.') ?></p><?php endif ?>
-        <?= $form->field($verein, 'treffpunkt')->textInput(['placeholder' => Yii::t('VereineModule.base', 'z. B. Sportheim, Am Sportplatz 1, 97215 Uffenheim')]) ?>
+        <?= $form->field($verein, 'treffpunkt')->textInput(['placeholder' => \humhub\modules\designwahl\components\Gemeinde::t('VereineModule.base', 'z. B. Sportheim, Am Sportplatz 1, {plz} {ort_de}')]) ?>
         <div class="row">
             <div class="col-sm-4"><?= $form->field($verein, 'website')->textInput(['placeholder' => 'https://…']) ?></div>
             <div class="col-sm-4"><?= $form->field($verein, 'email')->textInput(['type' => 'email', 'placeholder' => 'info@…']) ?></div>

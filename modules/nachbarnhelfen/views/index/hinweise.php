@@ -7,7 +7,7 @@
 use humhub\helpers\Html;
 use humhub\modules\nachbarnhelfen\Module;
 
-$t = fn(string $text, array $p = []) => Yii::t('NachbarnhelfenModule.base', $text, $p);
+$t = fn(string $text, array $p = []) => \humhub\modules\designwahl\components\Gemeinde::t('NachbarnhelfenModule.base', $text, $p);
 $punkte = fn(array $zeilen) => '<ul>' . implode('', array_map(fn($z) => '<li>' . Html::encode($z) . '</li>', $zeilen)) . '</ul>';
 ?>
 <?= $this->render('_stil') ?>
@@ -46,13 +46,15 @@ $punkte = fn(array $zeilen) => '<ul>' . implode('', array_map(fn($z) => '<li>' .
             ]) ?>
         </section>
 
+        <?php if (Module::nbh('telefon') !== ''): ?>
         <section class="nh-karte nh-abschnitt nh-nbh">
-            <h2><?= Html::encode($t('Wann die Nachbarschaftshilfe Uffenheim der richtige Weg ist')) ?></h2>
-            <p><?= Html::encode($t('Die Nachbarschaftshilfe der Stadt Uffenheim vermittelt ausgewählte Ehrenamtliche mit Führungszeugnis, versichert über die Stadt. Sie ist gut, wenn du niemanden kennst, lieber telefonierst oder eine begleitete Fahrt brauchst. Fahrten kosten dort einen kleinen Beitrag.')) ?></p>
-            <p><a class="nh-tel" href="tel:<?= Html::encode(str_replace(' ', '', Module::NBH_TELEFON)) ?>"><?= Html::encode(Module::NBH_TELEFON) ?></a>
-                <span class="nh-klein"> · <?= Html::encode($t('auch per WhatsApp')) ?> · <?= Html::mailto(Html::encode(Module::NBH_MAIL), Module::NBH_MAIL) ?> ·
-                <?= Html::a(Html::encode($t('mehr auf uffenheim.de')), Module::NBH_URL, ['target' => '_blank', 'rel' => 'noopener']) ?></span></p>
+            <h2><?= Html::encode($t('Wann die {nbh} der richtige Weg ist', ['nbh' => Module::nbh('name')])) ?></h2>
+            <p><?= Html::encode($t('Die Nachbarschaftshilfe der {ort_voll} vermittelt ausgewählte Ehrenamtliche mit Führungszeugnis, versichert über die {ort_art}. Sie ist gut, wenn du niemanden kennst, lieber telefonierst oder eine begleitete Fahrt brauchst. Fahrten kosten dort einen kleinen Beitrag.')) ?></p>
+            <p><a class="nh-tel" href="tel:<?= Html::encode(str_replace(' ', '', Module::nbh('telefon'))) ?>"><?= Html::encode(Module::nbh('telefon')) ?></a>
+                <span class="nh-klein"> · <?= Html::encode($t('auch per WhatsApp')) ?> · <?= Html::mailto(Html::encode(Module::nbh('mail')), Module::nbh('mail')) ?> ·
+                <?= Html::a(Html::encode($t('mehr auf {website}')), Module::nbh('url'), ['target' => '_blank', 'rel' => 'noopener']) ?></span></p>
         </section>
+        <?php endif ?>
 
         <section class="nh-karte nh-abschnitt">
             <h2><?= Html::encode($t('Pflege ist etwas anderes')) ?></h2>
@@ -64,7 +66,7 @@ $punkte = fn(array $zeilen) => '<ul>' . implode('', array_map(fn($z) => '<li>' .
             <?= $punkte([
                 $t('Einträge sehen nur Mitglieder dieses Bereichs. Angezeigt werden dein Name, der Ortsteil und dein Text.'),
                 $t('Einträge laufen nach {n} Tagen ab und werden {m} Tage danach automatisch gelöscht. Du kannst sie jederzeit selbst löschen.', ['n' => $modul->laufzeitTage, 'm' => $modul->loeschenNachTagen]),
-                $t('Nachrichten laufen über die persönlichen Nachrichten der Uffni.App und sind nur für euch beide sichtbar.'),
+                $t('Nachrichten laufen über die persönlichen Nachrichten der {plattform} und sind nur für euch beide sichtbar.'),
             ]) ?>
         </section>
     </div>

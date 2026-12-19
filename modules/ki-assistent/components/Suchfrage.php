@@ -49,7 +49,7 @@ class Suchfrage
     {
         /** @var \humhub\modules\kiAssistent\Module $module */
         $module = Yii::$app->getModule('ki-assistent');
-        $system = "Du übersetzt Suchanfragen von Bürgern an die Stadt Uffenheim (Bayern) ins Deutsche, damit sie in einer deutschen "
+        $system = "Du übersetzt Suchanfragen von Bürgern an die " . \humhub\modules\designwahl\components\Gemeinde::nameVoll() . " (Bayern) ins Deutsche, damit sie in einer deutschen "
             . "Wissenssammlung (Rathaus, Landratsamt, Abfall, Vereine, Betriebe) gefunden werden.\n"
             . "- Gib nur die deutsche Übersetzung aus, ohne Erklärung und ohne Anführungszeichen. Beantworte die Frage nicht.\n"
             . "- Nimm die in deutschen Behörden üblichen Begriffe (z. B. Wohnsitz anmelden, Personalausweis, Führungszeugnis, "

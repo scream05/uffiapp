@@ -116,13 +116,13 @@ class TerminForm extends Model
             return [];
         }
         $words = fn($s) => array_filter(preg_split('/[^\p{L}\p{N}]+/u', mb_strtolower($s)), fn($w) => mb_strlen($w) >= 5
-            && !in_array($w, ['uffenheim', 'uffenheimer', 'veranstaltung', 'bürgerliste'], true)); // Allerweltswörter zählen nicht als Übereinstimmung
+            && !in_array($w, [mb_strtolower(\humhub\modules\designwahl\components\Gemeinde::name()), mb_strtolower(\humhub\modules\designwahl\components\Gemeinde::adjektiv()), 'veranstaltung', 'bürgerliste'], true)); // Allerweltswörter zählen nicht als Übereinstimmung
         $mine = $words($this->titel);
         $day = $start->format('Y-m-d');
         $found = [];
         foreach (CalendarEntry::find()->contentContainer($space)
                      ->andWhere(['!=', 'content.state', \humhub\modules\content\models\Content::STATE_DELETED]) // Papierkorb nicht mitzählen
-                     ->andWhere(['like', 'calendar_entry.uid', 'uffenheim-de-%', false])
+                     ->andWhere(['like', 'calendar_entry.uid', \humhub\modules\designwahl\components\Gemeinde::websiteKennung() . '%', false])
                      ->andWhere(['<=', 'calendar_entry.start_datetime', "$day 23:59:59"])
                      ->andWhere(['>=', 'calendar_entry.end_datetime', "$day 00:00:00"])->all() as $e) {
             if (array_intersect($mine, $words($e->title)) || similar_text(mb_strtolower($e->title), mb_strtolower($this->titel)) > 0.6 * mb_strlen($this->titel)) {

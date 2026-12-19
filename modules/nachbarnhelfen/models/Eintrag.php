@@ -37,7 +37,7 @@ class Eintrag extends ActiveRecord
             ['art', 'in', 'range' => ['suche', 'biete']],
             ['kategorie', 'in', 'range' => Module::KATEGORIEN],
             ['wann', 'in', 'range' => Module::WANN],
-            ['ortsteil', 'in', 'range' => Module::ORTSTEILE],
+            ['ortsteil', 'in', 'range' => Module::ortsteile()],
             ['text', 'filter', 'filter' => fn($v) => trim(preg_replace('/\s+/u', ' ', (string)$v))],
             ['text', 'string', 'min' => 5, 'max' => 300],
             ['datum', 'date', 'format' => 'php:Y-m-d', 'skipOnEmpty' => true],

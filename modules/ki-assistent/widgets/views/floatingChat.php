@@ -21,7 +21,7 @@ use yii\helpers\Url;
         <button type="button" class="ki-close" title="<?= Yii::t('KiAssistentModule.base', 'Schließen') ?>" aria-label="<?= Yii::t('KiAssistentModule.base', 'Schließen') ?>"><i class="fa fa-times"></i></button>
     </div>
     <div class="ki-messages" role="log" aria-live="polite" aria-relevant="additions" aria-label="<?= Yii::t('KiAssistentModule.base', 'Gespräch mit Uffi') ?>">
-        <p class="ki-hello" dir="auto"><?= Yii::t('KiAssistentModule.base', 'Hallo, ich bin Uffi! Ich beantworte Fragen zu Uffenheim: Abfuhrtermine, Veranstaltungen, Vereine, Rathaus und Formulare. Ich kann auch eine Mängelmeldung vorbereiten. Meine Antworten kommen von Claude (Anthropic) und sind unverbindlich.') ?></p>
+        <p class="ki-hello" dir="auto"><?= \humhub\modules\designwahl\components\Gemeinde::t('KiAssistentModule.base', 'Hallo, ich bin Uffi! Ich beantworte Fragen zu {ort}: Abfuhrtermine, Veranstaltungen, Vereine, Rathaus und Formulare. Ich kann auch eine Mängelmeldung vorbereiten. Meine Antworten kommen von Claude (Anthropic) und sind unverbindlich.') ?></p>
     </div>
     <?php if (!$ageConfirmed): ?>
         <?= Html::beginForm(['/ki-assistent/chat/confirm-age'], 'post', ['class' => 'ki-age']) ?>

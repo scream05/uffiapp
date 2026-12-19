@@ -20,7 +20,7 @@ class GutscheinCategory extends NotificationCategory
 
     public function getDescription()
     {
-        return Yii::t('GewerbeModule.base', 'Ein Betrieb aus Uffenheim hat einen neuen Rabatt-Gutschein veröffentlicht.');
+        return \humhub\modules\designwahl\components\Gemeinde::t('GewerbeModule.base', 'Ein Betrieb aus {ort} hat einen neuen Rabatt-Gutschein veröffentlicht.');
     }
 
     /**

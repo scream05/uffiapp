@@ -117,7 +117,7 @@
                     return '<option value="' + esc(k) + '">' + esc(l.stellen[k]) + '</option>';
                 }).join('');
                 inhalt.innerHTML = '<div class="rc-lage">' + lageText + (l.oeffnung ? '<br><small>' + esc(l.oeffnung) + '</small>' : '') + '</div>'
-                    + '<p class="rc-erklaerung">' + esc(besetzt ? t('Schreib direkt mit Mitarbeitenden der Stadtverwaltung Uffenheim.')
+                    + '<p class="rc-erklaerung">' + esc(besetzt ? t('Schreib direkt mit Mitarbeitenden der {ort_art}verwaltung {ort}.')
                         : t('Hinterlass deine Nachricht – das Rathaus antwortet zu den Öffnungszeiten.')
                           + (l.ki ? ' ' + t('Uffi antwortet dir sofort automatisch, soweit er kann.') : '')) + '</p>'
                     + '<form class="rc-start">'

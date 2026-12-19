@@ -11,7 +11,7 @@ use humhub\helpers\Html;
 use humhub\modules\gewerbe\components\GutscheinDienst;
 
 $svg = preg_replace('/^<\?xml[^>]*>\s*/', '', GutscheinDienst::qrSvg($url, 600));
-$k = fn($s, $p = []) => Yii::t('GewerbeModule.base', $s, $p, $sprache);
+$k = fn($s, $p = []) => \humhub\modules\designwahl\components\Gemeinde::t('GewerbeModule.base', $s, $p, $sprache);
 $t = fn($s, $p = []) => Yii::t('GewerbeModule.base', $s, $p);
 $rtl = str_starts_with($sprache, 'ar');
 $karte = function () use ($betrieb, $svg, $k, $rtl, $sprache) { ?>
@@ -21,11 +21,11 @@ $karte = function () use ($betrieb, $svg, $k, $rtl, $sprache) { ?>
         <div class="qr"><?= $svg ?></div>
         <ol>
             <li><?= $k('QR-Code mit der Handykamera scannen') ?></li>
-            <li><?= $k('In der <strong>Uffni.App</strong> anmelden (kostenlos)') ?></li>
+            <li><?= $k('In der <strong>{plattform}</strong> anmelden (kostenlos)') ?></li>
             <li><?= $k('„Jetzt einlösen“ tippen und vorzeigen') ?></li>
         </ol>
         <div class="nummer"><?= $k('Ohne Kamera: Nummer {nummer}', ['nummer' => '<strong dir="ltr">' . Html::encode($betrieb->theke_nummer) . '</strong>']) ?></div>
-        <div class="fuss">uffni.app</div>
+        <div class="fuss"><?= Html::encode(parse_url(\humhub\modules\designwahl\components\Gemeinde::plattform('url'), PHP_URL_HOST)) ?></div>
     </section>
 <?php };
 ?>

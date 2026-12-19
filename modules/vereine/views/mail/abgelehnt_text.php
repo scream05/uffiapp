@@ -8,12 +8,12 @@
  * @var string $link
  * @var string $kontaktMail
  */
-$t = fn($s, $p = []) => Yii::t('VereineModule.base', $s, $p);
+$t = fn($s, $p = []) => \humhub\modules\designwahl\components\Gemeinde::t('VereineModule.base', $s, $p);
 ?>
 <?= $t('Hallo {name},', ['name' => $name]) ?>
 
 
-<?= $t('dein Beitrag für „{name}“ in der Uffni.App wurde geprüft und nicht veröffentlicht.', ['name' => $beitrag->verein->name]) ?>
+<?= $t('dein Beitrag für „{name}“ in der {plattform} wurde geprüft und nicht veröffentlicht.', ['name' => $beitrag->verein->name]) ?>
 
 
 <?= $t('Begründung:') ?>
@@ -39,5 +39,5 @@ $t = fn($s, $p = []) => Yii::t('VereineModule.base', $s, $p);
 
 <?= $t('Viele Grüße') ?>
 
-<?= $t('Uffni.App – Betreiber: Rund um Uffni e. V. (in Gründung), 97215 Uffenheim') ?>
+<?= $t('{plattform} – Betreiber: {betreiber} (in Gründung), {betreiber_ort}') ?>
 

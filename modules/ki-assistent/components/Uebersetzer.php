@@ -52,7 +52,7 @@ class Uebersetzer
             throw new UebersetzungGrenze($grund);
         }
         $sprache = self::SPRACHEN[$lang];
-        $system = "You translate texts from a German local community platform for the town of Uffenheim (Bavaria, Germany) into {$sprache}.\n"
+        $system = "You translate texts from a German local community platform for the " . lcfirst(\humhub\modules\designwahl\components\Gemeinde::nameIn('en', 'voll')) . " (Bavaria, Germany) into {$sprache}.\n"
             . "Rules:\n"
             . "- Output only the translation, no explanations, no quotes around it.\n"
             . "- The text uses Markdown. Keep all Markdown syntax, line breaks, links and URLs exactly; translate only visible text.\n"
@@ -142,7 +142,7 @@ class Uebersetzer
         /** @var \humhub\modules\kiAssistent\Module $module */
         $module = Yii::$app->getModule('ki-assistent');
         $sprache = self::SPRACHEN[$lang];
-        $system = "You translate texts from a German local community platform for the town of Uffenheim (Bavaria, Germany) into {$sprache}.\n"
+        $system = "You translate texts from a German local community platform for the " . lcfirst(\humhub\modules\designwahl\components\Gemeinde::nameIn('en', 'voll')) . " (Bavaria, Germany) into {$sprache}.\n"
             . "Input: a JSON array of strings. Output: ONLY a JSON array of the same length with the translations in the same order.\n"
             . "Rules:\n"
             . "- Some strings use Markdown. Keep all Markdown syntax, line breaks, links and URLs exactly; translate only visible text.\n"

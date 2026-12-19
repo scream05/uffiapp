@@ -162,6 +162,54 @@ class Gemeinde
         return (string)self::get("plattform.$feld", '');
     }
 
+    /** Verwaltung: wer („der Stadt“), stelle („Stadtverwaltung“), telefon, formulare_url, termin_url, termin_aemter */
+    public static function verwaltung(string $feld)
+    {
+        return self::get("verwaltung.$feld", $feld === 'termin_aemter' ? [] : '');
+    }
+
+    /** Website ohne Protokoll, z. B. www.uffenheim.de */
+    public static function websiteHost(): string
+    {
+        return (string)parse_url((string)self::get('website', ''), PHP_URL_HOST);
+    }
+
+    /** Ortsmitten [Name => [lat, lng]] für die Zuordnung zu Ortsteilen; erster Eintrag = Hauptort */
+    public static function ortsteilMitten(): array
+    {
+        $m = array_filter((array)self::get('ortsteil_mitten', []), fn($v, $k) => $k[0] !== '_' && is_array($v), ARRAY_FILTER_USE_BOTH);
+        return $m ?: [self::name() => [self::mitte()['lat'], self::mitte()['lng']]];
+    }
+
+    /** Website ohne „www.“, z. B. uffenheim.de (für Hinweise wie „von uffenheim.de“) */
+    public static function webName(): string
+    {
+        return preg_replace('/^www\./', '', self::websiteHost());
+    }
+
+    /** Kennung der Website für Datensätze aus ihrem Import, z. B. „uffenheim-de-“ (uid der Veranstaltungen) */
+    public static function websiteKennung(): string
+    {
+        return str_replace('.', '-', preg_replace('/^www\./', '', self::websiteHost())) . '-';
+    }
+
+    /** Ortsteile und Hauptort als Suchmuster (für „steht der Ort schon in der Adresse?“) */
+    public static function ortsMuster(): string
+    {
+        $namen = array_map(fn($n) => preg_quote(mb_strtolower($n), '/'), array_merge([self::name()], self::ortsteile()));
+        return '/' . implode('|', $namen) . '/iu';
+    }
+
+    /** Ortsspezifische Regeln für Uffis Systemprompt (leer, wenn das Profil keine hat) */
+    public static function uffiRegeln(): string
+    {
+        $datei = self::get('uffi.regeln');
+        if (!$datei || !is_file($pfad = self::ordner() . '/' . basename((string)$datei))) {
+            return '';
+        }
+        return rtrim((string)file_get_contents($pfad)) . "\n";
+    }
+
     /** Ortsname in einer Sprache und Beugung (nom/gen/pre, voll = „Stadt Uffenheim“); ohne Eintrag die deutsche Form */
     public static function nameIn(?string $sprache = null, string $fall = 'nom'): string
     {
@@ -186,11 +234,14 @@ class Gemeinde
     {
         return [
             'ort' => self::nameIn($sprache),
+            'ort_de' => self::name(), // deutscher Name, z. B. in Adressen
             'ort_gen' => self::nameIn($sprache, 'gen'),
             'ort_pre' => self::nameIn($sprache, 'pre'),
             'ort_art' => self::art(),
             'ort_voll' => self::nameIn($sprache, 'voll'),
             'ort_adj' => self::adjektiv(),
+            'plz' => (string)self::get('plz', ''),
+            'website' => preg_replace('/^www\./', '', self::websiteHost()), // z. B. uffenheim.de
             'plattform' => self::plattform('name'),
             'betreiber' => self::plattform('betreiber'),
             'betreiber_voll' => self::betreiberVoll(),

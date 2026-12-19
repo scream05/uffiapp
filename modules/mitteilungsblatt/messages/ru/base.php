@@ -2,7 +2,7 @@
 
 return [
     'Mitteilungsblatt' => 'Городской вестник',
-    '<strong>Mitteilungsblatt</strong> der Stadt Uffenheim' => '<strong>Городской вестник</strong> Uffenheim',
+    '<strong>Mitteilungsblatt</strong> der {ort_voll}' => '<strong>Городской вестник</strong> {ort_de}',
     'Erscheint alle 14 Tage und wird an alle Haushalte verteilt.' => 'Выходит каждые 14 дней и разносится во все домохозяйства.',
     'Alle Termine' => 'Все даты',
     'In allen Ausgaben suchen, z. B. Kirchweih, Sperrung, Bauplatz' => 'Поиск по всем выпускам, напр. Kirchweih, Sperrung, Bauplatz',
@@ -63,7 +63,7 @@ return [
     '{n} von {m} Ausgaben durchgesehen.' => 'Проверено {n} из {m} выпусков.',
     'Öffentliche Zustellung' => 'Публичное вручение документов',
     'Original im Amtsblatt' => 'Оригинал в вестнике',
-    'Rechtsverbindlich ist allein die Bekanntmachung im Amtsblatt der Stadt Uffenheim (Mitteilungsblatt) bzw. an der Amtstafel im Rathaus. Maßgeblich für Fristen ist das Original.' => 'Юридически обязательным является только объявление в официальном вестнике города Уффенхайм (Mitteilungsblatt) или на доске объявлений в ратуше. Для сроков решающим является оригинал.',
+    'Rechtsverbindlich ist allein die Bekanntmachung im Amtsblatt der {ort_voll} (Mitteilungsblatt) bzw. an der Amtstafel im Rathaus. Maßgeblich für Fristen ist das Original.' => 'Юридически обязательным является только объявление в официальном вестнике {ort_voll} (Mitteilungsblatt) или на доске объявлений в ратуше. Для сроков решающим является оригинал.',
     'Satzung' => 'Устав (Satzung)',
     'Sonstiges' => 'Прочее',
     '<strong>Amtliche Bekanntmachungen</strong> der Stadt Uffenheim' => '<strong>Официальные объявления</strong> города Уффенхайм',
@@ -76,5 +76,5 @@ return [
     'Fälligkeiten, Fundsachen, Schließtage, Vermietungen u. Ä. – stehen im Amtsblatt oft bei den Bekanntmachungen' => 'Сроки платежей, находки, нерабочие дни, аренда и т. п. – в вестнике часто стоят среди объявлений',
     'Zurück zu den Bekanntmachungen' => 'Назад к объявлениям',
     'Zurück zur Suche' => 'Назад к поиску',
-    '<strong>Amtliche Bekanntmachungen</strong> der Stadt Uffenheim – nichtamtliche Übersicht' => '<strong>Официальные объявления</strong> города Уффенхайм – неофициальный обзор',
+    '<strong>Amtliche Bekanntmachungen</strong> der {ort_voll} – nichtamtliche Übersicht' => '<strong>Официальные объявления</strong> {ort_voll} – неофициальный обзор',
 ];

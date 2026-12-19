@@ -17,7 +17,7 @@ $zurueck = $space->createUrl('/gewerbe/gutschein/verwaltung', ['betrieb' => $bet
     <div class="panel-body">
         <p><?= Html::a('<i class="fa fa-arrow-left" aria-hidden="true"></i> ' . Yii::t('GewerbeModule.base', 'Gutscheine von {name}', ['name' => Html::encode($betrieb->name)]), $zurueck) ?></p>
         <h1 style="font-size:1.4em;margin-top:0"><?= $isNew ? Yii::t('GewerbeModule.base', 'Neuer Gutschein') : Yii::t('GewerbeModule.base', 'Gutschein bearbeiten') ?></h1>
-        <p class="help-block"><?= Yii::t('GewerbeModule.base', 'Ein Rabatt für die Kundschaft in Uffenheim. Der Gutschein ist sofort für alle sichtbar.') ?>
+        <p class="help-block"><?= \humhub\modules\designwahl\components\Gemeinde::t('GewerbeModule.base', 'Ein Rabatt für die Kundschaft in {ort}. Der Gutschein ist sofort für alle sichtbar.') ?>
             <?= Yii::t('GewerbeModule.base', 'Eingelöst wird bei dir im Laden: Die Kundin oder der Kunde scannt den Theken-QR an deiner Kasse und zeigt dir die Bestätigung mit Uhrzeit und Code.') ?></p>
         <?php $form = ActiveForm::begin() ?>
             <?= $form->field($g, 'titel')->textInput(['maxlength' => 120, 'placeholder' => Yii::t('GewerbeModule.base', 'z. B. 10 % auf alles, Gratis-Kaffee zum Kuchen, 50 € auf die Grundgebühr')]) ?>
