@@ -31,22 +31,23 @@ class Rundgang extends Widget
     private function schritte(): array
     {
         $t = fn($s) => Yii::t('NeuigkeitenModule.base', $s);
+        $tg = fn($s) => \humhub\modules\designwahl\components\Gemeinde::t('NeuigkeitenModule.base', $s); // mit Ortsplatzhaltern
         $space = fn($url, $route) => ($s = Space::findOne(['url' => $url])) ? $s->createUrl($route) : null;
         $schritte = [
             ['home', $t('Schön, dass du da bist!'),
-                $t('Hier findest du alles aus Uffenheim und den Ortsteilen: Neues aus dem Rathaus, Termine, Abfuhr, Vereine und Geschäfte. In der Navigationsleiste geht es zu Termine, Abfuhr und Mangel melden, unter „Mehr“ zu Vereinen, Gewerbe, Rathaus, Notdiensten und Ausflugstipps. Was in der Navigationsleiste steht, kannst du dort unter „Navigationsleiste anpassen“ selbst bestimmen.'),
+                $tg('Hier findest du alles aus {ort} und den Ortsteilen: Neues aus dem Rathaus, Termine, Abfuhr, Vereine und Geschäfte. In der Navigationsleiste geht es zu Termine, Abfuhr und Mangel melden, unter „Mehr“ zu Vereinen, Gewerbe, Rathaus, Notdiensten und Ausflugstipps. Was in der Navigationsleiste steht, kannst du dort unter „Navigationsleiste anpassen“ selbst bestimmen.'),
                 null, null, false],
             ['comments', $t('Frag Uffi'),
-                $t('Uffi ist unser KI-Assistent. Er beantwortet Fragen zu Uffenheim rund um die Uhr – von Öffnungszeiten über Formulare bis zur nächsten Abfuhr. Du findest ihn unten rechts auf jeder Seite.'),
+                $tg('Uffi ist unser KI-Assistent. Er beantwortet Fragen zu {ort} rund um die Uhr – von Öffnungszeiten über Formulare bis zur nächsten Abfuhr. Du findest ihn unten rechts auf jeder Seite.'),
                 $t('Uffi ausprobieren'), Url::to(['/ki-assistent/chat']), true],
             ['trash', $t('Nie mehr die Tonne vergessen'),
                 $t('Sag uns, ob du in der Kernstadt oder einem Ortsteil wohnst und welche Tonnen du hast. Wir erinnern dich am Vorabend oder am Morgen.'),
-                $t('Erinnerung einrichten'), Url::to(['/abfuhr/einstellungen']), false],
+                $t('Erinnerung einrichten'), (Yii::$app->hasModule('abfuhr') ? Url::to(['/abfuhr/einstellungen']) : null), false],
             ['exclamation-triangle', $t('Mängel melden'),
                 $t('Schlagloch, kaputte Laterne oder wilder Müll? Mach ein Foto, setz den Ort auf der Karte – und verfolge, wie die Meldung bearbeitet wird.'),
                 $t('Mangel melden'), $space('mangelmelder', '/maengelmelder/meldung/create'), false],
             ['mobile', $t('Immer dabei'),
-                $t('Am Handy legst du die Uffni.App am besten als Web-App auf den Startbildschirm – wie das geht, zeigt die Anleitung. Erlaube Mitteilungen, dann verpasst du keine Antworten und Erinnerungen. Ganz unten auf jeder Seite findest du „Hilfe & Regeln“ und „Ideen & Vorschläge“.'),
+                $tg('Am Handy legst du die {plattform} am besten als Web-App auf den Startbildschirm – wie das geht, zeigt die Anleitung. Erlaube Mitteilungen, dann verpasst du keine Antworten und Erinnerungen. Ganz unten auf jeder Seite findest du „Hilfe & Regeln“ und „Ideen & Vorschläge“.'),
                 $t('Zur Anleitung'), Url::to(['/neuigkeiten/hilfe/seite', 'seite' => 'app']), false],
         ];
         return array_values(array_filter($schritte, fn($s) => $s[3] === null || $s[4] !== null));

@@ -1,0 +1,2 @@
+- Verwaltung: {ORT} gehört zur Verwaltungsgemeinschaft Uffenheim (Rathaus Uffenheim, Marktplatz 16); Anträge, Meldeamt und Formulare laufen dort.
+- Gemeinderat: Sitzungen stehen im Ratsinformationssystem der Verwaltungsgemeinschaft.

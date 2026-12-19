@@ -121,7 +121,8 @@ class Module extends \humhub\components\Module
 
     /**
      * Inhalt einer Hilfe-Seite in der Sprache der Seite (sonst deutsch). Platzhalter im HTML:
-     * {{url:/route?a=b}} und {{space:<space-url>:/route}} (fehlt der Space, wird es die Startseite).
+     * {{url:/route?a=b}} und {{space:<space-url>:/route}} (fehlt der Space, wird es die Startseite),
+     * dazu die Ortsangaben aus dem Gemeinde-Profil ({{ort}}, {{plattform}}, {{mail}} … siehe Gemeinde::vorlage()).
      */
     public function hilfeHtml(string $seite, ?string $lang = null): string
     {
@@ -135,6 +136,8 @@ class Module extends \humhub\components\Module
             parse_str($teile[1] ?? '', $params);
             return [$teile[0]] + $params;
         };
+        $html = (string)file_get_contents($datei);
+        $html = \humhub\modules\designwahl\components\Gemeinde::vorlage($html, basename(dirname($datei)));
         return preg_replace_callback('/\{\{(url|space):([^}]+)\}\}/', function ($m) use ($route) {
             if ($m[1] === 'url') {
                 return \yii\helpers\Html::encode(\yii\helpers\Url::to($route($m[2])));
@@ -142,6 +145,6 @@ class Module extends \humhub\components\Module
             [$spaceUrl, $r] = explode(':', $m[2], 2);
             $space = Space::findOne(['url' => $spaceUrl]);
             return \yii\helpers\Html::encode($space ? $space->createUrl($r) : \yii\helpers\Url::home());
-        }, (string)file_get_contents($datei));
+        }, $html);
     }
 }

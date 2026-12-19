@@ -66,7 +66,7 @@ class SetupController extends Controller
         [
             'name' => 'Vereine & Ehrenamt',
             'url' => 'vereine-and-ehrenamt',
-            'description' => 'Vereinsverzeichnis mit Vorstellungsseiten; Vereinstermine stehen im gemeinsamen Kalender unter „Veranstaltungen“.',
+            'description' => 'Vereinsverzeichnis', // höchstens 100 Zeichen (Space-Regel); wie live
             'color' => '#d4a017',
             'auto_add' => false,
             'modules' => ['calendar', 'polls'],
@@ -228,7 +228,7 @@ class SetupController extends Controller
             $page = \humhub\modules\legal\models\Page::findOne(['page_key' => $key, 'language' => 'de'])
                 ?? new \humhub\modules\legal\models\Page(['page_key' => $key, 'language' => 'de']);
             $page->title = $title;
-            $page->content = trim(file_get_contents('/tmp/legal/' . $file));
+            $page->content = trim(\humhub\modules\designwahl\components\Gemeinde::rechtstext($file, '/tmp/legal')); // Platzhalter {{…}} aus dem Gemeinde-Profil
             if (!$page->save()) {
                 $this->stderr("$key: " . json_encode($page->getErrors()) . "\n");
                 return ExitCode::UNSPECIFIED_ERROR;
@@ -240,7 +240,7 @@ class SetupController extends Controller
             $page = \humhub\modules\legal\models\Page::findOne(['page_key' => 'cookies', 'language' => $lang])
                 ?? new \humhub\modules\legal\models\Page(['page_key' => 'cookies', 'language' => $lang]);
             $page->title = $title;
-            $page->content = trim(file_get_contents("/tmp/legal/cookies.$lang.md"));
+            $page->content = trim(\humhub\modules\designwahl\components\Gemeinde::rechtstext("cookies.$lang.md", '/tmp/legal', $lang === 'en-US' ? 'en' : $lang));
             if (!$page->save()) {
                 $this->stderr("cookies $lang: " . json_encode($page->getErrors()) . "\n");
                 return ExitCode::UNSPECIFIED_ERROR;
@@ -259,22 +259,24 @@ class SetupController extends Controller
     public function actionDesign($logo = null)
     {
         $s = Yii::$app->settings;
-        // Farben angelehnt an uffenheim.de: Stahlblau (Primär), Bordeaux (Akzent, z. B. Zähler)
-        foreach (['Primary' => '#446e88', 'Accent' => '#7c1922'] as $name => $color) {
+        // Farben aus dem Gemeinde-Profil (design.primaer/akzent; Uffenheim: Stahlblau, Bordeaux wie uffenheim.de), App-Name = Plattformname
+        $g = \humhub\modules\designwahl\components\Gemeinde::class;
+        $s->set('name', $g::plattform('name'));
+        foreach (['Primary' => $g::get('design.primaer', '#446e88'), 'Accent' => $g::get('design.akzent', '#7c1922')] as $name => $color) {
             $s->set("theme{$name}Color", $color);
             $s->set("useDefaultTheme{$name}Color", false);
         }
         // Clean-Theme im iOS-Stil (Systemfarben, runde Karten ohne Rahmen); Schriftart bleibt Open Sans,
         // sonst lädt das Theme Google Fonts – die Systemschrift setzt design/ios.scss
         $clean = Yii::$app->getModule('clean-theme')->configuration;
-        foreach (self::CLEAN_THEME as $attr => $value) {
+        foreach (['linkColor' => $g::get('design.primaer', '#446e88')] + self::CLEAN_THEME as $attr => $value) {
             $clean->$attr = $value;
         }
         if (!$clean->save()) {
             $this->stderr('Clean-Theme: ' . json_encode($clean->getErrors()) . "\n");
             return ExitCode::UNSPECIFIED_ERROR;
         }
-        $scss = file_get_contents('/tmp/design/ios.scss');
+        $scss = $g::vorlage((string)file_get_contents('/tmp/design/ios.scss'), 'de');
         try {
             \humhub\helpers\ScssHelper::extractVariablesAndMaps($scss);
         } catch (\Throwable $e) {
@@ -520,7 +522,7 @@ class SetupController extends Controller
         }
 
         // Info-Beitrag anlegen bzw. aktualisieren; erkannt an der Abo-Adresse im Text
-        $message = trim(file_get_contents('/tmp/legal/abfall-info.md'));
+        $message = trim(\humhub\modules\designwahl\components\Gemeinde::rechtstext('abfall-info.md', '/tmp/legal'));
         $post = \humhub\modules\post\models\Post::find()->contentContainer($space)
             ->andWhere(['like', 'post.message', 'rundumuffni.de/abfall/abfall.ics'])->one();
         if ($post !== null && $post->message !== $message) {
@@ -3077,14 +3079,25 @@ class SetupController extends Controller
                 . "(Bavaria) into {$sprache}. Input and output are JSON objects: id => {\"titel\": …, \"text\": …}. Translate titel and text, "
                 . "keep the ids, use the informal friendly form of address, keep names (Uffi, " . \humhub\modules\designwahl\components\Gemeinde::plattform('name') . ", " . \humhub\modules\designwahl\components\Gemeinde::name() . ", street, club and "
                 . "service names such as OpenStreetMap, Google Maps) unchanged. Output only the JSON object, no explanation, no code fence.";
-            [$antwort, $in, $out] = $claude->ask($system, [['role' => 'user', 'text' => json_encode($offen, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT)]]);
+            // Neutrale Schlüssel e1, e2 … statt der IDs: das Modell „verbesserte“ sonst die Schreibweise einer ID (20.12.2026)
+            $schluessel = [];
+            foreach (array_keys($offen) as $i => $id) {
+                $schluessel['e' . ($i + 1)] = $id;
+            }
+            $anfrage = array_combine(array_keys($schluessel), array_values($offen));
+            [$antwort, $in, $out] = $claude->ask($system, [['role' => 'user', 'text' => json_encode($anfrage, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT)]]);
             $ki->addUebersetzungUsage($in, $out);
             $antwort = preg_replace('/^```(?:json)?\s*|\s*```$/', '', trim($antwort));
             $daten = json_decode($antwort, true);
-            if (!is_array($daten)) {
-                $this->stderr("$lang: Antwort ist kein JSON: " . mb_substr($antwort, 0, 300) . "\n");
-                return ExitCode::SOFTWARE;
+            // Hängt das Modell nach dem JSON noch Text an, das erste vollständige Objekt nehmen
+            for ($p = 0; !is_array($daten) && ($p = strpos($antwort, '}', $p + 1)) !== false;) {
+                $daten = json_decode(substr($antwort, 0, $p + 1), true);
             }
+            if (!is_array($daten)) {
+                $this->stderr("$lang: Antwort ist kein JSON (Sprache übersprungen): " . mb_substr($antwort, 0, 200) . "\n");
+                continue;
+            }
+            $daten = array_combine(array_map(fn($k) => $schluessel[$k] ?? $k, array_keys($daten)), array_values($daten));
             $n = 0;
             foreach ($offen as $id => $de) {
                 if (!empty($daten[$id]['titel']) && !empty($daten[$id]['text'])
@@ -3458,6 +3471,14 @@ class SetupController extends Controller
      * Sprachen, nur wenn sich der deutsche Text geändert hat (Prüfsumme in der ersten Zeile). Ergebnis nach /data/neuigkeiten/hilfe/
      * – von dort ins Repo kopieren (siehe README). Platzhalter {{…}} und HTML bleiben unverändert (wird geprüft).
      */
+    /** Eine Hilfe-Seite übersetzen lassen, Antwort ohne Code-Zaun */
+    private function hilfeKi($client, string $system, string $de, $ki): string
+    {
+        [$antwort, $in, $out] = $client->ask($system, [['role' => 'user', 'text' => $de]]);
+        $ki->addUebersetzungUsage($in, $out);
+        return trim(preg_replace('/^```(?:html)?\s*|\s*```$/', '', trim($antwort)));
+    }
+
     public function actionHilfeUebersetzen($alles = 0)
     {
         $modul = Yii::$app->getModule('neuigkeiten');
@@ -3483,15 +3504,56 @@ class SetupController extends Controller
                     . "in double curly braces exactly as it is. Use the informal friendly form of address. Keep names unchanged: Uffi, " . \humhub\modules\designwahl\components\Gemeinde::plattform('name') . ", "
                     . \humhub\modules\designwahl\components\Gemeinde::name() . ", HumHub, " . parse_url(\humhub\modules\designwahl\components\Gemeinde::plattform('url'), PHP_URL_HOST) . ", App Store, Google Play, Safari, Chrome, e-mail addresses. Translate feature and menu names such as „Mängelmelder“ (report a problem), „Ideen & Vorschläge“ (ideas & suggestions) and „Melden“ (report) like a localized app would. Button and menu labels "
                     . "of iOS/Android (e.g. „Zum Home-Bildschirm“, „App installieren“) use the official {$sprache} wording of those systems. "
+                    . "The placeholders {{ort}}, {{ort_gen}} and {{ort_pre}} stand for the town name (nominative, genitive, prepositional case); "
+                    . "in Russian and Ukrainian replace {{ort}} by the grammatically fitting one of the three, otherwise keep {{ort}}. "
                     . "Output only the translated HTML, no explanation, no code fence.";
-                [$antwort, $in, $out] = $claude->ask($system, [['role' => 'user', 'text' => $de]]);
-                $ki->addUebersetzungUsage($in, $out);
-                $html = trim(preg_replace('/^```(?:html)?\s*|\s*```$/', '', trim($antwort)));
-                preg_match_all('/\{\{[^}]+\}\}/', $de, $soll);
-                preg_match_all('/\{\{[^}]+\}\}/', $html, $ist);
-                if ($soll[0] !== $ist[0] || preg_match('/<script|<iframe|\son\w+=|javascript:/i', $html)
+                $html = $this->hilfeKi($claude, $system, $de, $ki);
+                // Platzhalter vergleichen; der Ortsname darf in einer anderen Beugung stehen ({{ort_gen}}, {{ort_pre}})
+                $platzhalter = function (string $t): array {
+                    preg_match_all('/\{\{[^}]+\}\}/', preg_replace('/\{\{ort_(gen|pre)\}\}/', '{{ort}}', $t), $m);
+                    sort($m[0]); // Reihenfolge darf sich mit dem Satzbau ändern
+                    return $m[0];
+                };
+                if ($platzhalter($de) !== $platzhalter($html) || preg_match('/<script|<iframe|\son\w+=|javascript:/i', $html)
                     || substr_count($html, '<') !== substr_count($de, '<')) {
                     $this->stderr("FEHL $lang/$seite: Platzhalter oder HTML verändert – nicht gespeichert\n");
+                    $fehler++;
+                    continue;
+                }
+                // Kam (fast) der deutsche Text zurück, ist das keine Übersetzung (so am 19.12.2026 bei vier Seiten passiert)
+                $woerter = fn(string $t) => array_unique(preg_split('/[^\p{L}]+/u', mb_strtolower(strip_tags($t)), -1, PREG_SPLIT_NO_EMPTY));
+                // Anteil deutscher Wörter: über die ganze Seite und in der deutschesten Zeile (ab 5 Wörtern; übersetzte Seiten
+                // liegen bei höchstens 50 %, mit Gerätenamen wie Safari/iPhone) – sonst bleiben einzelne Absätze deutsch
+                $deutschAnteil = function (string $html) use ($woerter, $de): float {
+                    $deW = $woerter($de);
+                    $ganz = count(array_intersect($woerter($html), $deW)) / max(1, count($deW));
+                    $zeile = 0.0;
+                    foreach (explode("\n", $html) as $z) {
+                        $w = preg_split('/[^\p{L}]+/u', mb_strtolower(strip_tags(preg_replace('/\{\{[^}]*\}\}/', ' ', $z))), -1, PREG_SPLIT_NO_EMPTY);
+                        if (count($w) >= 5) {
+                            $zeile = max($zeile, count(array_intersect($w, $deW)) / count($w));
+                        }
+                    }
+                    // unveränderte Überschrift = nicht übersetzt
+                    if (preg_match('#<h1>(.*?)</h1>#s', $de, $h) && str_contains($html, '<h1>' . $h[1] . '</h1>')) {
+                        return 1.0;
+                    }
+                    return $zeile > 0.7 ? max($ganz, $zeile) : $ganz;
+                };
+                $gleich = $deutschAnteil($html);
+                if ($gleich > 0.5 && $ki->getAnbieter() === 'claude') {
+                    // Bekanntes Verhalten des Standardmodells (siehe Uebersetzer::RUECKFALL_MODELL): einmal mit dem Rückfallmodell
+                    $this->stdout(sprintf("%s/%s: Antwort zu %d %% deutsch, neuer Versuch mit %s\n", $lang, $seite, $gleich * 100,
+                        \humhub\modules\kiAssistent\components\Uebersetzer::RUECKFALL_MODELL));
+                    $html = $this->hilfeKi($ki->ki('standard', \humhub\modules\kiAssistent\components\Uebersetzer::RUECKFALL_MODELL), $system, $de, $ki);
+                    $gleich = $deutschAnteil($html);
+                    if ($platzhalter($de) !== $platzhalter($html) || substr_count($html, '<') !== substr_count($de, '<')
+                        || preg_match('/<script|<iframe|\son\w+=|javascript:/i', $html)) {
+                        $gleich = 1.0;
+                    }
+                }
+                if ($gleich > 0.5) {
+                    $this->stderr(sprintf("FEHL %s/%s: Antwort ist zu %d %% deutsch – nicht gespeichert\n", $lang, $seite, $gleich * 100));
                     $fehler++;
                     continue;
                 }

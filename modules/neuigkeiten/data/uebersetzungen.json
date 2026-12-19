@@ -1,4 +1,31 @@
 {
+    "hilfe-uebersetzung-regeln": {
+        "en": {
+            "titel": "Help pages fully translated again",
+            "text": "Since yesterday, the community guidelines in Russian, Ukrainian and Turkish, as well as the accessibility statement in Russian, were showing up in German. They're now translated again.",
+            "quelle": "c6800fa5ae0353ec57ec009c56fd80d67e34724c"
+        },
+        "uk": {
+            "titel": "Сторінки довідки знову повністю перекладені",
+            "text": "Правила спільноти російською, українською та турецькою мовами, а також заява про доступність російською мовою від учора були доступні лише німецькою. Тепер вони знову перекладені.",
+            "quelle": "c6800fa5ae0353ec57ec009c56fd80d67e34724c"
+        },
+        "ar": {
+            "titel": "صفحات المساعدة مترجمة بالكامل من جديد",
+            "text": "كانت قواعد المجتمع باللغات الروسية والأوكرانية والتركية، وكذلك بيان إمكانية الوصول باللغة الروسية، تظهر منذ الأمس باللغة الألمانية فقط. أصبحت الآن مترجمة من جديد.",
+            "quelle": "c6800fa5ae0353ec57ec009c56fd80d67e34724c"
+        },
+        "tr": {
+            "titel": "Yardım sayfalarının çevirisi yeniden tamamlandı",
+            "text": "Topluluk kuralları Rusça, Ukraynaca ve Türkçe olarak, erişilebilirlik beyanı ise Rusça olarak dünden beri Almanca görünüyordu. Artık yeniden çevrildiler.",
+            "quelle": "c6800fa5ae0353ec57ec009c56fd80d67e34724c"
+        },
+        "ru": {
+            "titel": "Страницы справки снова полностью переведены",
+            "text": "Правила сообщества на русском, украинском и турецком языках, а также заявление о доступности на русском языке со вчерашнего дня отображались на немецком. Теперь они снова переведены.",
+            "quelle": "c6800fa5ae0353ec57ec009c56fd80d67e34724c"
+        }
+    },
     "ausflug-familientipps": {
         "en": {
             "titel": "Family tips in the excursion tips",

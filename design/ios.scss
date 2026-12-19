@@ -1,6 +1,7 @@
 // iOS-Stil für uffni.app (aufbauend auf dem Clean-Theme), Farben und Schrift angelehnt an
 // das Erscheinungsbild der Stadt Uffenheim (Stahlblau #446e88, Bordeaux #7c1922, Grün #91b80f, Nunito Sans),
 // aber bewusst eigenständig: kein Wappen-/Wortmarken-Nachbau, Hinweis „kein Angebot der Stadt“ in der Fußzeile.
+// Platzhalter {{…}} füllt setup/design aus dem Gemeinde-Profil (Farben: design.primaer/akzent).
 // Eingespielt als „Eigenes SCSS“ per scripts/run-setup.sh design, zusammen mit den Clean-Theme-Einstellungen
 // (Farben, Rundungen, Schatten) aus SetupController::actionDesign. Nicht im Admin-Formular bearbeiten,
 // sonst überschreibt der nächste Lauf die Änderung.
@@ -48,8 +49,8 @@ $badge-font-weight: 600;
     // Bewusst nicht über die Clean-Einstellung „Schriftart“: jede andere Schrift als Open Sans lädt Google Fonts.
     --hh-ct-font-family: "Nunito Sans", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --hh-ct-heading-font-family: "Nunito Sans", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --uffi-blau: #446e88;
-    --uffi-bordeaux: #7c1922;
+    --uffi-blau: {{farbe_primaer}};
+    --uffi-bordeaux: {{farbe_akzent}};
     --uffi-gruen: #91b80f;
     --bs-body-font-family: var(--hh-ct-font-family);
     --ios-separator: rgba(60, 60, 67, .14);
@@ -476,7 +477,7 @@ body.login-container #chooselanguage-language {
 
 // --- Kennzeichnung: Bürgerplattform, kein Angebot der Stadt (Fußzeile auf Anmeldeseite und in der Seitenleiste) ---
 .footer-nav::before {
-    content: "Uffni.App – Betreiber: Rund um Uffni e. V. (in Gründung), 97215 Uffenheim – kein Angebot der Stadt Uffenheim.";
+    content: "{{plattform}} – Betreiber: {{betreiber_voll}}, {{betreiber_ort}} – kein Angebot der {{ort_voll}}.";
     display: block;
     margin: 0 auto 6px;
     max-width: 520px;

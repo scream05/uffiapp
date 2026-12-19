@@ -3,6 +3,11 @@
 #   scripts/run-setup.sh spaces
 set -euo pipefail
 cd "$(dirname "$0")/.."
+# Andere Gemeinde-Instanz (instanzen/ANLEITUNG.md): INSTANZ=~/gemeinden/<slug> scripts/run-setup.sh <befehl> –
+# alle docker-compose-Aufrufe gehen dann an deren Container (Code, legal/ und design/ kommen weiter von hier)
+if [ -n "${INSTANZ:-}" ]; then
+  export COMPOSE_FILE="$INSTANZ/compose.yml"
+fi
 # Abhängigkeiten des KI-Assistenten (Claude-SDK) nach modules/ki-assistent/vendor (nicht im Git)
 if [ "${1:-}" = ki-composer ]; then
   exec docker run --rm -u "$(id -u):$(id -g)" -v "$PWD/modules/ki-assistent:/app" -e COMPOSER_HOME=/tmp composer:2 \
@@ -35,12 +40,16 @@ fi
 # App-/Browser-Icon (design/icon: rund mit transparenten Ecken für Browser/Android, eckig für Apple) nach uploads/icon.
 # HumHub (ab 1.19) legt jede Größe als icon_<xxh32 der Optionen>.png neben icon.png ab und rechnet sie nur aus, wenn die
 # Datei fehlt – unsere fertigen PNGs kommen deshalb unter genau diesen Namen dorthin (152/167/180 eckig, Rest rund)
+# Eigenes Icon einer Gemeinde-Instanz: modules/designwahl/gemeinden/<GEMEINDE>/icon/ (gleiche Dateien wie design/icon)
 if [ "${1:-}" = icon ]; then
+  G=$(docker compose exec -T humhub printenv GEMEINDE 2>/dev/null | tr -d '\r'); G=${G:-uffenheim}
+  I=design/icon; [ -f "modules/designwahl/gemeinden/$G/icon/icon.png" ] && I="modules/designwahl/gemeinden/$G/icon"
+  echo "Icon aus $I"
   docker compose exec -T -u www-data humhub sh -c 'rm -rf /data/uploads/icon; mkdir -p /data/uploads/icon'
-  docker compose cp design/icon/icon.png humhub:/data/uploads/icon/icon.png >/dev/null
+  docker compose cp "$I/icon.png" humhub:/data/uploads/icon/icon.png >/dev/null
   for n in 32 96 152 167 180 192; do
     name=$(docker compose exec -T humhub php -r "echo 'icon_' . hash('xxh32', json_encode(['square' => $n])) . '.png';")
-    docker compose cp "design/icon/${n}x${n}.png" "humhub:/data/uploads/icon/$name" >/dev/null
+    docker compose cp "$I/${n}x${n}.png" "humhub:/data/uploads/icon/$name" >/dev/null
   done
   docker compose exec -T humhub chown -R www-data:www-data /data/uploads/icon
   docker compose exec -T -u www-data humhub /app/yii cache/flush-all >/dev/null
@@ -58,7 +67,7 @@ if [ "${1:-}" = uebersetzungen ]; then
   exit 0
 fi
 # Nur ein Lauf gleichzeitig (Cron + manuell), sonst geht die gesicherte console.php verloren
-exec 9>/tmp/humhub-run-setup.lock
+exec 9>/tmp/humhub-run-setup${INSTANZ:+-$(basename "$INSTANZ")}.lock
 flock -w 300 9
 C=$(docker compose ps -q humhub)
 docker cp scripts/SetupController.php "$C":/tmp/SetupController.php

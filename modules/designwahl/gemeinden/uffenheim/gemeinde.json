@@ -196,5 +196,10 @@
     "strasse": "Am Hessbach 13",
     "ort": "97215 Uffenheim",
     "mail": "app@rundumuffni.de"
+  },
+  "design": {
+    "_hinweis": "Farben der Instanz (Theme, Design „Uffi frisch“, Barrierefreiheit); App-Icon: Ordner icon/ in diesem Profil (icon.png, icon-eckig.svg …), sonst design/icon",
+    "primaer": "#446e88",
+    "akzent": "#7c1922"
   }
 }

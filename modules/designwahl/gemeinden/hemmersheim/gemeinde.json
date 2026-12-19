@@ -1,0 +1,163 @@
+{
+  "_hinweis": "Testprofil Hemmersheim (VG Uffenheim, Landkreis NEA): Ortsdaten aus OSM (Relation 356739) und dem Ratsinfo-System der VG, Stand 20.12.2026. Plattform-/Betreiberangaben und Farben sind Platzhalter für die lokale Testinstanz – vor jeder Veröffentlichung mit der Gemeinde klären.",
+  "slug": "hemmersheim",
+  "name": "Hemmersheim",
+  "art": "Gemeinde",
+  "adjektiv": "Hemmersheimer",
+  "plz": "97258",
+  "ags": "09575130",
+  "landkreis": "Neustadt an der Aisch-Bad Windsheim",
+  "landkreis_kurz": "Neustadt a.d.Aisch-Bad Windsheim",
+  "region": "Mittelfranken",
+  "ars_kreis": "095750000000",
+  "bundesland": "Bayern",
+  "zeitzone": "Europe/Berlin",
+  "website": "https://www.hemmersheim.de",
+  "link_domains": [
+    "hemmersheim.de",
+    "verwaltungsgemeinschaft-uffenheim.de"
+  ],
+  "verwaltung": {
+    "wer": "der Verwaltungsgemeinschaft Uffenheim",
+    "stelle": "Verwaltungsgemeinschaft Uffenheim",
+    "telefon": "09842 207-0",
+    "formulare_url": "",
+    "termin_url": "",
+    "termin_aemter": []
+  },
+  "kernort": "Hemmersheim",
+  "uffi": {
+    "regeln": "uffi-regeln.md"
+  },
+  "mitte": {
+    "lat": 49.56245,
+    "lng": 10.09661,
+    "name": "Ortsmitte Hemmersheim"
+  },
+  "karte_mitte": {
+    "lat": 49.567,
+    "lng": 10.108
+  },
+  "ortsteile": [
+    "Gülchsheim",
+    "Lipprichhausen",
+    "Pfahlenheim"
+  ],
+  "ortsteil_mitten": {
+    "Hemmersheim": [
+      49.56245,
+      10.09661
+    ],
+    "Gülchsheim": [
+      49.58142,
+      10.09247
+    ],
+    "Lipprichhausen": [
+      49.56925,
+      10.12588
+    ],
+    "Pfahlenheim": [
+      49.55892,
+      10.12482
+    ]
+  },
+  "ortsteile_fein": [
+    "Hemmersheim",
+    "Gülchsheim",
+    "Lipprichhausen",
+    "Pfahlenheim",
+    "Untere Mühle",
+    "Obere Mühle"
+  ],
+  "gebiet": {
+    "datei": "gebiet.json",
+    "rechteck": {
+      "south": 49.533,
+      "west": 10.069,
+      "north": 49.602,
+      "east": 10.149
+    }
+  },
+  "kacheln": {
+    "nah": {
+      "south": 49.49,
+      "west": 10.0,
+      "north": 49.64,
+      "east": 10.25
+    },
+    "mittel": {
+      "south": 49.35,
+      "west": 9.95,
+      "north": 49.75,
+      "east": 10.55
+    },
+    "weit": {
+      "south": 49.08,
+      "west": 9.52,
+      "north": 50.01,
+      "east": 10.95
+    }
+  },
+  "umkreis_km": 50,
+  "namen": {
+    "en": {
+      "voll": "Municipality of Hemmersheim"
+    },
+    "ru": {
+      "nom": "Хеммерсхайм",
+      "gen": "Хеммерсхайма",
+      "pre": "Хеммерсхайме",
+      "voll": "общины Хеммерсхайм"
+    },
+    "uk": {
+      "nom": "Геммерсгайм",
+      "gen": "Геммерсгайма",
+      "pre": "Геммерсгаймі",
+      "voll": "громади Геммерсгайм"
+    },
+    "ar": {
+      "nom": "هيمرسهايم",
+      "voll": "بلدية هيمرسهايم"
+    },
+    "tr": {
+      "voll": "Hemmersheim Belediyesi"
+    }
+  },
+  "spaces": {
+    "rathaus": "rathaus-hemmersheim"
+  },
+  "konten": {
+    "stadt": "gemeinde-hemmersheim"
+  },
+  "plattform": {
+    "name": "Hemmersheim-App (Test)",
+    "url": "http://127.0.0.1:8091",
+    "betreiber": "Rund um Uffni e. V.",
+    "betreiber_zusatz": "in Gründung",
+    "strasse": "Am Hessbach 13",
+    "ort": "97215 Uffenheim",
+    "mail": "app@rundumuffni.de"
+  },
+  "ris": {
+    "url": "https://ris.komuna.net/vguffenheim",
+    "org_key": "RIS52",
+    "mandant_id": 0,
+    "mandant": "Gemeinde Hemmersheim",
+    "vg": "Uffenheim"
+  },
+  "quellen": {
+    "mitteilungsblatt": "",
+    "rss_nachrichten": "",
+    "rss_veranstaltungen": ""
+  },
+  "nachbarschaftshilfe": {
+    "name": "",
+    "telefon": "",
+    "mail": "",
+    "url": ""
+  },
+  "design": {
+    "primaer": "#3f6e52",
+    "akzent": "#8b2c2c"
+  }
+}

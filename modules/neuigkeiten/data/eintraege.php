@@ -10,6 +10,9 @@
  * link   optional [Space-URL oder null, Route] für den Knopf „Ansehen“
  */
 return [
+    ['id' => 'hilfe-uebersetzung-regeln', 'datum' => '2026-12-20', 'art' => 'behoben', 'popup' => false,
+        'titel' => 'Hilfeseiten wieder vollständig übersetzt',
+        'text' => 'Die Gemeinschaftsregeln auf Russisch, Ukrainisch und Türkisch sowie die Erklärung zur Barrierefreiheit auf Russisch standen seit gestern auf Deutsch da. Sie sind jetzt wieder übersetzt.'],
     ['id' => 'ausflug-familientipps', 'datum' => '2026-12-19', 'art' => 'besser', 'popup' => false,
         'link' => [null, '/ausflug/index/index'],
         'titel' => 'Familientipps in den Ausflugstipps',

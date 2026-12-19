@@ -229,6 +229,38 @@ class Gemeinde
         return self::plattform('betreiber') . ($z !== '' ? " ($z)" : '');
     }
 
+    /**
+     * Längere Texte (Rechtstexte in legal/, Hilfeseiten) mit {{schlüssel}}-Platzhaltern füllen: alle Schlüssel aus
+     * platzhalter() (ort, ort_de, ort_gen, ort_pre, ort_voll, ort_adj, plz, website, plattform, betreiber, betreiber_voll,
+     * betreiber_ort …) und zusätzlich plattform_url, plattform_host, betreiber_strasse, betreiber_zusatz, mail, website_host.
+     * Andere {{…}} (z. B. {{url:…}} der Hilfeseiten) bleiben stehen.
+     */
+    public static function vorlage(string $text, ?string $sprache = null): string
+    {
+        $werte = self::platzhalter($sprache) + [
+            'plattform_url' => self::plattform('url'),
+            'plattform_host' => (string)parse_url(self::plattform('url'), PHP_URL_HOST),
+            'betreiber_strasse' => self::plattform('strasse'),
+            'betreiber_zusatz' => self::plattform('betreiber_zusatz'),
+            'mail' => self::plattform('mail'),
+            'website_host' => self::websiteHost(),
+            'farbe_primaer' => (string)self::get('design.primaer', '#446e88'),
+            'farbe_akzent' => (string)self::get('design.akzent', '#7c1922'),
+        ];
+        return preg_replace_callback('/\{\{([a-z_]+)\}\}/', fn($m) => array_key_exists($m[1], $werte) ? (string)$werte[$m[1]] : $m[0], $text);
+    }
+
+    /**
+     * Rechtstext aus der Vorlage: gemeinden/<slug>/legal/<datei> (falls vorhanden, eigener Text der Instanz),
+     * sonst $standardOrdner/<datei>, mit vorlage() gefüllt.
+     */
+    public static function rechtstext(string $datei, string $standardOrdner, string $sprache = 'de'): string
+    {
+        $eigen = self::ordner() . '/legal/' . basename($datei);
+        $pfad = is_file($eigen) ? $eigen : rtrim($standardOrdner, '/') . '/' . basename($datei);
+        return self::vorlage((string)file_get_contents($pfad), $sprache);
+    }
+
     /** Platzhalter für Texte mit Ortsbezug (siehe Klassenkommentar) */
     public static function platzhalter(?string $sprache = null): array
     {
