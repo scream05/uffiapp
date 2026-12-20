@@ -2276,7 +2276,7 @@ class SetupController extends Controller
         if ($group === null) {
             $group = new \humhub\modules\user\models\Group();
             $group->name = 'Bauhof';
-            $group->description = 'Mitarbeitende des Stadtbauhofs: dürfen den Status von Mängelmeldungen ändern.';
+            $group->description = 'Mitarbeitende von Bauhof bzw. ' . \humhub\modules\designwahl\components\Gemeinde::art() . ': dürfen den Status von Mängelmeldungen ändern.';
             $group->show_at_registration = 0;
             $group->show_at_directory = 0;
             if (!$group->save()) {
