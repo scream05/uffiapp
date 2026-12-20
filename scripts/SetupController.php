@@ -1054,7 +1054,9 @@ class SetupController extends Controller
         }
 
         $query = fn() => \humhub\modules\calendar\models\CalendarEntry::find()->contentContainer($space)
-            ->andWhere(['like', 'calendar_entry.uid', self::eventUid() . '%', false]);
+            ->andWhere(['like', 'calendar_entry.uid', self::eventUid() . '%', false])
+            // Von Hand erfasste Termine (setup/termine) stehen nie im Feed und dürfen nicht als „fehlt“ gelöscht werden
+            ->andWhere(['not like', 'calendar_entry.uid', self::eventUid() . 'hand-%', false]);
         $stats = ['eingang' => 0, 'geändert' => 0, 'gelöscht' => 0];
         $this->neueEntwuerfe = [];
 
@@ -2271,7 +2273,8 @@ class SetupController extends Controller
      * Vereinsverzeichnis einrichten: setup/vereine
      * Modul im Space „Vereine & Ehrenamt“ aktivieren (dort ohne eigenen Kalender), im gemeinsamen Kalender
      * („Veranstaltungen“) dürfen normale Mitglieder keine Termine mehr anlegen (Vereinstermine kommen über das
-     * Modul), Startliste der Vereine aus modules/vereine/data/start.json anlegen (nur fehlende, nur Name/Kategorie/Ort/Website).
+     * Modul), Startliste der Vereine aus modules/vereine/data/start.json anlegen (nur fehlende, nur Name/Kategorie/Ort/Website,
+     * dazu Beschreibung/Treffpunkt). Hat das Gemeinde-Profil eine eigene Liste (gemeinden/<slug>/vereine.json), gilt diese.
      */
     /**
      * Gewerbeverzeichnis: setup/gewerbe (idempotent)
@@ -3632,10 +3635,17 @@ class SetupController extends Controller
         $this->stdout("Veranstaltungen: Mitglieder legen keine Termine mehr direkt an (Moderatoren/Admins weiterhin)\n");
 
         $new = 0;
-        foreach (json_decode(file_get_contents('/data/modules/vereine/data/start.json'), true) as $row) {
+        // Eigene Startliste der Gemeinde (Profil), sonst die Uffenheimer Liste des Moduls
+        $liste = \humhub\modules\designwahl\components\Gemeinde::ordner() . '/vereine.json';
+        if (!is_file($liste)) {
+            $liste = '/data/modules/vereine/data/start.json';
+        }
+        $this->stdout("Startliste: $liste\n");
+        foreach (json_decode(file_get_contents($liste), true) as $row) {
             if (\humhub\modules\vereine\models\Verein::find()->where(['name' => $row['name']])->exists()) {
                 continue;
             }
+            $row = array_intersect_key($row, array_flip(['name', 'kategorie', 'ortsteil', 'website', 'beschreibung', 'treffpunkt']));
             $verein = new \humhub\modules\vereine\models\Verein($row + ['status' => 'offen']);
             $verein->website = $verein->website ?: null;
             if (!$verein->save()) {
@@ -3645,9 +3655,129 @@ class SetupController extends Controller
             $new++;
         }
         $this->stdout("$new Vereine neu angelegt, insgesamt " . \humhub\modules\vereine\models\Verein::find()->count() . "\n");
+        if ($new) {
+            Yii::$app->cache->flush();
+        }
 
         // Recht „Vereine verwalten“ zusätzlich zu den Systemadmins vergeben: Administration → Benutzer → Gruppen → Berechtigungen
         return ExitCode::OK;
+    }
+
+    /**
+     * Termine aus einer JSON-Datei in den Kalender „Veranstaltungen“: setup/termine <datei> [probe=0]
+     * Für Gemeinden ohne Veranstaltungs-Feed (Hemmersheim, 20.12.2026: Termine von hemmersheim.de und aus dem
+     * Mitteilungsblatt von Hand erfasst). Je Termin: schluessel (eindeutig, ergibt die UID), titel, start
+     * („Y-m-d H:i“, oder „Y-m-d“ = ganztägig), ende (optional, ohne Endzeit zwei Stunden), ort, beschreibung,
+     * gruppe (eine der sechs Kalendergruppen, setup/kalender-gruppen), verein (Name im Vereinsverzeichnis, optional),
+     * rrule (optional, z. B. FREQ=WEEKLY;BYDAY=TU), quelle (Link, kommt unter die Beschreibung).
+     * Idempotent: gleicher Schlüssel = gleicher Termin, wird aktualisiert. Verfasser: Konto „stadt“ des Profils, sonst admin.
+     */
+    public function actionTermine($datei, $dryRun = 0)
+    {
+        $rows = json_decode((string)@file_get_contents($datei), true);
+        if (!is_array($rows)) {
+            $this->stderr("Datei $datei fehlt oder ist kein JSON\n");
+            return ExitCode::DATAERR;
+        }
+        $space = Space::findOne(['url' => 'veranstaltungen']);
+        $owner = User::findOne(['username' => self::rssUser()]) ?? User::findOne(['username' => 'admin']);
+        if ($space === null || $owner === null) {
+            $this->stderr("Space „Veranstaltungen“ oder Verfasserkonto fehlt\n");
+            return ExitCode::DATAERR;
+        }
+        Yii::$app->user->switchIdentity($owner);
+        $tz = new \DateTimeZone('Europe/Berlin');
+        $types = [];
+        foreach (\humhub\modules\calendar\models\CalendarEntryType::find()->where(['content_tag.module_id' => 'calendar',
+            'content_tag.contentcontainer_id' => $space->contentcontainer_id])->all() as $t) {
+            $types[$t->name] = $t;
+        }
+        $stats = ['neu' => 0, 'geändert' => 0, 'fehler' => 0];
+        foreach ($rows as $row) {
+            $key = preg_replace('/[^a-z0-9-]/', '-', mb_strtolower((string)($row['schluessel'] ?? '')));
+            $start = (string)($row['start'] ?? '');
+            if ($key === '' || empty($row['titel']) || $start === '') {
+                $this->stderr("! ohne Schlüssel/Titel/Start: " . json_encode($row, JSON_UNESCAPED_UNICODE) . "\n");
+                $stats['fehler']++;
+                continue;
+            }
+            $uid = self::eventUid() . 'hand-' . $key;
+            $entry = \humhub\modules\calendar\models\CalendarEntry::find()->contentContainer($space)
+                ->andWhere(['calendar_entry.uid' => $uid])->one();
+            $isNew = $entry === null;
+            $entry ??= new \humhub\modules\calendar\models\CalendarEntry($space);
+            $allDay = !str_contains($start, ' ');
+            $ende = (string)($row['ende'] ?? '');
+            if ($allDay) {
+                $s = \DateTime::createFromFormat('!Y-m-d', $start, $tz);
+                $e = \DateTime::createFromFormat('!Y-m-d', $ende ?: $start, $tz);
+                $e = $e ? $e->modify('+1 day') : null;
+            } else {
+                $s = \DateTime::createFromFormat('Y-m-d H:i', $start, $tz);
+                $e = $ende === '' ? ($s ? (clone $s)->modify('+2 hours') : null)
+                    : (\DateTime::createFromFormat('Y-m-d H:i', str_contains($ende, ' ') ? $ende : substr($start, 0, 10) . " $ende", $tz) ?: null);
+            }
+            if (!$s || !$e || $e <= $s) {
+                $this->stderr("! Zeit unklar: {$row['titel']} ($start – $ende)\n");
+                $stats['fehler']++;
+                continue;
+            }
+            $text = trim((string)($row['beschreibung'] ?? ''));
+            if (!empty($row['quelle'])) {
+                $text .= ($text === '' ? '' : "\n\n") . 'Quelle: ' . $row['quelle'];
+            }
+            $entry->title = mb_substr((string)$row['titel'], 0, 200);
+            $entry->description = $text;
+            $entry->location = mb_substr((string)($row['ort'] ?? ''), 0, 255);
+            $entry->time_zone = 'Europe/Berlin';
+            $entry->all_day = $allDay ? 1 : 0;
+            if ($allDay) {
+                $entry->start_datetime = $s->format('Y-m-d H:i:s');
+                $entry->end_datetime = $e->format('Y-m-d H:i:s');
+            } else {
+                $entry->start_datetime = \humhub\modules\calendar\helpers\CalendarUtils::translateToSystemTimezone($s, 'Europe/Berlin');
+                $entry->end_datetime = \humhub\modules\calendar\helpers\CalendarUtils::translateToSystemTimezone($e, 'Europe/Berlin');
+            }
+            if (!empty($row['rrule'])) {
+                $entry->rrule = (string)$row['rrule'];
+            }
+            $verein = empty($row['verein']) ? null
+                : \humhub\modules\vereine\models\Verein::findOne(['name' => $row['verein']]);
+            if (!empty($row['verein']) && $verein === null) {
+                $this->stderr("  ? Verein „{$row['verein']}“ nicht im Verzeichnis – Termin ohne Verein\n");
+            }
+            $this->stdout(($isNew ? '+ ' : '~ ') . $s->format('d.m.Y') . ($allDay ? '' : ' ' . $s->format('H:i'))
+                . " {$entry->title}" . ($verein ? " [{$verein->name}]" : '') . "\n");
+            if ($dryRun) {
+                continue;
+            }
+            if ($isNew) {
+                $entry->uid = $uid;
+                $entry->setDefaults();
+            }
+            // Wie alle Importe öffentlich (auch für Gäste, wenn der Gastzugang an ist)
+            $entry->content->visibility = \humhub\modules\content\models\Content::VISIBILITY_PUBLIC;
+            if (!$entry->save()) {
+                $this->stderr("! {$entry->title}: " . json_encode($entry->getErrors(), JSON_UNESCAPED_UNICODE) . "\n");
+                $stats['fehler']++;
+                continue;
+            }
+            $type = $types[self::eventGroup((string)($row['gruppe'] ?? ''))] ?? null;
+            if ($type) {
+                $entry->setType($type);
+                $entry->updateAttributes(['color' => $type->color]);
+            }
+            if ($verein) {
+                \humhub\modules\vereine\models\VereinTermin::deleteAll(['calendar_entry_id' => $entry->id]);
+                (new \humhub\modules\vereine\models\VereinTermin(['calendar_entry_id' => $entry->id, 'verein_id' => $verein->id]))->save(false);
+            }
+            $stats[$isNew ? 'neu' : 'geändert']++;
+        }
+        if (!$dryRun) {
+            Yii::$app->cache->flush();
+        }
+        $this->stdout(json_encode($stats, JSON_UNESCAPED_UNICODE) . "\n");
+        return $stats['fehler'] ? ExitCode::SOFTWARE : ExitCode::OK;
     }
 
     /**

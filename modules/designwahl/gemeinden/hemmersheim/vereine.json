@@ -1,0 +1,72 @@
+[
+ {
+  "name": "Spielvereinigung Gülchsheim",
+  "kategorie": "Sport",
+  "ortsteil": "Gülchsheim",
+  "website": "http://spvgg-guelchsheim.de/"
+ },
+ {
+  "name": "Musikverein Hemmersheim",
+  "kategorie": "Musik & Gesang",
+  "ortsteil": "Hemmersheim",
+  "beschreibung": "Die Hemmersheimer Musikanten spielen unter anderem beim Standkonzert zur Kirchweih am Pfarrgassenplatz."
+ },
+ {
+  "name": "Posaunenchor Gülchsheim-Hemmersheim",
+  "kategorie": "Musik & Gesang",
+  "ortsteil": "Gülchsheim",
+  "beschreibung": "Posaunenchor der beiden Orte Gülchsheim und Hemmersheim, unter anderem mit einem Adventskonzert in der Kirche Gülchsheim."
+ },
+ {
+  "name": "Bläserchor Pfahlenheim",
+  "kategorie": "Musik & Gesang",
+  "ortsteil": "Pfahlenheim"
+ },
+ {
+  "name": "Obst- und Gartenbauverein Lipprichhausen",
+  "kategorie": "Natur, Garten & Tiere",
+  "ortsteil": "Lipprichhausen",
+  "treffpunkt": "Vereinsheim „Froschkneipe“, Lipprichhausen",
+  "beschreibung": "Der OGV Lipprichhausen wurde vor über 140 Jahren vom damaligen Ortspfarrer, Kirchenrat Albrecht Eyring, gegründet: Am 9. Januar 1883 entstand der „Obstbauverein Lipprichhausen“. Er gilt als Keimzelle des Verbandes der Gartenbauvereine in Bayern. Anlass war die Notlage fränkischer Obstzüchter nach dem strengen Winter 1879/80, der Tausende Bäume vernichtet hatte. Vereinsheim ist die Froschkneipe, in der auch die Lipprichhäuser Kerwa gefeiert wird."
+ },
+ {
+  "name": "Obst- und Gartenbauverein Hemmersheim",
+  "kategorie": "Natur, Garten & Tiere",
+  "ortsteil": "Hemmersheim"
+ },
+ {
+  "name": "Obst- und Gartenbauverein Gülchsheim",
+  "kategorie": "Natur, Garten & Tiere",
+  "ortsteil": "Gülchsheim"
+ },
+ {
+  "name": "Obst- und Gartenbauverein Pfahlenheim",
+  "kategorie": "Natur, Garten & Tiere",
+  "ortsteil": "Pfahlenheim"
+ },
+ {
+  "name": "Freiwillige Feuerwehr Hemmersheim",
+  "kategorie": "Feuerwehr & Rettung",
+  "ortsteil": "Hemmersheim",
+  "beschreibung": "Der Feuerwehrverein Hemmersheim richtet unter anderem das Weißwurstfrühstück am Kirchweihmontag im Dorfgemeinschaftshaus aus."
+ },
+ {
+  "name": "Jugendgruppe Hemmersheim",
+  "kategorie": "Jugend",
+  "ortsteil": "Hemmersheim",
+  "beschreibung": "Die Dorfjugend gestaltet unter anderem die Kirchweihpredigt am Pfarrgassenplatz; Treffpunkt ist der Jugendraum."
+ },
+ {
+  "name": "Landjugend Lipprichhausen",
+  "kategorie": "Jugend",
+  "ortsteil": "Lipprichhausen",
+  "beschreibung": "Evangelische Landjugend (ELJ) Lipprichhausen, unter anderem mit Barbetrieb und Essen am Kerwa-Montag in der Froschkneipe."
+ },
+ {
+  "name": "Landfrauen Lipprichhausen",
+  "kategorie": "Kultur & Heimat",
+  "ortsteil": "Lipprichhausen",
+  "treffpunkt": "Froschkneipe, Lipprichhausen",
+  "beschreibung": "Erwachsenenbildung der Frauen in Lipprichhausen: Vorträge, Kurse und ein Stammtisch, meist mittwochs um 19.30 Uhr in der Froschkneipe. Das Jahresprogramm steht auf hemmersheim.de."
+ }
+]
