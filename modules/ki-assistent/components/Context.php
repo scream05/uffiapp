@@ -94,7 +94,8 @@ class Context
         $today = date('Y-m-d');
         $parts = [];
 
-        $space = Space::findOne(['url' => 'abfall-and-termine']);
+        // Abfuhrtermine kommen aus dem Modul external_calendar (Import); Gemeinde-Instanzen ohne dieses Modul überspringen
+        $space = class_exists(ExternalCalendarEntry::class) ? Space::findOne(['url' => 'abfall-and-termine']) : null;
         if ($space !== null) {
             $lines = [];
             $entries = ExternalCalendarEntry::find()->contentContainer($space)->andWhere(self::oeffentlich())
