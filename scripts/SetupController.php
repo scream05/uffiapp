@@ -733,7 +733,7 @@ class SetupController extends Controller
             $canvas->compositeImage($im, \Imagick::COMPOSITE_OVER,
                 intdiv(512 - $im->getImageWidth(), 2), intdiv(512 - $im->getImageHeight(), 2));
             $canvas->writeImage('/tmp/rssuser-avatar.png');
-            $user->getProfileImage()->setNew('/tmp/rssuser-avatar.png');
+            $user->image->setByFile('/tmp/rssuser-avatar.png'); // HumHub 1.19: getProfileImage()->setNew() gibt es nicht mehr
             $this->stdout("Profilbild gesetzt\n");
         }
 
@@ -765,8 +765,8 @@ class SetupController extends Controller
             $membership->delete();
             $this->stdout("- Mitglied in {$membership->space->name}\n");
         }
-        foreach (\humhub\modules\activity\models\Activity::find()->where(['created_by' => $user->id,
-                     'class' => \humhub\modules\space\activities\MemberAddedActivity::class])->all() as $activity) {
+        foreach (\humhub\modules\activity\models\Activity::find()->where(['activity.created_by' => $user->id,
+                     'activity.class' => \humhub\modules\space\activities\MemberAddedActivity::class])->all() as $activity) {
             $activity->delete();
         }
 

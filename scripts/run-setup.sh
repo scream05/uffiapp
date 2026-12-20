@@ -75,6 +75,14 @@ docker compose exec -T humhub rm -rf /tmp/legal
 docker cp legal "$C":/tmp/legal
 docker compose exec -T humhub rm -rf /tmp/design
 docker cp design "$C":/tmp/design
+# Gemeinde-Profil: Space-Bilder (gemeinden/<slug>/spaces/<space-url>.png) ergänzen design/spaces, Wappen (wappen.svg/.png) nach /tmp/design/
+G=$(docker compose exec -T humhub printenv GEMEINDE 2>/dev/null | tr -d '\r'); G=${G:-uffenheim}
+if [ -d "modules/designwahl/gemeinden/$G/spaces" ]; then
+  docker cp "modules/designwahl/gemeinden/$G/spaces/." "$C":/tmp/design/spaces/
+fi
+for f in wappen.svg wappen.png; do
+  if [ -f "modules/designwahl/gemeinden/$G/$f" ]; then docker cp "modules/designwahl/gemeinden/$G/$f" "$C":/tmp/design/$f; fi
+done
 docker compose exec -T humhub sh -c '
   cp /data/config/console.php /tmp/console.php.orig
   printf "<?php\nrequire_once \"/tmp/SetupController.php\";\nreturn [\"controllerMap\" => [\"setup\" => \"SetupController\"]];\n" > /data/config/console.php
