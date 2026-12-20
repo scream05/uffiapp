@@ -4,6 +4,8 @@
  * @var array $empfaenger
  * @var \humhub\modules\vereinsverwaltung\models\Versand[] $versand
  * @var string $frist
+ * @var \humhub\modules\vereinsverwaltung\models\Anmeldung[] $anmeldungen
+ * @var \humhub\modules\vereinsverwaltung\models\Anmeldung $neu
  */
 
 use humhub\helpers\Html;
@@ -48,6 +50,8 @@ $tops = $v->tops();
                 <ul><?php foreach ($empfaenger['post'] as $m): ?><li><?= Html::encode($m->getName() . ', ' . trim($m->strasse . ', ' . $m->plz . ' ' . $m->ort, ', ')) ?></li><?php endforeach ?></ul>
             </details>
         <?php endif ?>
+
+        <?= $this->render('_anmeldungen', ['v' => $v, 'anmeldungen' => $anmeldungen, 'neu' => $neu, 'schreiben' => $schreiben]) ?>
 
         <h4 class="mt-4">Protokoll</h4>
         <?php if ($v->protokoll_status === 'freigegeben'): ?>

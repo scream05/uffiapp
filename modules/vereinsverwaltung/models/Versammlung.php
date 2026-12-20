@@ -52,6 +52,10 @@ class Versammlung extends ActiveRecord
             [['ort', 'zugang', 'leitung', 'protokollfuehrung', 'gaeste'], 'default', 'value' => null],
             ['ort', 'required', 'when' => fn() => $this->form !== 'virtuell', 'message' => 'Bitte den Ort angeben.'],
             ['zugang', 'required', 'when' => fn() => $this->form !== 'praesenz', 'message' => 'Bitte den Zugang (Link) für die Online-Teilnahme angeben.'],
+            [['anmeldung_aktiv'], 'boolean'],
+            [['anmeldung_bis'], 'datetime', 'format' => 'php:Y-m-d H:i', 'message' => 'Bitte ein gültiges Datum mit Uhrzeit angeben.'],
+            [['anmeldung_max'], 'integer', 'min' => 1, 'max' => 9999, 'message' => 'Bitte eine Zahl angeben.'],
+            [['anmeldung_bis', 'anmeldung_max'], 'default', 'value' => null],
         ];
     }
 
@@ -62,6 +66,8 @@ class Versammlung extends ActiveRecord
             'zugang' => 'Zugang für Online-Teilnahme (Link, ggf. Kennwort) – steht nur in den Mails an Teilnahmeberechtigte',
             'tagesordnung' => 'Tagesordnung (ein Punkt je Zeile)', 'einladung_text' => 'Einladungstext',
             'leitung' => 'Versammlungsleitung', 'protokollfuehrung' => 'Protokollführung', 'gaeste' => 'Gäste (Anzahl)', 'protokoll' => 'Protokoll',
+            'anmeldung_aktiv' => 'Anmeldung per Link erlauben', 'anmeldung_bis' => 'Anmeldeschluss (leer = bis Sitzungsbeginn)',
+            'anmeldung_max' => 'Höchstzahl Personen inkl. Begleitung (leer = unbegrenzt)',
         ];
     }
 
@@ -77,6 +83,9 @@ class Versammlung extends ActiveRecord
         }
         if ($this->art !== 'sonstige') {
             $this->art_name = $this->kreis = null;
+        }
+        if ($this->anmeldung_aktiv && !$this->anmeldung_token) {
+            $this->anmeldung_token = Yii::$app->security->generateRandomString(32);
         }
         return parent::beforeSave($insert);
     }
@@ -144,5 +153,43 @@ class Versammlung extends ActiveRecord
             'END:VEVENT', 'END:VCALENDAR',
         ];
         return implode("\r\n", $z) . "\r\n";
+    }
+
+    public function getAnmeldungen()
+    {
+        return $this->hasMany(Anmeldung::class, ['versammlung_id' => 'id'])->orderBy(['nachname' => SORT_ASC, 'vorname' => SORT_ASC]);
+    }
+
+    /** Angemeldete Personen einschließlich Begleitung */
+    public function angemeldetePersonen(): int
+    {
+        return (int)Anmeldung::find()->where(['versammlung_id' => $this->id])->sum('1 + begleitung');
+    }
+
+    /** Ende der Anmeldefrist: Anmeldeschluss oder Sitzungsbeginn */
+    public function anmeldeschluss(): string
+    {
+        return $this->anmeldung_bis ?: $this->beginn;
+    }
+
+    /** null = Anmeldung möglich, sonst der Grund, warum nicht */
+    public function anmeldungGesperrt(int $weiterePersonen = 0): ?string
+    {
+        if (!$this->anmeldung_aktiv || !$this->anmeldung_token) {
+            return 'Für diese Sitzung ist keine Anmeldung (mehr) möglich.';
+        }
+        if (date('Y-m-d H:i:s') >= $this->anmeldeschluss()) {
+            return 'Die Anmeldefrist ist abgelaufen (' . date('d.m.Y, H:i', strtotime($this->anmeldeschluss())) . ' Uhr).';
+        }
+        if ($this->anmeldung_max && $this->angemeldetePersonen() + $weiterePersonen > (int)$this->anmeldung_max) {
+            $frei = max(0, (int)$this->anmeldung_max - $this->angemeldetePersonen());
+            return $frei === 0 ? 'Leider sind schon alle Plätze vergeben.' : 'Leider ' . ($frei === 1 ? 'ist nur noch 1 Platz' : "sind nur noch $frei Plätze") . ' frei.';
+        }
+        return null;
+    }
+
+    public function anmeldeUrl(): ?string
+    {
+        return $this->anmeldung_token ? \yii\helpers\Url::to(['/vereinsverwaltung/anmelden/index', 't' => $this->anmeldung_token], true) : null;
     }
 }

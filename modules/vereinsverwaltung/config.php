@@ -1,5 +1,6 @@
 <?php
 
+use humhub\commands\CronController;
 use humhub\modules\space\widgets\Menu;
 use humhub\modules\vereinsverwaltung\Events;
 
@@ -12,5 +13,6 @@ return [
     ],
     'events' => [
         ['class' => Menu::class, 'event' => Menu::EVENT_INIT, 'callback' => [Events::class, 'onSpaceMenuInit']],
+        ['class' => CronController::class, 'event' => CronController::EVENT_ON_DAILY_RUN, 'callback' => [Events::class, 'onCronDaily']],
     ],
 ];

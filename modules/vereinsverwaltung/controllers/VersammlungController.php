@@ -4,6 +4,7 @@ namespace humhub\modules\vereinsverwaltung\controllers;
 
 use humhub\modules\user\models\User;
 use humhub\modules\vereinsverwaltung\components\BaseController;
+use humhub\modules\vereinsverwaltung\models\Anmeldung;
 use humhub\modules\vereinsverwaltung\models\Mitglied;
 use humhub\modules\vereinsverwaltung\models\Rolle;
 use humhub\modules\vereinsverwaltung\models\Versammlung;
@@ -33,6 +34,8 @@ class VersammlungController extends BaseController
             'empfaenger' => $this->empfaenger($v),
             'versand' => Versand::find()->where(['space_id' => $this->contentContainer->id, 'bezug_id' => $v->id, 'anlass' => ['einladung', 'protokoll']])->orderBy(['gesendet_am' => SORT_DESC])->all(),
             'frist' => $this->fristEnde($v),
+            'anmeldungen' => $v->anmeldungen,
+            'neu' => new Anmeldung(['begleitung' => 0]),
         ]);
     }
 
@@ -54,16 +57,22 @@ class VersammlungController extends BaseController
                 : "Begrüßung, Feststellung der ordnungsgemäßen Einladung und Beschlussfähigkeit\nWahl der Protokollführung\nGenehmigung der Tagesordnung\nBericht des Vorstands\nKassenbericht\nBericht der Kassenprüfung\nEntlastung des Vorstands\nWahlen\nAnträge\nVerschiedenes";
         } else {
             $v->beginn = date('Y-m-d H:i', strtotime($v->beginn));
+            $v->anmeldung_bis = $v->anmeldung_bis ? date('Y-m-d H:i', strtotime($v->anmeldung_bis)) : null;
         }
         if (Yii::$app->request->isPost) {
-            $daten = array_intersect_key((array)Yii::$app->request->post('Versammlung', []), array_flip(['art', 'art_name', 'kreis', 'titel', 'beginn', 'ort', 'form', 'zugang', 'tagesordnung']));
+            $daten = array_intersect_key((array)Yii::$app->request->post('Versammlung', []), array_flip(['art', 'art_name', 'kreis', 'titel', 'beginn', 'ort', 'form', 'zugang', 'tagesordnung', 'anmeldung_aktiv', 'anmeldung_bis', 'anmeldung_max']));
             $v->setAttributes($daten);
             $v->beginn = str_replace('T', ' ', (string)$v->beginn);
+            $v->anmeldung_bis = trim(str_replace('T', ' ', (string)$v->anmeldung_bis)) ?: null;
             if ($v->art === 'sonstige' && trim((string)$v->titel) === '') {
                 $v->titel = trim((string)$v->art_name);
             }
-            if ($v->validate()) {
+            if ($v->anmeldung_bis && $v->anmeldung_bis > $v->beginn) {
+                $v->addError('anmeldung_bis', 'Der Anmeldeschluss liegt nach dem Beginn der Sitzung.');
+            }
+            if ($v->validate(null, false)) {
                 $v->beginn .= ':00';
+                $v->anmeldung_bis = $v->anmeldung_bis ? $v->anmeldung_bis . ':00' : null;
                 $v->save(false);
                 $this->verein->log($neu ? 'versammlung-neu' : 'versammlung-geaendert', $v->titel . ' ' . $v->beginn);
                 $hinweis = !$neu && $v->eingeladen_am ? ' Achtung: Die Einladung ist schon verschickt – wesentliche Änderungen (Termin, Tagesordnung) den Eingeladenen erneut mitteilen.' : '';
@@ -93,6 +102,9 @@ class VersammlungController extends BaseController
             $ics = [[$v->ics($this->verein->get('name')), 'termin.ics', 'text/calendar']];
             foreach ($empf['mail'] as $e) {
                 $t = str_replace('{name}', $e['name'], $text);
+                if ($v->anmeldung_aktiv && $v->anmeldeUrl() && !str_contains($t, $v->anmeldeUrl())) {
+                    $t .= "\n\nBitte melden Sie sich bis " . date('d.m.Y, H:i', strtotime($v->anmeldeschluss())) . " Uhr an (gerne auch mit Begleitpersonen):\n" . $v->anmeldeUrl();
+                }
                 if ($v->form !== 'praesenz' && $v->zugang) {
                     $t .= "\n\nZugang zur Online-Teilnahme (bitte nicht weitergeben):\n" . $v->zugang;
                 }
@@ -187,13 +199,78 @@ class VersammlungController extends BaseController
         return $this->zurueck('versammlung/ansehen', ['id' => $v->id], "Protokoll an $ok Empfänger versandt.");
     }
 
+    /** Anmeldung von Hand nachtragen (Telefon, Zuruf) */
+    public function actionAnmeldungHand($id)
+    {
+        $this->pruefe('versammlung.schreiben');
+        $v = $this->finde($id);
+        $a = new Anmeldung(['versammlung_id' => $v->id, 'space_id' => $v->space_id, 'quelle' => 'hand']);
+        $a->load(Yii::$app->request->post());
+        if (!$a->validate()) {
+            return $this->zurueck('versammlung/ansehen', ['id' => $v->id], null, implode(' ', $a->getFirstErrors()));
+        }
+        if ($a->istDoppelt()) {
+            return $this->zurueck('versammlung/ansehen', ['id' => $v->id], null, $a->getName() . ' ist schon angemeldet.');
+        }
+        $a->save(false);
+        $this->verein->log('anmeldung', "{$v->titel}: von Hand nachgetragen (" . $a->personen() . ' Pers.)');
+        $voll = $v->anmeldung_max && $v->angemeldetePersonen() > (int)$v->anmeldung_max ? ' Hinweis: Damit ist die Höchstzahl überschritten.' : '';
+        return $this->zurueck('versammlung/ansehen', ['id' => $v->id, '#' => 'anmeldungen'], $a->getName() . ' eingetragen.' . $voll);
+    }
+
+    public function actionAnmeldungLoeschen($id, $anmeldung)
+    {
+        $this->pruefe('versammlung.schreiben');
+        $v = $this->finde($id);
+        $a = Anmeldung::findOne(['id' => (int)$anmeldung, 'versammlung_id' => $v->id]);
+        if ($a !== null && Yii::$app->request->isPost) {
+            $a->delete();
+            $this->verein->log('anmeldung-geloescht', "{$v->titel}: Anmeldung gelöscht");
+        }
+        return $this->zurueck('versammlung/ansehen', ['id' => $v->id, '#' => 'anmeldungen'], 'Anmeldung gelöscht.');
+    }
+
+    /** Neuen Anmeldelink erzeugen – der alte funktioniert danach nicht mehr */
+    public function actionAnmeldelinkNeu($id)
+    {
+        $this->pruefe('versammlung.schreiben');
+        $v = $this->finde($id);
+        if (Yii::$app->request->isPost) {
+            $v->anmeldung_token = Yii::$app->security->generateRandomString(32);
+            $v->save(false);
+            $this->verein->log('anmeldelink-neu', $v->titel);
+        }
+        return $this->zurueck('versammlung/ansehen', ['id' => $v->id, '#' => 'anmeldungen'], 'Neuer Anmeldelink erzeugt. Der bisherige Link funktioniert nicht mehr.');
+    }
+
     public function actionDruck($id, $was = 'protokoll')
     {
         $this->pruefe('versammlung.lesen');
         $v = $this->finde($id);
         if ($was === 'anwesenheit') {
             $mitglieder = Mitglied::find()->where(['space_id' => $this->contentContainer->id, 'status' => 'aktiv'])->orderBy(['nachname' => SORT_ASC, 'organisation' => SORT_ASC])->all();
-            return $this->druck('/versammlung/anwesenheit', ['v' => $v, 'mitglieder' => $mitglieder, 'saetze' => $this->verein->saetze()], 'Anwesenheitsliste');
+            // Angemeldete, die schon als Mitglied in der Liste stehen, nicht doppelt aufführen
+            $schonDa = array_map(fn($m) => mb_strtolower(trim($m->vorname . ' ' . $m->nachname)), $mitglieder);
+            $angemeldet = array_values(array_filter($v->anmeldungen, fn($a) => !in_array(mb_strtolower($a->getName()), $schonDa, true)));
+            $begleitungMitglieder = array_sum(array_map(fn($a) => in_array(mb_strtolower($a->getName()), $schonDa, true) ? (int)$a->begleitung : 0, $v->anmeldungen));
+            return $this->druck('/versammlung/anwesenheit', ['v' => $v, 'mitglieder' => $mitglieder, 'saetze' => $this->verein->saetze(),
+                'angemeldet' => $angemeldet, 'begleitungMitglieder' => $begleitungMitglieder], 'Anwesenheitsliste');
+        }
+        if ($was === 'anmeldungen') {
+            return $this->druck('/versammlung/anmeldungen', ['v' => $v, 'anmeldungen' => $v->anmeldungen], 'Anmeldungen ' . $v->titel);
+        }
+        if ($was === 'csv') {
+            $z = [['Name', 'Vorname', 'Begleitpersonen', 'Personen', 'E-Mail', 'Angemeldet am', 'Quelle']];
+            foreach ($v->anmeldungen as $a) {
+                $z[] = [$a->nachname, $a->vorname, (int)$a->begleitung, $a->personen(), (string)$a->email, date('d.m.Y H:i', strtotime($a->created_at)), $a->quelle === 'hand' ? 'Vorstand' : 'Link'];
+            }
+            $csv = "\xEF\xBB\xBF";
+            foreach ($z as $zeile) {
+                // Formel-Einschleusung in Tabellenprogrammen verhindern
+                $csv .= implode(';', array_map(fn($w) => '"' . str_replace('"', '""', preg_match('/^[=+\-@\t\r]/', (string)$w) ? "'" . $w : (string)$w) . '"', $zeile)) . "\r\n";
+            }
+            $this->verein->log('anmeldungen-export', $v->titel);
+            return Yii::$app->response->sendContentAsFile($csv, 'anmeldungen-' . date('Y-m-d', strtotime($v->beginn)) . '.csv', ['mimeType' => 'text/csv']);
         }
         return $this->druck('/versammlung/druck', ['v' => $v, 'text' => $this->protokollText($v)], 'Protokoll ' . $v->titel);
     }

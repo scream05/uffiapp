@@ -32,4 +32,24 @@ class Events
             Yii::error($e, 'vereinsverwaltung');
         }
     }
+
+    /** Anmeldungen zu Sitzungen 30 Tage nach der Sitzung löschen (Datensparsamkeit) */
+    public static function onCronDaily($event)
+    {
+        try {
+            $n = self::anmeldungenAufraeumen();
+            if ($n) {
+                Yii::info("Vereinsverwaltung: $n alte Sitzungsanmeldungen gelöscht", 'vereinsverwaltung');
+            }
+        } catch (\Throwable $e) {
+            Yii::error($e, 'vereinsverwaltung');
+        }
+    }
+
+    public static function anmeldungenAufraeumen(): int
+    {
+        $grenze = date('Y-m-d H:i:s', strtotime('-' . models\Anmeldung::LOESCHEN_NACH_TAGEN . ' days'));
+        $ids = models\Versammlung::find()->select('id')->where(['<', 'beginn', $grenze])->column();
+        return $ids ? models\Anmeldung::deleteAll(['versammlung_id' => $ids]) : 0;
+    }
 }
