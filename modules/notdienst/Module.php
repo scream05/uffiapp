@@ -9,6 +9,8 @@ class Module extends \humhub\components\Module
     {
         parent::init();
         $this->spaceUrl = $this->spaceUrl ?: \humhub\modules\designwahl\components\Gemeinde::space('rathaus');
+        // Online-Dienste der eigenen Gemeinde (Profil notdienst.bayernportal), sonst Stadt Uffenheim
+        $this->bayernportalUrl = (string)\humhub\modules\designwahl\components\Gemeinde::get('notdienst.bayernportal', $this->bayernportalUrl);
     }
 
     /** Space, in dessen Menü die Notdienst-Seite verlinkt wird */
