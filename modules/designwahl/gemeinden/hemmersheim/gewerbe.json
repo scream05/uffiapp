@@ -206,5 +206,44 @@
   "beschreibung": "Pucher Metallbau ist ein Metallbaubetrieb in der Ochsenfurter Straße in Gülchsheim. Auf hemmersheim.de wird ein metallverarbeitender Betrieb unter den Gewerben in Gülchsheim genannt. Nähere Angaben zum Leistungsangebot liegen aus öffentlichen Quellen nicht vor.",
   "oeffnungszeiten": "",
   "quelle": "https://www.gelbeseiten.de/gsbiz/c27492e3-6263-422d-b9d1-6debf8b5954c"
+ },
+ {
+  "name": "Froschkneipe Lipprichhausen",
+  "kategorie": "Gastronomie & Café",
+  "ortsteil": "Lipprichhausen",
+  "angebot": "Kneipe, Getränke, Raum für private Feiern",
+  "adresse": "Rodheimer Straße, 97258 Hemmersheim-Lipprichhausen",
+  "telefon": "",
+  "email": "",
+  "website": "https://hemmersheim.de/v4/index.php/obst-u-gartenbauverein",
+  "beschreibung": "Vereinswirtschaft des Obst- und Gartenbauvereins Lipprichhausen im Dorfgemeinschaftshaus. Vom Verein betrieben und nur zeitweise geöffnet; laut Gemeinde regelmäßig donnerstags ab 20 Uhr. Die Kneipe kann für private Feiern gemietet werden (Belegung über die Raumbuchung der Gemeinde).",
+  "oeffnungszeiten": "Donnerstag ab 20 Uhr (laut Gemeinde; vom Verein betrieben, nur zeitweise geöffnet)",
+  "quelle": "https://hemmersheim.de/v4/index.php/informationen/tourismus"
+ },
+ {
+  "name": "Dorfschänke Hemmersheim",
+  "kategorie": "Gastronomie & Café",
+  "ortsteil": "Hemmersheim",
+  "angebot": "Dorfwirtschaft, Kirchweih, Veranstaltungen",
+  "adresse": "",
+  "telefon": "",
+  "email": "",
+  "website": "",
+  "beschreibung": "Vereinswirtschaft im gemeindeeigenen Dorfgemeinschaftshaus Hemmersheim, betrieben vom Obst- und Gartenbauverein Hemmersheim. Vom Verein betrieben und nur zeitweise geöffnet, etwa zur Hemmersheimer Kirchweih und zu Veranstaltungen.",
+  "oeffnungszeiten": "Vom Verein betrieben, nur zeitweise geöffnet",
+  "quelle": "https://hemmersheim.de/v4/index.php/informationen/tourismus"
+ },
+ {
+  "name": "Sportheim Gülchsheim",
+  "kategorie": "Gastronomie & Café",
+  "ortsteil": "Gülchsheim",
+  "angebot": "Sportheim, Getränke, Vereinsfeste",
+  "adresse": "Oellinger Straße 76, 97258 Hemmersheim-Gülchsheim",
+  "telefon": "",
+  "email": "",
+  "website": "https://spvgg-guelchsheim.de/",
+  "beschreibung": "Sportheim der SpVgg Gülchsheim 1967 e.V. am Sportpark. Vom Verein betrieben und nur zeitweise geöffnet, vor allem rund um Spiele und Vereinsveranstaltungen.",
+  "oeffnungszeiten": "Vom Verein betrieben, nur zeitweise geöffnet",
+  "quelle": "https://hemmersheim.de/v4/index.php/informationen/tourismus"
  }
 ]
