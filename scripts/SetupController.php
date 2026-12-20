@@ -442,6 +442,14 @@ class SetupController extends Controller
             $this->stderr("Space fehlt, zuerst setup/spaces ausführen\n");
             return ExitCode::DATAERR;
         }
+        // Ohne das Modul im Space zeigt der Kalender die Abo-Termine nicht an (neue Instanz: Space angelegt, bevor
+        // external_calendar installiert war – Hemmersheim 20.12.2026)
+        foreach (['calendar', 'external_calendar'] as $modulId) {
+            if (!$space->moduleManager->isEnabled($modulId)) {
+                $space->moduleManager->enable($modulId);
+                $this->stdout("+ Modul $modulId im Space eingeschaltet\n");
+            }
+        }
 
         // Alle Bürger als Mitglieder (für die Abfuhr-Erinnerung), nicht die Import-Konten und nicht das Konto für Gastmeldungen
         foreach (User::find()->active()->all() as $user) {
@@ -505,7 +513,15 @@ class SetupController extends Controller
                 $entry->getFullCalendarArray();
             }
         }
-        $this->stdout("Kalender abgeglichen: $anzahl Termine in " . count($arten) . " Kalendern, Anzeige-Test ok\n");
+        // Kommen die Termine auch in der Kalenderansicht des Space an? (Am 20.12.2026 in Hemmersheim nicht:
+        // Modul im Space aus – gespeichert, aber unsichtbar. Der Test oben prüft nur die Einträge selbst.)
+        $sichtbar = count((new \humhub\modules\calendar\interfaces\CalendarService())
+            ->getCalendarItems(new \DateTime('today'), new \DateTime('+120 days'), [], $space, null, true, []));
+        if ($anzahl > 0 && $sichtbar === 0) {
+            $this->stderr("FEHLER: $anzahl Termine gespeichert, aber keiner in der Kalenderansicht (nächste 120 Tage)\n");
+            return ExitCode::SOFTWARE;
+        }
+        $this->stdout("Kalender abgeglichen: $anzahl Termine in " . count($arten) . " Kalendern, Anzeige-Test ok ($sichtbar in den nächsten 120 Tagen sichtbar)\n");
         // Früheren Gesamtkalender (abfall.ics) samt Terminen entfernen
         foreach ($calClass::find()->contentContainer($space)->andWhere(['not in', 'external_calendar.url', $urls])->all() as $alt) {
             $alt->hardDelete();

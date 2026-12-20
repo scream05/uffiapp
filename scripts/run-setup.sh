@@ -42,7 +42,7 @@ fi
 # Datei fehlt – unsere fertigen PNGs kommen deshalb unter genau diesen Namen dorthin (152/167/180 eckig, Rest rund)
 # Eigenes Icon einer Gemeinde-Instanz: modules/designwahl/gemeinden/<GEMEINDE>/icon/ (gleiche Dateien wie design/icon)
 if [ "${1:-}" = icon ]; then
-  G=$(docker compose exec -T humhub printenv GEMEINDE 2>/dev/null | tr -d '\r'); G=${G:-uffenheim}
+  G=$(docker compose exec -T humhub printenv GEMEINDE 2>/dev/null | tr -d '\r' || true); G=${G:-uffenheim}
   I=design/icon; [ -f "modules/designwahl/gemeinden/$G/icon/icon.png" ] && I="modules/designwahl/gemeinden/$G/icon"
   echo "Icon aus $I"
   docker compose exec -T -u www-data humhub sh -c 'rm -rf /data/uploads/icon; mkdir -p /data/uploads/icon'
@@ -75,8 +75,9 @@ docker compose exec -T humhub rm -rf /tmp/legal
 docker cp legal "$C":/tmp/legal
 docker compose exec -T humhub rm -rf /tmp/design
 docker cp design "$C":/tmp/design
+# GEMEINDE fehlt in der Uffni.App: ohne „|| true“ bricht pipefail still ab (alle Uffenheimer Läufe 20.12. 11:15–12:45)
 # Gemeinde-Profil: Space-Bilder (gemeinden/<slug>/spaces/<space-url>.png) ergänzen design/spaces, Wappen (wappen.svg/.png) nach /tmp/design/
-G=$(docker compose exec -T humhub printenv GEMEINDE 2>/dev/null | tr -d '\r'); G=${G:-uffenheim}
+G=$(docker compose exec -T humhub printenv GEMEINDE 2>/dev/null | tr -d '\r' || true); G=${G:-uffenheim}
 if [ -d "modules/designwahl/gemeinden/$G/spaces" ]; then
   docker cp "modules/designwahl/gemeinden/$G/spaces/." "$C":/tmp/design/spaces/
 fi
