@@ -31,7 +31,7 @@ return [
     'Ortsteile' => 'köyler',
     'Kernstadt' => 'merkez',
     'Spiele am Wochenende' => 'Hafta sonu maçları',
-    'Stadtrat und Ausschüsse' => 'Belediye meclisi ve komisyonlar',
+    '{rat} und Ausschüsse' => '{rat} ve komisyonlar',
     '{n, plural, =1{1 Punkt} other{# Punkte}} auf der Tagesordnung' => 'Gündemde {n, plural, =1{1 madde} other{# madde}}',
     'Tagesordnung folgt' => 'gündem daha sonra',
     'Mitteilungsblatt' => 'Belediye bülteni',

@@ -1,8 +1,7 @@
 <?php
 
 return [
-    'Stadtrat' => 'Belediye meclisi',
-    'Stadtrat und Ausschüsse' => 'Belediye meclisi ve komisyonlar',
+    '{rat} und Ausschüsse' => '{rat} ve komisyonlar',
     'Tagesordnungen und Kurzfassungen gibt es nur auf Deutsch.' => 'Gündemler ve özetler yalnızca Almanca olarak mevcut.',
     'Kurz erklärt schreiben' => 'Özet yaz',
     'Alle Gremien' => 'Tüm kurullar',

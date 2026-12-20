@@ -31,7 +31,7 @@ return [
     'Ortsteile' => 'القرى',
     'Kernstadt' => 'مركز المدينة',
     'Spiele am Wochenende' => 'مباريات عطلة نهاية الأسبوع',
-    'Stadtrat und Ausschüsse' => 'مجلس المدينة واللجان',
+    '{rat} und Ausschüsse' => '{rat} واللجان',
     '{n, plural, =1{1 Punkt} other{# Punkte}} auf der Tagesordnung' => '{n, plural, zero{لا بنود} one{بند واحد} two{بندان} few{# بنود} many{# بندًا} other{# بند}} على جدول الأعمال',
     'Tagesordnung folgt' => 'جدول الأعمال لاحقًا',
     'Mitteilungsblatt' => 'نشرة المدينة',

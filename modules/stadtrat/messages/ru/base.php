@@ -1,8 +1,7 @@
 <?php
 
 return [
-    'Stadtrat' => 'Городской совет',
-    'Stadtrat und Ausschüsse' => 'Городской совет и комитеты',
+    '{rat} und Ausschüsse' => '{rat} и комитеты',
     'Tagesordnungen und Kurzfassungen gibt es nur auf Deutsch.' => 'Повестки дня и краткие изложения есть только на немецком языке.',
     'Kurz erklärt schreiben' => 'Написать краткое изложение',
     'Alle Gremien' => 'Все органы',

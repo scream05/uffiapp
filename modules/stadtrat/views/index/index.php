@@ -21,7 +21,7 @@ use yii\helpers\Url;
 $vg = (string)\humhub\modules\designwahl\components\Gemeinde::get('ris.vg', '');
 $vg = $vg === \humhub\modules\designwahl\components\Gemeinde::name() ? \humhub\modules\designwahl\components\Gemeinde::nameIn() : $vg;
 $t = fn($s, $p = []) => \humhub\modules\designwahl\components\Gemeinde::t('StadtratModule.base', $s, $p + ['vg' => $vg]);
-$this->title = $t('Stadtrat');
+$this->title = \humhub\modules\designwahl\components\Gemeinde::rat();
 // Tagesordnungen, Hinweise und Kurzfassungen kommen nur auf Deutsch (RIS bzw. Redaktion)
 $deutsch = str_starts_with((string)Yii::$app->language, 'de');
 $filterLink = fn($label, $g) => Html::a(($g !== '' ? Sitzung::symbolHtml($g, 'sr-symbol-klein') : '') . Html::encode($label), Ris::url() . ($g !== '' || $q !== '' ? '?' . http_build_query(array_filter(['gremium' => $g, 'q' => $q])) : ''),
@@ -118,7 +118,7 @@ $sitzung = function ($s, bool $offen) use ($t, $module, $erklaert) {
     $(function () { var d = location.hash && document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') { d.open = true; d.scrollIntoView(); } });
 </script>
 <div class="panel panel-default" id="stadtrat">
-    <div class="panel-heading"><strong><?= $t('Stadtrat und Ausschüsse') ?></strong>
+    <div class="panel-heading"><strong><?= $t('{rat} und Ausschüsse') ?></strong>
         <?php if ($darfBearbeiten): ?><?= Html::a($t('Kurz erklärt schreiben'), ['/stadtrat/kurzfassung/index'], ['class' => 'btn btn-sm btn-primary float-end pull-right']) ?><?php endif ?></div>
     <div class="panel-body">
         <?php if (!$deutsch): ?><p class="sr-klein"><i class="fa fa-language" aria-hidden="true"></i> <?= $t('Tagesordnungen und Kurzfassungen gibt es nur auf Deutsch.') ?></p><?php endif ?>

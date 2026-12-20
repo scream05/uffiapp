@@ -174,7 +174,7 @@ class Ris
         };
         $kommend = array_map(fn($s) => $zeile($s, true), Sitzung::kommende()->limit(6)->all());
         $vorbei = array_map(fn($s) => $zeile($s, false), Sitzung::vergangene()->limit(3)->all());
-        return "## Stadtrat und Ausschüsse der " . \humhub\modules\designwahl\components\Gemeinde::nameVoll() . " (Sitzungstermine und öffentliche Tagesordnungen aus dem Ratsinformationssystem "
+        return "## " . \humhub\modules\designwahl\components\Gemeinde::rat('de') . " und Ausschüsse der " . \humhub\modules\designwahl\components\Gemeinde::nameVoll() . " (Sitzungstermine und öffentliche Tagesordnungen aus dem Ratsinformationssystem "
             . self::module()->risUrl . "; Seite in der Community: " . self::url(null, true) . ")\n"
             . "Sitzungen sind öffentlich, Zuhören ist ohne Anmeldung möglich. Beschlüsse und Sitzungsunterlagen stehen nicht im öffentlichen RIS; "
             . "die Niederschriften öffentlicher Sitzungen dürfen Gemeindebürger im Rathaus einsehen (Art. 54 Abs. 3 GO). "

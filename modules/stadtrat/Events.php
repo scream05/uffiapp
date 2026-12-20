@@ -32,7 +32,7 @@ class Events
                 return;
             }
             $event->sender->addEntry(new MenuLink([
-                'label' => Yii::t('StadtratModule.base', 'Stadtrat'),
+                'label' => \humhub\modules\designwahl\components\Gemeinde::rat(),
                 'url' => $event->sender->space->createUrl('/stadtrat/index'),
                 'icon' => 'university',
                 'sortOrder' => 60,

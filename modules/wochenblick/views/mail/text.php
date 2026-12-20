@@ -36,7 +36,7 @@ if ($d['spiele']) {
     }
 }
 if ($d['sitzungen'] ?? []) {
-    $z[] = "\n" . Yii::t('WochenblickModule.base', 'Stadtrat und Ausschüsse');
+    $z[] = "\n" . \humhub\modules\designwahl\components\Gemeinde::t('WochenblickModule.base', '{rat} und Ausschüsse');
     foreach ($d['sitzungen'] as [$tag, $uhr, $gremium, $top, $url]) {
         $z[] = "- $tag" . ($uhr !== '' ? ", $uhr" : '') . ": $gremium (" . ($top ? Yii::t('WochenblickModule.base', '{n, plural, =1{1 Punkt} other{# Punkte}} auf der Tagesordnung', ['n' => $top]) : Yii::t('WochenblickModule.base', 'Tagesordnung folgt')) . ")\n  $url";
     }

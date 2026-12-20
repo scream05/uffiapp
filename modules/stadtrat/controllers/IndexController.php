@@ -58,7 +58,7 @@ class IndexController extends ContentContainerController
         $anzahl = (int)(clone $vergangen)->count();
         $user = Yii::$app->user->getIdentity();
         $vergangene = $vergangen->limit($alle || trim($q) !== '' ? 200 : 6)->all();
-        $this->view->setPageTitle(Yii::t('StadtratModule.base', 'Stadtrat'));
+        $this->view->setPageTitle(\humhub\modules\designwahl\components\Gemeinde::rat());
         return $this->render('index', [
             'module' => $this->module,
             'kommende' => $filter(Sitzung::kommende())->all(),

@@ -57,7 +57,7 @@ $leer = !$d['termine'] && !$d['abfuhr'] && !$d['spiele'] && !$d['wetter'] && !$d
     <?php endif ?>
 
     <?php if ($d['sitzungen'] ?? []): ?>
-        <div style="<?= $h ?>"><?= Html::encode(Yii::t('WochenblickModule.base', 'Stadtrat und Ausschüsse')) ?></div>
+        <div style="<?= $h ?>"><?= Html::encode(\humhub\modules\designwahl\components\Gemeinde::t('WochenblickModule.base', '{rat} und Ausschüsse')) ?></div>
         <ul style="<?= $ul ?>">
             <?php foreach ($d['sitzungen'] as [$tag, $uhr, $gremium, $top, $url]): ?>
                 <li style="<?= $li ?>"><strong><?= Html::encode($tag) ?><?= $uhr !== '' ? ', ' . Html::encode($uhr) : '' ?></strong> · <?= Ueberblick::link($gremium, $url) ?> <span style="<?= $klein ?>">(<?= Html::encode($top ? Yii::t('WochenblickModule.base', '{n, plural, =1{1 Punkt} other{# Punkte}} auf der Tagesordnung', ['n' => $top]) : Yii::t('WochenblickModule.base', 'Tagesordnung folgt')) ?>)</span></li>

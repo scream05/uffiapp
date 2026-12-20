@@ -47,6 +47,18 @@ class DesignNeu extends Widget
         return $tabelle[$spaceUrl] ?? null;
     }
 
+    /**
+     * Adresse eines Symbols (svg/png): eigene Fassung der Gemeinde aus gemeinden/<slug>/symbole/<name>.<endung>
+     * (z. B. Rathaus mit dem Gemeindewappen), sonst resources/spaces/<name>.<endung>
+     */
+    public static function symbolUrl(string $symbol, string $endung = 'svg'): string
+    {
+        $eigen = \humhub\modules\designwahl\components\Gemeinde::ordner() . '/symbole';
+        $ordner = is_file("$eigen/$symbol.$endung") ? $eigen : '@designwahl/resources/spaces';
+        [, $url] = Yii::$app->assetManager->publish($ordner);
+        return "$url/$symbol.$endung";
+    }
+
     public function run()
     {
         try {
@@ -160,14 +172,14 @@ class DesignNeu extends Widget
         $urls = array_map(fn($u) => \humhub\modules\designwahl\components\Gemeinde::spaceUrl($u) ?? $u, array_keys(self::SPACE_SYMBOLE));
         $spaces = Space::find()->select(['id', 'url'])->where(['url' => $urls])->all();
         foreach ($spaces as $space) {
-            $svg = $baseUrl . '/spaces/' . self::spaceSymbol($space->url) . '.svg';
+            $svg = self::symbolUrl(self::spaceSymbol($space->url));
             $css .= "html.design-neu img.space-profile-image-{$space->id}{display:inline-block!important;object-position:-9999px 0;"
                 . "background:url(\"{$svg}\") center/cover no-repeat;border-radius:50%!important}"
                 . "html.design-neu .space-profile-acronym-{$space->id}{display:none!important}";
         }
         $konten = User::find()->select(['contentcontainer_id', 'username'])->where(['username' => array_keys(self::KONTO_SYMBOLE)])->all();
         foreach ($konten as $konto) {
-            $svg = $baseUrl . '/spaces/' . self::KONTO_SYMBOLE[$konto->username] . '.svg';
+            $svg = self::symbolUrl(self::KONTO_SYMBOLE[$konto->username]);
             $css .= "html.design-neu img[data-contentcontainer-id=\"{$konto->contentcontainer_id}\"]:not([class*=space-profile-image]){object-position:-9999px 0;"
                 . "background:url(\"{$svg}\") center/cover no-repeat;border-radius:50%!important}";
         }

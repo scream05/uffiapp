@@ -117,7 +117,7 @@ class Erklaert
             if ($s === null || !is_file(self::pdf($id))) {
                 throw new \RuntimeException('Sitzung oder Niederschrift fehlt');
             }
-            $antwort = self::claude(self::module()->modellEntwurf, file_get_contents(__DIR__ . '/../data/anleitung.md'), [
+            $antwort = self::claude(self::module()->modellEntwurf, \humhub\modules\designwahl\components\Gemeinde::vorlage((string)file_get_contents(__DIR__ . '/../data/anleitung.md'), 'de'), [
                 ['pdf' => file_get_contents(self::pdf($id)), 'name' => 'niederschrift'],
                 ['text' => "Niederschrift: {$s->titel} am " . date('j.n.Y', strtotime($s->datum)) . " ({$s->gremium}). Schreibe die drei Fassungen."],
             ]);
@@ -333,7 +333,7 @@ class Erklaert
         $fuss = 'Zusammengefasst in einfacher Sprache aus der Niederschrift der öffentlichen Sitzung und vom Team der Plattform geprüft. '
             . 'Verbindlich ist allein die Niederschrift – Bürgerinnen und Bürger können sie im Rathaus einsehen.';
         if (self::module()->freigabe === null) {
-            $fuss .= ' Zum Anhören und ausführlich: [Seite „Stadtrat“](' . Ris::url($s, true) . ').';
+            $fuss .= ' Zum Anhören und ausführlich: [Seite „' . \humhub\modules\designwahl\components\Gemeinde::rat('de') . '“](' . Ris::url($s, true) . ').';
         }
         $fuss .= ' Sitzung im [Ratsinformationssystem](' . self::module()->sitzungUrl($s->id) . ').';
         $bloecke[] = '---';

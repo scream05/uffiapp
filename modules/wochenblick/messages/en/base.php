@@ -31,7 +31,7 @@ return [
     'Ortsteile' => 'villages',
     'Kernstadt' => 'town centre',
     'Spiele am Wochenende' => 'Matches at the weekend',
-    'Stadtrat und Ausschüsse' => 'Town council and committees',
+    '{rat} und Ausschüsse' => '{rat} and committees',
     '{n, plural, =1{1 Punkt} other{# Punkte}} auf der Tagesordnung' => '{n, plural, =1{1 item} other{# items}} on the agenda',
     'Tagesordnung folgt' => 'agenda to follow',
     'Mitteilungsblatt' => 'Town bulletin',

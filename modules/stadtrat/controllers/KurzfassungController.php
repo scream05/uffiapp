@@ -50,7 +50,7 @@ class KurzfassungController extends ContentContainerController
     {
         $sitzungen = Sitzung::vergangene()->limit(30)->all();
         $fassungen = \humhub\modules\stadtrat\models\Kurzfassung::find()->where(['sitzung_id' => array_map(fn($s) => $s->id, $sitzungen) ?: [0]])->indexBy('sitzung_id')->all();
-        $this->view->setPageTitle('Stadtrat kurz erklärt');
+        $this->view->setPageTitle(\humhub\modules\designwahl\components\Gemeinde::rat('de') . ' kurz erklärt');
         return $this->render('index', ['sitzungen' => $sitzungen, 'fassungen' => $fassungen]);
     }
 
@@ -122,7 +122,7 @@ class KurzfassungController extends ContentContainerController
             }
             return $this->redirect(['bearbeiten', 'id' => $s->id]);
         }
-        $this->view->setPageTitle('Stadtrat kurz erklärt');
+        $this->view->setPageTitle(\humhub\modules\designwahl\components\Gemeinde::rat('de') . ' kurz erklärt');
         return $this->render('bearbeiten', [
             's' => $s,
             'k' => $k,

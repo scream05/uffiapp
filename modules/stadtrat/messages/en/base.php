@@ -1,8 +1,7 @@
 <?php
 
 return [
-    'Stadtrat' => 'City council',
-    'Stadtrat und Ausschüsse' => 'City council and committees',
+    '{rat} und Ausschüsse' => '{rat} and committees',
     'Tagesordnungen und Kurzfassungen gibt es nur auf Deutsch.' => 'Agendas and summaries are only available in German.',
     'Kurz erklärt schreiben' => 'Write summary',
     'Alle Gremien' => 'All bodies',

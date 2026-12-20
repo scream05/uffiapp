@@ -1,8 +1,7 @@
 <?php
 
 return [
-    'Stadtrat' => 'Міська рада',
-    'Stadtrat und Ausschüsse' => 'Міська рада та комітети',
+    '{rat} und Ausschüsse' => '{rat} та комітети',
     'Tagesordnungen und Kurzfassungen gibt es nur auf Deutsch.' => 'Порядки денні та короткі підсумки є лише німецькою мовою.',
     'Kurz erklärt schreiben' => 'Написати короткий підсумок',
     'Alle Gremien' => 'Усі органи',

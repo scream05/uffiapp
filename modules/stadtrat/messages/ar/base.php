@@ -1,8 +1,7 @@
 <?php
 
 return [
-    'Stadtrat' => 'مجلس المدينة',
-    'Stadtrat und Ausschüsse' => 'مجلس المدينة واللجان',
+    '{rat} und Ausschüsse' => '{rat} واللجان',
     'Tagesordnungen und Kurzfassungen gibt es nur auf Deutsch.' => 'جداول الأعمال والملخصات متوفرة باللغة الألمانية فقط.',
     'Kurz erklärt schreiben' => 'اكتب ملخصًا',
     'Alle Gremien' => 'كل الهيئات',

@@ -31,7 +31,7 @@ return [
     'Ortsteile' => 'села',
     'Kernstadt' => 'центр міста',
     'Spiele am Wochenende' => 'Ігри на вихідних',
-    'Stadtrat und Ausschüsse' => 'Міська рада та комітети',
+    '{rat} und Ausschüsse' => '{rat} та комітети',
     '{n, plural, =1{1 Punkt} other{# Punkte}} auf der Tagesordnung' => '{n, plural, one{# пункт} few{# пункти} many{# пунктів} other{# пункту}} у порядку денному',
     'Tagesordnung folgt' => 'порядок денний буде пізніше',
     'Mitteilungsblatt' => 'Міський вісник',

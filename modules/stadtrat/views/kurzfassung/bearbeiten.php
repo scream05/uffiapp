@@ -29,7 +29,7 @@ $knopf = fn($tun, $label, $klasse = 'btn-light btn-default', $extra = []) => Htm
     #sr-kf h2 { font-size: 1.05em; margin: 20px 0 6px; }
 </style>
 <div class="panel panel-default" id="sr-kf">
-    <div class="panel-heading"><strong><?= $t('Stadtrat kurz erklärt') ?>: <?= Html::encode($s->gremium . ', ' . $s->tag()) ?></strong>
+    <div class="panel-heading"><strong><?= $t('{rat} kurz erklärt') ?>: <?= Html::encode($s->gremium . ', ' . $s->tag()) ?></strong>
         · <?= Html::a($t('alle Sitzungen'), ['index']) ?></div>
     <div class="panel-body">
         <p><?= $t('Stand:') ?> <strong><?= $k->istFreigegeben() ? $t('veröffentlicht am {zeit}', ['zeit' => date('j.n.Y, G:i', strtotime($k->freigegeben_am))]) : ($hatText ? $t('Entwurf – noch nicht öffentlich') : $t('noch kein Entwurf')) ?></strong></p>
@@ -112,7 +112,7 @@ $knopf = fn($tun, $label, $klasse = 'btn-light btn-default', $extra = []) => Htm
             <h2>4. <?= $t('Veröffentlichen') ?></h2>
             <p class="text-muted small"><?= $k->istFreigegeben()
                     ? $t('Änderungen sind nach „Speichern“ sofort öffentlich. Zurückziehen nimmt die Kurzfassung von der Seite.')
-                    : $t('Danach erscheint die Kurzfassung bei der Sitzung auf der Seite „Stadtrat“ (mit Audio, falls vorhanden), und {assistent} kennt sie.') ?></p>
+                    : $t('Danach erscheint die Kurzfassung bei der Sitzung auf der Seite „{rat}“ (mit Audio, falls vorhanden), und {assistent} kennt sie.') ?></p>
             <div class="sr-knoepfe">
                 <?php if (!$k->istFreigegeben()): ?>
                     <?= $knopf('freigeben', $t('Geprüft – speichern und veröffentlichen'), 'btn-success', ['data-confirm' => $t('Texte geprüft und Audio angehört? Dann jetzt veröffentlichen.')]) ?>

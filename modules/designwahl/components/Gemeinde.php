@@ -229,6 +229,30 @@ class Gemeinde
         return (string)(self::get("assistent.namen.$sprache") ?: self::get('assistent.name', 'Uffi'));
     }
 
+    /** Bezeichnung des Rats je Gemeindeart (Profil „rat“ überschreibt: name, personen, namen.<sprache>) */
+    private const RAT = [
+        'Stadt' => ['name' => 'Stadtrat', 'personen' => 'Stadträtinnen und Stadträten',
+            'namen' => ['en' => 'City council', 'ru' => 'Городской совет', 'uk' => 'Міська рада', 'ar' => 'مجلس المدينة', 'tr' => 'Belediye meclisi']],
+        'Gemeinde' => ['name' => 'Gemeinderat', 'personen' => 'Gemeinderätinnen und Gemeinderäten',
+            'namen' => ['en' => 'Municipal council', 'ru' => 'Совет общины', 'uk' => 'Рада громади', 'ar' => 'المجلس البلدي', 'tr' => 'Belediye meclisi']],
+        'Markt' => ['name' => 'Marktgemeinderat', 'personen' => 'Marktgemeinderätinnen und Marktgemeinderäten',
+            'namen' => ['en' => 'Municipal council', 'ru' => 'Совет общины', 'uk' => 'Рада громади', 'ar' => 'المجلس البلدي', 'tr' => 'Belediye meclisi']],
+    ];
+
+    /** „Stadtrat“ / „Gemeinderat“ in der Sprache (Anfang groß, wie in Überschriften); $teil = 'personen' für „Stadträtinnen und Stadträten“ */
+    public static function rat(?string $sprache = null, string $teil = 'name'): string
+    {
+        $sprache = substr($sprache ?? (Yii::$app->language ?? 'de'), 0, 2);
+        $vorgabe = self::RAT[self::art()] ?? self::RAT['Gemeinde'];
+        if ($teil === 'name' && $sprache !== 'de') {
+            $wert = self::get("rat.namen.$sprache") ?: ($vorgabe['namen'][$sprache] ?? null);
+            if ($wert) {
+                return (string)$wert;
+            }
+        }
+        return (string)(self::get("rat.$teil") ?: $vorgabe[$teil]);
+    }
+
     /** Eigenes Bild des Assistenten (gemeinden/<slug>/assistent.svg) oder null = Standardbild des Moduls */
     public static function assistentBild(): ?string
     {
@@ -337,6 +361,9 @@ class Gemeinde
             'betreiber_ort' => self::plattform('ort'),
             'assistent' => self::assistent($sprache),
             'assistent_de' => self::assistent('de'), // lateinischer Name (manche Übersetzungen und die Hilfeseiten schreiben ihn so)
+            'rat' => self::rat($sprache), // „Stadtrat“ / „Gemeinderat“, in der Zielsprache
+            'rat_de' => self::rat('de'),
+            'rat_personen' => self::rat('de', 'personen'),
         ];
     }
 
