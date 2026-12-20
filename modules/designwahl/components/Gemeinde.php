@@ -299,6 +299,8 @@ class Gemeinde
             'nacht' => '#9cc3dc', 'nacht_text' => '#cfe1ec', 'nacht_rand' => '#7fa9c4', 'nacht_zart' => '#78a5c3',
             'akzent_zart' => '#f6e4e5', 'akzent_nacht' => '#f08a93', 'akzent_nacht_zart' => '#dc5a64',
             'hauch' => '#f0f5f8', 'nacht_leiste' => '#1f3647',
+            // Seitenhintergrund, Eingabefelder, Zweitflächen und die zweite Farbwolke (Uffenheim: Sand und Plattform-Grün)
+            'sand' => '#f5f1ea', 'feld' => '#f3efe7', 'flaeche' => '#faf8f4', 'wolke' => '#91b80f',
             // Verlaufsenden von Kopfleiste und Knöpfen: in Uffenheim zwei fast gleiche Blautöne, sonst design.hell
             'hell_leiste' => self::get('design.hell') ? null : '#55819c',
             'hell_knopf' => self::get('design.hell') ? null : '#5583a0',
@@ -320,7 +322,7 @@ class Gemeinde
             }
         }
         $aus = [];
-        foreach (['tief', 'zart', 'hell', 'hell_leiste', 'hell_knopf', 'hauch', 'nacht', 'nacht_text', 'nacht_rand', 'nacht_leiste', 'akzent_zart', 'akzent_nacht'] as $k) {
+        foreach (['tief', 'zart', 'hell', 'hell_leiste', 'hell_knopf', 'hauch', 'nacht', 'nacht_text', 'nacht_rand', 'nacht_leiste', 'akzent_zart', 'akzent_nacht', 'sand', 'feld', 'flaeche'] as $k) {
             $aus['farbe_' . $k] = $w[$k];
         }
         $aus['farbe_rgb'] = $rgb((string)self::get('design.primaer', '#446e88'));
@@ -328,6 +330,7 @@ class Gemeinde
         $aus['farbe_schatten_rgb'] = $rgb($w['schatten']);
         $aus['farbe_nacht_zart_rgb'] = $rgb($w['nacht_zart']);
         $aus['farbe_akzent_nacht_zart_rgb'] = $rgb($w['akzent_nacht_zart']);
+        $aus['farbe_wolke_rgb'] = $rgb($w['wolke']);
         return $aus;
     }
 

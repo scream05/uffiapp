@@ -24,10 +24,10 @@ html.design-neu {
     --dn-rot: #c62828;
     --dn-rot-zart: #fbe3e3;
 
-    --dn-sand: #f5f1ea;
+    --dn-sand: var(--g-sand, #f5f1ea);
     --dn-karte: #ffffff;
     --dn-linie: rgba(var(--g-schatten-rgb, 43, 74, 95), .1);
-    --dn-feld: #f3efe7;
+    --dn-feld: var(--g-feld, #f3efe7);
     --dn-text: #1f2a33;
     --dn-text-leise: #5f6b75;
 
@@ -42,7 +42,7 @@ html.design-neu {
     /* Clean-Theme-Variablen umstellen */
     --hh-background-color-page: var(--dn-sand);
     --hh-background-color-main: var(--dn-karte);
-    --hh-background-color-secondary: #faf8f4;
+    --hh-background-color-secondary: var(--g-flaeche, #faf8f4);
     --hh-background-color-highlight: var(--dn-blau-zart);
     --hh-background-color-highlight-soft: var(--g-hauch, #f0f5f8);
     --hh-text-color-main: var(--dn-text);
@@ -104,7 +104,7 @@ html.design-neu body::before {
     pointer-events: none;
     background:
         radial-gradient(38rem 26rem at 8% -4%, rgba(var(--g-rgb, 68, 110, 136), .16), transparent 70%),
-        radial-gradient(30rem 22rem at 100% 8%, rgba(145, 184, 15, .14), transparent 70%),
+        radial-gradient(30rem 22rem at 100% 8%, rgba(var(--g-wolke-rgb, 145, 184, 15), .14), transparent 70%),
         radial-gradient(34rem 26rem at 70% 110%, rgba(var(--g-akzent-rgb, 124, 25, 34), .07), transparent 70%);
 }
 
@@ -811,7 +811,7 @@ html.design-neu .dn-hero {
     border-radius: var(--dn-r-xl);
     color: #fff;
     background:
-        radial-gradient(18rem 12rem at 92% 0%, rgba(145, 184, 15, .45), transparent 70%),
+        radial-gradient(18rem 12rem at 92% 0%, rgba(var(--g-wolke-rgb, 145, 184, 15), .45), transparent 70%),
         linear-gradient(130deg, var(--dn-blau-tief), var(--dn-blau) 60%, var(--g-hell, #5d8aa6));
     box-shadow: 0 12px 34px rgba(var(--g-schatten-rgb, 43, 74, 95), .3);
 }
