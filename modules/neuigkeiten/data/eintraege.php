@@ -10,6 +10,9 @@
  * link   optional [Space-URL oder null, Route] für den Knopf „Ansehen“
  */
 return [
+    ['id' => 'kein-browser-dunkelmodus', 'datum' => '2026-12-20', 'art' => 'behoben', 'popup' => false,
+        'titel' => 'Kein ungewolltes dunkles Design mehr',
+        'text' => 'Manche Handy-Browser haben die App von sich aus dunkel umgefärbt, wenn das Handy im Dunkelmodus war. Dabei waren Farben und Kontraste teils schlecht. Jetzt erscheint sie immer im gewohnten hellen Design.'],
     ['id' => 'hilfe-uebersetzung-regeln', 'datum' => '2026-12-20', 'art' => 'behoben', 'popup' => false,
         'titel' => 'Hilfeseiten wieder vollständig übersetzt',
         'text' => 'Die Gemeinschaftsregeln auf Russisch, Ukrainisch und Türkisch sowie die Erklärung zur Barrierefreiheit auf Russisch standen seit gestern auf Deutsch da. Sie sind jetzt wieder übersetzt.'],

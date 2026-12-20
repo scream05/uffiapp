@@ -295,6 +295,11 @@ class Events
                 return;
             }
             $html = preg_replace('/(<meta name="viewport" content="[^"]*?),\s*maximum-scale=1(\.0)?/', '$1', $response->data, 1);
+            // Kein automatischer Dunkelmodus des Browsers (Chrome „Dunkles Design für Websites“ u. ä. färbt die Seite sonst
+            // selbst um, die App hat kein eigenes dunkles Design)
+            if (!str_contains($html, 'name="color-scheme"')) {
+                $html = preg_replace('/<head([^>]*)>/', '<head$1>' . "\n" . '<meta name="color-scheme" content="only light">', $html, 1);
+            }
             $controller = Yii::$app->controller;
             $titel = $controller ? self::titel($controller->uniqueId) : null;
             if ($controller && $controller->uniqueId === 'legal/page') {
