@@ -51,6 +51,24 @@ $badge-font-weight: 600;
     --hh-ct-heading-font-family: "Nunito Sans", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --uffi-blau: {{farbe_primaer}};
     --uffi-bordeaux: {{farbe_akzent}};
+    // Abgeleitete Töne aus dem Gemeinde-Profil (Gemeinde::farbtoene, Vorgaben = Uffenheim), genutzt von neu.css/barrierefrei.css
+    --g-tief: {{farbe_tief}};
+    --g-zart: {{farbe_zart}};
+    --g-hell: {{farbe_hell}};
+    --g-hell-leiste: {{farbe_hell_leiste}};
+    --g-hell-knopf: {{farbe_hell_knopf}};
+    --g-hauch: {{farbe_hauch}};
+    --g-nacht-leiste: {{farbe_nacht_leiste}};
+    --g-rgb: {{farbe_rgb}};
+    --g-schatten-rgb: {{farbe_schatten_rgb}};
+    --g-akzent-rgb: {{farbe_akzent_rgb}};
+    --g-akzent-zart: {{farbe_akzent_zart}};
+    --g-nacht: {{farbe_nacht}};
+    --g-nacht-text: {{farbe_nacht_text}};
+    --g-nacht-rand: {{farbe_nacht_rand}};
+    --g-nacht-zart-rgb: {{farbe_nacht_zart_rgb}};
+    --g-akzent-nacht: {{farbe_akzent_nacht}};
+    --g-akzent-nacht-zart-rgb: {{farbe_akzent_nacht_zart_rgb}};
     --uffi-gruen: #91b80f;
     --bs-body-font-family: var(--hh-ct-font-family);
     --ios-separator: rgba(60, 60, 67, .14);
@@ -335,7 +353,7 @@ h1, h2, h3, h4, .panel-heading, .modal-title {
     &:focus {
         border-color: transparent;
         background-color: var(--hh-background-color-main);
-        box-shadow: 0 0 0 3px rgba(68, 110, 136, .3) !important;
+        box-shadow: 0 0 0 3px #{'rgba(var(--g-rgb, 68, 110, 136), .3)'} !important;
     }
 }
 

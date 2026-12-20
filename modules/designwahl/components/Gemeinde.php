@@ -260,8 +260,51 @@ class Gemeinde
             'website_host' => self::websiteHost(),
             'farbe_primaer' => (string)self::get('design.primaer', '#446e88'),
             'farbe_akzent' => (string)self::get('design.akzent', '#7c1922'),
-        ];
+        ] + self::farbtoene();
         return preg_replace_callback('/\{\{([a-z_]+)\}\}/', fn($m) => array_key_exists($m[1], $werte) ? (string)$werte[$m[1]] : $m[0], $text);
+    }
+
+    /**
+     * Abgeleitete Farbtöne für design/ios.scss (CSS-Variablen --g-…, genutzt von „Uffi frisch“ und Barrierefreiheit).
+     * Vorgaben = Uffenheimer Stahlblau/Bordeaux; ein Profil setzt sie unter design.* als Hex-Wert, *_rgb wird daraus berechnet.
+     */
+    public static function farbtoene(): array
+    {
+        $vorgaben = [
+            'tief' => '#2b4a5f', 'zart' => '#e3edf3', 'hell' => '#5d8aa6', 'schatten' => null,
+            'nacht' => '#9cc3dc', 'nacht_text' => '#cfe1ec', 'nacht_rand' => '#7fa9c4', 'nacht_zart' => '#78a5c3',
+            'akzent_zart' => '#f6e4e5', 'akzent_nacht' => '#f08a93', 'akzent_nacht_zart' => '#dc5a64',
+            'hauch' => '#f0f5f8', 'nacht_leiste' => '#1f3647',
+            // Verlaufsenden von Kopfleiste und Knöpfen: in Uffenheim zwei fast gleiche Blautöne, sonst design.hell
+            'hell_leiste' => self::get('design.hell') ? null : '#55819c',
+            'hell_knopf' => self::get('design.hell') ? null : '#5583a0',
+        ];
+        $rgb = static function (string $hex): string {
+            $h = ltrim($hex, '#');
+            if (!preg_match('/^[0-9a-fA-F]{6}$/', $h)) {
+                return '0, 0, 0';
+            }
+            return implode(', ', array_map('hexdec', str_split($h, 2)));
+        };
+        $w = [];
+        foreach ($vorgaben as $k => $v) {
+            $w[$k] = (string)self::get('design.' . $k, $v ?? '');
+        }
+        foreach (['schatten' => 'tief', 'hell_leiste' => 'hell', 'hell_knopf' => 'hell'] as $k => $ersatz) {
+            if ($w[$k] === '') {
+                $w[$k] = $w[$ersatz];
+            }
+        }
+        $aus = [];
+        foreach (['tief', 'zart', 'hell', 'hell_leiste', 'hell_knopf', 'hauch', 'nacht', 'nacht_text', 'nacht_rand', 'nacht_leiste', 'akzent_zart', 'akzent_nacht'] as $k) {
+            $aus['farbe_' . $k] = $w[$k];
+        }
+        $aus['farbe_rgb'] = $rgb((string)self::get('design.primaer', '#446e88'));
+        $aus['farbe_akzent_rgb'] = $rgb((string)self::get('design.akzent', '#7c1922'));
+        $aus['farbe_schatten_rgb'] = $rgb($w['schatten']);
+        $aus['farbe_nacht_zart_rgb'] = $rgb($w['nacht_zart']);
+        $aus['farbe_akzent_nacht_zart_rgb'] = $rgb($w['akzent_nacht_zart']);
+        return $aus;
     }
 
     /**

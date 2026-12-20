@@ -10,13 +10,13 @@
 /* ---------- Farben und Maße ---------- */
 html.design-neu {
     --dn-blau: var(--bs-primary, #446e88); /* Primärfarbe der Instanz (Gemeinde-Profil design.primaer) */
-    --dn-blau-tief: #2b4a5f;
-    --dn-blau-zart: #e3edf3;
+    --dn-blau-tief: var(--g-tief, #2b4a5f);
+    --dn-blau-zart: var(--g-zart, #e3edf3);
     --dn-gruen: #91b80f;
     --dn-gruen-tief: #4f6c08;
     --dn-gruen-zart: #eef5d9;
     --dn-bordeaux: var(--bs-accent, #7c1922);
-    --dn-bordeaux-zart: #f6e4e5;
+    --dn-bordeaux-zart: var(--g-akzent-zart, #f6e4e5);
     --dn-gold: #b98a00;
     --dn-gold-zart: #fbf0cc;
     --dn-tuerkis: #0f7a9e;
@@ -26,7 +26,7 @@ html.design-neu {
 
     --dn-sand: #f5f1ea;
     --dn-karte: #ffffff;
-    --dn-linie: rgba(43, 74, 95, .1);
+    --dn-linie: rgba(var(--g-schatten-rgb, 43, 74, 95), .1);
     --dn-feld: #f3efe7;
     --dn-text: #1f2a33;
     --dn-text-leise: #5f6b75;
@@ -35,16 +35,16 @@ html.design-neu {
     --dn-r-l: 22px;
     --dn-r-m: 16px;
     --dn-r-s: 12px;
-    --dn-schatten: 0 1px 2px rgba(43, 74, 95, .05), 0 6px 20px rgba(43, 74, 95, .07);
-    --dn-schatten-hoch: 0 2px 6px rgba(43, 74, 95, .08), 0 16px 36px rgba(43, 74, 95, .14);
-    --dn-schatten-farbig: 0 6px 18px rgba(68, 110, 136, .35);
+    --dn-schatten: 0 1px 2px rgba(var(--g-schatten-rgb, 43, 74, 95), .05), 0 6px 20px rgba(var(--g-schatten-rgb, 43, 74, 95), .07);
+    --dn-schatten-hoch: 0 2px 6px rgba(var(--g-schatten-rgb, 43, 74, 95), .08), 0 16px 36px rgba(var(--g-schatten-rgb, 43, 74, 95), .14);
+    --dn-schatten-farbig: 0 6px 18px rgba(var(--g-rgb, 68, 110, 136), .35);
 
     /* Clean-Theme-Variablen umstellen */
     --hh-background-color-page: var(--dn-sand);
     --hh-background-color-main: var(--dn-karte);
     --hh-background-color-secondary: #faf8f4;
     --hh-background-color-highlight: var(--dn-blau-zart);
-    --hh-background-color-highlight-soft: #f0f5f8;
+    --hh-background-color-highlight-soft: var(--g-hauch, #f0f5f8);
     --hh-text-color-main: var(--dn-text);
     --hh-text-color-default: #34414c;
     --hh-text-color-soft: var(--dn-text-leise);
@@ -56,16 +56,16 @@ html.design-neu {
     --hh-ct-top-menu-button-hover-text-color: #fff;
     --hh-ct-bottom-menu-background-color: transparent;
     --hh-ct-bottom-menu-text-color: #6b7782;
-    --ios-fill: rgba(43, 74, 95, .07);
-    --ios-fill-strong: rgba(43, 74, 95, .13);
+    --ios-fill: rgba(var(--g-schatten-rgb, 43, 74, 95), .07);
+    --ios-fill-strong: rgba(var(--g-schatten-rgb, 43, 74, 95), .13);
     --ios-separator: var(--dn-linie);
     --ios-glass: rgba(255, 255, 255, .86);
 }
 
 html.design-neu[data-bs-theme="dark"] {
-    --dn-blau-zart: rgba(120, 165, 195, .18);
+    --dn-blau-zart: rgba(var(--g-nacht-zart-rgb, 120, 165, 195), .18);
     --dn-gruen-zart: rgba(145, 184, 15, .16);
-    --dn-bordeaux-zart: rgba(220, 90, 100, .16);
+    --dn-bordeaux-zart: rgba(var(--g-akzent-nacht-zart-rgb, 220, 90, 100), .16);
     --dn-gold-zart: rgba(230, 180, 30, .16);
     --dn-tuerkis-zart: rgba(40, 170, 210, .16);
     --dn-rot-zart: rgba(240, 80, 80, .16);
@@ -84,7 +84,7 @@ html.design-neu[data-bs-theme="dark"] {
     --hh-background-color-secondary: #20262c;
     --hh-background-color-highlight-soft: #1f2a33;
     --hh-text-color-default: #d5dce2;
-    --hh-ct-top-menu-background-color: #1f3647;
+    --hh-ct-top-menu-background-color: var(--g-nacht-leiste, #1f3647);
     --hh-ct-bottom-menu-text-color: #9aa6b1;
     --ios-glass: rgba(28, 33, 38, .86);
 }
@@ -103,9 +103,9 @@ html.design-neu body::before {
     z-index: -1;
     pointer-events: none;
     background:
-        radial-gradient(38rem 26rem at 8% -4%, rgba(68, 110, 136, .16), transparent 70%),
+        radial-gradient(38rem 26rem at 8% -4%, rgba(var(--g-rgb, 68, 110, 136), .16), transparent 70%),
         radial-gradient(30rem 22rem at 100% 8%, rgba(145, 184, 15, .14), transparent 70%),
-        radial-gradient(34rem 26rem at 70% 110%, rgba(124, 25, 34, .07), transparent 70%);
+        radial-gradient(34rem 26rem at 70% 110%, rgba(var(--g-akzent-rgb, 124, 25, 34), .07), transparent 70%);
 }
 
 html.design-neu h1,
@@ -127,10 +127,10 @@ html.design-neu ::selection {
 
 /* ---------- Kopfleiste: Stahlblau mit runder Unterkante ---------- */
 html.design-neu #topbar {
-    background: linear-gradient(120deg, var(--dn-blau-tief) 0%, var(--dn-blau) 55%, #55819c 100%) !important;
+    background: linear-gradient(120deg, var(--dn-blau-tief) 0%, var(--dn-blau) 55%, var(--g-hell-leiste, #55819c) 100%) !important;
     border: 0 !important;
     border-radius: 0 0 var(--dn-r-l) var(--dn-r-l);
-    box-shadow: 0 6px 24px rgba(43, 74, 95, .25);
+    box-shadow: 0 6px 24px rgba(var(--g-schatten-rgb, 43, 74, 95), .25);
 }
 
 html.design-neu #topbar::before,
@@ -253,7 +253,7 @@ html.design-neu #topbar .user-title strong {
         background: var(--ios-glass) !important;
         -webkit-backdrop-filter: saturate(180%) blur(20px);
         backdrop-filter: saturate(180%) blur(20px);
-        box-shadow: 0 -6px 24px rgba(43, 74, 95, .18), 0 -1px 0 var(--dn-linie) !important;
+        box-shadow: 0 -6px 24px rgba(var(--g-schatten-rgb, 43, 74, 95), .18), 0 -1px 0 var(--dn-linie) !important;
     }
 
 
@@ -298,7 +298,7 @@ html.design-neu #topbar .user-title strong {
 
     html.design-neu[data-bs-theme="dark"] body #topbar > .container > #top-menu-nav > li > a.active,
     html.design-neu[data-bs-theme="dark"] body #topbar > .container > #top-menu-nav > li > a.active i {
-        color: #9cc3dc !important;
+        color: var(--g-nacht, #9cc3dc) !important;
     }
 
     /* Platz unten, damit nichts hinter der Leiste verschwindet */
@@ -438,7 +438,7 @@ html.design-neu .btn {
 }
 
 html.design-neu .btn-primary {
-    background: linear-gradient(135deg, #5583a0, var(--dn-blau) 55%, var(--dn-blau-tief));
+    background: linear-gradient(135deg, var(--g-hell-knopf, #5583a0), var(--dn-blau) 55%, var(--dn-blau-tief));
     border: 0;
     box-shadow: var(--dn-schatten-farbig) !important;
 }
@@ -463,7 +463,7 @@ html.design-neu .btn-primary.show {
 
 html.design-neu[data-bs-theme="dark"] .btn-primary.active,
 html.design-neu[data-bs-theme="dark"] .btn-primary.show {
-    color: #cfe1ec;
+    color: var(--g-nacht-text, #cfe1ec);
 }
 
 html.design-neu .btn-light,
@@ -474,7 +474,7 @@ html.design-neu .btn-secondary {
 
 html.design-neu[data-bs-theme="dark"] .btn-light,
 html.design-neu[data-bs-theme="dark"] .btn-secondary {
-    color: #cfe1ec;
+    color: var(--g-nacht-text, #cfe1ec);
 }
 
 html.design-neu .btn-success {
@@ -501,7 +501,7 @@ html.design-neu .form-control:focus,
 html.design-neu .form-select:focus {
     background-color: var(--dn-karte);
     border-color: var(--dn-blau);
-    box-shadow: 0 0 0 4px rgba(68, 110, 136, .18) !important;
+    box-shadow: 0 0 0 4px rgba(var(--g-rgb, 68, 110, 136), .18) !important;
 }
 
 html.design-neu .form-check-input:checked {
@@ -624,7 +624,7 @@ html.design-neu .nav-tabs .nav-link {
 html.design-neu .nav-tabs .nav-link.active {
     background-color: var(--dn-karte) !important;
     color: var(--dn-blau-tief);
-    box-shadow: 0 2px 8px rgba(43, 74, 95, .14);
+    box-shadow: 0 2px 8px rgba(var(--g-schatten-rgb, 43, 74, 95), .14);
 }
 
 /* ---------- Dropdowns, Dialoge ---------- */
@@ -812,8 +812,8 @@ html.design-neu .dn-hero {
     color: #fff;
     background:
         radial-gradient(18rem 12rem at 92% 0%, rgba(145, 184, 15, .45), transparent 70%),
-        linear-gradient(130deg, var(--dn-blau-tief), var(--dn-blau) 60%, #5d8aa6);
-    box-shadow: 0 12px 34px rgba(43, 74, 95, .3);
+        linear-gradient(130deg, var(--dn-blau-tief), var(--dn-blau) 60%, var(--g-hell, #5d8aa6));
+    box-shadow: 0 12px 34px rgba(var(--g-schatten-rgb, 43, 74, 95), .3);
 }
 
 html.design-neu .dn-hero-zeile {
@@ -1169,7 +1169,7 @@ html.design-neu .dn-tm-laeuft .dn-tm-ort {
 
 html.design-neu[data-bs-theme="dark"] .dn-tm-zeit,
 html.design-neu[data-bs-theme="dark"] .dn-tm-alle {
-    color: #9cc3dc;
+    color: var(--g-nacht, #9cc3dc);
 }
 
 html.design-neu .dn-hero-welle {
@@ -1228,8 +1228,8 @@ html.design-neu .dn-tuerkis .dn-ziel-icon { background: var(--dn-tuerkis-zart); 
 html.design-neu .dn-bordeaux .dn-ziel-icon { background: var(--dn-bordeaux-zart); color: var(--dn-bordeaux); }
 html.design-neu .dn-rot .dn-ziel-icon { background: var(--dn-rot-zart); color: var(--dn-rot); }
 
-html.design-neu[data-bs-theme="dark"] .dn-blau .dn-ziel-icon { color: #9cc3dc; }
-html.design-neu[data-bs-theme="dark"] .dn-bordeaux .dn-ziel-icon { color: #f08a93; }
+html.design-neu[data-bs-theme="dark"] .dn-blau .dn-ziel-icon { color: var(--g-nacht, #9cc3dc); }
+html.design-neu[data-bs-theme="dark"] .dn-bordeaux .dn-ziel-icon { color: var(--g-akzent-nacht, #f08a93); }
 
 @media (max-width: 575.98px) {
     html.design-neu .dn-hero {
@@ -1456,7 +1456,7 @@ html.design-neu .dn-wf-jetzt {
     padding: 14px 16px;
     border-radius: var(--dn-r-l);
     color: #fff;
-    background: linear-gradient(130deg, var(--dn-blau-tief), var(--dn-blau) 70%, #5d8aa6);
+    background: linear-gradient(130deg, var(--dn-blau-tief), var(--dn-blau) 70%, var(--g-hell, #5d8aa6));
 }
 
 html.design-neu .dn-wf-jetzt svg {

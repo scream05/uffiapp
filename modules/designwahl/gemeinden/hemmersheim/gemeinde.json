@@ -166,7 +166,21 @@
     "url": ""
   },
   "design": {
-    "primaer": "#3f6e52",
-    "akzent": "#8b2c2c"
+    "_hinweis": "Farben aus dem Gemeindewappen/der Fahne (Schwarz-Gold-Rot): Wappenrot #ed1c24 und Gold #fcdd09 abgedunkelt, damit weiße Schrift auf Knöpfen und Links auf Weiß lesbar bleiben (Kontrast 6,9:1 bzw. 5,1:1); Schatten/Linien anthrazit statt rötlich",
+    "primaer": "#b5121b",
+    "akzent": "#8a6a00",
+    "tief": "#6e0b10",
+    "zart": "#fae4e5",
+    "hell": "#d6474d",
+    "hauch": "#fcf3f3",
+    "schatten": "#3a3031",
+    "nacht": "#f2a7aa",
+    "nacht_text": "#f8d3d5",
+    "nacht_rand": "#e88a8f",
+    "nacht_zart": "#f07a80",
+    "nacht_leiste": "#3a1416",
+    "akzent_zart": "#f7eed0",
+    "akzent_nacht": "#e8c25a",
+    "akzent_nacht_zart": "#e6b41e"
   }
 }

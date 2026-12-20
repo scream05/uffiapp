@@ -169,7 +169,7 @@ label > input[type="checkbox"][name="aktiv"] {
 .checkbox > label > input[type="checkbox"]:checked::after { content: none; }
 .checkbox > label > input[type="checkbox"]:focus-visible { outline: 3px solid #e8bd3a; outline-offset: 2px; }
 [data-bs-theme="dark"] .checkbox > label > input[type="checkbox"] { border-color: #9aa6b0; }
-[data-bs-theme="dark"] .checkbox > label > input[type="checkbox"]:checked { border-color: #7fa9c4; background-color: var(--bs-primary, #446e88); }
+[data-bs-theme="dark"] .checkbox > label > input[type="checkbox"]:checked { border-color: var(--g-nacht-rand, #7fa9c4); background-color: var(--bs-primary, #446e88); }
 /* Hinweistext unter dem Kästchen bündig mit dem Text */
 div.mb-3 div.checkbox .form-text { margin-left: 32px; }
 
