@@ -138,6 +138,10 @@
   "konten": {
     "stadt": "gemeinde-hemmersheim"
   },
+  "tanken": {
+    "_hinweis": "Standard-Umkreis der Spritpreise in km (5, 10 oder 15), Kasten auf der Startseite und Vorauswahl der Seite",
+    "umkreis": 10
+  },
   "notdienst": {
     "_hinweis": "BayernPortal: Gemeinde Hemmersheim (71886169586) hat dort nur 4 Leistungen und verweist auf die VG Uffenheim (31218387827) – daher VG-Seite mit gemeinde=Hemmersheim (geprüft 20.12.2026). Apotheken-Notdienst braucht einen eigenen BLAK-Link mit Standort Hemmersheim (Secret blak_notdienst_url).",
     "bayernportal": "https://www.bayernportal.de/dokumente/behoerde/31218387827?plz=97258&behoerde=31218387827&gemeinde=076412176696"

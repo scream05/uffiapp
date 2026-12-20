@@ -17,6 +17,11 @@ class Module extends \humhub\components\Module
         $m = \humhub\modules\designwahl\components\Gemeinde::mitte();
         $this->lat = $this->lat ?: (float)$m['lat'];
         $this->lng = $this->lng ?: (float)$m['lng'];
+        // Standard-Umkreis je Gemeinde (Profil tanken.umkreis, muss in $umkreise stehen), sonst kastenRadius
+        $standard = (int)\humhub\modules\designwahl\components\Gemeinde::get('tanken.umkreis', $this->kastenRadius);
+        if (in_array($standard, $this->umkreise, true)) {
+            $this->kastenRadius = $standard;
+        }
     }
 
     /** Umkreis der Abfrage in km (Tankerkönig: höchstens 25); die Seite bietet kleinere Umkreise zur Auswahl */
