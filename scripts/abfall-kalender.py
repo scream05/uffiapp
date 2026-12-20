@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Stadtweiten Abfallkalender für Uffenheim erzeugen.
+"""Abfallkalender der Gemeinde erzeugen (Vorgabe: Uffenheim; andere Instanzen über GEMEINDE=<slug> und den
+Abschnitt „abfall“ im Gemeinde-Profil: ort, adressen [[Straße, Nr.], …] – die erste, die das Portal kennt, zählt –,
+gelb_geteilt (nur Uffenheim: Gelbe Tonne Kernstadt/Ortsteile), ausgabe (Ordner, ~ erlaubt)).
+
+Bei Uffenheim:
 
 Holt die Leerungstermine für zwei Referenzadressen (Kernstadt / Ortsteil) aus dem
 Abfallportal des Landkreises Neustadt a.d.Aisch-Bad Windsheim und schreibt daraus
@@ -21,12 +25,23 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from gemeinde import G  # noqa: E402
+
 BASE = "https://sperrmuell.kreis-nea.de/WasteManagementNeustadt/WasteManagementServlet"
 PORTAL = "https://www.kreis-nea.de/lebenslagen/abfallwirtschaft/abfalltermine"
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "abfall", "abfall.ics")
+ABFALL = G.get("abfall", {}) or {}
+OUT = os.path.join(os.path.expanduser(os.environ.get("ABFALL_AUSGABE") or ABFALL.get("ausgabe")
+                                      or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "abfall")), "abfall.ics")
+ORT = ABFALL.get("ort", G.name)
+# Gelbe Tonne in Kernstadt und Ortsteilen an verschiedenen Tagen (nur Uffenheim)
+GETEILT = bool(ABFALL.get("gelb_geteilt", G.slug == "uffenheim"))
+NAME = G.name
 
 KERNSTADT = ("Albrecht-Dürer-Str.", "30")
 ORTSTEIL = ("Custenlohr (Custenlohr)", "1")
+# Gemeinde ohne Gebiete: Liste möglicher Referenzadressen, die erste mit Terminliste zählt
+ADRESSEN = [tuple(a) for a in ABFALL.get("adressen", [])]
 
 # Tonnenart im Portal -> (Titel im Kalender, aus welcher Adresse)
 TYPES = {
@@ -68,9 +83,9 @@ def fetch_ics(street, number):
     with opener.open(BASE + "?SubmitAction=wasteDisposalServices&InFrameMode=TRUE", timeout=60) as r:
         page = r.read().decode("utf-8", "replace")
     f = fields(page)
-    f.update(Ort="Uffenheim", SubmitAction="CITYCHANGED")
+    f.update(Ort=ORT, SubmitAction="CITYCHANGED")
     f = fields(post(f))
-    f.update(Ort="Uffenheim", Strasse=street, Hausnummer=number, SubmitAction="forward")
+    f.update(Ort=ORT, Strasse=street, Hausnummer=number, SubmitAction="forward")
     for i in range(1, 12):
         f["ContainerGewaehlt_%d" % i] = "on"
     page = post(f)
@@ -96,10 +111,10 @@ def events(ics):
 def write(path, calname, found):
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     lines = [
-        "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Uffni.App//Abfallkalender Uffenheim//DE",
+        "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Uffni.App//Abfallkalender %s//DE" % NAME,
         "CALSCALE:GREGORIAN", "X-WR-CALNAME:" + calname.replace(",", "\\,"), "X-WR-TIMEZONE:Europe/Berlin",
     ]
-    desc = ("Stadtweite Abfuhrtermine. Termine für die eigene Adresse und Erinnerungen: " + PORTAL).replace(",", "\\,")
+    desc = (("Stadtweite" if G.art == "Stadt" else "Gemeindeweite") + " Abfuhrtermine. Termine für die eigene Adresse und Erinnerungen: " + PORTAL).replace(",", "\\,")
     for day, title in found:
         uid = hashlib.sha1(("%s|%s" % (day, title)).encode()).hexdigest()[:16]
         nextday = datetime.strptime(day, "%Y%m%d").toordinal() + 1
@@ -142,9 +157,24 @@ def carry_over(found, path=OUT):
 
 
 def main():
-    sources = {KERNSTADT: fetch_ics(*KERNSTADT), ORTSTEIL: fetch_ics(*ORTSTEIL)}
+    types = TYPES
+    if GETEILT:
+        sources = {KERNSTADT: fetch_ics(*KERNSTADT), ORTSTEIL: fetch_ics(*ORTSTEIL)}
+    else:
+        # Überall gleiche Tage (Hemmersheim, Abgleich aller Straßen 20.12.2026): eine Adresse genügt
+        sources, fehler = {}, []
+        for addr in ADRESSEN:
+            try:
+                sources = {"alle": fetch_ics(*addr)}
+                break
+            except RuntimeError as e:
+                fehler.append(str(e))
+        if not sources:
+            raise RuntimeError("Keine Referenzadresse lieferte Termine: %s" % "; ".join(fehler or ["abfall.adressen fehlt"]))
+        types = {key: [(title.split(" – ")[0], "alle")] for key, ((title, _),) in
+                 ((k, v[:1]) for k, v in TYPES.items())}
     found = set()
-    for key, targets in TYPES.items():
+    for key, targets in types.items():
         for title, addr in targets:
             for summary, day in events(sources[addr]):
                 if summary.startswith(key):
@@ -158,15 +188,17 @@ def main():
     # deshalb behalten, soweit sie vor dem ersten neuen Termin derselben Tonnenart liegen.
     found |= carry_over(found)
 
-    write(OUT, "Abfuhrtermine Uffenheim", sorted(found))
+    write(OUT, "Abfuhrtermine " + NAME, sorted(found))
     # Abos für Bürger: alle Tonnen, Gelbe Tonne nur für den eigenen Bereich
-    for name, label, ohne in (("kernstadt", "Kernstadt", "Gelbe Tonne – Ortsteile"),
-                              ("ortsteile", "Ortsteile", "Gelbe Tonne – Kernstadt")):
-        write(OUT.replace("abfall.ics", "abfall-%s.ics" % name), "Abfuhrtermine Uffenheim – " + label,
-              sorted(e for e in found if e[1] != ohne))
+    if GETEILT:
+        for name, label, ohne in (("kernstadt", "Kernstadt", "Gelbe Tonne – Ortsteile"),
+                                  ("ortsteile", "Ortsteile", "Gelbe Tonne – Kernstadt")):
+            write(OUT.replace("abfall.ics", "abfall-%s.ics" % name), "Abfuhrtermine %s – %s" % (NAME, label),
+                  sorted(e for e in found if e[1] != ohne))
     for name, prefix in FILES.items():
-        write(OUT.replace("abfall.ics", "abfall-%s.ics" % name), "Abfuhrtermine Uffenheim – " + prefix,
-              sorted(e for e in found if e[1].startswith(prefix)))
+        teil = sorted(e for e in found if e[1].startswith(prefix))
+        if teil or GETEILT:  # ohne Termine (z. B. keine Müllgebühren im Portal) keine leere Datei
+            write(OUT.replace("abfall.ics", "abfall-%s.ics" % name), "Abfuhrtermine %s – %s" % (NAME, prefix), teil)
     print("%s: %d Termine geschrieben" % (datetime.now().strftime("%F %T"), len(found)))
 
 

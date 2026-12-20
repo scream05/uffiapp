@@ -25,6 +25,7 @@ use yii\helpers\Url;
         <label class="form-check-label" for="abfuhr-aktiv" style="font-weight:600"><?= Yii::t('AbfuhrModule.base', 'Erinnerung einschalten') ?></label>
     </div>
 
+    <?php if (Erinnerung::geteilt()): ?>
     <div class="mb-3">
         <label class="control-label d-block"><?= Yii::t('AbfuhrModule.base', 'Wo wohnst du?') ?></label>
         <div class="help-block" style="margin-top:0"><?= Yii::t('AbfuhrModule.base', 'Restmüll, Bio- und Papiertonne sind in ganz Uffenheim gleich, nur die Gelbe Tonne kommt in den Ortsteilen an einem anderen Tag.') ?></div>
@@ -37,6 +38,7 @@ use yii\helpers\Url;
             <label class="form-check-label" for="abfuhr-gebiet-ortsteil"><?= Yii::t('AbfuhrModule.base', 'Ortsteil (Brackenlohr, Custenlohr mit Vorder-/Hinterpfeinach, Langensteinach, Rudolzhofen, Uttenhofen, Wallmersbach, Welbhausen)') ?></label>
         </div>
     </div>
+    <?php endif ?>
 
     <div class="mb-3">
         <label class="control-label"><?= Yii::t('AbfuhrModule.base', 'Woran erinnern?') ?></label>
@@ -62,7 +64,7 @@ use yii\helpers\Url;
     <?= Html::endForm() ?>
 
     <hr>
-    <strong><?= Yii::t('AbfuhrModule.base', 'Deine nächsten Abfuhren') ?></strong> <small class="text-muted">(<?= $gebiet === 'ortsteil' ? Yii::t('AbfuhrModule.base', 'Ortsteile, nächste 4 Wochen') : Yii::t('AbfuhrModule.base', 'Kernstadt, nächste 4 Wochen') ?>)</small>
+    <strong><?= Yii::t('AbfuhrModule.base', 'Deine nächsten Abfuhren') ?></strong><?php if (Erinnerung::geteilt()): ?> <small class="text-muted">(<?= $gebiet === 'ortsteil' ? Yii::t('AbfuhrModule.base', 'Ortsteile, nächste 4 Wochen') : Yii::t('AbfuhrModule.base', 'Kernstadt, nächste 4 Wochen') ?>)</small><?php endif ?>
     <?php if (!$termine): ?>
         <p class="text-muted"><?= Yii::t('AbfuhrModule.base', 'Keine Termine gefunden.') ?></p>
     <?php else: ?>

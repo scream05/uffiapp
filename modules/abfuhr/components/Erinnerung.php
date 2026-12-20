@@ -44,6 +44,16 @@ class Erinnerung
         $s->set('zeit', isset(self::module()->zeiten[$zeit]) ? $zeit : '18');
     }
 
+    /**
+     * Gelbe Tonne in Kernstadt und Ortsteilen an verschiedenen Tagen? Nur Uffenheim; andere Gemeinden setzen im Profil
+     * abfall.gelb_geteilt = false (dann keine Gebietsauswahl, Kalendertitel nur „Gelbe Tonne“).
+     */
+    public static function geteilt(): bool
+    {
+        $g = \humhub\modules\designwahl\components\Gemeinde::class;
+        return !class_exists($g) || (bool)$g::get('abfall.gelb_geteilt', $g::slug() === 'uffenheim');
+    }
+
     public static function space(): ?Space
     {
         return Space::findOne(['url' => self::module()->spaceUrl]);
@@ -70,7 +80,7 @@ class Erinnerung
                 if (!str_starts_with($title, $label)) {
                     continue;
                 }
-                if ($key === 'gelb' && stripos($title, $gebiet === 'ortsteil' ? 'Ortsteil' : 'Kernstadt') === false) {
+                if ($key === 'gelb' && self::geteilt() && stripos($title, $gebiet === 'ortsteil' ? 'Ortsteil' : 'Kernstadt') === false) {
                     continue;
                 }
                 $out[substr($e->start_datetime, 0, 10)][] = $key;

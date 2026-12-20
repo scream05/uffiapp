@@ -477,6 +477,12 @@ class SetupController extends Controller
         $urls = [];
         $anzahl = 0;
         foreach ($arten as $name => [$titel, $farbe]) {
+            // Nur Tonnenarten, für die scripts/abfall-kalender.py eine Datei schreibt (Hemmersheim: keine Müllgebühren)
+            if (!is_file("/app/public/abfall/abfall-$name.ics")) {
+                unset($arten[$name]);
+                $this->stdout("- $titel: keine Datei abfall-$name.ics, kein Kalender\n");
+                continue;
+            }
             $url = "http://127.0.0.1/abfall/abfall-$name.ics";
             $urls[] = $url;
             $calendar = $calClass::find()->contentContainer($space)->andWhere(['external_calendar.url' => $url])->one()
@@ -524,7 +530,8 @@ class SetupController extends Controller
         // Info-Beitrag anlegen bzw. aktualisieren; erkannt an der Abo-Adresse im Text
         $message = trim(\humhub\modules\designwahl\components\Gemeinde::rechtstext('abfall-info.md', '/tmp/legal'));
         $post = \humhub\modules\post\models\Post::find()->contentContainer($space)
-            ->andWhere(['like', 'post.message', 'rundumuffni.de/abfall/abfall.ics'])->one();
+            ->andWhere(['or', ['like', 'post.message', 'rundumuffni.de/abfall/abfall.ics'],
+                ['like', 'post.message', \humhub\modules\designwahl\components\Gemeinde::plattform('url') . '/abfall/abfall.ics']])->one();
         if ($post !== null && $post->message !== $message) {
             $post->message = $message;
             $post->save();

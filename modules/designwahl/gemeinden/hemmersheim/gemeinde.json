@@ -159,6 +159,26 @@
     "rss_nachrichten": "",
     "rss_veranstaltungen": ""
   },
+  "abfall": {
+    "_hinweis": "scripts/abfall-kalender.py: Abfallportal des Landkreises, Ort „Hemmersheim“. Abgleich aller 33 Straßen am 20.12.2026: alle Tonnen in allen Ortsteilen am selben Tag, Biotonne nur wo vorhanden; keine Müllgebühren im Portal. Referenzadressen mit Biotonne, die erste mit Terminliste zählt.",
+    "ort": "Hemmersheim",
+    "gelb_geteilt": false,
+    "adressen": [
+      [
+        "Oellinger Str. (Gülchsheim)",
+        "20"
+      ],
+      [
+        "Rodheimer Str. (Lipprichhausen)",
+        "4"
+      ],
+      [
+        "Dietrichsweide (Gülchsheim)",
+        "2"
+      ]
+    ],
+    "ausgabe": "~/gemeinden/hemmersheim/abfall"
+  },
   "nachbarschaftshilfe": {
     "name": "",
     "telefon": "",
