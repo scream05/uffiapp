@@ -68,5 +68,26 @@
   "ortsteil": "Lipprichhausen",
   "treffpunkt": "Froschkneipe, Lipprichhausen",
   "beschreibung": "Erwachsenenbildung der Frauen in Lipprichhausen: Vorträge, Kurse und ein Stammtisch, meist mittwochs um 19.30 Uhr in der Froschkneipe. Das Jahresprogramm steht auf hemmersheim.de."
+ },
+ {
+  "name": "Gülchsheimer Musikanten",
+  "kategorie": "Musik & Gesang",
+  "ortsteil": "Gülchsheim",
+  "website": "http://www.guelchsheimer-musikanten.de/"
+ },
+ {
+  "name": "Freiwillige Feuerwehr Gülchsheim",
+  "kategorie": "Feuerwehr & Rettung",
+  "ortsteil": "Gülchsheim"
+ },
+ {
+  "name": "Freiwillige Feuerwehr Lipprichhausen",
+  "kategorie": "Feuerwehr & Rettung",
+  "ortsteil": "Lipprichhausen"
+ },
+ {
+  "name": "Landjugend Gülchsheim",
+  "kategorie": "Jugend",
+  "ortsteil": "Gülchsheim"
  }
 ]
