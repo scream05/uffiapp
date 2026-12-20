@@ -295,7 +295,7 @@ def main():
                          'eintraege': liste}, ensure_ascii=False, separators=(',', ':'))
     subprocess.run(['docker', 'compose', 'exec', '-T', '-u', 'www-data', 'humhub', 'sh', '-c',
                     f'mkdir -p {os.path.dirname(OUT_CONTAINER)} && cat > {OUT_CONTAINER}.neu && mv {OUT_CONTAINER}.neu {OUT_CONTAINER}'],
-                   input=inhalt.encode('utf-8'), cwd=ROOT, check=True)
+                   input=inhalt.encode("utf-8"), cwd=os.environ.get("INSTANZ") or ROOT, check=True)  # INSTANZ: Compose-Ordner einer Gemeinde-Instanz
     print(f'{stamp}: {len(liste)} Einträge {rubriken} ({info})')
 
 
