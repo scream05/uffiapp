@@ -655,6 +655,10 @@ JS, ['DN_ABBRECHEN' => json_encode(Yii::t('DesignwahlModule.base', 'Abbrechen'),
         if (in_array($space->url, controllers\AboController::KALENDER, true)) {
             $abos = [[Yii::t('DesignwahlModule.base', 'Veranstaltungen'), Url::to(['/designwahl/abo', 'kalender' => array_search($space->url, controllers\AboController::KALENDER, true)], true)]];
             $hinweis = '';
+        } elseif ($space->url === 'abfall-and-termine' && !components\Gemeinde::get('abfall.gelb_geteilt', components\Gemeinde::slug() === 'uffenheim')) {
+            // Gemeinde mit überall gleichen Abfuhrtagen (z. B. Hemmersheim): ein Kalender für alle Ortsteile
+            $abos = [[Yii::t('DesignwahlModule.base', 'Abfuhrtermine'), Url::to('/abfall/abfall.ics', true)]];
+            $hinweis = '';
         } elseif ($space->url === 'abfall-and-termine') {
             $abos = [
                 [Yii::t('DesignwahlModule.base', 'Kernstadt Uffenheim'), Url::to('/abfall/abfall-kernstadt.ics', true)],

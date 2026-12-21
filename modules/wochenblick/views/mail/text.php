@@ -24,7 +24,8 @@ if ($d['termine']) {
     }
 }
 if ($d['abfuhr']) {
-    $z[] = "\n" . Yii::t('WochenblickModule.base', 'Müllabfuhr') . ' (' . ($d['gebiet'] === 'ortsteil' ? Yii::t('WochenblickModule.base', 'Ortsteile') : Yii::t('WochenblickModule.base', 'Kernstadt')) . ')';
+    $z[] = "\n" . Yii::t('WochenblickModule.base', 'Müllabfuhr') . ((!class_exists(\humhub\modules\abfuhr\components\Erinnerung::class) || \humhub\modules\abfuhr\components\Erinnerung::geteilt())
+        ? ' (' . ($d['gebiet'] === 'ortsteil' ? Yii::t('WochenblickModule.base', 'Ortsteile') : Yii::t('WochenblickModule.base', 'Kernstadt')) . ')' : '');
     foreach ($d['abfuhr'] as [$tag, $text]) {
         $z[] = "- $tag: $text";
     }

@@ -39,7 +39,7 @@ $leer = !$d['termine'] && !$d['abfuhr'] && !$d['spiele'] && !$d['wetter'] && !$d
     <?php endif ?>
 
     <?php if ($d['abfuhr']): ?>
-        <div style="<?= $h ?>"><?= Html::encode(Yii::t('WochenblickModule.base', 'Müllabfuhr')) ?> <span style="<?= $klein ?>;font-weight:normal">(<?= Html::encode($d['gebiet'] === 'ortsteil' ? Yii::t('WochenblickModule.base', 'Ortsteile') : Yii::t('WochenblickModule.base', 'Kernstadt')) ?>)</span></div>
+        <div style="<?= $h ?>"><?= Html::encode(Yii::t('WochenblickModule.base', 'Müllabfuhr')) ?><?php if ((!class_exists(\humhub\modules\abfuhr\components\Erinnerung::class) || \humhub\modules\abfuhr\components\Erinnerung::geteilt())): ?> <span style="<?= $klein ?>;font-weight:normal">(<?= Html::encode($d['gebiet'] === 'ortsteil' ? Yii::t('WochenblickModule.base', 'Ortsteile') : Yii::t('WochenblickModule.base', 'Kernstadt')) ?>)</span><?php endif ?></div>
         <ul style="<?= $ul ?>">
             <?php foreach ($d['abfuhr'] as [$tag, $text]): ?>
                 <li style="<?= $li ?>"><strong><?= Html::encode($tag) ?></strong> · <?= Html::encode($text) ?></li>

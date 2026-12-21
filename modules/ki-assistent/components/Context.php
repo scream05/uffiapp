@@ -105,11 +105,12 @@ class Context
             foreach ($entries as $e) {
                 $lines[] = '- ' . self::date($e->start_datetime, false) . ': ' . $e->title;
             }
-            $parts[] = "## Abfuhrtermine (stadtweit, nächste 60 Tage)\n"
+            $parts[] = "## Abfuhrtermine (" . (!class_exists(\humhub\modules\abfuhr\components\Erinnerung::class) || \humhub\modules\abfuhr\components\Erinnerung::geteilt() ? "stadtweit" : "in allen Ortsteilen gleich") . ", nächste 60 Tage)\n"
                 . "Quelle: Landkreis Neustadt a.d.Aisch-Bad Windsheim. Termine für die eigene Straße: "
                 . "https://www.kreis-nea.de/lebenslagen/abfallwirtschaft/abfalltermine\n"
                 . "Kalender in der Community: " . $space->createUrl('/calendar/view/index', [], true) . "\n"
-                . (Yii::$app->hasModule('abfuhr') ? 'Persönliche Erinnerung am Vorabend oder Morgen (Benachrichtigung/Push, Kernstadt oder Ortsteil, Tonnen wählbar): '
+                . (Yii::$app->hasModule('abfuhr') ? 'Persönliche Erinnerung am Vorabend oder Morgen (Benachrichtigung/Push, '
+                    . (\humhub\modules\abfuhr\components\Erinnerung::geteilt() ? 'Kernstadt oder Ortsteil, ' : '') . 'Tonnen wählbar): '
                     . Url::to(['/abfuhr/einstellungen'], true) . "\n" : '')
                 . ($lines ? implode("\n", $lines) : '(keine Termine)');
         }
