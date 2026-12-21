@@ -32,7 +32,7 @@ class MeldungController extends ContentContainerController
     protected function getAccessRules()
     {
         // Karte, „Schon gemeldet?“ und (falls eingeschaltet) das Melden auch für Gäste
-        return [['login' => ['bearbeiten', 'auch']], ['post' => ['auch']]];
+        return [['login' => ['bearbeiten', 'auch']], ['post' => ['auch', 'nahe', 'suche']]];
     }
 
     public function actionCreate($danke = null)
@@ -348,10 +348,11 @@ class MeldungController extends ContentContainerController
     }
 
     /** Offene Meldungen im Umkreis (für „Schon gemeldet?“ beim Melden), als JSON, nächste zuerst */
-    public function actionNahe($lat, $lng)
+    public function actionNahe()
     {
-        $lat = (float)$lat;
-        $lng = (float)$lng;
+        // Nur per POST: Standort und Adresse gehören nicht in die Webadresse (stünden sonst im Zugriffsprotokoll des Proxys)
+        $lat = (float)Yii::$app->request->post('lat');
+        $lng = (float)Yii::$app->request->post('lng');
         $near = [];
         foreach ($this->meldungen() as $m) {
             if (in_array($m['status'], MaengelStatus::CLOSED, true)) {
@@ -370,9 +371,10 @@ class MeldungController extends ContentContainerController
      * Ort zu einer eingegebenen Adresse (Nominatim über unseren Server), damit der Ort auch ohne Karte und Ortung
      * gesetzt werden kann (Tastatur, Screenreader). Nur Stadtgebiet; höchstens 30 Suchen je Anschluss und Stunde.
      */
-    public function actionSuche(string $q)
+    public function actionSuche()
     {
-        $q = trim((string)$q);
+        $q = Yii::$app->request->post('q');
+        $q = is_string($q) ? trim($q) : '';
         if (mb_strlen($q) < 3) {
             return $this->asJson(['fehler' => Yii::t('MaengelmelderModule.base', 'Bitte mindestens 3 Zeichen eingeben.')]);
         }

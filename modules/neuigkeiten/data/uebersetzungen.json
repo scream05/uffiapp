@@ -1,4 +1,31 @@
 {
+    "passwort-10-zeichen": {
+        "en": {
+            "titel": "Safer Passwords",
+            "text": "New passwords now need at least 10 characters. Your current password remains valid. If it's shorter, it's best to change it in your account settings.",
+            "quelle": "b00baeb140a65e2176cdc344b38fddbf76b3343c"
+        },
+        "uk": {
+            "titel": "Безпечніші паролі",
+            "text": "Нові паролі тепер мають містити щонайменше 10 символів. Твій теперішній пароль залишається чинним. Якщо він коротший, найкраще змінити його в налаштуваннях облікового запису.",
+            "quelle": "b00baeb140a65e2176cdc344b38fddbf76b3343c"
+        },
+        "ar": {
+            "titel": "كلمات مرور أكثر أمانًا",
+            "text": "تتطلب كلمات المرور الجديدة الآن 10 أحرف على الأقل. كلمة المرور الحالية الخاصة بك تبقى صالحة. وإذا كانت أقصر من ذلك، فالأفضل أن تغيّرها في إعدادات حسابك.",
+            "quelle": "b00baeb140a65e2176cdc344b38fddbf76b3343c"
+        },
+        "tr": {
+            "titel": "Daha güvenli şifreler",
+            "text": "Yeni şifreler artık en az 10 karakter olmalı. Mevcut şifren geçerli olmaya devam ediyor. Daha kısaysa, en iyisi hesap ayarlarından değiştirmen.",
+            "quelle": "b00baeb140a65e2176cdc344b38fddbf76b3343c"
+        },
+        "ru": {
+            "titel": "Более надёжные пароли",
+            "text": "Для новых паролей теперь нужно минимум 10 символов. Твой прежний пароль продолжает действовать. Если он короче, лучше всего изменить его в настройках аккаунта.",
+            "quelle": "b00baeb140a65e2176cdc344b38fddbf76b3343c"
+        }
+    },
     "stadtrat-vorlesen-lokal": {
         "en": {
             "titel": "Council meetings: new reading voice",

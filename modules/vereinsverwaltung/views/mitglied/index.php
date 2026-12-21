@@ -23,8 +23,8 @@ $zahl = fn($s) => $s === 'alle' ? array_sum($anzahl) : ($s === 'ausgetreten' ? (
                     <a class="btn btn-sm <?= $status === $k ? 'btn-primary' : 'btn-light' ?>" href="<?= $c->url('mitglied/index', ['status' => $k]) ?>"><?= $n ?> (<?= $zahl($k) ?>)</a>
                 <?php endforeach ?>
             </div>
-            <form method="get" action="<?= $c->url('mitglied/index') ?>" class="d-flex gap-1">
-                <input type="hidden" name="status" value="<?= Html::encode($status) ?>">
+            <form method="post" action="<?= $c->url('mitglied/index', ['status' => $status]) ?>" class="d-flex gap-1">
+                <input type="hidden" name="<?= Html::encode(Yii::$app->request->csrfParam) ?>" value="<?= Html::encode(Yii::$app->request->csrfToken) ?>">
                 <select name="art" class="form-select form-select-sm" style="width:auto">
                     <option value="">alle Arten</option>
                     <?php foreach ($saetze as $s): ?><option value="<?= Html::encode($s->art) ?>" <?= $art === $s->art ? 'selected' : '' ?>><?= Html::encode($s->bezeichnung) ?></option><?php endforeach ?>

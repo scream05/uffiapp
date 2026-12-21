@@ -10,6 +10,9 @@
  * link   optional [Space-URL oder null, Route] für den Knopf „Ansehen“
  */
 return [
+    ['id' => 'passwort-10-zeichen', 'datum' => '2026-12-21', 'art' => 'besser', 'popup' => false,
+        'titel' => 'Sicherere Passwörter',
+        'text' => 'Neue Passwörter brauchen jetzt mindestens 10 Zeichen. Dein bisheriges Passwort gilt weiter. Ist es kürzer, ändere es am besten in deinen Kontoeinstellungen.'],
     ['id' => 'stadtrat-vorlesen-lokal', 'datum' => '2026-12-21', 'art' => 'besser', 'popup' => false,
         'titel' => 'Ratssitzungen: neue Vorlesestimme',
         'text' => 'Die Kurzfassungen der Ratssitzungen zum Anhören liest jetzt eine neue Stimme vor. Die Aufnahme entsteht jetzt direkt auf unserem Server. Den Anfang macht der Finanz- und Werkausschuss vom 8. Dezember.'],

@@ -12,8 +12,11 @@ use yii\web\NotFoundHttpException;
 
 class MitgliedController extends BaseController
 {
-    public function actionIndex($status = 'aktiv', $art = '', $q = '')
+    public function actionIndex($status = 'aktiv')
     {
+        // Suche nur per POST: Namen und E-Mail-Adressen gehören nicht in die Webadresse
+        $art = (string)Yii::$app->request->post('art', '');
+        $q = (string)Yii::$app->request->post('q', '');
         $this->pruefe('mitglieder.lesen');
         $query = Mitglied::find()->where(['space_id' => $this->contentContainer->id]);
         if ($status !== 'alle') {

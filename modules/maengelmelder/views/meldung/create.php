@@ -368,12 +368,18 @@ maengelReady(function () {
     }
     var csrfParam = document.querySelector('meta[name=csrf-param]').content, csrfToken = document.querySelector('meta[name=csrf-token]').content;
     function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+    // Standort und Adresse nur im Anfragekörper senden, nie in der Webadresse
+    function sende(url, werte) {
+        var d = new FormData();
+        d.append(csrfParam, csrfToken);
+        Object.keys(werte).forEach(function (k) { d.append(k, werte[k]); });
+        return fetch(url, {method: 'POST', body: d, credentials: 'same-origin', headers: {'X-Requested-With': 'XMLHttpRequest'}});
+    }
     function loadNahe(ll) {
         if (bearbeiten) return; // beim Bearbeiten keine „Schon gemeldet?“-Hinweise
         clearTimeout(naheTimer);
         naheTimer = setTimeout(function () {
-            fetch(naheUrl + (naheUrl.indexOf('?') < 0 ? '?' : '&') + 'lat=' + ll.lat.toFixed(6) + '&lng=' + ll.lng.toFixed(6),
-                {credentials: 'same-origin', headers: {'X-Requested-With': 'XMLHttpRequest'}})
+            sende(naheUrl, {lat: ll.lat.toFixed(6), lng: ll.lng.toFixed(6)})
                 .then(function (r) { return r.ok ? r.json() : []; })
                 .then(showNahe, function () { showNahe([]); });
         }, 250);
@@ -449,8 +455,7 @@ maengelReady(function () {
         if (q.length < 3) { coords.textContent = t.zuKurz; adresse.focus(); return; }
         coords.textContent = t.sucht;
         suchen.disabled = true;
-        fetch(sucheUrl + (sucheUrl.indexOf('?') < 0 ? '?' : '&') + 'q=' + encodeURIComponent(q),
-            {credentials: 'same-origin', headers: {'X-Requested-With': 'XMLHttpRequest'}})
+        sende(sucheUrl, {q: q})
             .then(function (r) { return r.json(); })
             .then(function (d) {
                 suchen.disabled = false;
