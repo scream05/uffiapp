@@ -69,10 +69,25 @@ def abschrift(wav: bytes) -> str:
     # Whisper erwartet 16 kHz; lineare Umrechnung genügt für Sprache (die Audio-Bibliothek von faster-whisper wird so nicht gebraucht)
     n = int(len(a) * 16000 / rate)
     a = np.interp(np.linspace(0, len(a) - 1, n), np.arange(len(a)), a).astype(np.float32)
+    # Absatzweise abschreiben: vorlesen() setzt zwischen Absätze digitale Stille (ABSATZPAUSE). Über die ganze Aufnahme
+    # „korrigierte“ Whisper sonst Aufzählungen aus dem Zusammenhang (zweimal „Viertens“, obwohl „Fünftens“ gesprochen war;
+    # geprüft 22.12.2026 an Ausschnitten). Ohne solche Pausen (fremde Aufnahme) bleibt es ein Stück.
+    still = np.abs(a) < 1e-4
+    grenzen, start, lauf = [], 0, 0
+    for i, s_ in enumerate(still):
+        lauf = lauf + 1 if s_ else 0
+        if lauf == int(16000 * min(ABSATZPAUSE, 0.6)):
+            grenzen.append((start, i))
+            start = i
+    grenzen.append((start, len(a)))
+    teile = [a[x:y] for x, y in grenzen if np.abs(a[x:y]).max(initial=0) >= 1e-4]
     model = WhisperModel(WHISPER, device='cpu', compute_type='int8', cpu_threads=os.cpu_count() or 2, download_root='/whisper')
     try:
-        segmente, _ = model.transcribe(a, language='de', beam_size=5)
-        return ' '.join(s.text.strip() for s in segmente)
+        absaetze = []
+        for teil in teile:
+            segmente, _ = model.transcribe(teil, language='de', beam_size=5, condition_on_previous_text=False)
+            absaetze.append(' '.join(s.text.strip() for s in segmente))
+        return '\n\n'.join(x for x in absaetze if x)
     finally:
         del model
         gc.collect()
