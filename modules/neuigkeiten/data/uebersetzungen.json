@@ -29,28 +29,28 @@
     "stadtrat-vorlesen-lokal": {
         "en": {
             "titel": "Council meetings: new reading voice",
-            "text": "The audio summaries of the council meetings are now read aloud by a new voice. The recording is now created directly on our server. The first one is the Finance and Works Committee meeting from December 8.",
-            "quelle": "855caab6a5203a6d49939cd0a85f05d1af14d4e0"
+            "text": "The summaries of the council meetings that you can listen to are now read aloud by a new voice. The recordings are created directly on our server. All previous summaries have already been re-recorded.",
+            "quelle": "a36624781c0a37c6b7c93f166c400db9d8b1ace9"
         },
         "uk": {
             "titel": "Засідання ради: новий голос озвучення",
-            "text": "Короткі викладки засідань ради, які можна послухати, тепер читає новий голос. Запис тепер створюється безпосередньо на нашому сервері. Першим буде засідання комітету з фінансів і комунальних підприємств від 8 грудня.",
-            "quelle": "855caab6a5203a6d49939cd0a85f05d1af14d4e0"
+            "text": "Короткі версії засідань ради, які можна послухати, тепер читає новий голос. Записи створюються безпосередньо на нашому сервері. Усі попередні короткі версії вже озвучено заново.",
+            "quelle": "a36624781c0a37c6b7c93f166c400db9d8b1ace9"
         },
         "ar": {
-            "titel": "جلسات المجلس: صوت قراءة جديد",
-            "text": "الملخصات القصيرة لجلسات المجلس التي يمكنك الاستماع إليها يقرؤها الآن صوت جديد. ويتم الآن إنتاج التسجيل مباشرةً على خادمنا. والبداية مع لجنة المالية والمرافق (Finanz- und Werkausschuss) بتاريخ 8 ديسمبر.",
-            "quelle": "855caab6a5203a6d49939cd0a85f05d1af14d4e0"
+            "titel": "جلسات المجلس البلدي: صوت قراءة جديد",
+            "text": "الملخّصات القصيرة لجلسات المجلس البلدي، التي يمكنك الاستماع إليها، صار يقرؤها الآن صوت جديد. يتم إنتاج التسجيلات مباشرةً على خادمنا. وقد أعدنا تسجيل جميع الملخّصات السابقة بالصوت الجديد.",
+            "quelle": "a36624781c0a37c6b7c93f166c400db9d8b1ace9"
         },
         "tr": {
-            "titel": "Belediye meclisi toplantıları: yeni okuma sesi",
-            "text": "Belediye meclisi toplantılarının dinlenebilir kısa özetlerini artık yeni bir ses okuyor. Kayıt artık doğrudan kendi sunucumuzda oluşturuluyor. İlk olarak 8 Aralık tarihli Finans ve İşletme Komitesi toplantısı sunuluyor.",
-            "quelle": "855caab6a5203a6d49939cd0a85f05d1af14d4e0"
+            "titel": "Meclis oturumları: yeni okuma sesi",
+            "text": "Meclis oturumlarının dinlenebilir özetlerini artık yeni bir ses okuyor. Kayıtlar doğrudan kendi sunucumuzda oluşturuluyor. Şimdiye kadarki tüm özetler de zaten yeniden seslendirildi.",
+            "quelle": "a36624781c0a37c6b7c93f166c400db9d8b1ace9"
         },
         "ru": {
             "titel": "Заседания совета: новый голос для озвучки",
-            "text": "Краткие содержания заседаний совета, которые можно послушать, теперь читает новый голос. Запись теперь создаётся прямо на нашем сервере. Начинаем с заседания комитета по финансам и коммунальным предприятиям от 8 декабря.",
-            "quelle": "855caab6a5203a6d49939cd0a85f05d1af14d4e0"
+            "text": "Краткие версии заседаний совета теперь зачитывает новый голос, так что их можно послушать. Записи создаются прямо на нашем сервере. Все прежние краткие версии уже озвучены заново.",
+            "quelle": "a36624781c0a37c6b7c93f166c400db9d8b1ace9"
         }
     },
     "kein-browser-dunkelmodus": {

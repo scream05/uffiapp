@@ -11,7 +11,7 @@ use yii\db\ActiveRecord;
  * @property string|null $kurz Kurzfassung (einfaches Markdown: ## Überschrift, - Liste, **fett**)
  * @property string|null $lang ausführliche Fassung (dasselbe Format)
  * @property string|null $vorlese Vorlesetext fürs Audio (Zahlen als Wörter)
- * @property string|null $audio_text Abschrift der erzeugten Aufnahme (Gemini, auch bei Piper)
+ * @property string|null $audio_text Abschrift der erzeugten Aufnahme (Whisper, lokal)
  * @property string|null $audio_pruefung Ergebnis des Abgleichs Abschrift ↔ Vorlesetext (Claude)
  * @property string|null $arbeit läuft gerade: entwurf | audio
  * @property string|null $fehler letzter Fehler

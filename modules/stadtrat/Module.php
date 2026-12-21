@@ -16,7 +16,6 @@ class Module extends \humhub\components\Module
         $this->orgKey = $this->orgKey ?: (string)$g::get('ris.org_key', '');
         $this->risUrl = $this->risUrl ?: (string)$g::get('ris.url', '');
         $this->mandant = $this->mandant ?: (int)$g::get('ris.mandant_id', 0);
-        $this->vorleser = $this->vorleser ?: (getenv('VORLESER') === 'piper' ? 'piper' : 'gemini');
     }
 
     /** /stadtrat leitet in den Space weiter */
@@ -57,15 +56,14 @@ class Module extends \humhub\components\Module
     public string $modellPruefung = 'claude-sonnet-5-5';
 
     /**
-     * Wer die Vorlesefassung spricht: „piper“ (lokal, Dienst „vorleser“ in compose.yml, Stimme Thorsten) oder „gemini“.
-     * Leer = Umgebungsvariable VORLESER, sonst gemini (Instanzen ohne Vorleser-Dienst). Uffenheim seit 21.12.2026 piper.
-     * Die Abschrift zur Prüfung macht in beiden Fällen Gemini (abschriftModell).
+     * Vorleser-Dienst (vorleser/server.py in compose.yml): Piper spricht den Vorlesetext, Whisper schreibt die Aufnahme
+     * zur Prüfung ab – beides lokal, seit 21.12.2026 ohne Gemini (Wunsch des Nutzers, auch für die Gemeinde-Instanzen,
+     * die den Dienst über das Docker-Netz der Uffni.App erreichen).
      */
-    public string $vorleser = '';
-    public string $piperUrl = 'http://vorleser:5000/';
+    public string $vorleserUrl = 'http://vorleser:5000/';
 
     /**
-     * Aussprachehilfen nur für Piper (Regex => Ersatz, der Vorlesetext selbst bleibt unverändert);
+     * Aussprachehilfen für Piper (Regex => Ersatz, der Vorlesetext selbst bleibt unverändert);
      * [[…]] sind Lautschrift (IPA wie espeak-ng). „Uffni“ spricht Piper ohne Hilfe richtig.
      */
     public array $aussprache = [
@@ -74,18 +72,6 @@ class Module extends \humhub\components\Module
         // „zweitausendsechsundzwanzig“ in einem Wort klang wie „2021“ (Abschrift 21.12.2026): nach „tausend“ trennen
         '/tausend(?=\p{Ll})/u' => 'tausend ',
     ];
-
-    /** Gemini: Sprachmodell und Stimme für die Vorlesefassung, Modell für die Abschrift zur Prüfung */
-    public string $ttsModell = 'gemini-3.8-flash-tts';
-    public string $stimme = 'Kore';
-    public string $abschriftModell = 'gemini-3.8-flash';
-
-    /**
-     * Regieanweisung vor dem Vorlesetext – leer lassen: Das Sprachmodell liest jede Anweisung mit vor, auf Deutsch
-     * wie auf Englisch (vom Nutzer am 01.11.2026 gehört; die Abschrift hatte den englischen Satz verschluckt).
-     * Eine getrennte Systemanweisung lehnt das Sprachmodell ab. Der Ton kommt allein von der Stimme.
-     */
-    public string $regie = '';
 
     /** Kurzfassungen schreiben und freigeben: System-Admins (und nur, solange das Modul für sie freigegeben ist) */
     public function darfBearbeiten(?User $user): bool

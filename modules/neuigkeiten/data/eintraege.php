@@ -15,7 +15,7 @@ return [
         'text' => 'Neue Passwörter brauchen jetzt mindestens 10 Zeichen. Dein bisheriges Passwort gilt weiter. Ist es kürzer, ändere es am besten in deinen Kontoeinstellungen.'],
     ['id' => 'stadtrat-vorlesen-lokal', 'datum' => '2026-12-21', 'art' => 'besser', 'popup' => false,
         'titel' => 'Ratssitzungen: neue Vorlesestimme',
-        'text' => 'Die Kurzfassungen der Ratssitzungen zum Anhören liest jetzt eine neue Stimme vor. Die Aufnahme entsteht jetzt direkt auf unserem Server. Den Anfang macht der Finanz- und Werkausschuss vom 8. Dezember.'],
+        'text' => 'Die Kurzfassungen der Ratssitzungen zum Anhören liest jetzt eine neue Stimme vor. Die Aufnahmen entstehen direkt auf unserem Server. Alle bisherigen Kurzfassungen sind schon neu vertont.'],
     ['id' => 'kein-browser-dunkelmodus', 'datum' => '2026-12-20', 'art' => 'behoben', 'popup' => false,
         'titel' => 'Kein ungewolltes dunkles Design mehr',
         'text' => 'Manche Handy-Browser haben die App von sich aus dunkel umgefärbt, wenn das Handy im Dunkelmodus war. Dabei waren Farben und Kontraste teils schlecht. Jetzt erscheint sie immer im gewohnten hellen Design.'],
