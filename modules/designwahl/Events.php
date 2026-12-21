@@ -467,7 +467,7 @@ JS, ['DN_ABBRECHEN' => json_encode(Yii::t('DesignwahlModule.base', 'Abbrechen'),
     /** Vor jeder Aktion: Termin-Teilnehmerlisten schützen, Gastsprache, eigene Views (ANSICHTEN) einbinden */
     public static function onControllerBeforeAction($event)
     {
-        // Captcha nur einmal gültig, Registrierung erst nach Captcha, Mengenlimit (Pentest 02.12.2026)
+        // Mengenlimit für Captcha-Formulare mit Mailversand (Pentest 02.12.2026; Einmal-Captcha macht seit 1.19.6 der Kern)
         components\CaptchaSchutz::vorAktion($event);
         if (!$event->isValid) {
             return;
