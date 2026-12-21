@@ -1,4 +1,31 @@
 {
+    "angemeldet-bleiben-abgewaehlt": {
+        "en": {
+            "titel": "You now choose \"Stay logged in\" yourself",
+            "text": "When you log in, \"Stay logged in\" is no longer preselected. Tick the box on your own device and you'll stay logged in there for 30 days. On devices that aren't yours, just leave it unticked.",
+            "quelle": "36cdbbcdeb0f42219a2bf1766059899ae302e35f"
+        },
+        "uk": {
+            "titel": "Опцію «Залишатися в системі» тепер обираєш ти сам(а)",
+            "text": "Під час входу опція «Залишатися в системі» більше не вибрана заздалегідь. Постав галочку на власному пристрої, і ти залишатимешся в системі там 30 днів. На чужих пристроях її краще не ставити.",
+            "quelle": "36cdbbcdeb0f42219a2bf1766059899ae302e35f"
+        },
+        "ar": {
+            "titel": "أنت الآن من يختار «البقاء مسجّلاً للدخول»",
+            "text": "عند تسجيل الدخول، لم يعد خيار «البقاء مسجّلاً للدخول» محدّدًا مسبقًا. ضع علامة الاختيار على جهازك الخاص، وستبقى مسجّلاً للدخول عليه لمدة 30 يومًا. أمّا على الأجهزة الغريبة فاترك الخيار بدون تحديد.",
+            "quelle": "36cdbbcdeb0f42219a2bf1766059899ae302e35f"
+        },
+        "tr": {
+            "titel": "„Oturumum açık kalsın“ seçeneğini artık sen seçiyorsun",
+            "text": "Giriş yaparken „Oturumum açık kalsın“ artık önceden seçili gelmiyor. Kendi cihazında kutucuğu işaretlersen orada 30 gün boyunca oturumun açık kalır. Başkalarının cihazlarında ise işaretleme.",
+            "quelle": "36cdbbcdeb0f42219a2bf1766059899ae302e35f"
+        },
+        "ru": {
+            "titel": "«Оставаться в системе» теперь выбираешь ты сам",
+            "text": "При входе опция «Оставаться в системе» больше не выбрана заранее. Поставь галочку на своём собственном устройстве — и ты будешь оставаться в системе там 30 дней. На чужих устройствах галочку лучше не ставить.",
+            "quelle": "36cdbbcdeb0f42219a2bf1766059899ae302e35f"
+        }
+    },
     "passwort-10-zeichen": {
         "en": {
             "titel": "Safer Passwords",

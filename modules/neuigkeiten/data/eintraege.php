@@ -10,6 +10,9 @@
  * link   optional [Space-URL oder null, Route] für den Knopf „Ansehen“
  */
 return [
+    ['id' => 'angemeldet-bleiben-abgewaehlt', 'datum' => '2026-12-21', 'art' => 'besser', 'popup' => false,
+        'titel' => '„Angemeldet bleiben“ wählst du jetzt selbst',
+        'text' => 'Beim Anmelden ist „Angemeldet bleiben“ nicht mehr vorausgewählt. Setz das Häkchen auf deinem eigenen Gerät, dann bleibst du dort 30 Tage angemeldet. An fremden Geräten lässt du es weg.'],
     ['id' => 'passwort-10-zeichen', 'datum' => '2026-12-21', 'art' => 'besser', 'popup' => false,
         'titel' => 'Sicherere Passwörter',
         'text' => 'Neue Passwörter brauchen jetzt mindestens 10 Zeichen. Dein bisheriges Passwort gilt weiter. Ist es kürzer, ändere es am besten in deinen Kontoeinstellungen.'],
