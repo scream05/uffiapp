@@ -1,4 +1,58 @@
 {
+    "stadtrat-vorlesen-lokal": {
+        "en": {
+            "titel": "Council meetings: new reading voice",
+            "text": "The audio summaries of the council meetings are now read aloud by a new voice. The recording is now created directly on our server. The first one is the Finance and Works Committee meeting from December 8.",
+            "quelle": "855caab6a5203a6d49939cd0a85f05d1af14d4e0"
+        },
+        "uk": {
+            "titel": "Засідання ради: новий голос озвучення",
+            "text": "Короткі викладки засідань ради, які можна послухати, тепер читає новий голос. Запис тепер створюється безпосередньо на нашому сервері. Першим буде засідання комітету з фінансів і комунальних підприємств від 8 грудня.",
+            "quelle": "855caab6a5203a6d49939cd0a85f05d1af14d4e0"
+        },
+        "ar": {
+            "titel": "جلسات المجلس: صوت قراءة جديد",
+            "text": "الملخصات القصيرة لجلسات المجلس التي يمكنك الاستماع إليها يقرؤها الآن صوت جديد. ويتم الآن إنتاج التسجيل مباشرةً على خادمنا. والبداية مع لجنة المالية والمرافق (Finanz- und Werkausschuss) بتاريخ 8 ديسمبر.",
+            "quelle": "855caab6a5203a6d49939cd0a85f05d1af14d4e0"
+        },
+        "tr": {
+            "titel": "Belediye meclisi toplantıları: yeni okuma sesi",
+            "text": "Belediye meclisi toplantılarının dinlenebilir kısa özetlerini artık yeni bir ses okuyor. Kayıt artık doğrudan kendi sunucumuzda oluşturuluyor. İlk olarak 8 Aralık tarihli Finans ve İşletme Komitesi toplantısı sunuluyor.",
+            "quelle": "855caab6a5203a6d49939cd0a85f05d1af14d4e0"
+        },
+        "ru": {
+            "titel": "Заседания совета: новый голос для озвучки",
+            "text": "Краткие содержания заседаний совета, которые можно послушать, теперь читает новый голос. Запись теперь создаётся прямо на нашем сервере. Начинаем с заседания комитета по финансам и коммунальным предприятиям от 8 декабря.",
+            "quelle": "855caab6a5203a6d49939cd0a85f05d1af14d4e0"
+        }
+    },
+    "kein-browser-dunkelmodus": {
+        "en": {
+            "titel": "No more unwanted dark design",
+            "text": "Some mobile browsers automatically turned the app dark when your phone was in dark mode, and the colors and contrasts sometimes looked bad. Now the app always appears in its familiar light design.",
+            "quelle": "64e78cb845d608b82473c3837388fdef4b3e2991"
+        },
+        "uk": {
+            "titel": "Більше ніякого небажаного темного дизайну",
+            "text": "Деякі мобільні браузери самі перефарбовували застосунок у темні кольори, коли телефон був у темному режимі. Через це кольори та контраст подекуди виглядали погано. Тепер застосунок завжди відображається у звичному світлому дизайні.",
+            "quelle": "64e78cb845d608b82473c3837388fdef4b3e2991"
+        },
+        "ar": {
+            "titel": "لا مزيد من التصميم الداكن غير المرغوب فيه",
+            "text": "بعض متصفحات الهاتف كانت تحوّل ألوان التطبيق إلى الداكن من تلقاء نفسها عندما يكون هاتفك في الوضع الداكن. وكانت الألوان والتباين في بعض الأحيان سيئة. الآن يظهر التطبيق دائمًا بالتصميم الفاتح المعتاد.",
+            "quelle": "64e78cb845d608b82473c3837388fdef4b3e2991"
+        },
+        "tr": {
+            "titel": "Artık istemediğin karanlık tasarım yok",
+            "text": "Bazı telefon tarayıcıları, telefon karanlık moddayken uygulamayı kendiliğinden koyu renge boyuyordu. Bu yüzden renkler ve kontrastlar bazen kötü görünüyordu. Artık uygulama her zaman alışık olduğun açık tasarımda görünüyor.",
+            "quelle": "64e78cb845d608b82473c3837388fdef4b3e2991"
+        },
+        "ru": {
+            "titel": "Больше никакого нежелательного тёмного оформления",
+            "text": "Некоторые мобильные браузеры сами перекрашивали приложение в тёмный цвет, если на телефоне был включён тёмный режим. При этом цвета и контраст иногда получались неудачными. Теперь приложение всегда отображается в привычном светлом оформлении.",
+            "quelle": "64e78cb845d608b82473c3837388fdef4b3e2991"
+        }
+    },
     "hilfe-uebersetzung-regeln": {
         "en": {
             "titel": "Help pages fully translated again",

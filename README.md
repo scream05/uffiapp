@@ -32,6 +32,7 @@ nach § 13 der AGPL-3.0 veröffentlicht.
 | `scripts/` | Einrichtung (`run-setup.sh` + `SetupController.php`), Importe, Sicherung |
 | `design/` | Theme-Anpassungen (SCSS), App-Symbol, Schrift Nunito Sans (SIL OFL) |
 | `embeddings/` | Lokaler Dienst für Text-Embeddings der Stadtwissen-Suche |
+| `vorleser/` | Lokale Sprachausgabe (Piper) für die Hörfassung „Stadtrat kurz erklärt“; Stimme separat laden, siehe `vorleser/LIESMICH.md` |
 
 ## Betrieb
 
@@ -80,3 +81,4 @@ Mitgelieferte Fremdbibliotheken behalten ihre Lizenz (Leaflet: BSD-2-Clause, bac
 Nunito Sans: SIL Open Font License, Open Sans in `modules/kurse/resources/fonts`: SIL Open Font License).
 Per Composer bezogen und nicht im Repository (`modules/ki-assistent/composer.json`): anthropic-ai/sdk (MIT),
 aws/aws-sdk-php (Apache-2.0), guzzlehttp/guzzle (MIT) und deren Abhängigkeiten (MIT/Apache-2.0).
+Im Container `vorleser` per pip bezogen: piper-tts (GPL-3.0); Stimme de_DE-thorsten-high (Thorsten Müller, CC0).

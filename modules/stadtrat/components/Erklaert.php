@@ -12,7 +12,7 @@ use yii\helpers\Html;
 
 /**
  * „Stadtrat kurz erklärt“: Admin lädt die Niederschrift hoch → Claude schreibt Kurzfassung, ausführliche Fassung und
- * Vorlesetext → Admin prüft und ändert → Gemini liest vor, Gemini schreibt die Aufnahme ab, Claude vergleicht
+ * Vorlesetext → Admin prüft und ändert → Piper (lokal, seit 21.12.2026) oder Gemini liest vor, Gemini schreibt die Aufnahme ab, Claude vergleicht
  * (bis zu drei Versuche, eine Abweichung wird mit einer zweiten Abschrift gegengeprüft) → Admin hört an und gibt frei
  * → Anzeige auf der Seite „Stadtrat“ und Push an alle mit Abo.
  */
@@ -157,10 +157,33 @@ class Erklaert
         return $d;
     }
 
-    /** Vorlesen lassen, Ergebnis als WAV (Gemini liefert WAV oder rohes PCM 24 kHz mono) */
+    /** Lokale Sprachausgabe (Dienst „vorleser“, Piper): Text mit Aussprachehilfen hin, WAV zurück; Stimme Thorsten braucht ~1,5 s je Sekunde Audio */
+    private static function piper(string $text): string
+    {
+        $m = self::module();
+        foreach ($m->aussprache as $muster => $ersatz) {
+            $text = preg_replace($muster, $ersatz, $text) ?? $text;
+        }
+        $ch = curl_init($m->piperUrl);
+        curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 900, CURLOPT_POST => true,
+            CURLOPT_POSTFIELDS => json_encode(['text' => $text]), CURLOPT_HTTPHEADER => ['Content-Type: application/json']]);
+        $wav = (string)curl_exec($ch);
+        $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        $fehler = curl_error($ch);
+        curl_close($ch);
+        if ($status !== 200 || !str_starts_with($wav, 'RIFF')) {
+            throw new \RuntimeException("Vorleser (Piper) HTTP $status: " . mb_substr($fehler ?: $wav, 0, 200));
+        }
+        return $wav;
+    }
+
+    /** Vorlesen lassen, Ergebnis als WAV (Piper; Gemini liefert WAV oder rohes PCM 24 kHz mono) */
     private static function vorlesen(string $text): string
     {
         $m = self::module();
+        if ($m->vorleser === 'piper') {
+            return self::piper($text);
+        }
         $d = self::gemini($m->ttsModell, ['contents' => [['parts' => [['text' => $m->regie . $text]]]],
             'generationConfig' => ['responseModalities' => ['AUDIO'],
                 'speechConfig' => ['voiceConfig' => ['prebuiltVoiceConfig' => ['voiceName' => $m->stimme]]]]]);
@@ -210,7 +233,9 @@ class Erklaert
             }
             FileHelper::createDirectory(self::module()->verzeichnis, 0770);
             $bericht = [];
-            for ($versuch = 1; $versuch <= 3; $versuch++) {
+            // Piper liest denselben Text immer gleich: ein weiterer Versuch brächte dieselbe Aufnahme
+            $versuche = self::module()->vorleser === 'piper' ? 1 : 3;
+            for ($versuch = 1; $versuch <= $versuche; $versuch++) {
                 $wav = self::vorlesen($k->vorlese);
                 $text = self::abschrift($wav);
                 [$ok, $b] = self::vergleich($k->vorlese, $text);
@@ -224,7 +249,7 @@ class Erklaert
                 }
                 $bericht[] = "Versuch $versuch: " . ($ok ? 'ok' : trim($b));
                 $k->audio_text = $text;
-                if ($ok || $versuch === 3) {
+                if ($ok || $versuch === $versuche) {
                     break;
                 }
             }

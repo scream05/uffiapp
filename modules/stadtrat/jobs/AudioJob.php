@@ -5,7 +5,7 @@ namespace humhub\modules\stadtrat\jobs;
 use humhub\modules\queue\LongRunningActiveJob;
 use humhub\modules\stadtrat\components\Erklaert;
 
-/** Vorlesefassung erzeugen und prüfen (Gemini + Claude, bis zu drei Versuche) */
+/** Vorlesefassung erzeugen und prüfen (Piper oder Gemini, Abschrift Gemini, Abgleich Claude) */
 class AudioJob extends LongRunningActiveJob
 {
     public int $sitzungId;

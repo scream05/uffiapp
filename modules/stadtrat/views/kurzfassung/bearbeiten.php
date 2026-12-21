@@ -14,6 +14,7 @@ $t = fn($x, $p = []) => Yii::$app->i18n->format($x, $p + \humhub\modules\designw
 $hatText = $k->kurz !== null;
 // Name des eingestellten KI-Anbieters (umschaltbar) – nicht fest „Claude“ schreiben
 $ki = Yii::$app->getModule('ki-assistent')?->getAnbieterName() ?? 'KI';
+$piper = Yii::$app->getModule('stadtrat')->vorleser === 'piper';
 // data-params: Mit data-confirm schickt yii.js das Formular nach der Rückfrage selbst ab, ohne Namen/Wert des Knopfs –
 // „tun“ kommt dann nur als verstecktes Feld aus data-params an
 $knopf = fn($tun, $label, $klasse = 'btn-light btn-default', $extra = []) => Html::button($label, ['type' => 'submit', 'name' => 'tun', 'value' => $tun,
@@ -40,7 +41,7 @@ $knopf = fn($tun, $label, $klasse = 'btn-light btn-default', $extra = []) => Htm
 
         <h2>1. <?= $t('Niederschrift') ?></h2>
         <?= Html::beginForm(['bearbeiten', 'id' => $s->id], 'post', ['enctype' => 'multipart/form-data', 'id' => 'sr-pdf-form']) ?>
-        <p class="text-muted small"><?= $hatPdf ? $t('Niederschrift ist hochgeladen (nicht öffentlich).') : $t('Niederschrift der öffentlichen Sitzung als PDF. Sie wird nicht veröffentlicht und geht für den Entwurf an {ki}. Der Vorlesetext geht später für die Aufnahme an Google (Gemini).', ['ki' => $ki]) ?></p>
+        <p class="text-muted small"><?= $hatPdf ? $t('Niederschrift ist hochgeladen (nicht öffentlich).') : $t('Niederschrift der öffentlichen Sitzung als PDF. Sie wird nicht veröffentlicht und geht für den Entwurf an {ki}. ' . ($piper ? 'Die Aufnahme entsteht später auf diesem Server (Piper); nur zur Prüfung geht sie zum Abschreiben an Google (Gemini).' : 'Der Vorlesetext geht später für die Aufnahme an Google (Gemini).'), ['ki' => $ki]) ?></p>
         <?php if (!$k->istFreigegeben()): ?>
             <div class="sr-knoepfe">
                 <input type="file" name="pdf" accept="application/pdf" <?= $laeuft ? 'disabled' : '' ?>>
@@ -105,7 +106,7 @@ $knopf = fn($tun, $label, $klasse = 'btn-light btn-default', $extra = []) => Htm
                 <?php if ($k->audio_pruefung): ?><div class="sr-pruefung text-muted"><?= Html::encode($k->audio_pruefung) ?></div><?php endif ?>
                 <?php if ($k->audio_text): ?><details><summary class="small"><?= $t('Abschrift der Aufnahme') ?></summary><div class="sr-pruefung"><?= Html::encode($k->audio_text) ?></div></details><?php endif ?>
             <?php else: ?>
-                <p class="text-muted small"><?= $t('Noch keine Aufnahme. Der Vorlesetext geht dafür an Google (Gemini). Ohne Aufnahme wird nur der Text veröffentlicht.') ?></p>
+                <p class="text-muted small"><?= $t($piper ? 'Noch keine Aufnahme. Sie entsteht auf diesem Server (Piper, Stimme Thorsten, dauert 1–3 Minuten); zur Prüfung geht sie zum Abschreiben an Google (Gemini). Ohne Aufnahme wird nur der Text veröffentlicht.' : 'Noch keine Aufnahme. Der Vorlesetext geht dafür an Google (Gemini). Ohne Aufnahme wird nur der Text veröffentlicht.') ?></p>
             <?php endif ?>
             <div class="sr-knoepfe"><?= $knopf('audio', $hatAudio ? $t('Speichern und Audio neu erzeugen') : $t('Speichern und Audio erzeugen')) ?></div>
 

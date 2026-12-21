@@ -81,6 +81,8 @@ services:
       - 'HUMHUB_WEB_CONFIG__COMPONENTS__REQUEST__TRUSTED_HOSTS=["192.168.178.36/32"]'
       - HUMHUB_WEB_CONFIG__COMPONENTS__REQUEST__SECURE_PORT=443
       # KI-Anbieter für Uffi, Übersetzen, WhatsApp-Auslesen, Stadtrat, Mitteilungsblatt: openai oder claude (in .env umschalten)
+      # Vorlesefassung „Stadtrat kurz erklärt“: piper (Dienst vorleser, lokal) oder gemini
+      - VORLESER=${VORLESER:-piper}
       - KI_ANBIETER=${KI_ANBIETER:-claude}
       - CLAUDE_MODEL=${CLAUDE_MODEL:-claude-haiku-5-5}
       # KI_ANBIETER=bedrock: Claude über AWS Bedrock (Schlüssel secrets/bedrock_api_key), Region Frankfurt
@@ -113,6 +115,20 @@ services:
       timeout: 5s
       retries: 5
       start_period: 30s
+
+  # Lokale Sprachausgabe (Piper, Stimme Thorsten) für „Stadtrat kurz erklärt“ (vorleser/server.py), seit 21.12.2026 statt Gemini.
+  # Nur im Docker-Netz (humhub → http://vorleser:5000). Stimme in vorleser/stimmen (nicht im Repo, Download siehe vorleser/LIESMICH.md).
+  vorleser:
+    build: ./vorleser
+    restart: unless-stopped
+    volumes:
+      - ./vorleser/stimmen:/stimmen:ro
+    mem_limit: 900m
+    logging:
+      driver: json-file
+      options:
+        max-size: "1m"
+        max-file: "2"
 
   # Lokale Embeddings für die Stadtwissen-Suche (embeddings/server.py): Fragen gehen dafür an keinen Cloud-Dienst.
   # Nur im Docker-Netz (humhub → http://embeddings:8000) und für scripts/stadtwissen.py auf 127.0.0.1:8095.
