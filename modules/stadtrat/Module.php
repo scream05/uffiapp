@@ -71,6 +71,14 @@ class Module extends \humhub\components\Module
         '/(?<![\p{L}])Johannis(?![\p{L}])/u' => '[[joːhˈanɪs]]',
         // „zweitausendsechsundzwanzig“ in einem Wort klang wie „2021“ (Abschrift 21.12.2026): nach „tausend“ trennen
         '/tausend(?=\p{Ll})/u' => 'tausend ',
+        // Abstimmungen: „acht zu null“ klang wie „achtzehn null“ – kurze Pause nach der ersten Zahl („acht, zu null“)
+        '/(?<![\p{L}])((?:null|eins?|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|[a-zäöüß]*(?:zehn|zig)))\s+zu\s+(?=(?:null|eins?|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|[a-zäöüß]*(?:zehn|zig))(?![\p{L}]))/iu' => '$1, zu ',
+        // s + sch an der Wortfuge („Bauausschuss“, „Verkehrsschilder“) las Piper als s + ch („Bauaus-chuss“)
+        '/(?<=\p{Ll})ssch/u' => 's-sch',
+        // „KI“ allein sprach Piper „Ki“
+        '/(?<![\p{L}])KI(?![\p{L}])/u' => 'Ka-I',
+        '/ennutzung/u' => 'en-nutzung',
+        '/(?<![\p{L}])Gülchsheim(?![\p{L}])/u' => '[[ɡˈʏlçshaɪm]]',
     ];
 
     /** Kurzfassungen schreiben und freigeben: System-Admins (und nur, solange das Modul für sie freigegeben ist) */
