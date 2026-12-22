@@ -1,6 +1,6 @@
 <?php
 /**
- * @var string $rubrik
+ * @var string $rubrik leer = alle Einträge
  * @var string $q
  * @var int $km
  * @var string $ansicht
@@ -20,7 +20,8 @@ $t = fn(string $text, array $p = []) => \humhub\modules\designwahl\components\Ge
 $proSeite = 40;
 $seiten = max(1, (int)ceil(count($eintraege) / $proSeite));
 $seite = min($seite, $seiten);
-$farbe = Module::RUBRIKEN[$rubrik][2];
+$farbe = Module::RUBRIKEN[$rubrik][2] ?? '#446e88';
+$eintragUrl = fn(array $e) => Url::to(['/ausflug/index/eintrag', 'id' => $e['id'], 'alle' => $rubrik === '' ? 1 : null]); // „zurück“ führt wieder zu allen
 $mitte = \humhub\modules\designwahl\components\Gemeinde::mitte();
 $url = fn(array $p = []) => Url::to(array_merge(['/ausflug/index/index'], array_filter(array_merge(
     ['rubrik' => $rubrik, 'q' => $q, 'km' => $km ?: null, 'ansicht' => $ansicht === 'karte' ? 'karte' : null], $p),
@@ -42,6 +43,11 @@ $url = fn(array $p = []) => Url::to(array_merge(['/ausflug/index/index'], array_
             <?php endif ?>
 
             <ul class="af-reiter" role="list">
+                <?php if ($anzahl): ?>
+                    <li><a href="<?= Html::encode(Url::to(['/ausflug/index/index', 'ansicht' => $ansicht === 'karte' ? 'karte' : null])) ?>"
+                           class="<?= $rubrik === '' ? 'aktiv' : '' ?>" <?= $rubrik === '' ? 'aria-current="page"' : '' ?>>
+                            <?= $t('Alle') ?><span class="af-zahl"><?= array_sum($anzahl) ?></span></a></li>
+                <?php endif ?>
                 <?php foreach (Module::RUBRIKEN as $id => [, $icon, $f]): ?>
                     <?php if (empty($anzahl[$id])) continue; ?>
                     <li><a href="<?= Html::encode(Url::to(['/ausflug/index/index', 'rubrik' => $id, 'ansicht' => $ansicht === 'karte' ? 'karte' : null])) ?>"
@@ -51,7 +57,7 @@ $url = fn(array $p = []) => Url::to(array_merge(['/ausflug/index/index'], array_
             </ul>
 
             <form class="af-filter" method="get" action="<?= Html::encode(Url::to(['/ausflug/index/index'])) ?>" role="search">
-                <input type="hidden" name="rubrik" value="<?= Html::encode($rubrik) ?>">
+                <?php if ($rubrik !== ''): ?><input type="hidden" name="rubrik" value="<?= Html::encode($rubrik) ?>"><?php endif ?>
                 <?php if ($ansicht === 'karte'): ?><input type="hidden" name="ansicht" value="karte"><?php endif ?>
                 <input type="search" name="q" class="form-control" value="<?= Html::encode($q) ?>" placeholder="<?= Html::encode($t('Suchen, z. B. Burg, Rothenburg, Radweg')) ?>" aria-label="<?= Html::encode($t('Suchen')) ?>">
                 <select name="km" class="form-control" aria-label="<?= Html::encode($t('Entfernung')) ?>">
@@ -74,7 +80,7 @@ $url = fn(array $p = []) => Url::to(array_merge(['/ausflug/index/index'], array_
                 <?php
                 $punkte = array_map(fn($e) => [
                     'lat' => $e['lat'], 'lng' => $e['lng'], 'name' => $e['name'],
-                    'url' => Url::to(['/ausflug/index/eintrag', 'id' => $e['id']]),
+                    'url' => $eintragUrl($e), 'farbe' => Module::RUBRIKEN[$e['rubrik']][2] ?? $farbe,
                     'info' => implode(' · ', array_filter([
                         isset($e['start']) ? Daten::terminText($e['start'], $e['ende']) : '',
                         $e['ort'] ?? '',
@@ -90,31 +96,31 @@ $url = fn(array $p = []) => Url::to(array_merge(['/ausflug/index/index'], array_
                     var el = document.getElementById('af-karte');
                     if (!el || el._leaflet_id) return;
                     var map = ausflugKarte(el, <?= json_encode(max(array_column($eintraege, 'km') ?: [0]) > 18) ?>), punkte = <?= json_encode($punkte, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>, gruppe = [];
+                    map.setView([<?= (float)$mitte['lat'] ?>, <?= (float)$mitte['lng'] ?>], 10);
                     L.circleMarker([<?= (float)$mitte['lat'] ?>, <?= (float)$mitte['lng'] ?>], {radius: 6, color: '#fff', weight: 2, fillColor: '#222', fillOpacity: 1})
                         .bindTooltip(<?= json_encode(\humhub\modules\designwahl\components\Gemeinde::name(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>).addTo(map);
                     punkte.forEach(function (p) {
-                        gruppe.push(L.circleMarker([p.lat, p.lng], {radius: 8, color: '#fff', weight: 2, fillColor: <?= json_encode($farbe) ?>, fillOpacity: .95})
+                        gruppe.push(L.circleMarker([p.lat, p.lng], {radius: 8, color: '#fff', weight: 2, fillColor: p.farbe, fillOpacity: .95})
                             .bindPopup('<strong><a href="' + ausflugEsc(p.url) + '">' + ausflugEsc(p.name) + '</a></strong><br>' + ausflugEsc(p.info))
                             .addTo(map));
                     });
                     if (gruppe.length) {
-                        map.fitBounds(L.featureGroup(gruppe).getBounds().pad(0.1), {maxZoom: 14});
-                    } else {
-                        map.setView([<?= (float)$mitte['lat'] ?>, <?= (float)$mitte['lng'] ?>], 10);
+                        map.fitBounds(L.featureGroup(gruppe).getBounds().pad(0.1), {maxZoom: 14, animate: false});
                     }
                 });
                 </script>
             <?php else: ?>
                 <div>
                     <?php $vorher = null; foreach (array_slice($eintraege, ($seite - 1) * $proSeite, $proSeite) as $i => $e): ?>
-                        <?php $lauf = Daten::laufend($e); ?>
+                        <?php $lauf = $rubrik === 'veranstaltungen' && Daten::laufend($e); ?>
                         <?php if ($lauf && $vorher !== true): ?>
                             <h2 class="h5 af-abschnitt"><?= $t('Läuft bereits: Ausstellungen, Märkte und mehr') ?></h2>
                         <?php endif; $vorher = $lauf; ?>
                         <div class="af-eintrag">
-                            <h3><a href="<?= Html::encode(Url::to(['/ausflug/index/eintrag', 'id' => $e['id']])) ?>"><?= Html::encode($e['name']) ?></a></h3>
+                            <h3><a href="<?= Html::encode($eintragUrl($e)) ?>"><?= Html::encode($e['name']) ?></a></h3>
                             <div class="af-meta">
                                 <?= implode(' · ', array_filter([
+                                    $rubrik === '' && isset(Module::RUBRIKEN[$e['rubrik']]) ? '<span class="af-rubrik" style="color:' . Module::RUBRIKEN[$e['rubrik']][2] . '"><i class="fa fa-' . Module::RUBRIKEN[$e['rubrik']][1] . '" aria-hidden="true"></i> ' . Html::encode(Module::rubrikText($e['rubrik'])) . '</span>' : '',
                                     isset($e['start']) ? '<span class="af-termin">' . Html::encode(Daten::terminText($e['start'], $e['ende'])) . '</span>' : '',
                                     !empty($e['ort']) ? Html::encode($e['ort']) : '',
                                     !empty($e['laenge_km']) ? Html::encode(Yii::$app->formatter->asDecimal($e['laenge_km'], 1) . ' km ' . $t('Strecke')) : '',

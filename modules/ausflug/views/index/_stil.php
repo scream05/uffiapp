@@ -25,6 +25,7 @@
     .af-merkmale { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
     .af-merkmale span { padding: 2px 10px; border-radius: 999px; background: #f0f0f0; font-size: .85em; }
     .af-merkmale .af-familie, .af-lizenz .af-familie { background: #fbe9d7; color: #8a4a12; font-weight: 600; }
+    .af-rubrik { font-weight: 600; white-space: nowrap; }
     .af-lizenz .af-familie { padding: 1px 8px; border-radius: 999px; }
     .af-seiten { display: flex; gap: 8px; align-items: center; margin-top: 12px; }
 </style>

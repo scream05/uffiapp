@@ -10,6 +10,10 @@
  * link   optional [Space-URL oder null, Route] für den Knopf „Ansehen“
  */
 return [
+    ['id' => 'ausflug-alle', 'datum' => '2026-12-22', 'art' => 'besser', 'popup' => false,
+        'link' => [null, '/ausflug/index/index'],
+        'titel' => 'Ausflugstipps: alles auf einen Blick',
+        'text' => 'Die Ausflugstipps zeigen jetzt zuerst alle Einträge, die nächsten stehen oben. Auch die Suche und die Karte umfassen damit alles. Mit den Knöpfen darüber wählst du wie bisher eine Rubrik aus.'],
     ['id' => 'anmeldung-uebersetzt', 'datum' => '2026-12-22', 'art' => 'behoben', 'popup' => false,
         'titel' => 'Anmeldung vollständig übersetzt',
         'text' => 'Die Seiten zum Anmelden und Registrieren gibt es jetzt vollständig auf Arabisch, Russisch, Türkisch und Ukrainisch. Bisher standen dort viele Texte auf Englisch.'],

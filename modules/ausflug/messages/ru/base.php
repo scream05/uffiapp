@@ -28,6 +28,7 @@ return [
     'Quelle: {link} – offene Daten der Tourismusorganisationen in Bayern. Lizenz und Urheber stehen bei jedem Eintrag; Beschreibungen sind teils gekürzt. Angaben ohne Gewähr, bitte Termine und Öffnungszeiten beim Anbieter prüfen.' => 'Источник: {link} – открытые данные туристических организаций Баварии. Лицензия и автор указаны у каждой записи; описания частично сокращены. Без гарантии – уточняй даты и часы работы у организатора.',
     'Quelle: {urheber}, Lizenz {lizenz}, bereitgestellt über {bct}. {gekuerzt}Angaben ohne Gewähr.' => 'Источник: {urheber}, лицензия {lizenz}, предоставлено через {bct}. {gekuerzt}Без гарантии.',
     'Rundweg' => 'Кольцевой маршрут',
+    'Alle' => 'Все',
     'Sehenswertes' => 'Достопримечательности',
     'Seite {a} von {b}' => 'Страница {a} из {b}',
     'Seiten' => 'Страницы',

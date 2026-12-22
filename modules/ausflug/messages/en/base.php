@@ -28,6 +28,7 @@ return [
     'Quelle: {link} – offene Daten der Tourismusorganisationen in Bayern. Lizenz und Urheber stehen bei jedem Eintrag; Beschreibungen sind teils gekürzt. Angaben ohne Gewähr, bitte Termine und Öffnungszeiten beim Anbieter prüfen.' => 'Source: {link} – open data from the tourism organisations in Bavaria. Licence and author are shown for each entry; descriptions are partly shortened. No guarantee – please check dates and opening hours with the provider.',
     'Quelle: {urheber}, Lizenz {lizenz}, bereitgestellt über {bct}. {gekuerzt}Angaben ohne Gewähr.' => 'Source: {urheber}, licence {lizenz}, provided via {bct}. {gekuerzt}No guarantee.',
     'Rundweg' => 'Circular route',
+    'Alle' => 'All',
     'Sehenswertes' => 'Sights',
     'Seite {a} von {b}' => 'Page {a} of {b}',
     'Seiten' => 'Pages',

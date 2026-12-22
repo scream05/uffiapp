@@ -28,6 +28,7 @@ return [
     'Quelle: {link} – offene Daten der Tourismusorganisationen in Bayern. Lizenz und Urheber stehen bei jedem Eintrag; Beschreibungen sind teils gekürzt. Angaben ohne Gewähr, bitte Termine und Öffnungszeiten beim Anbieter prüfen.' => 'Kaynak: {link} – Bavyera turizm kuruluşlarının açık verileri. Lisans ve yazar her kayıtta belirtilir; açıklamalar kısmen kısaltılmıştır. Garanti verilmez – lütfen tarihleri ve açılış saatlerini düzenleyiciden kontrol et.',
     'Quelle: {urheber}, Lizenz {lizenz}, bereitgestellt über {bct}. {gekuerzt}Angaben ohne Gewähr.' => 'Kaynak: {urheber}, lisans {lizenz}, {bct} üzerinden sağlanmıştır. {gekuerzt}Garanti verilmez.',
     'Rundweg' => 'Dairesel rota',
+    'Alle' => 'Tümü',
     'Sehenswertes' => 'Görülecek yerler',
     'Seite {a} von {b}' => 'Sayfa {a} / {b}',
     'Seiten' => 'Sayfalar',

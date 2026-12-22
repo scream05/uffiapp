@@ -28,6 +28,7 @@ return [
     'Quelle: {link} – offene Daten der Tourismusorganisationen in Bayern. Lizenz und Urheber stehen bei jedem Eintrag; Beschreibungen sind teils gekürzt. Angaben ohne Gewähr, bitte Termine und Öffnungszeiten beim Anbieter prüfen.' => 'المصدر: {link} – بيانات مفتوحة من هيئات السياحة في بافاريا. الترخيص والمؤلف مذكوران لكل إدخال؛ بعض الأوصاف مختصرة. دون ضمان – يرجى التحقق من المواعيد وأوقات العمل لدى الجهة المنظمة.',
     'Quelle: {urheber}, Lizenz {lizenz}, bereitgestellt über {bct}. {gekuerzt}Angaben ohne Gewähr.' => 'المصدر: {urheber}، الترخيص {lizenz}، متاح عبر {bct}. {gekuerzt}دون ضمان.',
     'Rundweg' => 'مسار دائري',
+    'Alle' => 'الكل',
     'Sehenswertes' => 'معالم سياحية',
     'Seite {a} von {b}' => 'الصفحة {a} من {b}',
     'Seiten' => 'الصفحات',

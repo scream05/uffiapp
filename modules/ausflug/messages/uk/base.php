@@ -28,6 +28,7 @@ return [
     'Quelle: {link} – offene Daten der Tourismusorganisationen in Bayern. Lizenz und Urheber stehen bei jedem Eintrag; Beschreibungen sind teils gekürzt. Angaben ohne Gewähr, bitte Termine und Öffnungszeiten beim Anbieter prüfen.' => 'Джерело: {link} – відкриті дані туристичних організацій Баварії. Ліцензію та автора вказано для кожного запису; описи частково скорочено. Без гарантії – перевіряйте дати й години роботи в організатора.',
     'Quelle: {urheber}, Lizenz {lizenz}, bereitgestellt über {bct}. {gekuerzt}Angaben ohne Gewähr.' => 'Джерело: {urheber}, ліцензія {lizenz}, надано через {bct}. {gekuerzt}Без гарантії.',
     'Rundweg' => 'Кільцевий маршрут',
+    'Alle' => 'Усі',
     'Sehenswertes' => 'Пам’ятки',
     'Seite {a} von {b}' => 'Сторінка {a} з {b}',
     'Seiten' => 'Сторінки',

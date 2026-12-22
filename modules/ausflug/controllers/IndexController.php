@@ -8,7 +8,7 @@ use humhub\modules\ausflug\Module;
 use Yii;
 use yii\web\NotFoundHttpException;
 
-/** /ausflug/index (Liste + Karte je Rubrik) und /ausflug/index/eintrag?id=… (Einzelansicht) – auch für Gäste */
+/** /ausflug/index (Liste + Karte, alle oder je Rubrik) und /ausflug/index/eintrag?id=… (Einzelansicht) – auch für Gäste */
 class IndexController extends Controller
 {
     protected function getAccessRules()
@@ -16,9 +16,9 @@ class IndexController extends Controller
         return [];
     }
 
-    public function actionIndex($rubrik = 'sehenswert', $q = '', $km = 0, $ansicht = 'liste', $seite = 1)
+    public function actionIndex($rubrik = '', $q = '', $km = 0, $ansicht = 'liste', $seite = 1)
     {
-        $rubrik = isset(Module::RUBRIKEN[$rubrik]) ? $rubrik : 'sehenswert';
+        $rubrik = isset(Module::RUBRIKEN[$rubrik]) ? $rubrik : ''; // ohne Rubrik: alle Einträge
         $km = in_array((int)$km, [10, 20, 30], true) ? (int)$km : 0;
         $q = mb_substr(trim((string)$q), 0, 80);
         $this->view->setPageTitle(Yii::t('AusflugModule.base', 'Ausflugstipps & Touren'));
@@ -35,13 +35,13 @@ class IndexController extends Controller
         ]);
     }
 
-    public function actionEintrag($id)
+    public function actionEintrag($id, $alle = 0)
     {
         $e = Daten::eintrag((string)$id);
         if ($e === null) {
             throw new NotFoundHttpException(Yii::t('AusflugModule.base', 'Diesen Eintrag gibt es nicht mehr.'));
         }
         $this->view->setPageTitle($e['name']);
-        return $this->render('eintrag', ['e' => $e, 'stand' => Daten::stand()]);
+        return $this->render('eintrag', ['e' => $e, 'alle' => (bool)$alle, 'stand' => Daten::stand()]);
     }
 }

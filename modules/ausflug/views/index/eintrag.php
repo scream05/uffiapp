@@ -23,7 +23,7 @@ $osm = sprintf('https://www.openstreetmap.org/?mlat=%F&mlon=%F#map=15/%F/%F', $e
 <div class="container">
     <div class="panel panel-default">
         <div class="panel-heading">
-            <a href="<?= Html::encode(Url::to(['/ausflug/index/index', 'rubrik' => $e['rubrik']])) ?>"><i class="fa fa-arrow-left" aria-hidden="true"></i> <?= Html::encode(Module::rubrikText($e['rubrik'])) ?></a>
+            <a href="<?= Html::encode(Url::to(['/ausflug/index/index', 'rubrik' => $alle ? null : $e['rubrik']])) ?>"><i class="fa fa-arrow-left" aria-hidden="true"></i> <?= $alle ? $t('Ausflugstipps & Touren') : Html::encode(Module::rubrikText($e['rubrik'])) ?></a>
         </div>
         <div class="panel-body">
             <h1 class="h3" style="margin-top:0"><i class="fa fa-<?= $icon ?>" style="color:<?= Html::encode($farbe) ?>" aria-hidden="true"></i> <?= Html::encode($e['name']) ?></h1>

@@ -1,4 +1,31 @@
 {
+    "ausflug-alle": {
+        "en": {
+            "titel": "Excursion tips: everything at a glance",
+            "text": "The excursion tips now show all entries first, with the nearest ones at the top. This means search and the map now cover everything, too. Use the buttons above to pick a category, just like before.",
+            "quelle": "79e010904b10fe8050f6c623fa74192b7f437b04"
+        },
+        "uk": {
+            "titel": "Поради для прогулянок: усе на одному екрані",
+            "text": "Тепер у порадах для прогулянок спочатку показано всі записи, а найближчі розташовані вгорі. Пошук і карта теж охоплюють усе. За допомогою кнопок над списком ти, як і раніше, можеш обрати рубрику.",
+            "quelle": "79e010904b10fe8050f6c623fa74192b7f437b04"
+        },
+        "ar": {
+            "titel": "نصائح للرحلات: كل شيء في لمحة واحدة",
+            "text": "تعرض نصائح الرحلات الآن جميع الإدخالات أولاً، والأقرب إليك تظهر في الأعلى. وبذلك يشمل البحث والخريطة كل شيء أيضاً. وكما في السابق، يمكنك اختيار فئة معيّنة باستخدام الأزرار الموجودة في الأعلى.",
+            "quelle": "79e010904b10fe8050f6c623fa74192b7f437b04"
+        },
+        "tr": {
+            "titel": "Gezi önerileri: hepsi tek bakışta",
+            "text": "Gezi önerileri artık önce tüm kayıtları gösteriyor, sana en yakın olanlar en üstte yer alıyor. Arama ve harita da böylece her şeyi kapsıyor. Üstteki düğmelerle her zamanki gibi bir kategori seçebilirsin.",
+            "quelle": "79e010904b10fe8050f6c623fa74192b7f437b04"
+        },
+        "ru": {
+            "titel": "Идеи для поездок: всё на одном экране",
+            "text": "Теперь в разделе с идеями для поездок сначала показываются все места, а ближайшие стоят вверху списка. Поиск и карта тоже охватывают все варианты. Кнопками сверху ты, как и раньше, можешь выбрать нужную рубрику.",
+            "quelle": "79e010904b10fe8050f6c623fa74192b7f437b04"
+        }
+    },
     "anmeldung-uebersetzt": {
         "en": {
             "titel": "Login fully translated",
