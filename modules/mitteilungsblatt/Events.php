@@ -21,7 +21,7 @@ class Events
                 'url' => $event->sender->space->createUrl('/mitteilungsblatt/index'),
                 'icon' => 'newspaper-o',
                 'sortOrder' => 55,
-                'isActive' => Yii::$app->controller?->module?->id === 'mitteilungsblatt' && Yii::$app->controller->action?->id !== 'bekanntmachungen',
+                'isActive' => Yii::$app->controller?->module?->id === 'mitteilungsblatt' && !str_starts_with((string)Yii::$app->controller->action?->id, 'bekanntmachung'),
             ]));
             if ($module->darfBekanntmachungenSehen()) {
                 $event->sender->addEntry(new MenuLink([
@@ -29,7 +29,7 @@ class Events
                     'url' => $event->sender->space->createUrl('/mitteilungsblatt/index/bekanntmachungen'),
                     'icon' => 'gavel',
                     'sortOrder' => 56,
-                    'isActive' => Yii::$app->controller?->module?->id === 'mitteilungsblatt' && Yii::$app->controller->action?->id === 'bekanntmachungen',
+                    'isActive' => Yii::$app->controller?->module?->id === 'mitteilungsblatt' && str_starts_with((string)Yii::$app->controller->action?->id, 'bekanntmachung'),
                 ]));
             }
         } catch (\Throwable $e) {
