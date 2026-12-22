@@ -63,14 +63,23 @@ class Erklaert
     /** Aufnahme als MP3 speichern (64 kbit/s, rund 0,5 MB pro Minute); ohne Kodierer (vendor-py fehlt) als WAV */
     private static function speichernAudio(int $id, string $wav): void
     {
-        self::audioLoeschen($id);
-        $tmp = self::wav($id);
-        file_put_contents($tmp, $wav);
-        $befehl = 'python3 ' . escapeshellarg(__DIR__ . '/../data/mp3.py') . ' ' . escapeshellarg($tmp) . ' ' . escapeshellarg(self::mp3($id)) . ' 2>&1';
-        exec($befehl, $ausgabe, $rc);
-        if ($rc === 0 && is_file(self::mp3($id)) && filesize(self::mp3($id)) > 1000) {
+        // Neben der bisherigen Aufnahme fertigstellen und erst dann tauschen: Wer gerade hört, bekommt keine halbe Datei
+        $tmp = self::wav($id) . '.neu';
+        $mp3 = self::mp3($id) . '.neu';
+        if (file_put_contents($tmp, $wav) !== strlen($wav)) {
             @unlink($tmp);
+            throw new \RuntimeException('Aufnahme konnte nicht gespeichert werden (Speicherplatz?)');
+        }
+        $befehl = 'python3 ' . escapeshellarg(__DIR__ . '/../data/mp3.py') . ' ' . escapeshellarg($tmp) . ' ' . escapeshellarg($mp3) . ' 2>&1';
+        exec($befehl, $ausgabe, $rc);
+        clearstatcache();
+        if ($rc === 0 && is_file($mp3) && filesize($mp3) > 1000) {
+            rename($mp3, self::mp3($id));
+            @unlink($tmp);
+            @unlink(self::wav($id));
         } else {
+            @unlink($mp3);
+            rename($tmp, self::wav($id));
             @unlink(self::mp3($id));
             Yii::warning('MP3 fehlgeschlagen, WAV bleibt: ' . implode(' ', $ausgabe), 'stadtrat');
         }
@@ -344,7 +353,7 @@ class Erklaert
     public static function forAssistant(int $anzahl = 4): string
     {
         $zeilen = [];
-        foreach (Kurzfassung::find()->joinWith('sitzung s')->where(['status' => 'freigegeben'])->orderBy(['s.datum' => SORT_DESC])->limit($anzahl)->all() as $k) {
+        foreach (Kurzfassung::find()->innerJoinWith('sitzung s')->where(['stadtrat_kurzfassung.status' => 'freigegeben'])->orderBy(['s.datum' => SORT_DESC])->limit($anzahl)->all() as $k) {
             $zeilen[] = '### ' . $k->sitzung->titel . ' am ' . date('d.m.Y', strtotime($k->sitzung->datum)) . ' – ' . Ris::url($k->sitzung, true) . "\n" . $k->lang;
         }
         return $zeilen ? "Kurzfassungen der letzten Sitzungen (in einfacher Sprache aus der Niederschrift, vom Betreiber geprüft; verbindlich ist die Niederschrift):\n" . implode("\n\n", $zeilen) : '';

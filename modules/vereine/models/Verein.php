@@ -171,7 +171,8 @@ class Verein extends ActiveRecord implements ViewableInterface
             $titel = mb_substr(trim((string)($row['titel'] ?? '')), 0, 100);
             $mitglieder = [];
             foreach (preg_split('/\R/u', (string)($row['personen'] ?? '')) as $zeile) {
-                $zeile = trim(preg_replace('/\s+/u', ' ', $zeile), " \t-–•*");
+                // nicht trim(…, '–•'): das arbeitet byteweise und zerstört Umlaute und kyrillische Buchstaben am Rand
+                $zeile = preg_replace(['/\s+/u', '/^[\s\-–•*]+|[\s\-–•*]+$/u'], [' ', ''], $zeile);
                 if ($zeile === '') {
                     continue;
                 }

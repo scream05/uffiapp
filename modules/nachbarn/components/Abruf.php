@@ -100,10 +100,12 @@ class Abruf
 
         $neu = $geaendert = 0;
         foreach ($eintraege as $e) {
-            if (($e['status'] ?? 'Published') !== 'Published') {
-                continue;
-            }
-            if (!empty($e['visibleUntil']) && strtotime($e['visibleUntil']) < time()) {
+            if (($e['status'] ?? 'Published') !== 'Published'
+                || (!empty($e['visibleUntil']) && strtotime($e['visibleUntil']) < time())) {
+                // Von der Gemeinde zurückgezogen oder abgelaufen: auch bei uns nicht mehr zeigen
+                if (!$this->probelauf && Eintrag::deleteAll(['hi_id' => $e['id'], 'gemeinde' => $slug])) {
+                    $this->protokoll[] = "- $slug: " . self::text($e['title'] ?? '') . ' (zurückgezogen)';
+                }
                 continue;
             }
             $org = $orgs[$e['organizationId'] ?? ''] ?? [];

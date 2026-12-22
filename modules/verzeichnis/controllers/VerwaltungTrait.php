@@ -212,7 +212,7 @@ trait VerwaltungTrait
      * würden sonst unsichtbar am Eintrag hängen und wären über file/download abrufbar.
      * @return string[] GUIDs
      */
-    private function nurBilder(array $guids): array
+    protected function nurBilder(array $guids): array
     {
         $ok = [];
         foreach (array_filter($guids, 'is_string') as $guid) {

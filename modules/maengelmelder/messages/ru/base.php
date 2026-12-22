@@ -15,6 +15,7 @@ return [
     'Der markierte Ort liegt nicht im {ort_art}gebiet von {ort}.' => 'Отмеченное место находится за пределами {ort_voll}.',
     'Von deinem Anschluss kamen heute schon mehrere Meldungen. Bitte versuch es morgen wieder oder leg ein kostenloses Konto an.' => 'С твоего подключения сегодня уже пришло несколько сообщений. Попробуй ещё раз завтра или создай бесплатный аккаунт.',
     'Die Meldung konnte nicht gespeichert werden. Bitte später noch einmal versuchen.' => 'Не удалось сохранить сообщение. Пожалуйста, попробуй позже.',
+    'Deine Meldung ist eingegangen. Die Bestätigungsmail konnten wir gerade nicht verschicken, deshalb bekommst du keine Infos per E-Mail.' => 'Твоё сообщение получено. Письмо с подтверждением сейчас отправить не удалось, поэтому ты не будешь получать новости по электронной почте.',
     'Die Meldung wurde ohne diese Fotos gespeichert.' => 'Сообщение сохранено без этих фото.',
     'Bitte mindestens 3 Zeichen eingeben.' => 'Пожалуйста, введи не менее 3 символов.',
     'Zu viele Suchen. Bitte später noch einmal oder den Ort in der Karte markieren.' => 'Слишком много запросов. Попробуй позже или отметь место на карте.',

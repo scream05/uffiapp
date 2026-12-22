@@ -19,7 +19,7 @@ use humhub\helpers\Html;
                 var amEnde = box.scrollHeight - box.scrollTop - box.clientHeight < 40;
                 box.innerHTML = html;
                 if (amEnde) unten();
-            });
+            }).catch(function () {}); // kurz ohne Netz: nächster Versuch in 20 Sekunden
     };
     var timer = setInterval(function () {
         if (!document.body.contains(box)) { clearInterval(timer); return; } // Seitenwechsel per PJAX
@@ -31,8 +31,9 @@ use humhub\helpers\Html;
         btn.disabled = true;
         fetch(form.action || location.href, {method: 'POST', body: new FormData(form), credentials: 'same-origin',
             headers: {'X-Requested-With': 'XMLHttpRequest'}})
-            .then(function (r) { return r.text(); })
+            .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
             .then(function (html) { box.innerHTML = html; form.querySelector('textarea').value = ''; unten(); })
+            .catch(function () { alert('Die Nachricht konnte nicht gesendet werden. Bitte Verbindung prüfen und noch einmal versuchen.'); }) // Text bleibt stehen
             .finally(function () { btn.disabled = false; });
     });
 })();

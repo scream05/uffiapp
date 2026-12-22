@@ -292,7 +292,7 @@ class Spielquellen
         $bloecke = preg_split('#<h4 class="fs-5[^"]*"[^>]*>#', $html);
         array_shift($bloecke);
         foreach ($bloecke as $b) {
-            if (!preg_match('#href="(/ergebnisse/[a-z-]+/[a-z-]+/spiel-(\d+))"#', $b, $link)
+            if (!preg_match('#href="(/ergebnisse/[a-z-]+/[a-z-]+/(?:wettbewerb-\d+/)?spiel-(\d+))"#', $b, $link)
                 || !preg_match('#(\d{2})\.(\d{2})\.(\d{4})#', substr($b, 0, 600), $d) || isset($spiele[$link[2]])) {
                 continue;
             }
@@ -358,6 +358,10 @@ class Spielquellen
                 $erg['ligaFehler'] = true;
             }
             self::pause();
+        }
+        if ($seiten && !array_filter(array_column($seiten, 'spiele'))) {
+            // Seitenaufbau geändert? Dann nicht als „keine Mannschaften“ speichern
+            throw new \RuntimeException(count($seiten) . ' Ligen geladen, aber keine Spiele lesbar – bisherige Daten bleiben');
         }
         // Erst die Ligen, dann die Pokale (deren Spiele gehören zur Mannschaft gleichen Namens)
         uksort($seiten, fn($a, $b) => [(int)preg_match('/pokal/i', $seiten[$a]['liga']), $a] <=> [(int)preg_match('/pokal/i', $seiten[$b]['liga']), $b]);
@@ -511,6 +515,15 @@ class Spielquellen
      */
     public static function speichern(Verein $verein, array $erg): array
     {
+        $log = Yii::$app->db->transaction(fn() => self::datenSpeichern($verein, $erg));
+        if (isset($erg['ort'])) {
+            $log[] = 'Hallen nachgeschlagen: ' . self::orteNachschlagen($verein, $erg['ort']);
+        }
+        return $log;
+    }
+
+    private static function datenSpeichern(Verein $verein, array $erg): array
+    {
         $log = $erg['log'];
         $jetzt = date('Y-m-d H:i:s');
         $mannschaften = $erg['mannschaften'];
@@ -534,7 +547,9 @@ class Spielquellen
                 'zusatz' => $m['zusatz'] ? mb_substr($m['zusatz'], 0, 60) : null,
                 'liga' => $m['liga'] ? mb_substr($m['liga'], 0, 150) : null,
                 'liga_id' => $m['liga_id'] ? mb_substr($m['liga_id'], 0, 60) : null,
-                'tabelle' => $m['tabelle'] ? json_encode($m['tabelle'], JSON_UNESCAPED_UNICODE) : null,
+                // Tabelle nicht geladen: in derselben Liga die bisherige behalten
+                'tabelle' => $m['tabelle'] ? json_encode($m['tabelle'], JSON_UNESCAPED_UNICODE)
+                    : ($m['liga_id'] && $mannschaft->liga_id === (string)$m['liga_id'] ? $mannschaft->tabelle : null),
                 'aktualisiert_am' => $jetzt,
             ], false);
             $mannschaft->save(false);
@@ -561,18 +576,18 @@ class Spielquellen
                 }
                 $spiel->save(false);
             }
-            $weg = empty($erg['ligaFehler'])
+            // Leere Liste (Störung, Saisonpause): bisherige Spiele behalten
+            $weg = empty($erg['ligaFehler']) && $spielIds
                 ? VereinSpiel::deleteAll(['and', ['mannschaft_id' => $id], ['not in', 'spiel_id', $spielIds ?: ['-']]]) : 0;
             $log[] = sprintf('%s (%s): %d Spiele%s', $m['name'], $mannschaft->getLabel(), count($spielIds), $weg ? ", $weg entfernt" : '');
         }
-        if (empty($erg['ligaFehler'])) {
+        if (!$mannschaften) {
+            $log[] = 'keine Mannschaften geliefert, bisherige Daten bleiben';
+        } elseif (empty($erg['ligaFehler'])) {
             foreach (VereinMannschaft::find()->where(['verein_id' => $verein->id])->andWhere(['not in', 'id', array_keys($mannschaften) ?: ['-']])->all() as $alt) {
                 $log[] = "- {$alt->name} ({$alt->typ}) nicht mehr beim Verein";
                 $alt->delete();
             }
-        }
-        if (isset($erg['ort'])) {
-            $log[] = 'Hallen nachgeschlagen: ' . self::orteNachschlagen($verein, $erg['ort']);
         }
         return $log;
     }

@@ -69,6 +69,8 @@ class Sepa
     public static function text(string $s, int $max): string
     {
         $s = strtr($s, ['ä' => 'ae', 'ö' => 'oe', 'ü' => 'ue', 'Ä' => 'Ae', 'Ö' => 'Oe', 'Ü' => 'Ue', 'ß' => 'ss', '&' => '+', '„' => '', '“' => '', '–' => '-']);
+        // Andere Buchstaben (é, ł, ş, kyrillisch …) umschreiben statt weglassen – sonst fehlen Teile des Namens
+        $s = (class_exists(\Transliterator::class) ? \Transliterator::create('Any-Latin; Latin-ASCII')?->transliterate($s) : null) ?: $s;
         $s = preg_replace("/[^A-Za-z0-9 \\/\\-?:().,'+]/", '', $s);
         return mb_substr(trim(preg_replace('/\s+/', ' ', $s)), 0, $max);
     }
@@ -100,7 +102,11 @@ class Sepa
 
         $gruppen = ['FRST' => [], 'RCUR' => []];
         foreach ($forderungen as $f) {
-            $gruppen[$f->mitglied->mandat_genutzt ? 'RCUR' : 'FRST'][] = $f;
+            // Datei nach der Buchung noch einmal geladen: Dieser Einzug selbst zählt nicht als frühere Nutzung des Mandats
+            $frueher = $f->mitglied->mandat_genutzt && ($l->status !== 'eingezogen' || Forderung::find()->alias('f')
+                    ->innerJoin(Lastschrift::tableName() . ' l', 'l.id = f.lastschrift_id')
+                    ->where(['f.mitglied_id' => $f->mitglied_id, 'l.status' => 'eingezogen'])->andWhere(['<', 'l.id', $l->id])->exists());
+            $gruppen[$frueher ? 'RCUR' : 'FRST'][] = $f;
         }
         $n = 0;
         foreach ($gruppen as $seq => $liste) {
@@ -184,7 +190,7 @@ class Sepa
                 $x->endElement();
                 $x->endElement();
                 $x->startElement('Dbtr');
-                $x->writeElement('Nm', self::text($m->kontoinhaber ?: $m->getName(), 70));
+                $x->writeElement('Nm', self::text($m->kontoinhaber ?: $m->getName(), 70) ?: 'Mitglied ' . $m->nr); // leerer Name macht die ganze Datei ungültig
                 $x->endElement();
                 $x->startElement('DbtrAcct');
                 $x->startElement('Id');

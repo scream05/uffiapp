@@ -136,7 +136,9 @@ class IndexController extends ContentContainerController
         $zuViele = $offen >= $this->module->maxOffen;
 
         if (!$zuViele && Yii::$app->request->isPost && $e->load(Yii::$app->request->post())) {
-            if (preg_match('/\+?\d[\d \/().-]{6,}\d/u', (string)$e->text) || preg_match('/@\S+\.\w{2,}/u', (string)$e->text)) {
+            // Datum und Uhrzeit sind keine Telefonnummern („24.12.2026 14.30 Uhr“)
+            $ohneDatum = preg_replace(['/\b\d{1,2}\.\s?\d{1,2}\.(\s?(20)?\d{2}\b)?/u', '/\b\d{1,2}[:.]\d{2}\b(?=\s*(Uhr|h\b|[-–]))/u'], ' x ', (string)$e->text);
+            if (preg_match('/\+?\d[\d \/().-]{6,}\d/u', $ohneDatum) || preg_match('/@\S+\.\w{2,}/u', (string)$e->text)) {
                 $e->addError('text', Yii::t('NachbarnhelfenModule.base',
                     'Bitte keine Telefonnummer oder E-Mail-Adresse in den Eintrag schreiben – die tauscht ihr per Nachricht aus.'));
             } elseif ($e->validate()) {

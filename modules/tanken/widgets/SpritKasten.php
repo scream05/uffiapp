@@ -11,7 +11,7 @@ class SpritKasten extends Widget
 {
     public function run()
     {
-        $daten = Spritpreise::daten();
+        $daten = Spritpreise::daten(false);
         if ($daten === null) {
             return '';
         }

@@ -25,6 +25,7 @@ return [
     'Keine passende Abfuhr in den nächsten 60 Tagen gefunden.' => 'لم يتم العثور على موعد جمع مناسب خلال الستين يومًا القادمة.',
     'Erinnerung an die Müllabfuhr (einrichten unter Konto → Abfuhr-Erinnerung).' => 'تذكير بجمع النفايات (يُضبط من الحساب ← تذكير جمع النفايات).',
     'Heute ({datum}): {tonnen} – bitte rechtzeitig bereitstellen.' => 'اليوم ({datum}): {tonnen} – يرجى إخراجها في الوقت المناسب.',
+    'Nächste Abfuhr ({datum}): {tonnen}' => 'موعد الجمع القادم ({datum}): {tonnen}',
     'Morgen ({datum}): {tonnen} – bitte rechtzeitig bereitstellen.' => 'غدًا ({datum}): {tonnen} – يرجى إخراجها في الوقت المناسب.',
     'Restmüll' => 'النفايات العامة',
     'Biotonne' => 'حاوية النفايات العضوية',

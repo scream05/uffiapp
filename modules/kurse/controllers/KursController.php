@@ -101,9 +101,14 @@ class KursController extends ContentContainerController
     {
         $neu = $kurs->isNewRecord;
         $plaetzeVorher = $kurs->plaetze;
+        $beginnVorher = $kurs->beginn;
         if ($kurs->load(Yii::$app->request->post())) {
             $kurs->verein_id = $kurs->getOldAttribute('verein_id') ?? $kurs->verein_id;
             if ($kurs->save()) {
+                if (!$neu && $kurs->beginn > $beginnVorher) {
+                    // Kurs verschoben: zum neuen Termin wieder erinnern
+                    Anmeldung::updateAll(['erinnerung_am' => null], ['kurs_id' => $kurs->id, 'status' => Anmeldung::STATUS_PLATZ]);
+                }
                 if (!$neu && $kurs->plaetze > $plaetzeVorher) {
                     $nach = Dienst::nachruecken($kurs);
                     if ($nach) {
@@ -124,6 +129,7 @@ class KursController extends ContentContainerController
         if ($kurs->status === Kurs::STATUS_ENTWURF) {
             $kurs->status = Kurs::STATUS_OFFEN;
             $kurs->save(false);
+            Dienst::nachruecken($kurs); // im Entwurf von Hand auf die Warteliste Gesetzte
             $this->view->success($kurs->anmeldung_ab
                 ? Yii::t('KurseModule.base', 'Der Kurs ist jetzt sichtbar, die Anmeldung startet zur eingestellten Zeit.')
                 : Yii::t('KurseModule.base', 'Der Kurs ist jetzt sichtbar und die Anmeldung ist offen.'));
@@ -160,8 +166,12 @@ class KursController extends ContentContainerController
     public function actionAbsagen($id)
     {
         $kurs = $this->kursZumVerwalten($id);
-        if (Yii::$app->request->isPost && $kurs->status !== Kurs::STATUS_ABGESAGT) {
-            $n = Dienst::absagen($kurs, trim((string)Yii::$app->request->post('grund', '')));
+        if (Yii::$app->request->isPost) {
+            $ohneMail = [];
+            $n = Dienst::absagen($kurs, trim((string)Yii::$app->request->post('grund', '')), $ohneMail);
+            if ($ohneMail) {
+                $this->view->error(Yii::t('KurseModule.base', 'Nicht per Mail erreicht, bitte anrufen: {namen}', ['namen' => implode(', ', $ohneMail)]));
+            }
             $this->view->success(Yii::t('KurseModule.base', 'Kurs abgesagt. Verschickte Mails: {n}', ['n' => $n]));
             return $this->redirect($kurs->getUrl());
         }
@@ -304,11 +314,16 @@ class KursController extends ContentContainerController
             throw new NotFoundHttpException();
         }
         $row = KursVerein::findOne($verein->id);
+        $merken = 'freigabe-' . $verein->id;
         if ($row) {
+            // Adresse, Farbe und Links der Kursseite für ein späteres Entsperren aufheben
+            $this->module->settings->set($merken, json_encode($row->getAttributes(null, ['verein_id', 'created_at', 'created_by'])));
             $row->delete();
             $this->view->info(Yii::t('KurseModule.base', 'Kursmodul für {verein} gesperrt. Bestehende Kurse bleiben gespeichert, sind aber nicht mehr sichtbar.', ['verein' => $verein->name]));
         } else {
-            (new KursVerein(['verein_id' => $verein->id, 'created_at' => date('Y-m-d H:i:s'), 'created_by' => Yii::$app->user->id]))->save(false);
+            $row = new KursVerein(['verein_id' => $verein->id, 'created_at' => date('Y-m-d H:i:s'), 'created_by' => Yii::$app->user->id]);
+            $row->setAttributes((array)json_decode((string)$this->module->settings->get($merken), true), false);
+            $row->save(false);
             $this->view->success(Yii::t('KurseModule.base', 'Kursmodul für {verein} freigeschaltet. Die bestätigten Verwalter des Vereins können jetzt Kurse anlegen.', ['verein' => $verein->name]));
         }
         return $this->redirect($verein->getUrl());

@@ -25,6 +25,7 @@ return [
     'Keine passende Abfuhr in den nächsten 60 Tagen gefunden.' => 'Önümüzdeki 60 gün içinde uygun toplama bulunamadı.',
     'Erinnerung an die Müllabfuhr (einrichten unter Konto → Abfuhr-Erinnerung).' => 'Çöp toplama hatırlatıcısı (Hesap → Çöp toplama hatırlatıcısı altında kurulur).',
     'Heute ({datum}): {tonnen} – bitte rechtzeitig bereitstellen.' => 'Bugün ({datum}): {tonnen} – lütfen zamanında dışarı çıkar.',
+    'Nächste Abfuhr ({datum}): {tonnen}' => 'Sonraki toplama ({datum}): {tonnen}',
     'Morgen ({datum}): {tonnen} – bitte rechtzeitig bereitstellen.' => 'Yarın ({datum}): {tonnen} – lütfen zamanında dışarı çıkar.',
     'Restmüll' => 'Evsel atık',
     'Biotonne' => 'Organik atık kutusu',

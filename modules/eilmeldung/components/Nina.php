@@ -26,33 +26,51 @@ class Nina
         $log = [];
         $ids = [];
         foreach ($liste as $w) {
-            $id = (string)($w['id'] ?? '');
+            $idVoll = $id = (string)($w['id'] ?? '');
             $data = $w['payload']['data'] ?? [];
             if ($id === '' || ($data['msgType'] ?? '') === 'Cancel' || ($data['valid'] ?? true) === false) {
                 continue;
             }
-            $ids[] = $id;
+            $ids[] = $id = mb_substr($id, 0, 150); // so lang ist die Spalte quelle_id
             $anbieter = (string)($data['provider'] ?? '');
             $schwere = (string)($data['severity'] ?? '');
-            if (!self::relevant($data) || Eilmeldung::find()->where(['quelle_id' => $id])->exists()) {
+            $bekannt = Eilmeldung::findOne(['quelle_id' => $id]);
+            if ($bekannt !== null) {
+                // Gilt laut NINA weiter, läuft bei uns aber ab, oder der Text fehlt noch: nachladen
+                $ohneText = str_starts_with((string)$bekannt->text, 'Quelle:');
+                if ($bekannt->beendet_am === null && !$dryRun && ($ohneText || strtotime($bekannt->gueltig_bis) < time() + 600)) {
+                    $info = self::get(self::API . '/warnings/' . rawurlencode($idVoll) . '.json')['info'][0] ?? null;
+                    $bis = max(self::ablauf($info ?? []), time() + 3600); // solange sie gelistet ist, bleibt sie sichtbar
+                    $werte = strtotime($bekannt->gueltig_bis) < $bis ? ['gueltig_bis' => date('Y-m-d H:i:s', $bis)] : [];
+                    $bekannt->updateAttributes($werte + ($ohneText && $info ? ['text' => self::beschreibung($info, $anbieter)] : []));
+                    $log[] = "~ $id: verlängert bis {$bekannt->gueltig_bis}" . ($ohneText ? ', Text nachgeladen' : '');
+                }
                 continue;
             }
-            $detail = self::get(self::API . '/warnings/' . rawurlencode($id) . '.json');
+            if (!self::relevant($data)) {
+                continue;
+            }
+            $detail = self::get(self::API . '/warnings/' . rawurlencode($idVoll) . '.json');
             $info = $detail['info'][0] ?? [];
             $titel = (string)($w['i18nTitle']['de'] ?? $data['headline'] ?? $info['headline'] ?? 'Amtliche Warnung');
             $e = new Eilmeldung([
                 'art' => $anbieter === 'DWD' ? 'unwetter' : 'warnung',
                 'titel' => mb_substr($titel, 0, 150),
-                'text' => trim(self::text($info['description'] ?? '', 1200)
-                    . (!empty($info['instruction']) ? "\n\nEmpfehlung: " . self::text($info['instruction'], 600) : '')
-                    . "\n\nQuelle: " . ($anbieter ?: 'NINA') . ' über die Warn-App NINA (warnung.bund.de)'),
-                'gueltig_bis' => date('Y-m-d H:i:s', !empty($info['expires']) ? strtotime($info['expires']) : strtotime('+12 hours')),
+                'text' => self::beschreibung($info, $anbieter),
+                'gueltig_bis' => date('Y-m-d H:i:s', self::ablauf($info)),
                 'quelle' => 'nina',
-                'quelle_id' => mb_substr($id, 0, 150),
+                'quelle_id' => $id,
                 'schwere' => $schwere,
                 'created_at' => date('Y-m-d H:i:s'),
             ]);
+            // Aktualisierung: Push nur, wenn sie schwerer ist als alles, was dazu in den letzten 24 Stunden schon gemeldet wurde
             $push = ($data['msgType'] ?? 'Alert') === 'Alert';
+            if (!$push) {
+                $rang = fn($s) => (int)array_search($s, ['', 'Minor', 'Moderate', 'Severe', 'Extreme'], true);
+                $bisher = Eilmeldung::find()->select('schwere')->where(['quelle' => 'nina', 'art' => $e->art])
+                    ->andWhere(['>=', 'created_at', date('Y-m-d H:i:s', time() - 86400)])->column();
+                $push = $rang($schwere) > max(array_map($rang, $bisher) ?: [0]);
+            }
             $log[] = "+ $id ($anbieter, $schwere, " . ($data['msgType'] ?? '?') . "): $titel" . ($push ? ' → Push' : ' (Aktualisierung, kein Push)');
             if ($dryRun) {
                 continue;
@@ -62,7 +80,12 @@ class Nina
                 continue;
             }
             if ($push) {
-                Versand::senden($e);
+                try {
+                    Versand::senden($e);
+                } catch (\Throwable $ex) { // die übrigen Warnungen trotzdem übernehmen
+                    Yii::error($ex, 'eilmeldung');
+                    $log[] = "! $id: Push fehlgeschlagen: " . $ex->getMessage();
+                }
             }
         }
         // Nicht mehr gelistet: beendet
@@ -78,6 +101,18 @@ class Nina
         return $log;
     }
 
+    private static function ablauf(array $info): int
+    {
+        return (!empty($info['expires']) ? strtotime($info['expires']) : 0) ?: strtotime('+12 hours');
+    }
+
+    private static function beschreibung(array $info, string $anbieter): string
+    {
+        return trim(self::text($info['description'] ?? '', 1200)
+            . (!empty($info['instruction']) ? "\n\nEmpfehlung: " . self::text($info['instruction'], 600) : '')
+            . "\n\nQuelle: " . ($anbieter ?: 'NINA') . ' über die Warn-App NINA (warnung.bund.de)');
+    }
+
     /** Kommt diese Warnung (payload.data aus der NINA-Liste) als Eilmeldung? Schwere je Anbieter, siehe Module::$ninaSchwere */
     public static function relevant(array $data): bool
     {
@@ -91,7 +126,7 @@ class Nina
     private static function get(string $url): ?array
     {
         $ch = curl_init($url);
-        curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 8, CURLOPT_USERAGENT => 'uffni.app Eilmeldungen']);
+        curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 8, CURLOPT_CONNECTTIMEOUT => 5, CURLOPT_USERAGENT => 'uffni.app Eilmeldungen']);
         $raw = curl_exec($ch);
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         curl_close($ch);

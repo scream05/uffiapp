@@ -505,7 +505,16 @@ maengelReady(function () {
         }, {enableHighAccuracy: true, timeout: 12000, maximumAge: 30000});
     });
     document.getElementById('maengel-form').addEventListener('submit', function (e) {
-        if (!lat.value) { e.preventDefault(); coords.textContent = t.ortFehlt; adresse.focus(); }
+        if (!lat.value) { e.preventDefault(); coords.textContent = t.ortFehlt; adresse.focus(); return; }
+        // Doppelt tippen (Foto-Upload dauert) legte sonst zwei Meldungen an; nach „Zurück“ wieder freigeben
+        var knopf = this.querySelector('button[type=submit]');
+        if (this.dataset.gesendet) { e.preventDefault(); return; }
+        this.dataset.gesendet = '1';
+        setTimeout(function () { knopf.disabled = true; }, 0);
+    });
+    window.addEventListener('pageshow', function () {
+        var f = document.getElementById('maengel-form');
+        if (f) { delete f.dataset.gesendet; f.querySelector('button[type=submit]').disabled = false; }
     });
 });
 // Nach einer abgelehnten Meldung direkt zum ersten fehlerhaften Feld führen; Markierung verschwindet beim Korrigieren

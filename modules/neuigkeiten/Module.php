@@ -71,6 +71,10 @@ class Module extends \humhub\components\Module
             return null;
         }
         [$spaceUrl, $route] = $eintrag['link'];
+        // Andere Gemeinden haben nicht alle Module: kein Link, der ins Leere führt
+        if (preg_match('#^/?([a-z][a-z0-9_-]*)/[^/]+#', (string)$route, $m) && Yii::$app->moduleManager->hasModule($m[1]) && !Yii::$app->hasModule($m[1])) {
+            return null;
+        }
         if ($spaceUrl === null) {
             return \yii\helpers\Url::to([$route]);
         }

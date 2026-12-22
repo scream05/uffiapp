@@ -126,7 +126,7 @@ TXT;
                 'titel' => mb_substr($titel, 0, 300),
                 'art' => in_array($e['art'] ?? '', Bekanntmachung::ARTEN, true) ? $e['art'] : 'sonstiges',
                 'stelle' => ($s = trim((string)($e['stelle'] ?? ''))) !== '' ? mb_substr($s, 0, 150) : null,
-                'frist_bis' => preg_match('/^\d{4}-\d{2}-\d{2}$/', $frist) && strtotime($frist) ? $frist : null,
+                'frist_bis' => preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $frist, $fd) && checkdate((int)$fd[2], (int)$fd[3], (int)$fd[1]) ? $frist : null,
                 'frist_text' => ($f = trim((string)($e['frist_text'] ?? ''))) !== '' ? mb_substr($f, 0, 200) : null,
                 'personenbezug' => !empty($e['personenbezug']) || ($e['art'] ?? '') === 'zustellung' ? 1 : 0,
             ];

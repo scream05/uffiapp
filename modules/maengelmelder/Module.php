@@ -18,6 +18,9 @@ class Module extends ContentContainerModule
         $this->centerLat = $this->centerLat ?: (float)$m['lat'];
         $this->centerLng = $this->centerLng ?: (float)$m['lng'];
         $this->bounds = $this->bounds ?: Gemeinde::gebietRechteck();
+        if (Gemeinde::slug() !== 'uffenheim') {
+            $this->kontaktMail = Gemeinde::plattform('mail') ?: $this->kontaktMail;
+        }
     }
 
     /** Kartenmitte des Gemeindegebiets (aus dem Gemeinde-Profil, siehe init()) */
@@ -79,7 +82,7 @@ class Module extends ContentContainerModule
     public int $bestaetigungStunden = 48;
 
     /** Antwortadresse der Eingangsbestätigung und für Widerruf/Löschung */
-    public string $kontaktMail = 'app@rundumuffni.de';
+    public string $kontaktMail = 'app@rundumuffni.de'; // andere Gemeinden: Mail des Betreibers aus dem Profil (init)
 
     /** Kontaktdaten der Meldenden so viele Tage nach Abschluss der Meldung löschen */
     public int $kontaktAufbewahrungTage = 183;

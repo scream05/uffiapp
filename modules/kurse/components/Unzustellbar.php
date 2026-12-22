@@ -71,6 +71,7 @@ class Unzustellbar
                         } catch (\Throwable $e) {
                         }
                     }
+                    $settings->set('unzustellbarErledigt', json_encode($erledigt)); // sofort: nach einem Abbruch kein zweiter Hinweis
                 }
             }
             if (!$probelauf) {
@@ -127,6 +128,10 @@ class Unzustellbar
         $kurs = $a->kurs;
         $schluessel = $a->id . '|' . $empfaenger;
         if (isset($erledigt['anm'][$schluessel])) {
+            if (!$probelauf) { // keine zweite Mail, aber der Vermerk in der Teilnehmerliste muss stimmen
+                $a->updateAttributes(['unzustellbar_am' => date('Y-m-d H:i:s'),
+                    'unzustellbar_grund' => mb_substr(self::grund($wert('Status', $roh), $wert('Diagnostic-Code', $roh)), 0, 255)]);
+            }
             return ["Anmeldung {$a->id} ($empfaenger): Kursleitung wurde am {$erledigt['anm'][$schluessel]} schon informiert – übersprungen", $mailId, null];
         }
         $grund = self::grund($wert('Status', $roh), $wert('Diagnostic-Code', $roh));
@@ -175,12 +180,13 @@ class Unzustellbar
         return match (true) {
             str_contains($d, 'out of storage') || str_contains($d, 'quota') || str_contains($d, 'mailbox full') || str_starts_with($status, '4.2.2') || str_starts_with($status, '5.2.2')
                 => 'Das Postfach ist voll.',
+            // vor „dns“: Sperrlisten heißen „DNSBL“, die Adresse ist dann in Ordnung
+            str_contains($d, 'spam') || str_contains($d, 'blocked') || str_contains($d, 'dnsbl') || str_contains($d, 'policy') || str_starts_with($status, '5.7.')
+                => 'Der Mailanbieter der Familie hat die Mail abgelehnt.',
             str_contains($d, 'dns') || str_contains($d, 'nxdomain') || str_starts_with($status, '5.1.2') || str_starts_with($status, '5.4.')
                 => 'Den Teil der Adresse nach dem @ gibt es nicht – vermutlich ein Tippfehler (z. B. „google-mail.com“ statt „googlemail.com“).',
             str_contains($d, 'mailbox unavailable') || str_contains($d, 'user unknown') || str_contains($d, 'does not exist') || str_contains($d, 'no such user') || str_starts_with($status, '5.1.1')
                 => 'Diese Adresse gibt es nicht (mehr) – vermutlich ein Tippfehler oder ein aufgegebenes Postfach.',
-            str_contains($d, 'spam') || str_contains($d, 'blocked') || str_contains($d, 'policy') || str_starts_with($status, '5.7.')
-                => 'Der Mailanbieter der Familie hat die Mail abgelehnt.',
             default => 'Der Mailanbieter der Familie hat die Mail nicht angenommen.',
         };
     }

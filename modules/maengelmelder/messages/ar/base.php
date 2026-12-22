@@ -15,6 +15,7 @@ return [
     'Der markierte Ort liegt nicht im {ort_art}gebiet von {ort}.' => 'الموقع المحدد ليس ضمن نطاق {ort_voll}.',
     'Von deinem Anschluss kamen heute schon mehrere Meldungen. Bitte versuch es morgen wieder oder leg ein kostenloses Konto an.' => 'وصلت اليوم عدة بلاغات من اتصالك بالفعل. يرجى المحاولة مرة أخرى غدًا أو إنشاء حساب مجاني.',
     'Die Meldung konnte nicht gespeichert werden. Bitte später noch einmal versuchen.' => 'تعذّر حفظ البلاغ. يرجى المحاولة مرة أخرى لاحقًا.',
+    'Deine Meldung ist eingegangen. Die Bestätigungsmail konnten wir gerade nicht verschicken, deshalb bekommst du keine Infos per E-Mail.' => 'تم استلام بلاغك. لم نتمكن الآن من إرسال رسالة التأكيد، لذلك لن تصلك معلومات بالبريد الإلكتروني.',
     'Die Meldung wurde ohne diese Fotos gespeichert.' => 'تم حفظ البلاغ بدون هذه الصور.',
     'Bitte mindestens 3 Zeichen eingeben.' => 'يرجى إدخال 3 أحرف على الأقل.',
     'Zu viele Suchen. Bitte später noch einmal oder den Ort in der Karte markieren.' => 'عمليات بحث كثيرة جدًا. يرجى المحاولة لاحقًا أو تحديد الموقع على الخريطة.',

@@ -411,6 +411,12 @@ class Kurs extends ActiveRecord
         return $this->getEndeDatum() < date('Y-m-d');
     }
 
+    /** Nur Kurse, die noch laufen oder kommen; ohne eingetragenes Ende zählt das aus Einheiten und Wochentagen errechnete */
+    public static function nochAktuell(array $kurse): array
+    {
+        return array_values(array_filter($kurse, fn(self $k) => $k->beginn_offen || $k->getEndeDatum() >= date('Y-m-d')));
+    }
+
     public function hatBegonnen(): bool
     {
         if ($this->beginn_offen) {

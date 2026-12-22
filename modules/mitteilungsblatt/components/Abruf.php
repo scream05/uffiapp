@@ -91,7 +91,12 @@ class Abruf
             if ($istNeu) {
                 $neu++;
                 if (!$ersterLauf && $this->module->istFreigegeben()) {
-                    $this->beitrag($a);
+                    try {
+                        $this->beitrag($a);
+                    } catch (\Throwable $ex) {
+                        Yii::error($ex, 'mitteilungsblatt');
+                        ($this->log)("! Beitrag {$a->titel}: {$ex->getMessage()}\n");
+                    }
                 }
             } else {
                 $aktualisiert++;
@@ -194,7 +199,13 @@ class Abruf
         if (!str_starts_with($pdf, '%PDF')) {
             throw new \RuntimeException('keine PDF-Datei');
         }
+        if (!str_contains(substr($pdf, -2048), '%%EOF')) {
+            throw new \RuntimeException('PDF unvollständig geladen (' . strlen($pdf) . ' Bytes), nächster Lauf versucht es erneut');
+        }
         $texte = $this->texteAus($pdf);
+        if (!$texte) {
+            throw new \RuntimeException('PDF nicht lesbar');
+        }
         $this->ablegen($a, $pdf, $texte, $e['url'], $this->erscheinungstag($texte[1] ?? '', $e['jahr']) ?? $e['datum']);
     }
 
@@ -253,11 +264,25 @@ class Abruf
         if (!is_dir($this->module->ablage)) {
             mkdir($this->module->ablage, 0775, true);
         }
-        file_put_contents($a->pdfPfad . '.neu', $pdf);
-        rename($a->pdfPfad . '.neu', $a->pdfPfad);
+        if (file_put_contents($a->pdfPfad . '.neu', $pdf) !== strlen($pdf)) {
+            @unlink($a->pdfPfad . '.neu');
+            throw new \RuntimeException('PDF konnte nicht gespeichert werden (Platz oder Rechte?)');
+        }
+        $this->gs(['-sDEVICE=jpeg', '-dJPEGQ=80', '-r72', '-dFirstPage=1', '-dLastPage=1', '-dTextAlphaBits=4', '-dGraphicsAlphaBits=4',
+            '-o', $a->bildPfad, $a->pdfPfad . '.neu']);
+        // Datei und Datenbank gemeinsam: Bricht etwas ab, gilt die Ausgabe als nicht geholt und der nächste Lauf wiederholt sie
+        Yii::$app->db->transaction(function () use ($a, $texte, $quelle, $pdf, $datum) {
+            $this->eintragen($a, $texte, $quelle, strlen($pdf), $datum);
+            if (!rename($a->pdfPfad . '.neu', $a->pdfPfad)) {
+                throw new \RuntimeException('PDF konnte nicht abgelegt werden');
+            }
+        });
+    }
 
+    private function eintragen(Ausgabe $a, array $texte, string $quelle, int $groesse, string $datum): void
+    {
         $a->quelle_url = $quelle;
-        $a->groesse = strlen($pdf);
+        $a->groesse = $groesse;
         $a->seiten = count($texte);
         $a->datum = $datum;
         // Doppelausgabe: Kopfzeile „| Nr 1/2“ oder „| Nr 1/2/25“
@@ -274,8 +299,6 @@ class Abruf
             $zeilen[] = [$a->id, $nr, $text];
         }
         Yii::$app->db->createCommand()->batchInsert(Seite::tableName(), ['ausgabe_id', 'seite', 'text'], $zeilen)->execute();
-        $this->gs(['-sDEVICE=jpeg', '-dJPEGQ=80', '-r72', '-dFirstPage=1', '-dLastPage=1', '-dTextAlphaBits=4', '-dGraphicsAlphaBits=4',
-            '-o', $a->bildPfad, $a->pdfPfad]);
     }
 
     private function texteAus(string $pdf): array

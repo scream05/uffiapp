@@ -147,6 +147,7 @@ return [
     'Kosten' => 'التكلفة',
     'Kurs' => 'الدورة',
     'Kurs abgesagt' => 'أُلغيت الدورة',
+    'Nicht per Mail erreicht, bitte anrufen: {namen}' => 'تعذر الوصول إليهم بالبريد الإلكتروني، يرجى الاتصال هاتفيًا: {namen}',
     'Kurs abgesagt. Verschickte Mails: {n}' => 'أُلغيت الدورة. عدد الرسائل المرسلة: {n}',
     'Kurs abgesagt: {kurs}' => 'أُلغيت الدورة: {kurs}',
     'Kurs absagen und Eltern informieren' => 'إلغاء الدورة وإبلاغ أولياء الأمور',

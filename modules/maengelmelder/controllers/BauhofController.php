@@ -144,7 +144,13 @@ class BauhofController extends ContentContainerController
                 $auftrag->load($request->post());
                 $neuerMitarbeiter = $auftrag->mitarbeiter_id ? (int)$auftrag->mitarbeiter_id : null;
                 $auftrag->mitarbeiter_id = $alterMitarbeiter; // Wechsel macht Bauhof::zuweisen()
-                if ($auftrag->validate()) {
+                // Nur einen NEUEN Zuständigen prüfen: ein inzwischen ausgeschiedener darf Frist und Status nicht blockieren
+                $gueltig = $auftrag->validate(['hinweis', 'notiz', 'prioritaet', 'faellig']);
+                if ($neuerMitarbeiter && $neuerMitarbeiter !== (int)$alterMitarbeiter && !Mitarbeiter::find()->where(['id' => $neuerMitarbeiter, 'aktiv' => 1])->exists()) {
+                    $auftrag->addError('mitarbeiter_id', 'Dieser Mitarbeiter ist nicht (mehr) aktiv.');
+                    $gueltig = false;
+                }
+                if ($gueltig) {
                     $auftrag->save(false);
                     $fehler = Bauhof::zuweisen($auftrag, $neuerMitarbeiter, $user, (bool)$request->post('senden'));
                     $hinweisStatus = trim((string)$request->post('hinweis_status'));
@@ -227,7 +233,11 @@ class BauhofController extends ContentContainerController
     {
         [$content] = $this->mangel($id);
         if ((int)$content->state === Content::STATE_DRAFT) {
-            $content->getStateService()->publish();
+            if (!$content->getStateService()->publish()) {
+                Yii::error('Freigabe Meldung ' . $content->id . ': ' . json_encode($content->getErrors(), JSON_UNESCAPED_UNICODE), 'maengelmelder');
+                $this->view->error('Die Meldung konnte nicht freigegeben werden.');
+                return $this->redirect($this->zu('mangel', ['id' => $content->id]));
+            }
             $this->gastHinweiseEntfernen($content->id);
             Buergerinfo::freigegeben($content);
             $this->view->success('Meldung freigegeben. Sie erscheint jetzt auf der Karte.');

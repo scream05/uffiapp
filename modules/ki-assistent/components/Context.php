@@ -46,33 +46,33 @@ class Context
             Yii::$app->cache->getOrSet('ki-assistent-context-aktuell', fn() => self::buildAktuell(), 600),
         ];
         // Mängelmeldungen je Nutzer (nur was er im Mängelmelder lesen darf)
-        if (($maengel = self::maengel()) !== null) {
+        if (($maengel = self::sicher('maengel', fn() => self::maengel())) !== null) {
             $parts[] = $maengel;
         }
         // Spritpreise ändern sich laufend: eigener Zwischenspeicher im Modul
         if (Yii::$app->hasModule('tanken') && Yii::$app->getModule('tanken')->aktiv()) {
-            $parts[] = \humhub\modules\tanken\components\Spritpreise::forAssistant();
+            $parts[] = self::sicher('tanken', fn() => \humhub\modules\tanken\components\Spritpreise::forAssistant());
         }
-        return implode("\n\n", $parts);
+        return implode("\n\n", array_filter($parts));
     }
 
     private static function buildAktuell(): string
     {
-        $parts = [Warnungen::forAssistant()];
+        $parts = [self::sicher('warnungen', fn() => Warnungen::forAssistant())];
         // Eilmeldungen der Community (Sperrungen, Wasser, Strom …); das Modul leert diesen Zwischenspeicher bei jeder Änderung
         if (Yii::$app->hasModule('eilmeldung') && Yii::$app->db->getTableSchema('eilmeldung') !== null) {
-            $parts[] = \humhub\modules\eilmeldung\components\Versand::forAssistant();
+            $parts[] = self::sicher('eilmeldung', fn() => \humhub\modules\eilmeldung\components\Versand::forAssistant());
         }
         // Stadtrat: Sitzungen und öffentliche Tagesordnungen (der Kontext gilt für alle – erst nach Freigabe für alle)
         if (Yii::$app->hasModule('stadtrat') && Yii::$app->getModule('stadtrat')->freigabe === null
             && Yii::$app->db->getTableSchema('stadtrat_sitzung') !== null) {
-            $parts[] = \humhub\modules\stadtrat\components\Ris::forAssistant();
+            $parts[] = self::sicher('stadtrat', fn() => \humhub\modules\stadtrat\components\Ris::forAssistant());
         }
         if (Yii::$app->hasModule('vereine') && Yii::$app->db->getTableSchema('verein_spiel') !== null
-            && ($sport = \humhub\modules\vereine\components\Bfv::forAssistant()) !== null) {
+            && ($sport = self::sicher('sport', fn() => \humhub\modules\vereine\components\Bfv::forAssistant())) !== null) {
             $parts[] = $sport; // alle Sportarten mit Spielquelle
         }
-        return implode("\n\n", $parts);
+        return implode("\n\n", array_filter($parts));
     }
 
     /**
@@ -89,117 +89,148 @@ class Context
         ];
     }
 
+    /** Eine Datenquelle einlesen: Fällt sie aus, fehlt nur ihr Abschnitt – der Assistent antwortet weiter */
+    private static function sicher(string $name, callable $f): mixed
+    {
+        try {
+            return $f();
+        } catch (\Throwable $e) {
+            Yii::error("Kontext „$name“: $e", 'ki-assistent');
+            return null;
+        }
+    }
+
     private static function build(): string
     {
         $today = date('Y-m-d');
         $parts = [];
 
-        // Abfuhrtermine kommen aus dem Modul external_calendar (Import); Gemeinde-Instanzen ohne dieses Modul überspringen
-        $space = class_exists(ExternalCalendarEntry::class) ? Space::findOne(['url' => 'abfall-and-termine']) : null;
-        if ($space !== null) {
-            $lines = [];
-            $entries = ExternalCalendarEntry::find()->contentContainer($space)->andWhere(self::oeffentlich())
-                ->andWhere(['>=', 'external_calendar_entry.start_datetime', $today])
-                ->andWhere(['<', 'external_calendar_entry.start_datetime', date('Y-m-d', strtotime('+60 days'))])
-                ->orderBy(['external_calendar_entry.start_datetime' => SORT_ASC])->all();
-            foreach ($entries as $e) {
-                $lines[] = '- ' . self::date($e->start_datetime, false) . ': ' . $e->title;
-            }
-            $parts[] = "## Abfuhrtermine (" . (!class_exists(\humhub\modules\abfuhr\components\Erinnerung::class) || \humhub\modules\abfuhr\components\Erinnerung::geteilt() ? "stadtweit" : "in allen Ortsteilen gleich") . ", nächste 60 Tage)\n"
-                . "Quelle: Landkreis Neustadt a.d.Aisch-Bad Windsheim. Termine für die eigene Straße: "
-                . "https://www.kreis-nea.de/lebenslagen/abfallwirtschaft/abfalltermine\n"
-                . "Kalender in der Community: " . $space->createUrl('/calendar/view/index', [], true) . "\n"
-                . (Yii::$app->hasModule('abfuhr') ? 'Persönliche Erinnerung am Vorabend oder Morgen (Benachrichtigung/Push, '
-                    . (\humhub\modules\abfuhr\components\Erinnerung::geteilt() ? 'Kernstadt oder Ortsteil, ' : '') . 'Tonnen wählbar): '
-                    . Url::to(['/abfuhr/einstellungen'], true) . "\n" : '')
-                . ($lines ? implode("\n", $lines) : '(keine Termine)');
-        }
-
-        if (Yii::$app->hasModule('notdienst')) {
-            $parts[] = \humhub\modules\notdienst\components\Notdienst::forAssistant();
-        }
-
-        if (Yii::$app->hasModule('oeffnungszeiten')) {
-            $parts[] = \humhub\modules\oeffnungszeiten\components\Zeiten::forAssistant();
-        }
-
-        if (Yii::$app->hasModule('vorschlaege') && ($v = \humhub\modules\vorschlaege\components\Uffi::forAssistant()) !== null) {
-            $parts[] = $v;
-        }
-
-        if (Yii::$app->hasModule('neuigkeiten')) {
-            $parts[] = \humhub\modules\neuigkeiten\components\Uffi::forAssistant();
-        }
-
-        $space = Space::findOne(['url' => 'veranstaltungen']);
-        if ($space !== null) {
-            $lines = self::veranstaltungen($today, date('Y-m-d', strtotime('+' . self::TAGE_IM_PROMPT . ' days')));
-            $parts[] = "## Veranstaltungen (nächste " . self::TAGE_IM_PROMPT . " Tage: Veranstaltungskalender von " . preg_replace('/^www\./', '', \humhub\modules\designwahl\components\Gemeinde::websiteHost()) . " und Termine der Vereine; "
-                . "spätere Termine und Suche nach Art/Ort/Veranstalter mit verzeichnis_suchen, Bereich veranstaltungen)\n"
-                . ($lines ? implode("\n", $lines) : '(keine Termine)');
-        }
-
-        $space = Space::findOne(['url' => \humhub\modules\designwahl\components\Gemeinde::space('rathaus')]);
-        if ($space !== null) {
-            $lines = [];
-            $posts = Post::find()->contentContainer($space)->andWhere(self::oeffentlich())
-                ->orderBy(['content.created_at' => SORT_DESC])->limit(15)->all();
-            foreach ($posts as $p) {
-                $lines[] = '- ' . self::date($p->content->created_at, false) . ' – ' . Url::to($p->content->getUrl(), true)
-                    . "\n  " . self::plain($p->message, 700);
-            }
-            $parts[] = "## Aktuelle Nachrichten der " . \humhub\modules\designwahl\components\Gemeinde::nameVoll() . " (neueste zuerst)\n"
-                . ($lines ? implode("\n", $lines) : '(keine Nachrichten)');
-        }
-
-        if (Yii::$app->hasModule('vereine') && Yii::$app->getModule('vereine') !== null) {
-            // Nur Namen nach Kategorie; Link, Treffpunkt, Beschreibung über verzeichnis_suchen bzw. das Stadtwissen
-            $vereine = \humhub\modules\vereine\models\Verein::find()->where(['!=', 'status', 'vorgeschlagen'])
-                ->orderBy(['name' => SORT_ASC])->all();
-            if ($vereine) {
-                $parts[] = "## Vereinsverzeichnis der Community (nur Namen, Ortsteil in Klammern außer Kernstadt; Link und Details mit verzeichnis_suchen, "
-                    . "Bereich vereine, Details zu passenden Vereinen ggf. auch weiter unten bei den Informationen)\n" . self::namensliste($vereine);
-            }
-        }
-
-        if (Yii::$app->hasModule('gewerbe') && Yii::$app->getModule('gewerbe') !== null
-            && Yii::$app->db->getTableSchema('gewerbe_betrieb') !== null) {
-            // Nur Namen nach Branche; Angebot, Adresse, Öffnungszeiten und „gerade geöffnet“ über verzeichnis_suchen
-            $betriebe = \humhub\modules\gewerbe\models\Betrieb::find()->where(['!=', 'status', 'vorgeschlagen'])
-                ->orderBy(['name' => SORT_ASC])->all();
-            if ($betriebe) {
-                $parts[] = "## Gewerbeverzeichnis der Community (Geschäfte, Gastronomie, Handwerk, Dienstleister; nur Namen nach Branche, Ortsteil in Klammern außer Kernstadt; "
-                    . "Angebot, Adresse, Telefon, Öffnungszeiten, „gerade geöffnet“ und Link mit verzeichnis_suchen, Bereich betriebe)\n" . self::namensliste($betriebe);
-            }
-
-            // Laufende Rabatt-Gutscheine (aktiv, Zeitraum nicht vorbei; pausierte nicht anbieten)
-            if (Yii::$app->db->getTableSchema('gewerbe_gutschein') !== null) {
+        self::sicher('abfuhr', function () use (&$parts, $today) {
+            // Abfuhrtermine kommen aus dem Modul external_calendar (Import); Gemeinde-Instanzen ohne dieses Modul überspringen
+            $space = class_exists(ExternalCalendarEntry::class) ? Space::findOne(['url' => 'abfall-and-termine']) : null;
+            if ($space !== null) {
                 $lines = [];
-                $f = Yii::$app->formatter;
-                foreach (\humhub\modules\gewerbe\models\Gutschein::sichtbar()
-                             ->andWhere(['gewerbe_gutschein.status' => \humhub\modules\gewerbe\models\Gutschein::STATUS_AKTIV])
-                             ->orderBy(['gueltig_bis' => SORT_ASC])->with('betrieb')->all() as $g) {
-                    if ($g->istAufgebraucht()) {
-                        continue;
-                    }
-                    $lines[] = "- „{$g->titel}“ bei {$g->betrieb->name}"
-                        . ($g->bedingungen ? '; Bedingungen: ' . self::plain($g->bedingungen, 200) : '')
-                        . ($g->gueltig_ab > date('Y-m-d') ? '; gilt ab ' . $f->asDate($g->gueltig_ab, 'php:j.n.Y') : '')
-                        . '; gültig bis ' . $f->asDate($g->gueltig_bis, 'php:j.n.Y')
-                        . '; pro Person ' . (\humhub\modules\gewerbe\models\Gutschein::PRO_PERSON[$g->pro_person] ?? $g->pro_person)
-                        . ($g->nur_geoeffnet ? '; nur während der Öffnungszeiten' : '')
-                        . ' – ' . $g->getUrl(true);
+                $entries = ExternalCalendarEntry::find()->contentContainer($space)->andWhere(self::oeffentlich())
+                    ->andWhere(['>=', 'external_calendar_entry.start_datetime', $today])
+                    ->andWhere(['<', 'external_calendar_entry.start_datetime', date('Y-m-d', strtotime('+60 days'))])
+                    ->orderBy(['external_calendar_entry.start_datetime' => SORT_ASC])->all();
+                foreach ($entries as $e) {
+                    $lines[] = '- ' . self::date($e->start_datetime, false) . ': ' . $e->title;
                 }
-                $parts[] = "## Rabatt-Gutscheine der Betriebe (nur in der Community: angemeldet an der Theke den QR-Code des Betriebs scannen und den Gutschein einlösen; keine Geldwerte)\n"
-                    . ($lines ? implode("\n", $lines) : '- Gerade gibt es keine laufenden Gutscheine.');
+                $parts[] = "## Abfuhrtermine (" . (!class_exists(\humhub\modules\abfuhr\components\Erinnerung::class) || \humhub\modules\abfuhr\components\Erinnerung::geteilt() ? "stadtweit" : "in allen Ortsteilen gleich") . ", nächste 60 Tage)\n"
+                    . "Quelle: Landkreis Neustadt a.d.Aisch-Bad Windsheim. Termine für die eigene Straße: "
+                    . "https://www.kreis-nea.de/lebenslagen/abfallwirtschaft/abfalltermine\n"
+                    . "Kalender in der Community: " . $space->createUrl('/calendar/view/index', [], true) . "\n"
+                    . (Yii::$app->hasModule('abfuhr') ? 'Persönliche Erinnerung am Vorabend oder Morgen (Benachrichtigung/Push, '
+                        . (\humhub\modules\abfuhr\components\Erinnerung::geteilt() ? 'Kernstadt oder Ortsteil, ' : '') . 'Tonnen wählbar): '
+                        . Url::to(['/abfuhr/einstellungen'], true) . "\n" : '')
+                    . ($lines ? implode("\n", $lines) : '(keine Termine)');
             }
-        }
+        });
 
-        $lines = [];
-        foreach (Space::find()->where(['!=', 'visibility', Space::VISIBILITY_NONE])->andWhere(['status' => Space::STATUS_ENABLED])->all() as $s) {
-            $lines[] = "- {$s->name}: " . self::plain((string)$s->description, 200) . ' – ' . $s->createUrl('/space/space', [], true);
-        }
-        $parts[] = "## Bereiche (Spaces) der Community\n" . implode("\n", $lines);
+        self::sicher('notdienst', function () use (&$parts, $today) {
+            if (Yii::$app->hasModule('notdienst')) {
+                $parts[] = \humhub\modules\notdienst\components\Notdienst::forAssistant();
+            }
+        });
+
+        self::sicher('oeffnungszeiten', function () use (&$parts, $today) {
+            if (Yii::$app->hasModule('oeffnungszeiten')) {
+                $parts[] = \humhub\modules\oeffnungszeiten\components\Zeiten::forAssistant();
+            }
+        });
+
+        self::sicher('vorschlaege', function () use (&$parts, $today) {
+            if (Yii::$app->hasModule('vorschlaege') && ($v = \humhub\modules\vorschlaege\components\Uffi::forAssistant()) !== null) {
+                $parts[] = $v;
+            }
+        });
+
+        self::sicher('neuigkeiten', function () use (&$parts, $today) {
+            if (Yii::$app->hasModule('neuigkeiten')) {
+                $parts[] = \humhub\modules\neuigkeiten\components\Uffi::forAssistant();
+            }
+        });
+
+        self::sicher('veranstaltungen', function () use (&$parts, $today) {
+            $space = Space::findOne(['url' => 'veranstaltungen']);
+            if ($space !== null) {
+                $lines = self::veranstaltungen($today, date('Y-m-d', strtotime('+' . self::TAGE_IM_PROMPT . ' days')));
+                $parts[] = "## Veranstaltungen (nächste " . self::TAGE_IM_PROMPT . " Tage: Veranstaltungskalender von " . preg_replace('/^www\./', '', \humhub\modules\designwahl\components\Gemeinde::websiteHost()) . " und Termine der Vereine; "
+                    . "spätere Termine und Suche nach Art/Ort/Veranstalter mit verzeichnis_suchen, Bereich veranstaltungen)\n"
+                    . ($lines ? implode("\n", $lines) : '(keine Termine)');
+            }
+        });
+
+        self::sicher('rathaus', function () use (&$parts, $today) {
+            $space = Space::findOne(['url' => \humhub\modules\designwahl\components\Gemeinde::space('rathaus')]);
+            if ($space !== null) {
+                $lines = [];
+                $posts = Post::find()->contentContainer($space)->andWhere(self::oeffentlich())
+                    ->orderBy(['content.created_at' => SORT_DESC])->limit(15)->all();
+                foreach ($posts as $p) {
+                    $lines[] = '- ' . self::date($p->content->created_at, false) . ' – ' . Url::to($p->content->getUrl(), true)
+                        . "\n  " . self::plain($p->message, 700);
+                }
+                $parts[] = "## Aktuelle Nachrichten der " . \humhub\modules\designwahl\components\Gemeinde::nameVoll() . " (neueste zuerst)\n"
+                    . ($lines ? implode("\n", $lines) : '(keine Nachrichten)');
+            }
+        });
+
+        self::sicher('vereine', function () use (&$parts, $today) {
+            if (Yii::$app->hasModule('vereine') && Yii::$app->getModule('vereine') !== null) {
+                // Nur Namen nach Kategorie; Link, Treffpunkt, Beschreibung über verzeichnis_suchen bzw. das Stadtwissen
+                $vereine = \humhub\modules\vereine\models\Verein::find()->where(['!=', 'status', 'vorgeschlagen'])
+                    ->orderBy(['name' => SORT_ASC])->all();
+                if ($vereine) {
+                    $parts[] = "## Vereinsverzeichnis der Community (nur Namen, Ortsteil in Klammern außer Kernstadt; Link und Details mit verzeichnis_suchen, "
+                        . "Bereich vereine, Details zu passenden Vereinen ggf. auch weiter unten bei den Informationen)\n" . self::namensliste($vereine);
+                }
+            }
+        });
+
+        self::sicher('gewerbe', function () use (&$parts, $today) {
+            if (Yii::$app->hasModule('gewerbe') && Yii::$app->getModule('gewerbe') !== null
+                && Yii::$app->db->getTableSchema('gewerbe_betrieb') !== null) {
+                // Nur Namen nach Branche; Angebot, Adresse, Öffnungszeiten und „gerade geöffnet“ über verzeichnis_suchen
+                $betriebe = \humhub\modules\gewerbe\models\Betrieb::find()->where(['!=', 'status', 'vorgeschlagen'])
+                    ->orderBy(['name' => SORT_ASC])->all();
+                if ($betriebe) {
+                    $parts[] = "## Gewerbeverzeichnis der Community (Geschäfte, Gastronomie, Handwerk, Dienstleister; nur Namen nach Branche, Ortsteil in Klammern außer Kernstadt; "
+                        . "Angebot, Adresse, Telefon, Öffnungszeiten, „gerade geöffnet“ und Link mit verzeichnis_suchen, Bereich betriebe)\n" . self::namensliste($betriebe);
+                }
+
+                // Laufende Rabatt-Gutscheine (aktiv, Zeitraum nicht vorbei; pausierte nicht anbieten)
+                if (Yii::$app->db->getTableSchema('gewerbe_gutschein') !== null) {
+                    $lines = [];
+                    $f = Yii::$app->formatter;
+                    foreach (\humhub\modules\gewerbe\models\Gutschein::sichtbar()
+                                 ->andWhere(['gewerbe_gutschein.status' => \humhub\modules\gewerbe\models\Gutschein::STATUS_AKTIV])
+                                 ->orderBy(['gueltig_bis' => SORT_ASC])->with('betrieb')->all() as $g) {
+                        if ($g->istAufgebraucht()) {
+                            continue;
+                        }
+                        $lines[] = "- „{$g->titel}“ bei {$g->betrieb->name}"
+                            . ($g->bedingungen ? '; Bedingungen: ' . self::plain($g->bedingungen, 200) : '')
+                            . ($g->gueltig_ab > date('Y-m-d') ? '; gilt ab ' . $f->asDate($g->gueltig_ab, 'php:j.n.Y') : '')
+                            . '; gültig bis ' . $f->asDate($g->gueltig_bis, 'php:j.n.Y')
+                            . '; pro Person ' . (\humhub\modules\gewerbe\models\Gutschein::PRO_PERSON[$g->pro_person] ?? $g->pro_person)
+                            . ($g->nur_geoeffnet ? '; nur während der Öffnungszeiten' : '')
+                            . ' – ' . $g->getUrl(true);
+                    }
+                    $parts[] = "## Rabatt-Gutscheine der Betriebe (nur in der Community: angemeldet an der Theke den QR-Code des Betriebs scannen und den Gutschein einlösen; keine Geldwerte)\n"
+                        . ($lines ? implode("\n", $lines) : '- Gerade gibt es keine laufenden Gutscheine.');
+                }
+            }
+        });
+
+        self::sicher('spaces', function () use (&$parts, $today) {
+            $lines = [];
+            foreach (Space::find()->where(['!=', 'visibility', Space::VISIBILITY_NONE])->andWhere(['status' => Space::STATUS_ENABLED])->all() as $s) {
+                $lines[] = "- {$s->name}: " . self::plain((string)$s->description, 200) . ' – ' . $s->createUrl('/space/space', [], true);
+            }
+            $parts[] = "## Bereiche (Spaces) der Community\n" . implode("\n", $lines);
+        });
 
         return implode("\n\n", $parts);
     }
@@ -212,14 +243,15 @@ class Context
             return [];
         }
         $entries = CalendarEntry::find()->contentContainer($space)->andWhere(self::oeffentlich())
-            ->andWhere(['>=', 'calendar_entry.end_datetime', $von])
+            ->andWhere(['>', 'calendar_entry.end_datetime', $von]) // Ende ist der Moment danach (ganztägig: Folgetag 0 Uhr)
             ->andWhere(['<', 'calendar_entry.start_datetime', $bis])
             ->orderBy(['calendar_entry.start_datetime' => SORT_ASC])->limit($limit)->all();
         $vereine = self::vereinByEntry(array_map(fn($e) => $e->id, $entries));
         $lines = [];
         foreach ($entries as $e) {
+            $ende = $e->all_day ? date('Y-m-d H:i:s', strtotime($e->end_datetime) - 1) : $e->end_datetime;
             $lines[] = '- ' . self::date($e->start_datetime, !$e->all_day)
-                . (substr($e->end_datetime, 0, 10) > substr($e->start_datetime, 0, 10) ? ' bis ' . self::date($e->end_datetime, false) : '')
+                . (substr($ende, 0, 10) > substr($e->start_datetime, 0, 10) ? ' bis ' . self::date($ende, false) : '')
                 . ': ' . $e->title . ($e->location ? " (Ort: {$e->location})" : '')
                 . (isset($vereine[$e->id]) ? " (Veranstalter: {$vereine[$e->id]})" : '')
                 . ' – ' . Url::to($e->content->getUrl(), true)
@@ -266,7 +298,6 @@ class Context
         return implode("\n", array_map(fn($k, $namen) => "- $k: " . implode(', ', $namen), array_keys($gruppen), $gruppen));
     }
 
-    /** @return array Kalendereintrag-ID => Vereinsname (Termine, die ein Verein über das Vereinsverzeichnis eingetragen hat) */
     /** Mängelmeldungen: offene und in den letzten 30 Tagen abgeschlossene, ohne Namen der Meldenden */
     private static function maengel(): ?string
     {
@@ -315,6 +346,7 @@ class Context
             . ($lines ? implode("\n", $lines) : '(keine offenen Meldungen)');
     }
 
+    /** @return array Kalendereintrag-ID => Vereinsname (Termine, die ein Verein über das Vereinsverzeichnis eingetragen hat) */
     private static function vereinByEntry(array $ids): array
     {
         if ($ids === [] || Yii::$app->db->getTableSchema('verein_termin') === null) {

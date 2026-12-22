@@ -1,7 +1,7 @@
 <?php
 
 /*
- * Kopie von humhub/modules/file/widgets/views/showFiles.php (HumHub 1.19.3, AGPL-3.0), eingebunden über
+ * Kopie von humhub/modules/file/widgets/views/showFiles.php (HumHub 1.19.6, AGPL-3.0), eingebunden über
  * designwahl Events::ANSICHTEN. Geändert: Alt-Text und Titel der Bilder aus der Bildbeschreibung (Bildtext::alt)
  * statt des Dateinamens. Nach HumHub-Updates mit dem Original vergleichen.
  */
@@ -10,6 +10,7 @@ use humhub\modules\designwahl\components\Bildtext;
 use humhub\components\ActiveRecord;
 use humhub\helpers\Html;
 use humhub\helpers\ThemeHelper;
+use humhub\libs\MimeHelper;
 use humhub\modules\file\converter\PreviewImage;
 use humhub\modules\file\libs\FileHelper;
 use humhub\modules\file\widgets\FilePreview;
@@ -27,6 +28,7 @@ $videoTypes = [
     'ogv' => 'video/ogg',
     'mov' => 'video/quicktime',
 ];
+$mediaIcons = [MimeHelper::ICON_IMAGE, MimeHelper::ICON_VIDEO, MimeHelper::ICON_AUDIO];
 $images = [];
 $videos = [];
 $audios = [];
@@ -38,6 +40,9 @@ foreach ($files as $file) {
         $videos[] = $file;
     } elseif (FileHelper::getExtension($file->file_name) === 'mp3') {
         $audios[] = $file;
+    } elseif (in_array(MimeHelper::getMimeIconClassByExtension($file), $mediaIcons, true)) {
+        // Die Dateiliste blendet Medien aus; ohne Vorschau oben (WAV, AVI …) wären sie sonst gar nicht zu sehen
+        $excludeMediaFilesPreview = false;
     }
 }
 

@@ -26,9 +26,10 @@ interface KiModell
      * @param array $messages Verlauf im Format des Anbieters (Start: messages(), danach antwortNachrichten()/ergebnisNachrichten())
      * @param array $tools Werkzeuge (name, description, inputSchema)
      * @param callable|null $onText fn(string $stueck): Antwort wird gestreamt
+     * @param bool $nurText keine Werkzeuge mehr aufrufen (letzte Runde); $tools trotzdem mitgeben, weil der Verlauf Aufrufe enthält
      * @return array [Antwort (anbieterspezifisch), Eingabe-Tokens, Ausgabe-Tokens]
      */
-    public function generate(string|array $systemPrompt, array $messages, array $tools = [], ?callable $onText = null): array;
+    public function generate(string|array $systemPrompt, array $messages, array $tools = [], ?callable $onText = null, bool $nurText = false): array;
 
     /** Verlauf aus dem Browser (role user/model) im Format des Anbieters */
     public function messages(array $history): array;

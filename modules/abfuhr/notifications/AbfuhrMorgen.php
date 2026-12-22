@@ -56,7 +56,7 @@ class AbfuhrMorgen extends BaseNotification
         $params = ['datum' => Erinnerung::tag($d['tag'], true), 'tonnen' => Erinnerung::liste($d['tonnen'] ?? [], true)];
         return !empty($d['heute'])
             ? Yii::t('AbfuhrModule.base', 'Heute ({datum}): {tonnen} – bitte rechtzeitig bereitstellen.', $params)
-            : Yii::t('AbfuhrModule.base', 'Morgen ({datum}): {tonnen} – bitte rechtzeitig bereitstellen.', $params);
+            : Yii::t('AbfuhrModule.base', !empty($d['probe']) ? 'Nächste Abfuhr ({datum}): {tonnen}' : 'Morgen ({datum}): {tonnen} – bitte rechtzeitig bereitstellen.', $params);
     }
 
     /** Glocke und Benachrichtigungsliste, in der Sprache des Nutzers */
@@ -69,7 +69,7 @@ class AbfuhrMorgen extends BaseNotification
         $params = ['datum' => Erinnerung::tag($d['tag'], true), 'tonnen' => Erinnerung::liste($d['tonnen'] ?? [], true)];
         return Html::encode(!empty($d['heute'])
             ? Yii::t('AbfuhrModule.base', 'Heute ({datum}): {tonnen} – bitte rechtzeitig bereitstellen.', $params)
-            : Yii::t('AbfuhrModule.base', 'Morgen ({datum}): {tonnen} – bitte rechtzeitig bereitstellen.', $params));
+            : Yii::t('AbfuhrModule.base', !empty($d['probe']) ? 'Nächste Abfuhr ({datum}): {tonnen}' : 'Morgen ({datum}): {tonnen} – bitte rechtzeitig bereitstellen.', $params));
     }
 
     public function getMailSubject()

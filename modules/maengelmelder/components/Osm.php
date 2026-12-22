@@ -69,7 +69,13 @@ class Osm
         }
         if (self::cacheMb() < self::CACHE_MAX_MB) {
             @mkdir(dirname($file), 0775, true);
-            file_put_contents($file, $png);
+            // Erst daneben schreiben: volle Platte oder gleichzeitige Abrufe hinterlassen sonst halbe Kacheln
+            $tmp = $file . '.' . getmypid() . bin2hex(random_bytes(2));
+            if (@file_put_contents($tmp, $png) === strlen($png)) {
+                rename($tmp, $file);
+            } else {
+                @unlink($tmp);
+            }
         }
         return $png;
     }

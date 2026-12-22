@@ -57,12 +57,22 @@ class AnmeldenController extends Controller
             }
             if ($a->validate()) {
                 if (($hinweis = $this->limit($a)) === null) {
-                    if ($a->istDoppelt()) {
+                    // Zwei Anmeldungen im selben Augenblick (oder Doppelklick): nacheinander prüfen und speichern
+                    $doppelt = false;
+                    $hinweis = $this->gesperrt($v, function () use ($v, $a, &$doppelt) {
+                        if ($doppelt = $a->istDoppelt()) {
+                            return null;
+                        }
+                        if (($grund = $v->anmeldungGesperrt($a->personen())) === null) {
+                            $a->quelle = 'link';
+                            $a->save(false);
+                        }
+                        return $grund;
+                    });
+                    if ($doppelt) {
                         return $this->render('danke', ['v' => $v, 'a' => $a, 'verein' => $verein, 'doppelt' => true]);
                     }
-                    if (($hinweis = $v->anmeldungGesperrt($a->personen())) === null) {
-                        $a->quelle = 'link';
-                        $a->save(false);
+                    if ($hinweis === null) {
                         $verein->log('anmeldung', "{$v->titel}: Anmeldung über Link (" . $a->personen() . ' Pers.)');
                         if ($a->email) {
                             $this->bestaetigung($a, $v, $verein);
@@ -73,6 +83,15 @@ class AnmeldenController extends Controller
             }
         }
         return $this->render('index', ['v' => $v, 'a' => $a, 'verein' => $verein, 'gesperrt' => $gesperrt, 'hinweis' => $hinweis]);
+    }
+
+    /** $f ausführen, während die Sitzung gesperrt ist (Platzzahl und Doppelte verlässlich prüfen) */
+    private function gesperrt(Versammlung $v, callable $f): mixed
+    {
+        return Yii::$app->db->transaction(function () use ($v, $f) {
+            Yii::$app->db->createCommand('SELECT id FROM ' . Versammlung::tableName() . ' WHERE id = :id FOR UPDATE', [':id' => $v->id])->execute();
+            return $f();
+        });
     }
 
     /** Persönlicher Link aus der Bestätigungsmail: Begleitpersonen ändern oder abmelden (nur per POST) */
@@ -100,10 +119,15 @@ class AnmeldenController extends Controller
             $a->begleitung = $neu;
             if (!$a->validate(['begleitung'])) {
                 $hinweis = $a->getFirstError('begleitung');
-            } elseif ($mehr > 0 && $v->anmeldung_max && $v->angemeldetePersonen() + $mehr > (int)$v->anmeldung_max) {
+            } elseif (!$this->gesperrt($v, function () use ($v, $a, $mehr) {
+                if ($mehr > 0 && $v->anmeldung_max && $v->angemeldetePersonen() + $mehr > (int)$v->anmeldung_max) {
+                    return false;
+                }
+                $a->save(false);
+                return true;
+            })) {
                 $hinweis = 'So viele Plätze sind leider nicht mehr frei.';
             } else {
-                $a->save(false);
                 $verein->log('anmeldung-geaendert', "{$v->titel}: Begleitpersonen $alt → $neu über persönlichen Link");
                 $this->view->success('Gespeichert.');
                 return $this->redirect($a->statusUrl());
@@ -124,8 +148,8 @@ class AnmeldenController extends Controller
 
     private function bestaetigung(Anmeldung $a, Versammlung $v, Verein $verein): void
     {
-        $wo = $v->form === 'virtuell' ? 'online' : $v->ort . ($v->form === 'hybrid' ? ' (oder online)' : '');
-        $text = "Guten Tag {$a->getName()},\n\nvielen Dank für Ihre Anmeldung zur\n\n{$v->titel}\nam {$v->zeitText()}\nin $wo.\n\n"
+        $wo = $v->form === 'virtuell' ? 'online' : 'in ' . $v->ort . ($v->form === 'hybrid' ? ' (oder online)' : '');
+        $text = "Guten Tag {$a->getName()},\n\nvielen Dank für Ihre Anmeldung zur\n\n{$v->titel}\nam {$v->zeitText()}\n$wo.\n\n"
             . 'Angemeldet: ' . $a->personen() . ($a->begleitung ? ' Personen (Sie und ' . $a->begleitung . ' Begleitperson' . ($a->begleitung > 1 ? 'en' : '') . ')' : ' Person') . "\n\n"
             . "Wenn sich etwas ändert oder Sie doch nicht kommen können, nutzen Sie bitte diesen persönlichen Link:\n" . $a->statusUrl() . "\n\n"
             . "Falls Sie sich nicht selbst angemeldet haben, können Sie die Anmeldung über denselben Link löschen.\n\n"

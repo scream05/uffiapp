@@ -42,13 +42,12 @@ class OeffnungszeitenController extends Controller
             }
             $meldungen[] = self::meldung($ort, $alt[$id], $zeilen);
         }
-        $modul->settings->set('pruefung', json_encode($neu, JSON_UNESCAPED_UNICODE));
         $stand = date('Y-m-d H:i:s') . ': ' . count($neu) . ' Einrichtungen geprüft, ' . count($meldungen) . ' geändert';
         if ($meldungen && !self::mail($meldungen)) {
             $this->stdout("$stand – Mail an den Admin fehlgeschlagen\n");
-            $modul->settings->set('pruefung', json_encode($alt, JSON_UNESCAPED_UNICODE)); // morgen erneut melden
-            return ExitCode::UNSPECIFIED_ERROR;
+            return ExitCode::UNSPECIFIED_ERROR; // Stand bleibt der alte: morgen erneut melden
         }
+        $modul->settings->set('pruefung', json_encode($neu, JSON_UNESCAPED_UNICODE));
         $this->stdout("$stand\n");
         return ExitCode::OK;
     }

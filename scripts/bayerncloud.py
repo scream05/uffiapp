@@ -22,6 +22,7 @@ import time
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 from html.parser import HTMLParser
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -229,7 +230,7 @@ def zahl(v):
 def termine(x, jetzt):
     """Kommende Termine [(start, ende)] aus dem Terminplan (eventSchedule = einzelne Termine);
     ohne Terminplan nur startDate/endDate, wenn die Spanne kurz ist (sonst ist es eine Reihe ohne Einzeltermine)."""
-    tz = timezone(timedelta(hours=1))
+    tz = ZoneInfo('Europe/Berlin')  # Sommer- und Winterzeit
     out = []
     for s in x.get('eventSchedule') or []:
         if not isinstance(s, dict) or not s.get('startDate') or s.get('repeatFrequency'):
@@ -249,6 +250,7 @@ def termine(x, jetzt):
             b = datetime.fromisoformat(x.get('endDate') or x['startDate'])
         except ValueError:
             return []
+        a, b = (t if t.tzinfo else t.replace(tzinfo=tz) for t in (a, b))
         if b - a <= timedelta(days=60):
             out.append((a, b))
     grenze = jetzt + timedelta(days=VERANSTALTUNG_TAGE)
@@ -365,6 +367,27 @@ def doppelte_weg(liste):
     return [e for e in liste if e['id'] not in weg], len(weg)
 
 
+def rueckhalt(liste):
+    """Liefert eine Rubrik plötzlich weniger als die Hälfte (Störung der Schnittstelle), höchstens 3 Läufe lang den
+    bisherigen Stand dieser Rubrik behalten. Veranstaltungen ausgenommen (Zahl schwankt, Termine laufen ab)."""
+    try:
+        with open(os.path.join(os.environ.get('INSTANZ') or ROOT, 'humhub-data', 'bayerncloud', 'daten.json'), encoding='utf-8') as f:
+            alt = json.load(f)
+    except (OSError, ValueError):
+        return liste, {}
+    behalten = {}
+    for r in {e['rubrik'] for e in alt.get('eintraege', [])} - {'veranstaltungen'}:
+        vorher = [e for e in alt['eintraege'] if e['rubrik'] == r]
+        jetzt = [e for e in liste if e['rubrik'] == r]
+        mal = (alt.get('behalten') or {}).get(r, 0) + 1
+        if len(vorher) >= 10 and len(jetzt) < len(vorher) / 2 and mal <= 3:
+            print(f'! {r}: nur {len(jetzt)} statt {len(vorher)} Einträge – bisheriger Stand bleibt ({mal}. Mal)', file=sys.stderr)
+            neu = {e['id'] for e in liste}
+            liste = liste + [e for e in vorher if e['id'] not in neu]
+            behalten[r] = mal
+    return liste, behalten
+
+
 def main():
     probe = '--probe' in sys.argv
     token = open(KEY_FILE).read().strip()
@@ -383,7 +406,11 @@ def main():
         for x in roh:
             if x.get('@id') in daten:
                 continue
-            e = eintrag(x, rubrik, jetzt)
+            try:
+                e = eintrag(x, rubrik, jetzt)
+            except Exception as ex:  # ein fehlerhafter Datensatz darf nicht den ganzen Abruf abbrechen
+                print(f"! {ep} {x.get('@id')}: {type(ex).__name__}: {ex}", file=sys.stderr)
+                continue
             if e and rubrik == 'veranstaltungen':
                 doppelt = (e['name'].lower(), e['start'])
                 if doppelt in gesehen:
@@ -395,6 +422,7 @@ def main():
         zaehler[ep] = (len(roh), neu)
         time.sleep(PAUSE)
     liste, doppelt = doppelte_weg(sorted(daten.values(), key=lambda e: (e['rubrik'], e.get('start', ''), e['km'])))
+    liste, behalten = rueckhalt(liste)
     rubriken = {}
     for e in liste:
         rubriken[e['rubrik']] = rubriken.get(e['rubrik'], 0) + 1
@@ -408,7 +436,7 @@ def main():
     inhalt = json.dumps({'stand': datetime.now().astimezone().isoformat(timespec='seconds'),
                    'quelle': 'BayernCloud Tourismus (data.bayerncloud.digital)',
                    'mitte': [LAT, LNG], 'umkreis_km': UMKREIS_M // 1000,
-                   'eintraege': liste}, ensure_ascii=False, separators=(',', ':'))
+                   'behalten': behalten, 'eintraege': liste}, ensure_ascii=False, separators=(',', ':'))
     subprocess.run(['docker', 'compose', 'exec', '-T', '-u', 'www-data', 'humhub', 'sh', '-c',
                     f'mkdir -p {os.path.dirname(OUT_CONTAINER)} && cat > {OUT_CONTAINER}.neu && mv {OUT_CONTAINER}.neu {OUT_CONTAINER}'],
                    input=inhalt.encode("utf-8"), cwd=os.environ.get("INSTANZ") or ROOT, check=True)  # INSTANZ: Compose-Ordner einer Gemeinde-Instanz

@@ -25,6 +25,7 @@ return [
     'Keine passende Abfuhr in den nächsten 60 Tagen gefunden.' => 'У найближчі 60 днів відповідного вивозу не знайдено.',
     'Erinnerung an die Müllabfuhr (einrichten unter Konto → Abfuhr-Erinnerung).' => 'Нагадування про вивіз сміття (налаштування: Обліковий запис → Нагадування про вивіз сміття).',
     'Heute ({datum}): {tonnen} – bitte rechtzeitig bereitstellen.' => 'Сьогодні ({datum}): {tonnen} — будь ласка, вистав вчасно.',
+    'Nächste Abfuhr ({datum}): {tonnen}' => 'Наступне вивезення ({datum}): {tonnen}',
     'Morgen ({datum}): {tonnen} – bitte rechtzeitig bereitstellen.' => 'Завтра ({datum}): {tonnen} — будь ласка, вистав вчасно.',
     'Restmüll' => 'Залишкове сміття',
     'Biotonne' => 'Біоконтейнер',

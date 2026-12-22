@@ -17,7 +17,7 @@ use yii\helpers\Url;
 /* @var View $this */
 /* @var string $content */
 
-$blau = '#446e88';
+$blau = \humhub\modules\designwahl\components\Gemeinde::get('design.primaer', '#446e88');
 $blauTief = '#2b4a5f';
 $sand = '#f5f1ea';
 $text = '#1f2a33';

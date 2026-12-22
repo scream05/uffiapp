@@ -101,7 +101,12 @@ class BeitragController extends BaseController
         $ids = array_map('intval', (array)Yii::$app->request->post('ids', []));
         $ok = $ohne = 0;
         $v = $this->verein;
-        foreach (Forderung::find()->where(['id' => $ids, 'space_id' => $this->contentContainer->id, 'status' => 'offen'])->with('mitglied')->all() as $f) {
+        if (!Yii::$app->mutex->acquire('vv-mahnen-' . $this->contentContainer->id, 0)) {
+            return $this->zurueck('beitrag/index', ['status' => 'offen'], null, 'Die Erinnerungen werden gerade schon verschickt.');
+        }
+        // Heute schon erinnert (Doppelklick, Seite neu geladen): nicht noch einmal
+        foreach (Forderung::find()->where(['id' => $ids, 'space_id' => $this->contentContainer->id, 'status' => 'offen'])
+                     ->andWhere(['or', ['gemahnt_am' => null], ['<', 'gemahnt_am', date('Y-m-d')]])->with('mitglied')->all() as $f) {
             $m = $f->mitglied;
             if (!$m->email) {
                 $ohne++;
@@ -122,6 +127,7 @@ class BeitragController extends BaseController
                 $ok++;
             }
         }
+        Yii::$app->mutex->release('vv-mahnen-' . $this->contentContainer->id);
         $v->log('mahnung', "$ok Erinnerungen versandt" . ($ohne ? ", $ohne ohne E-Mail" : ''));
         return $this->zurueck('beitrag/index', ['status' => 'offen'], "$ok Erinnerungen versandt." . ($ohne ? " $ohne Mitglieder haben keine E-Mail – bitte per Post." : ''));
     }
@@ -153,6 +159,13 @@ class BeitragController extends BaseController
                 return $this->zurueck('beitrag/lastschrift', [], null, 'Das Einzugsdatum muss ein Werktag sein, frühestens am ' . date('d.m.Y', strtotime($min))
                     . ($senden ? " ($vorab Tage Vorabinformation)." : '.'));
             }
+            // Zweimal abgeschickt? Nur Beiträge übernehmen, die jetzt noch offen sind; Einzug und Beiträge gemeinsam speichern
+            $sperre = 'vv-lastschrift-' . $this->contentContainer->id;
+            if (!Yii::$app->mutex->acquire($sperre, 10)
+                || (int)Forderung::find()->where(['id' => array_map(fn($f) => $f->id, $auswahl), 'status' => 'offen'])->count() !== count($auswahl)) {
+                return $this->zurueck('beitrag/index', ['status' => 'offen'], null, 'Für diese Beiträge wurde gerade schon ein Einzug vorbereitet.');
+            }
+            $tx = Yii::$app->db->beginTransaction();
             $l = new Lastschrift([
                 'space_id' => $this->contentContainer->id,
                 'msg_id' => 'VV' . $this->contentContainer->id . '-' . date('YmdHis'),
@@ -166,7 +179,11 @@ class BeitragController extends BaseController
                 $f->lastschrift_id = $l->id;
                 $f->updated_at = date('Y-m-d H:i:s');
                 $f->save(false);
-                if ($senden && $f->mitglied->email) {
+            }
+            $tx->commit();
+            Yii::$app->mutex->release($sperre);
+            foreach ($senden ? $auswahl : [] as $f) {
+                if ($f->mitglied->email) {
                     $gesendet += (int)$this->vorabinfo($f, $l);
                 }
             }

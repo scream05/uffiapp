@@ -53,6 +53,12 @@ abstract class BeitragDienstBasis
         }
         $transaction = Yii::$app->db->beginTransaction();
         try {
+            // Doppelklick oder zwei Prüfer gleichzeitig: Zeile sperren, nur der erste veröffentlicht
+            $stand = $b->isNewRecord ? false : Yii::$app->db->createCommand('SELECT status, content_id FROM ' . $b::tableName() . ' WHERE id = :id FOR UPDATE', [':id' => $b->id])->queryOne();
+            if ($stand && ($stand['status'] !== $b->status || (int)$stand['content_id'] !== (int)$b->content_id)) {
+                $transaction->rollBack();
+                return;
+            }
             if ($uebersicht && !$b->content_id) {
                 $space = Yii::$app->getModule(static::modulId())->getDirectorySpace();
                 if ($space === null) {
@@ -67,7 +73,7 @@ abstract class BeitragDienstBasis
                     throw new Exception('Beitrag konnte nicht angelegt werden: ' . json_encode($post->getErrors()));
                 }
                 // Bilder an den Beitrag hängen (sie wurden vom Verfasser hochgeladen, daher „steal“)
-                $post->fileManager->attach($b->fileManager->findAll(), true);
+                $post->fileManager->attach($b->getBilder(), true);
                 $b->content_id = $post->content->id;
             }
             $b->status = BeitragBasis::STATUS_VEROEFFENTLICHT;

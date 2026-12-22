@@ -138,7 +138,10 @@ $wertungText = ['s' => Yii::t('VereineModule.base', 'gewonnen'), 'u' => Yii::t('
             }).catch(function () {});
     }
     window.fvsHeuteTimer = setInterval(laden, 60000);
-    document.addEventListener('visibilitychange', function () { if (!document.hidden && window.fvsHeuteTimer) { laden(); } });
+    if (!window.fvsHeuteSichtbar) { // nur einmal je Seite, PJAX führt diesen Block mehrfach aus
+        window.fvsHeuteSichtbar = true;
+        document.addEventListener('visibilitychange', function () { if (!document.hidden && window.fvsHeuteTimer) { laden(); } });
+    }
 })();
 JS);
 } ?>

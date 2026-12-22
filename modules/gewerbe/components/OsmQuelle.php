@@ -2,6 +2,7 @@
 
 namespace humhub\modules\gewerbe\components;
 
+use humhub\modules\designwahl\components\Gemeinde;
 use humhub\modules\maengelmelder\components\Osm;
 use Yii;
 
@@ -17,7 +18,18 @@ class OsmQuelle
     }
     private const OVERPASS = 'https://overpass-api.de/api/interpreter';
     /** Stadtgebiet mit Ortsteilen und etwas Rand; ob ein Betrieb wirklich in Uffenheim liegt, entscheidet die Adresse */
-    private const BBOX = '49.46,10.10,49.62,10.36';
+    private const BBOX_UFFENHEIM = '49.46,10.10,49.62,10.36';
+
+    /** Ausschnitt der Gemeinde dieser Instanz: Ortsmitten aus dem Profil mit rund 4 km Rand */
+    private static function bbox(): string
+    {
+        if (Gemeinde::name() === 'Uffenheim') {
+            return self::BBOX_UFFENHEIM;
+        }
+        $lat = array_column(Gemeinde::ortsteilMitten(), 0);
+        $lng = array_column(Gemeinde::ortsteilMitten(), 1);
+        return implode(',', array_map(fn($v) => number_format($v, 4, '.', ''), [min($lat) - 0.035, min($lng) - 0.055, max($lat) + 0.035, max($lng) + 0.055]));
+    }
     /** Einzelne kleine Abfragen – eine große bricht bei Overpass oft mit Zeitüberschreitung ab */
     private const ABFRAGEN = [
         '["shop"]["name"]',
@@ -112,7 +124,7 @@ class OsmQuelle
     {
         $alle = [];
         foreach (self::ABFRAGEN as $i => $auswahl) {
-            $q = '[out:json][timeout:60][bbox:' . self::BBOX . "];\nnwr$auswahl;\nout center tags;";
+            $q = '[out:json][timeout:60][bbox:' . self::bbox() . "];\nnwr$auswahl;\nout center tags;";
             $daten = null;
             for ($versuch = 1; $versuch <= 5 && $daten === null; $versuch++) {
                 if ($i > 0 || $versuch > 1) {
@@ -148,6 +160,9 @@ class OsmQuelle
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         curl_close($ch);
         $json = $status === 200 && is_string($body) ? json_decode($body, true) : null;
+        if (!empty($json['remark'])) {
+            return null; // Zeitüberschreitung auf dem Server: HTTP 200 mit unvollständiger Liste
+        }
         return is_array($json['elements'] ?? null) ? $json['elements'] : null;
     }
 

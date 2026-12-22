@@ -27,7 +27,9 @@ class Dienst
         if (!$a->save()) {
             return false;
         }
-        self::mailBestaetigen($a);
+        if (!self::mailBestaetigen($a)) {
+            throw new \RuntimeException("Bestätigungsmail zu Anmeldung {$a->id} nicht versendet"); // formularAnmelden räumt auf und sagt es den Eltern
+        }
         return true;
     }
 
@@ -164,16 +166,6 @@ class Dienst
         if ($a->status !== Anmeldung::STATUS_UNBESTAETIGT) {
             return $a->status !== Anmeldung::STATUS_STORNIERT;
         }
-        foreach (self::gleichesKind($a) as $d) {
-            if ($d->id !== $a->id && $d->status !== Anmeldung::STATUS_UNBESTAETIGT) {
-                // Für dieses Kind wurde inzwischen eine andere Anmeldung bestätigt: diese hier zählt nicht
-                $a->status = Anmeldung::STATUS_STORNIERT;
-                $a->storniert_am = date('Y-m-d H:i:s');
-                $a->storniert_von = 'doppelt';
-                $a->save(false);
-                return false;
-            }
-        }
         $ok = self::einordnen($a, true, false);
         if ($ok) {
             // Übrige unbestätigte Versuche für dasselbe Kind sind damit erledigt
@@ -191,8 +183,29 @@ class Dienst
         $tx = Yii::$app->db->beginTransaction();
         try {
             $kurs = self::sperren($a->kurs_id);
+            // Erst jetzt gilt der Stand: Bestätigungslink doppelt angetippt (Mailprogramm und Browser gleichzeitig)?
+            $da = $a->refresh();
+            if (!$da || $a->status !== Anmeldung::STATUS_UNBESTAETIGT) {
+                $tx->rollBack();
+                return $da && $a->status !== Anmeldung::STATUS_STORNIERT;
+            }
+            if (!$trotzdemWarteliste) {
+                foreach (self::gleichesKind($a) as $d) {
+                    if ($d->id !== $a->id && $d->status !== Anmeldung::STATUS_UNBESTAETIGT) {
+                        // Für dieses Kind wurde inzwischen eine andere Anmeldung bestätigt: diese hier zählt nicht
+                        $a->status = Anmeldung::STATUS_STORNIERT;
+                        $a->storniert_am = date('Y-m-d H:i:s');
+                        $a->storniert_von = 'doppelt';
+                        $a->save(false);
+                        $tx->commit();
+                        return false;
+                    }
+                }
+            }
             $a->bestaetigt_am = date('Y-m-d H:i:s');
-            if ($kurs->status === Kurs::STATUS_OFFEN && $kurs->freiePlaetze() > 0
+            // Von Hand darf die Kursleitung auch schon im Entwurf Plätze vergeben
+            $vergibt = $kurs->status === Kurs::STATUS_OFFEN || ($trotzdemWarteliste && $kurs->status === Kurs::STATUS_ENTWURF);
+            if ($vergibt && $kurs->freiePlaetze() > 0
                 && !Anmeldung::find()->where(['kurs_id' => $kurs->id, 'status' => Anmeldung::STATUS_WARTELISTE])->exists()) {
                 self::platzSetzen($a, $kurs);
             } elseif ($kurs->status !== Kurs::STATUS_ABGESAGT && ($trotzdemWarteliste || $kurs->wartelisteFrei())) {
@@ -236,32 +249,42 @@ class Dienst
     }
 
     /** Kursverwalter gibt jemandem von der Warteliste (oder Unbestätigten) direkt einen Platz – auch über die Platzzahl hinaus */
-    public static function platzGeben(Anmeldung $a, bool $mail = true): void
+    public static function platzGeben(Anmeldung $a, bool $mail = true): bool
     {
-        if (!in_array($a->status, [Anmeldung::STATUS_WARTELISTE, Anmeldung::STATUS_UNBESTAETIGT, Anmeldung::STATUS_STORNIERT], true)) {
-            return;
-        }
-        $a->bestaetigt_am = $a->bestaetigt_am ?: date('Y-m-d H:i:s');
-        $a->storniert_am = null;
-        $a->storniert_von = null;
-        self::platzSetzen($a, $a->kurs);
-        $a->save(false);
-        if ($mail && $a->email) {
-            self::mailZusage($a, true);
-        }
+        $gesetzt = Yii::$app->db->transaction(function () use ($a) {
+            $kurs = self::sperren($a->kurs_id);
+            if (!$a->refresh() || !in_array($a->status, [Anmeldung::STATUS_WARTELISTE, Anmeldung::STATUS_UNBESTAETIGT, Anmeldung::STATUS_STORNIERT], true)) {
+                return false; // inzwischen nachgerückt oder gelöscht: nicht noch einmal zusagen
+            }
+            $a->bestaetigt_am = $a->bestaetigt_am ?: date('Y-m-d H:i:s');
+            $a->storniert_am = null;
+            $a->storniert_von = null;
+            self::platzSetzen($a, $kurs);
+            $a->save(false);
+            return true;
+        });
+        return $gesetzt && $mail && $a->email && self::mailZusage($a, true);
     }
 
     /** Abmelden (durch Eltern oder Verein); frei gewordener Platz geht an die Warteliste */
     public static function stornieren(Anmeldung $a, string $von, bool $mail = true): void
     {
-        if ($a->status === Anmeldung::STATUS_STORNIERT) {
+        $vorher = Yii::$app->db->transaction(function () use ($a, $von) {
+            self::sperren($a->kurs_id);
+            if (!$a->refresh() || $a->status === Anmeldung::STATUS_STORNIERT) {
+                return null;
+            }
+            $vorher = $a->status;
+            $a->status = Anmeldung::STATUS_STORNIERT;
+            $a->storniert_am = date('Y-m-d H:i:s');
+            $a->storniert_von = $von;
+            $a->save(false);
+            return $vorher;
+        });
+        if ($vorher === null) {
             return;
         }
-        $hatteplatz = $a->status === Anmeldung::STATUS_PLATZ;
-        $a->status = Anmeldung::STATUS_STORNIERT;
-        $a->storniert_am = date('Y-m-d H:i:s');
-        $a->storniert_von = $von;
-        $a->save(false);
+        $hatteplatz = $vorher === Anmeldung::STATUS_PLATZ;
         if ($mail && $a->email && $a->bestaetigt_am) {
             self::mailAbgemeldet($a, $von);
         }
@@ -283,7 +306,7 @@ class Dienst
         $tx = Yii::$app->db->beginTransaction();
         try {
             $kurs = self::sperren($kurs->id);
-            $frei = $kurs->freiePlaetze();
+            $frei = $kurs->status === Kurs::STATUS_OFFEN ? $kurs->freiePlaetze() : 0; // inzwischen abgesagt?
             if ($frei > 0) {
                 foreach (Anmeldung::find()->where(['kurs_id' => $kurs->id, 'status' => Anmeldung::STATUS_WARTELISTE])
                              ->orderBy(['bestaetigt_am' => SORT_ASC, 'id' => SORT_ASC])->limit($frei)->all() as $a) {
@@ -305,12 +328,22 @@ class Dienst
         return $neu;
     }
 
-    /** Kurs absagen: alle mit Platz oder auf der Warteliste werden informiert */
-    public static function absagen(Kurs $kurs, string $grund): int
+    /**
+     * Kurs absagen: alle mit Platz oder auf der Warteliste werden informiert. Wiederholbar – bricht der Versand ab,
+     * informiert ein zweiter Aufruf nur die Übrigen.
+     * @param string[] $ohneMail Namen der Kinder, deren Eltern nicht per Mail erreicht wurden
+     */
+    public static function absagen(Kurs $kurs, string $grund, array &$ohneMail = []): int
     {
-        $kurs->status = Kurs::STATUS_ABGESAGT;
-        $kurs->absage_grund = $grund !== '' ? $grund : null;
-        $kurs->save(false);
+        ignore_user_abort(true);
+        if (PHP_SAPI !== 'cli') {
+            set_time_limit(300);
+        }
+        if ($kurs->status !== Kurs::STATUS_ABGESAGT) {
+            $kurs->status = Kurs::STATUS_ABGESAGT;
+            $kurs->absage_grund = $grund !== '' ? $grund : null;
+            $kurs->save(false);
+        }
         $n = 0;
         foreach (Anmeldung::find()->where(['kurs_id' => $kurs->id, 'status' => [Anmeldung::STATUS_PLATZ, Anmeldung::STATUS_WARTELISTE, Anmeldung::STATUS_UNBESTAETIGT]])->all() as $a) {
             $warBestaetigt = $a->status !== Anmeldung::STATUS_UNBESTAETIGT;
@@ -318,8 +351,13 @@ class Dienst
             $a->storniert_am = date('Y-m-d H:i:s');
             $a->storniert_von = 'absage';
             $a->save(false);
-            if ($warBestaetigt && $a->email && self::mailAbsage($a, $grund)) {
+            if (!$warBestaetigt) {
+                continue;
+            }
+            if ($a->email && self::mailAbsage($a, $grund)) {
                 $n++;
+            } else {
+                $ohneMail[] = $a->getKindName() . ($a->telefon ? " ({$a->telefon})" : '');
             }
         }
         return $n;

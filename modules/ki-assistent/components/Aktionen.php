@@ -555,7 +555,7 @@ class Aktionen
                 ['text' => Yii::t('KiAssistentModule.base', 'In Google Maps'), 'url' => 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode($text)],
             ],
         ];
-        return [['ok' => true, 'gefunden' => $hit !== null,
+        return [['ok' => true, 'gefunden' => (bool)$hit, // false = Kartendienst gerade ausgelastet
             'hinweis' => 'Die Karten-Knöpfe erscheinen unter deiner Antwort; die Kartenadressen nicht noch einmal als Link schreiben.'], $karte];
     }
 

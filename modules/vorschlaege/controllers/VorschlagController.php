@@ -46,7 +46,7 @@ class VorschlagController extends ContentContainerController
         if (Yii::$app->user->isGuest) {
             $query->andWhere(['c.visibility' => Content::VISIBILITY_PUBLIC]);
         }
-        $anzahl = (clone $query)->select(['v.status', 'n' => 'COUNT(*)'])->groupBy('v.status')->indexBy('status')->column();
+        $anzahl = (clone $query)->select(['n' => 'COUNT(*)', 'v.status'])->groupBy('v.status')->indexBy('status')->column(); // column() liest die erste Spalte
         if ($stand === 'offen') {
             $query->andWhere(['not in', 'v.status', Vorschlag::CLOSED]);
         } elseif ($stand !== 'alle') {

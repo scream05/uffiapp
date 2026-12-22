@@ -111,7 +111,10 @@ $liveUrl = $space->createUrl('/vereine/spiele/index', array_filter(['verein' => 
             }).catch(function () {});
     }
     window.fvsLiveTimer = setInterval(laden, 60000);
-    document.addEventListener('visibilitychange', function () { if (!document.hidden && window.fvsLiveTimer) { laden(); } });
+    if (!window.fvsLiveSichtbar) { // nur einmal je Seite, PJAX führt diesen Block mehrfach aus
+        window.fvsLiveSichtbar = true;
+        document.addEventListener('visibilitychange', function () { if (!document.hidden && window.fvsLiveTimer) { laden(); } });
+    }
 })();
 JS);
 } ?>

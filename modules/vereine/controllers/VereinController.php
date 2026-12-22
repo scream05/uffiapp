@@ -237,12 +237,14 @@ class VereinController extends ContentContainerController
         $request = Yii::$app->request;
         foreach (['titelbild' => $verein->getTitelbild(), 'teambild' => $verein->getTeambild()] as $art => $alt) {
             $neu = array_values(array_filter((array)$request->post($art . 'List', [])));
-            if ($alt && ($neu !== [] || $request->post($art . 'Entfernen'))) {
+            // Erst prüfen, dann das alte Bild löschen – sonst geht es bei einer ungeeigneten Datei verloren
+            $neu = $this->nurBilder($neu);
+            $datei = $neu !== [] ? File::findOne(['guid' => $neu[0]]) : null;
+            if ($alt && ($datei || $request->post($art . 'Entfernen'))) {
                 $this->bildLoeschen($verein, $alt);
                 $verein->updateAttributes([$art . '_guid' => null]);
             }
-            $datei = $neu !== [] ? File::findOne(['guid' => (string)$neu[0]]) : null;
-            if ($datei && str_starts_with((string)$datei->mime_type, 'image/')) {
+            if ($datei) {
                 $verein->fileManager->attach([$datei->guid]);
                 $verein->updateAttributes([$art . '_guid' => $datei->guid]);
             }

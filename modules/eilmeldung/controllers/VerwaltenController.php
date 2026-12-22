@@ -63,7 +63,14 @@ class VerwaltenController extends ContentContainerController
             $e->quelle = 'hand';
             $e->created_by = Yii::$app->user->id;
             $e->created_at = date('Y-m-d H:i:s');
+            // Doppelt abgeschickt (Doppelklick, Neuladen): nicht noch einmal veröffentlichen und pushen
+            $doppelt = Yii::$app->mutex->acquire('eilmeldung-neu', 5) && Eilmeldung::find()->where(['titel' => $e->titel, 'created_by' => $e->created_by, 'beendet_am' => null])
+                ->andWhere(['>=', 'created_at', date('Y-m-d H:i:s', time() - 120)])->exists();
+            if ($doppelt) {
+                return $this->redirect($this->adresse('index'));
+            }
             if ($e->save()) {
+                Yii::$app->mutex->release('eilmeldung-neu');
                 $n = $r->post('push') ? Versand::senden($e) : 0;
                 Versand::geaendert();
                 $this->view->success($n

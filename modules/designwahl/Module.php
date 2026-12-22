@@ -172,7 +172,9 @@ class Module extends \humhub\components\Module
         if ($spaceUrl === null) {
             return \yii\helpers\Url::to([$route]);
         }
-        $space = \humhub\modules\space\models\Space::findOne(['url' => $spaceUrl]);
+        // Je Seitenaufruf nur einmal nachschlagen (Kacheln und Menü fragen dieselben Spaces oft ab)
+        $space = Yii::$app->runtimeCache->getOrSet('designwahl-space-' . $spaceUrl,
+            fn() => \humhub\modules\space\models\Space::findOne(['url' => $spaceUrl]) ?? 0);
         return $space ? $space->createUrl($route) : null;
     }
 

@@ -14,6 +14,7 @@ return [
     'events' => [
         // Datenschutz: Namen der Meldenden nur für Bauhof und Admins (components/Anonym)
         ['class' => \yii\web\Application::class, 'event' => \yii\web\Application::EVENT_BEFORE_REQUEST, 'callback' => [Events::class, 'onBeforeRequest']],
+        ['class' => \yii\base\Application::class, 'event' => \yii\base\Application::EVENT_BEFORE_REQUEST, 'callback' => [Events::class, 'onJedeAnwendung']],
         ['class' => 'humhub\modules\stream\models\StreamQuery', 'event' => 'afterFilter', 'callback' => ['humhub\modules\maengelmelder\components\Anonym', 'onStreamAfterFilter']],
         ['class' => 'humhub\modules\notification\models\Notification', 'event' => 'beforeInsert', 'callback' => ['humhub\modules\maengelmelder\components\Anonym', 'onBenachrichtigung']],
         // Kontolöschung: Kontaktdaten/Telefonnummer, „Betrifft mich auch“; Absender im Bauhof-Verlauf anonymisieren

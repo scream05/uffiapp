@@ -10,6 +10,12 @@ use Yii;
 
 class Events
 {
+    /** Benachrichtigung „… hat … erstellt“ ohne Namen der Meldenden, auch in Mail und Push (Web, Konsole und Queue) */
+    public static function onJedeAnwendung($event)
+    {
+        Yii::$container->set(\humhub\modules\content\notifications\ContentCreated::class, notifications\InhaltErstellt::class);
+    }
+
     /** Suche: Treffer-Zeile und Autor-Filter ohne Namen der Meldenden (components/Anonym) */
     public static function onBeforeRequest($event)
     {

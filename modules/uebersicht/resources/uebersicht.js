@@ -39,9 +39,12 @@ humhub.module('uebersicht', function (module, require, $) {
         anpassenLink();
         markieren();
         var stream = document.getElementById('wallStream') || document.querySelector('[data-stream]') || document.body;
-        if (window.MutationObserver && !module.beobachter) {
+        // Nach einem Seitenwechsel ohne Neuladen gibt es einen neuen Stream: Beobachter umhängen
+        if (window.MutationObserver && module.beobachtet !== stream) {
+            if (module.beobachter) module.beobachter.disconnect();
             module.beobachter = new MutationObserver(function () { markieren(); });
             module.beobachter.observe(stream, {childList: true, subtree: true});
+            module.beobachtet = stream;
         }
     };
 

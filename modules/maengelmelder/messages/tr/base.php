@@ -15,6 +15,7 @@ return [
     'Der markierte Ort liegt nicht im {ort_art}gebiet von {ort}.' => 'İşaretlenen yer {ort} şehir sınırları içinde değil.',
     'Von deinem Anschluss kamen heute schon mehrere Meldungen. Bitte versuch es morgen wieder oder leg ein kostenloses Konto an.' => 'Bugün bağlantından zaten birkaç bildirim geldi. Lütfen yarın tekrar dene ya da ücretsiz bir hesap oluştur.',
     'Die Meldung konnte nicht gespeichert werden. Bitte später noch einmal versuchen.' => 'Bildirim kaydedilemedi. Lütfen daha sonra tekrar dene.',
+    'Deine Meldung ist eingegangen. Die Bestätigungsmail konnten wir gerade nicht verschicken, deshalb bekommst du keine Infos per E-Mail.' => 'Bildirimin ulaştı. Onay e-postasını şu anda gönderemedik, bu nedenle e-posta ile bilgi almayacaksın.',
     'Die Meldung wurde ohne diese Fotos gespeichert.' => 'Bildirim bu fotoğraflar olmadan kaydedildi.',
     'Bitte mindestens 3 Zeichen eingeben.' => 'Lütfen en az 3 karakter gir.',
     'Zu viele Suchen. Bitte später noch einmal oder den Ort in der Karte markieren.' => 'Çok fazla arama yapıldı. Lütfen daha sonra tekrar dene ya da yeri haritada işaretle.',

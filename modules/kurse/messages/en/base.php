@@ -147,6 +147,7 @@ return [
     'Kosten' => 'Cost',
     'Kurs' => 'Course',
     'Kurs abgesagt' => 'Course cancelled',
+    'Nicht per Mail erreicht, bitte anrufen: {namen}' => 'Not reached by email, please call: {namen}',
     'Kurs abgesagt. Verschickte Mails: {n}' => 'Course cancelled. Emails sent: {n}',
     'Kurs abgesagt: {kurs}' => 'Course cancelled: {kurs}',
     'Kurs absagen und Eltern informieren' => 'Cancel course and notify parents',

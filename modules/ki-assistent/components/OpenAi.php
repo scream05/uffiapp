@@ -34,12 +34,15 @@ class OpenAi implements KiModell
         return [$text, $in, $out];
     }
 
-    public function generate(string|array $systemPrompt, array $messages, array $tools = [], ?callable $onText = null): array
+    public function generate(string|array $systemPrompt, array $messages, array $tools = [], ?callable $onText = null, bool $nurText = false): array
     {
         $body = ['messages' => array_merge([['role' => 'system', 'content' => self::system($systemPrompt)]], $messages),
             'max_completion_tokens' => 8000];
         if ($tools) {
             $body['tools'] = array_map([self::class, 'tool'], $tools);
+            if ($nurText) {
+                $body['tool_choice'] = 'none';
+            }
         }
         return $this->senden($body, $onText);
     }

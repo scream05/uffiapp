@@ -57,7 +57,6 @@ class KurseController extends Controller
         return $ok ? ExitCode::OK : ExitCode::UNSPECIFIED_ERROR;
     }
 
-    /** @param int $probe 1 = Mails nur als Datei in @runtime/mail (Test) */
     /**
      * Sammelübersetzung prüfen (wie für die Kursseite): kurse/uebersetzen-test uk "Satz eins" "Satz zwei"
      * Speichert die Ergebnisse im Übersetzungs-Zwischenspeicher (ki_uebersetzung) und gibt sie aus.
@@ -86,7 +85,33 @@ class KurseController extends Controller
         return ExitCode::OK;
     }
 
+    /** Ein Eintrag mit Fehler darf Erinnerungen und Löschfristen der übrigen nicht aufhalten */
+    private function einzeln(string $was, callable $f): bool
+    {
+        try {
+            return (bool)$f();
+        } catch (\Throwable $e) {
+            Yii::error("Kurs-Cron, $was: $e", 'kurse');
+            $this->stderr(date('Y-m-d H:i') . " ! $was: {$e->getMessage()}\n");
+            return false;
+        }
+    }
+
+    /** @param int $probe 1 = Mails nur als Datei in @runtime/mail (Test) */
     public function actionCron($probe = 0)
+    {
+        // Läuft der vorige Lauf noch (Mailserver langsam), gäbe es sonst doppelte Erinnerungen
+        if (!Yii::$app->mutex->acquire('kurse-cron', 0)) {
+            return ExitCode::OK;
+        }
+        try {
+            return $this->cron((bool)$probe);
+        } finally {
+            Yii::$app->mutex->release('kurse-cron');
+        }
+    }
+
+    private function cron(bool $probe): int
     {
         if ($probe) {
             Yii::$app->mailer->useFileTransport = true;
@@ -118,7 +143,7 @@ class KurseController extends Controller
                         $a->updateAttributes(['erinnerung_am' => date('Y-m-d H:i:s')]);
                         continue;
                     }
-                    if (Dienst::mailErinnerung($a)) {
+                    if ($this->einzeln("Erinnerung {$a->id}", fn() => Dienst::mailErinnerung($a))) {
                         $a->updateAttributes(['erinnerung_am' => date('Y-m-d H:i:s')]);
                         $n++;
                     }
@@ -133,8 +158,7 @@ class KurseController extends Controller
                 'kurs_anmeldung.zahlungserinnerung_am' => null, 'k.status' => Kurs::STATUS_OFFEN])
                          ->andWhere(['not', ['k.zahlungsfrist_tage' => null]])->andWhere(['not', ['kurs_anmeldung.email' => null]])
                          ->andWhere(['>', 'kurs_anmeldung.betrag', 0])->all() as $a) {
-                $frist = $a->zahlungsfrist();
-                if ($frist !== null && $frist < $heute && Dienst::mailZahlungserinnerung($a)) {
+                if ($this->einzeln("Zahlungserinnerung {$a->id}", fn() => ($frist = $a->zahlungsfrist()) !== null && $frist < $heute && Dienst::mailZahlungserinnerung($a))) {
                     $a->updateAttributes(['zahlungserinnerung_am' => date('Y-m-d H:i:s')]);
                     $log[] = "Zahlungserinnerung {$a->getNummer()}";
                 }
@@ -158,8 +182,11 @@ class KurseController extends Controller
         $grenze = date('Y-m-d', strtotime("-$tage days"));
         $n = 0;
         foreach (Kurs::find()->all() as $kurs) {
-            // Beginn steht noch nicht fest (Datum nur ungefähr): kein verlässliches Kursende, nichts löschen
-            if ($kurs->beginn_offen || $kurs->getEndeDatum() >= $grenze) {
+            // Beginn steht noch nicht fest (Datum nur ungefähr): kein verlässliches Kursende, nichts löschen – außer der Kurs
+            // ist abgesagt, dann zählt der Tag der letzten Änderung
+            $abgesagt = $kurs->status === Kurs::STATUS_ABGESAGT;
+            $ende = $kurs->beginn_offen ? ($abgesagt ? substr((string)($kurs->updated_at ?: $kurs->created_at), 0, 10) : null) : $kurs->getEndeDatum();
+            if (!$ende || $ende >= $grenze) {
                 continue;
             }
             $n += Anmeldung::updateAll([

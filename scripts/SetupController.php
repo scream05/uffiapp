@@ -853,6 +853,9 @@ class SetupController extends Controller
         // Älteste zuerst, damit neuere Artikel im Stream oben stehen
         $entries = array_reverse(iterator_to_array($xml->entry, false));
         $new = $changed = $failed = 0;
+        // Schon übernommene Artikel (Links): in der App gelöschte Beiträge kommen nicht wieder, auch nachdem HumHub sie endgültig entfernt hat
+        $bekannt = json_decode((string)Yii::$app->settings->get('rss.uebernommen'), true) ?: [];
+        $vorher = $bekannt;
         foreach ($entries as $entry) {
             $link = (string)($entry->link['href'] ?? $entry->id);
             $published = strtotime((string)$entry->published) ?: time();
@@ -867,10 +870,18 @@ class SetupController extends Controller
             }
 
             $post = $imported()->andWhere(['like', 'post.message', '(' . $link . ')'])->one();
+            if ($post === null && in_array($link, $bekannt, true)) {
+                continue;
+            }
             if ($post !== null) {
+                $bekannt[] = $link;
                 if ($post->message !== $message) {
                     $post->message = $message;
-                    $post->save();
+                    if (!$post->save()) {
+                        $this->stderr("! $link: " . json_encode($post->getErrors()) . "\n");
+                        $failed++;
+                        continue;
+                    }
                     $post->content->updateAttributes(['stream_sort_date' => $date]);
                     $this->stdout("~ $link\n");
                     $changed++;
@@ -892,10 +903,15 @@ class SetupController extends Controller
                 $this->attachImage($post, $url, 'Bild zu: ' . trim(html_entity_decode((string)$entry->title, ENT_QUOTES | ENT_HTML5)));
             }
             $post->content->updateAttributes(['created_at' => $date, 'updated_at' => $date, 'stream_sort_date' => $date]);
+            $bekannt[] = $link;
             $this->stdout("+ $link" . ($post->silentContentCreation ? ' (still)' : '') . "\n");
             $new++;
         }
         if (!$dryRun) {
+            $bekannt = array_slice(array_values(array_unique($bekannt)), -300);
+            if ($bekannt !== $vorher) {
+                Yii::$app->settings->set('rss.uebernommen', json_encode($bekannt, JSON_UNESCAPED_SLASHES));
+            }
             $this->stdout(date('Y-m-d H:i:s') . ': ' . count($entries) . " Artikel im Feed, $new neu, $changed geändert"
                 . ($failed ? ", $failed fehlgeschlagen" : '') . "\n");
         }
@@ -1100,6 +1116,8 @@ class SetupController extends Controller
             }
         }
 
+        // Alles, was im Feed steht – auch Termine, deren Detailseite gerade nicht lädt, gelten nicht als „entfernt“
+        $imFeed = array_keys($events);
         // Späteste zuerst anlegen, damit im Stream die nächsten Termine oben stehen
         uasort($events, fn($a, $b) => strcmp($b['start'], $a['start']));
         foreach ($events as $uid => $ev) {
@@ -1107,8 +1125,7 @@ class SetupController extends Controller
                 [$ev['location'], $ev['description'], $images] = $this->eventDetails($ev['link']);
             } catch (\Throwable $e) {
                 $this->stderr("! {$ev['link']}: {$e->getMessage()}\n");
-                unset($events[$uid]); // nicht als „fehlt im Feed“ behandeln
-                continue;
+                continue; // bleibt in $imFeed: nichts löschen, nächster Lauf versucht es wieder
             }
             usleep(300000);
             if ($dryRun) {
@@ -1155,7 +1172,7 @@ class SetupController extends Controller
 
         // Künftige Termine, die die Stadt entfernt hat. Laufende/vergangene fallen aus dem Feed und bleiben.
         foreach ($query()->andWhere(['>', 'calendar_entry.start_datetime', date('Y-m-d H:i:s', time() + 86400)])
-                     ->andWhere(['not in', 'calendar_entry.uid', array_keys($events)])->all() as $entry) {
+                     ->andWhere(['not in', 'calendar_entry.uid', $imFeed])->all() as $entry) {
             $used = \humhub\modules\calendar\models\CalendarEntryParticipant::find()
                     ->where(['calendar_entry_id' => $entry->id])->exists()
                 || \humhub\modules\comment\models\Comment::find()
@@ -1170,7 +1187,7 @@ class SetupController extends Controller
         }
         // Offene Entwürfe, die die Stadt entfernt hat oder die vorbei sind
         foreach (\humhub\modules\whatsapp\models\Entwurf::find()->where(['quelle' => 'stadt', 'status' => 'offen'])->all() as $e) {
-            if (!isset($events[$e->uid]) || $e->start_datum < date('Y-m-d')) {
+            if (!in_array($e->uid, $imFeed, true) || $e->start_datum < date('Y-m-d')) {
                 $e->delete();
                 $stats['gelöscht']++;
                 $this->stdout("- Eingang: {$e->start_datum} {$e->titel}\n");
@@ -3992,19 +4009,35 @@ class SetupController extends Controller
         }
     }
 
-    private function download($url)
+    private function download($url, int $versuche = 3)
+    {
+        for ($i = 1; ; $i++) {
+            try {
+                return $this->downloadEinmal($url);
+            } catch (\RuntimeException $e) {
+                // Netzfehler (0), Überlastung und Serverfehler noch einmal versuchen, 4xx nicht
+                if ($i >= $versuche || !in_array($e->getCode(), [0, 429, 500, 502, 503, 504], true)) {
+                    throw $e;
+                }
+                sleep(5 * $i);
+            }
+        }
+    }
+
+    private function downloadEinmal($url)
     {
         $ch = curl_init($url);
         curl_setopt_array($ch, [
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_FOLLOWLOCATION => true,
+            CURLOPT_CONNECTTIMEOUT => 10,
             CURLOPT_TIMEOUT => 60,
             CURLOPT_USERAGENT => 'uffni.app RSS-Import',
         ]);
         $data = curl_exec($ch);
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         if ($data === false || $status !== 200) {
-            throw new \RuntimeException("Download fehlgeschlagen ($status): $url");
+            throw new \RuntimeException("Download fehlgeschlagen ($status): $url", (int)$status);
         }
         return $data;
     }

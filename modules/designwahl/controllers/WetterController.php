@@ -101,11 +101,42 @@ class WetterController extends Controller
         return []; // auch für Gäste (Startseite)
     }
 
+    /**
+     * Wie getOrSet, merkt sich aber auch Störungen kurz: Ist der Wetterdienst langsam, wartet nicht jeder Seitenaufruf
+     * wieder auf die Zeitüberschreitung, und immer nur ein Aufruf fragt nach.
+     * @return array|false
+     */
+    private function zwischengespeichert(string $key, callable $f, int $dauer): array|false
+    {
+        $cache = Yii::$app->cache;
+        if (($wert = $cache->get($key)) !== false) {
+            return $wert;
+        }
+        if ($cache->get($key . '-gestoert') || !Yii::$app->mutex->acquire($key, 0)) {
+            return $cache->get($key . '-letzter');
+        }
+        try {
+            $wert = $f();
+        } catch (\Throwable $e) {
+            Yii::warning("$key: " . $e->getMessage(), 'designwahl');
+            $wert = false;
+        } finally {
+            Yii::$app->mutex->release($key);
+        }
+        if ($wert === false) {
+            $cache->set($key . '-gestoert', 1, 120);
+            return $cache->get($key . '-letzter');
+        }
+        $cache->set($key, $wert, $dauer);
+        $cache->set($key . '-letzter', $wert, 3 * 3600); // Rückhalt bei einer Störung, mit eigener Stand-Uhrzeit
+        return $wert;
+    }
+
     public function actionIndex()
     {
-        $wetter = Yii::$app->cache->getOrSet('designwahl-wetter', function () {
+        $wetter = $this->zwischengespeichert('designwahl-wetter', function () {
             $ch = curl_init(self::API . 'current_weather?lat=' . self::breite() . '&lon=' . self::laenge() . '&tz=' . self::ZONE);
-            curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 5, CURLOPT_USERAGENT => 'rundumuffni.de']);
+            curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 5, CURLOPT_CONNECTTIMEOUT => 3, CURLOPT_USERAGENT => 'rundumuffni.de']);
             $data = json_decode((string)curl_exec($ch), true);
             curl_close($ch);
             $w = $data['weather'] ?? null;
@@ -121,7 +152,6 @@ class WetterController extends Controller
             ];
         }, 900);
         if ($wetter === false) {
-            Yii::$app->cache->delete('designwahl-wetter');
             return $this->asJson(['fehler' => true]);
         }
         Yii::$app->response->headers->set('Cache-Control', 'private, max-age=600');
@@ -134,7 +164,7 @@ class WetterController extends Controller
     public function actionVorhersage()
     {
         // v2: Stunden mit „stunde“ (übersetzt wird erst bei der Ausgabe)
-        $daten = Yii::$app->cache->getOrSet('designwahl-wetter-vorhersage-v2', function () {
+        $daten = $this->zwischengespeichert('designwahl-wetter-vorhersage-v2', function () {
             $zone = new \DateTimeZone(self::ZONE);
             $heute = new \DateTimeImmutable('today', $zone);
             $ort = 'lat=' . self::breite() . '&lon=' . self::laenge() . '&tz=' . self::ZONE;
@@ -161,7 +191,6 @@ class WetterController extends Controller
             ];
         }, 1800);
         if ($daten === false) {
-            Yii::$app->cache->delete('designwahl-wetter-vorhersage-v2');
             return $this->asJson(['fehler' => true]);
         }
         Yii::$app->response->headers->set('Cache-Control', 'private, max-age=900');
@@ -171,7 +200,7 @@ class WetterController extends Controller
     private function holen(string $pfad): ?array
     {
         $ch = curl_init(self::API . $pfad);
-        curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 8, CURLOPT_USERAGENT => 'rundumuffni.de']);
+        curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 8, CURLOPT_CONNECTTIMEOUT => 3, CURLOPT_USERAGENT => 'rundumuffni.de']);
         $data = json_decode((string)curl_exec($ch), true);
         $ok = curl_getinfo($ch, CURLINFO_HTTP_CODE) === 200;
         curl_close($ch);

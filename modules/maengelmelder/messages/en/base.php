@@ -15,6 +15,7 @@ return [
     'Der markierte Ort liegt nicht im {ort_art}gebiet von {ort}.' => 'The marked location is not within the town of {ort}.',
     'Von deinem Anschluss kamen heute schon mehrere Meldungen. Bitte versuch es morgen wieder oder leg ein kostenloses Konto an.' => 'Several reports have already come from your connection today. Please try again tomorrow or create a free account.',
     'Die Meldung konnte nicht gespeichert werden. Bitte später noch einmal versuchen.' => 'The report could not be saved. Please try again later.',
+    'Deine Meldung ist eingegangen. Die Bestätigungsmail konnten wir gerade nicht verschicken, deshalb bekommst du keine Infos per E-Mail.' => 'Your report has been received. We could not send the confirmation email just now, so you will not receive updates by email.',
     'Die Meldung wurde ohne diese Fotos gespeichert.' => 'The report was saved without these photos.',
     'Bitte mindestens 3 Zeichen eingeben.' => 'Please enter at least 3 characters.',
     'Zu viele Suchen. Bitte später noch einmal oder den Ort in der Karte markieren.' => 'Too many searches. Please try again later or mark the location on the map.',

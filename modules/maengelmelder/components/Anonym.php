@@ -17,7 +17,8 @@ use Yii;
  *  - Beitragskopf im Stream/Einzelbeitrag/Suchseite: designwahl/views/content/stream/wallStreamEntryHeader.php
  *  - Profil-Stream einer Person und Streams mit Autor-Filter: onStreamAfterFilter blendet fremde Meldungen aus
  *  - Suche: Treffer-Zeile (SuchTreffer) und Autor-Filter (SuchTreiber) per DI, siehe Events::onBeforeRequest
- *  - Benachrichtigung „… hat … erstellt“: onBenachrichtigung setzt das Sammelkonto „Bürgermeldung“ als Absender
+ *  - Benachrichtigung „… hat … erstellt“: onBenachrichtigung setzt das Sammelkonto „Bürgermeldung“ als Absender im
+ *    Datensatz (Glocke), notifications/InhaltErstellt im Objekt (Mail, Push, Live-Hinweis)
  */
 class Anonym
 {
@@ -105,13 +106,16 @@ class Anonym
 
     /**
      * Neue Benachrichtigung „… hat eine Meldung erstellt“ an jemanden ohne Namensrecht: Absender ist das
-     * Sammelkonto (Anzeigename „Bürgermeldung“) statt der meldenden Person. Gilt auch für die Mail.
+     * Sammelkonto (Anzeigename „Bürgermeldung“) statt der meldenden Person. Mail und Push: notifications/InhaltErstellt.
      */
     public static function onBenachrichtigung($event)
     {
         try {
             /** @var \humhub\modules\notification\models\Notification $n */
             $n = $event->sender;
+            if ($n->class === \humhub\modules\maengelmelder\notifications\InhaltErstellt::class) {
+                $n->class = \humhub\modules\content\notifications\ContentCreated::class; // unabhängig von diesem Modul speichern
+            }
             if ($n->class !== \humhub\modules\content\notifications\ContentCreated::class || !$n->originator_user_id
                 || !in_array((int)$n->space_id, self::spaceIds(), true)) {
                 return;

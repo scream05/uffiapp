@@ -123,8 +123,7 @@ class Inhalt
         foreach ($verein->getAnsprechpartnerList() as $p) {
             $roh[] = $p['funktion'] ?? '';
         }
-        $kurse = Kurs::find()->where(['verein_id' => $verein->id])
-            ->andWhere(['or', ['beginn_offen' => 1], ['>=', 'COALESCE(ende, beginn)', date('Y-m-d')]])->all();
+        $kurse = Kurs::nochAktuell(Kurs::find()->where(['verein_id' => $verein->id])->all());
         foreach ($kurse as $kurs) {
             array_push($roh, $kurs->titel, $kurs->beginn_text, $kurs->niveau, $kurs->ort, $kurs->termine_hinweis, $kurs->beschreibung,
                 $kurs->bedingungen, $kurs->absage_grund);

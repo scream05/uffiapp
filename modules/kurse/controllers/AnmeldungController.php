@@ -175,7 +175,9 @@ class AnmeldungController extends ContentContainerController
     public function actionBezahlt($id)
     {
         $a = $this->zumVerwalten($id);
-        $a->bezahlt_am = $a->bezahlt_am ? null : (Yii::$app->request->post('datum') ?: date('Y-m-d'));
+        $datum = (string)Yii::$app->request->post('datum');
+        $gueltig = preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $datum, $m) && checkdate((int)$m[2], (int)$m[3], (int)$m[1]);
+        $a->bezahlt_am = $a->bezahlt_am ? null : ($gueltig ? $datum : date('Y-m-d'));
         $a->save(false);
         return $this->zurueck($a);
     }
@@ -183,8 +185,8 @@ class AnmeldungController extends ContentContainerController
     public function actionPlatz($id)
     {
         $a = $this->zumVerwalten($id);
-        Dienst::platzGeben($a, (bool)Yii::$app->request->post('mail', 1));
-        $this->view->success($a->email
+        $informiert = Dienst::platzGeben($a, (bool)Yii::$app->request->post('mail', 1));
+        $this->view->success($informiert
             ? Yii::t('KurseModule.base', '{kind} hat jetzt einen Platz und wurde per Mail informiert.', ['kind' => $a->getKindName()])
             : Yii::t('KurseModule.base', '{kind} hat jetzt einen Platz.', ['kind' => $a->getKindName()]));
         return $this->zurueck($a, Anmeldung::STATUS_PLATZ);

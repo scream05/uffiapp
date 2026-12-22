@@ -348,10 +348,13 @@ class Formulare
     /** PostScript-String in ISO-8859-1; Sonderzeichen und alles außerhalb von ASCII als Oktal-Escape */
     private static function psString(string $utf8): string
     {
-        $latin1 = @iconv('UTF-8', 'ISO-8859-1//TRANSLIT', str_replace(['€', '„', '“', '–'], ['EUR', '"', '"', '-'], $utf8));
-        if ($latin1 === false) {
-            $latin1 = preg_replace('/[^\x20-\x7e]/', '?', $utf8);
-        }
+        $utf8 = str_replace(['€', '„', '“', '”', '–', '—', '’', '‚', '‘'], ['EUR', '"', '"', '"', '-', '-', "'", "'", "'"], mb_scrub($utf8, 'UTF-8'));
+        // Zeichen außerhalb von ISO-8859-1 einzeln umschreiben (Şahin → Sahin, Łukasz → Lukasz), Umlaute bleiben
+        $utf8 = preg_replace_callback('/[^\x{00}-\x{FF}]/u', function ($m) {
+            $z = (string)@transliterator_transliterate('Any-Latin; Latin-ASCII', $m[0]);
+            return $z !== '' && preg_match('/^[\x20-\x7e]+$/', $z) ? $z : '?';
+        }, $utf8);
+        $latin1 = mb_convert_encoding($utf8, 'ISO-8859-1', 'UTF-8');
         $out = '';
         foreach (str_split($latin1) as $ch) {
             $o = ord($ch);

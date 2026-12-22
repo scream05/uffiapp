@@ -97,7 +97,11 @@ class Vorschlag extends ActiveRecord
         $ich = Yii::$app->user->getIdentity();
         $empfaenger = array_values(array_filter(Yii::$app->getModule('vorschlaege')->bearbeiter(), fn($u) => (int)$u->id !== (int)$ich->id));
         if ($empfaenger && Yii::$app->getModule('vorschlaege')->benachrichtigen) {
-            VorschlagNeu::instance()->from($ich)->about($post)->sendBulk($empfaenger);
+            try {
+                VorschlagNeu::instance()->from($ich)->about($post)->sendBulk($empfaenger);
+            } catch (\Throwable $e) { // der Vorschlag ist gespeichert – kein Fehler beim Einreichen, sonst käme er doppelt
+                Yii::error($e, 'vorschlaege');
+            }
         }
         return $post;
     }

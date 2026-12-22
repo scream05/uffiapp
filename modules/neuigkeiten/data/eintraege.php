@@ -10,6 +10,9 @@
  * link   optional [Space-URL oder null, Route] für den Knopf „Ansehen“
  */
 return [
+    ['id' => 'grosse-durchsicht-dezember', 'datum' => '2026-12-22', 'art' => 'behoben', 'popup' => false,
+        'titel' => 'Viele Fehler behoben',
+        'text' => 'Wir haben die ganze App durchgesehen und stabiler gemacht. Volleyball-Spiele werden wieder angezeigt, und ganztägige Termine enden am richtigen Tag. Doppeltes Tippen im Mängelmelder legt keine zweite Meldung mehr an. Bricht die Verbindung zum KI-Assistenten ab, bleibt deine Frage stehen.'],
     ['id' => 'space-symbole-wie-mehr', 'datum' => '2026-12-22', 'art' => 'besser', 'popup' => false,
         'titel' => 'Einheitliche Symbole für die Bereiche',
         'text' => 'Die Bereiche wie Veranstaltungen, Vereine oder Gewerbe haben neue Symbole. Sie sehen jetzt so aus wie die Kacheln unter „Mehr“, damit du alles schneller wiederfindest.'],

@@ -27,6 +27,7 @@ return [
         ['class' => Content::class, 'event' => Content::EVENT_BEFORE_UPDATE, 'callback' => [Freigabe::class, 'onContentBeforeSave']],
         ['class' => Content::class, 'event' => Content::EVENT_AFTER_INSERT, 'callback' => [Freigabe::class, 'onContentAfterSave']],
         ['class' => Content::class, 'event' => Content::EVENT_AFTER_UPDATE, 'callback' => [Freigabe::class, 'onContentAfterSave']],
+        ['class' => \humhub\modules\content\models\forms\MoveContentForm::class, 'event' => \yii\base\Model::EVENT_AFTER_VALIDATE, 'callback' => [Freigabe::class, 'onVerschieben']],
         ['class' => StreamQuery::class, 'event' => StreamQuery::EVENT_AFTER_FILTER, 'callback' => [Freigabe::class, 'onStreamAfterFilter']],
         ['class' => StateBadge::class, 'event' => StateBadge::EVENT_AFTER_RUN, 'callback' => [Freigabe::class, 'onStateBadge']],
     ],

@@ -15,6 +15,8 @@ class Uebersetzer
     public const SPRACHEN = ['en' => 'English', 'uk' => 'Ukrainian', 'ar' => 'Arabic', 'tr' => 'Turkish', 'ru' => 'Russian'];
     public const KEEP_DAYS = 30;
     private const MAX_CHARS = 12000;
+    /** Längere Texte in Teilen übersetzen: Russisch/Arabisch braucht viel mehr Tokens, sonst endet die Antwort mittendrin */
+    private const TEIL_CHARS = 6000;
     /** Hintergrund: gibt das Standardmodell bei einer Sammelanfrage Deutsch zurück, übersetzt dieses Modell einzeln (nur Anbieter Claude) */
     public const RUECKFALL_MODELL = 'claude-sonnet-5-5';
 
@@ -46,6 +48,13 @@ class Uebersetzer
         if ($cached !== null) {
             return $cached;
         }
+        if (count($teile = self::teile($text)) > 1) {
+            $fertig = [];
+            foreach ($teile as $i => $teil) {
+                $fertig[] = self::translate($teil, $lang, $hintergrund || $i > 0, $claudeModell); // zählt für den Besucher nur einmal
+            }
+            return implode("\n\n", $fertig);
+        }
         /** @var \humhub\modules\kiAssistent\Module $module */
         $module = Yii::$app->getModule('ki-assistent');
         if (($grund = $module->reserveUebersetzung($hintergrund)) !== null) {
@@ -68,6 +77,23 @@ class Uebersetzer
             'hash' => hash('sha256', $text), 'sprache' => $lang, 'text' => $result, 'created_at' => date('Y-m-d H:i:s'),
         ], ['text' => $result, 'created_at' => date('Y-m-d H:i:s')])->execute();
         return $result;
+    }
+
+    /** @return string[] Text an Absätzen in Teile bis TEIL_CHARS zerlegt (ein einzelner längerer Absatz bleibt ganz) */
+    public static function teile(string $text): array
+    {
+        if (mb_strlen($text) <= self::TEIL_CHARS) {
+            return [$text];
+        }
+        $teile = [];
+        foreach (preg_split('/(?:\r?\n){2,}/', $text) as $absatz) {
+            if ($teile && mb_strlen(end($teile)) + mb_strlen($absatz) + 2 <= self::TEIL_CHARS) {
+                $teile[array_key_last($teile)] .= "\n\n" . $absatz;
+            } elseif (trim($absatz) !== '') {
+                $teile[] = $absatz;
+            }
+        }
+        return $teile;
     }
 
     /**

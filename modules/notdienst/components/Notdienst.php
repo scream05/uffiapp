@@ -68,8 +68,11 @@ class Notdienst
         }
         @mkdir(dirname(self::file()), 0775, true);
         $tmp = self::file() . '.tmp';
-        file_put_contents($tmp, json_encode(['abgerufen' => time(), 'eintraege' => $entries], JSON_UNESCAPED_UNICODE));
-        rename($tmp, self::file());
+        $json = json_encode(['abgerufen' => time(), 'eintraege' => $entries], JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
+        if ($json === false || file_put_contents($tmp, $json) !== strlen($json) || !rename($tmp, self::file())) {
+            @unlink($tmp);
+            throw new \RuntimeException('Notdienstplan konnte nicht gespeichert werden, der bisherige bleibt');
+        }
         return count($entries);
     }
 

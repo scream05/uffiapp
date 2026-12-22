@@ -280,7 +280,9 @@ class Anmeldung extends ActiveRecord
         }
         $frist = date('Y-m-d', strtotime($this->platz_am . ' +' . $this->kurs->zahlungsfrist_tage . ' days'));
         // nie nach dem ersten Kurstag
-        return $this->kurs->beginn_offen ? $frist : min($frist, $this->kurs->beginn);
+        $frist = $this->kurs->beginn_offen ? $frist : min($frist, $this->kurs->beginn);
+        // Platz erst am oder nach dem ersten Kurstag bekommen: keine Frist, die schon vorbei ist
+        return $frist > substr($this->platz_am, 0, 10) ? $frist : date('Y-m-d', strtotime($this->platz_am . ' +3 days'));
     }
 
     public function getStatusText(): string

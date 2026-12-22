@@ -147,9 +147,9 @@ class KalenderController extends Controller
             }
             $start = \DateTime::createFromInterface($e->getStartDateTime())->setTimezone($zone);
             $ende = \DateTime::createFromInterface($e->getEndDateTime())->setTimezone($zone);
-            if ($e->isAllDay()) { // ganztägig: Tage gelten in Ortszeit, Ende = Ende des letzten Tages
+            if ($e->isAllDay()) { // ganztägig: Tage gelten in Ortszeit; das Kalendermodul speichert als Ende schon den Folgetag 0 Uhr
                 $start = new \DateTime($e->getStartDateTime()->format('Y-m-d'), $zone);
-                $ende = (new \DateTime($e->getEndDateTime()->format('Y-m-d'), $zone))->modify('+1 day');
+                $ende = max(new \DateTime($e->getEndDateTime()->format('Y-m-d'), $zone), (clone $start)->modify('+1 day'));
             }
             $typ = $e->getEventType();
             $liste[] = [

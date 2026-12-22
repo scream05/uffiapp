@@ -58,6 +58,9 @@ abstract class BeitragControllerBasis extends ContentContainerController
         $beitrag = new $klasse([$rel . '_id' => $v->id, 'user_id' => Yii::$app->user->id, 'status' => BeitragBasis::STATUS_EINGEREICHT]);
         if ($beitrag->load(Yii::$app->request->post()) && $beitrag->save()) {
             $bilder = array_slice(array_values(array_filter((array)Yii::$app->request->post('bilderList', []))), 0, $klasse::MAX_BILDER);
+            // Nur Bilder: andere Dateien sähe der Prüfer nicht, sie würden aber mit veröffentlicht
+            $bilder = $bilder ? \humhub\modules\file\models\File::find()->select('guid')->where(['guid' => $bilder, 'created_by' => Yii::$app->user->id])
+                ->andWhere(['like', 'mime_type', 'image/%', false])->column() : [];
             if ($bilder) {
                 $beitrag->fileManager->attach($bilder);
             }

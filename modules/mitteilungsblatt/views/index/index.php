@@ -13,11 +13,12 @@ use yii\helpers\Url;
 
 $this->title = Yii::t('MitteilungsblattModule.base', 'Mitteilungsblatt');
 $markieren = function (string $text) use ($q): string {
-    $html = Html::encode($text);
-    foreach (preg_split('/\s+/u', $q) as $w) {
-        if (mb_strlen($w) >= 2) {
-            $html = preg_replace('/' . preg_quote(Html::encode($w), '/') . '/iu', '<mark>$0</mark>', $html);
-        }
+    // Alle Wörter in einem Durchgang, vor dem Kodieren: sonst trifft das zweite Wort die Auszeichnung des ersten
+    $w = array_map(fn($w) => preg_quote($w, '/'), array_filter(preg_split('/\s+/u', $q) ?: [], fn($w) => mb_strlen($w) >= 2));
+    $teile = $w ? preg_split('/(' . implode('|', $w) . ')/iu', $text, -1, PREG_SPLIT_DELIM_CAPTURE) : [$text];
+    $html = '';
+    foreach ($teile ?: [$text] as $i => $t) {
+        $html .= $i % 2 ? '<mark>' . Html::encode($t) . '</mark>' : Html::encode($t);
     }
     return $html;
 };

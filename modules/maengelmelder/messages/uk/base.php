@@ -15,6 +15,7 @@ return [
     'Der markierte Ort liegt nicht im {ort_art}gebiet von {ort}.' => 'Позначене місце не входить до території {ort_voll}.',
     'Von deinem Anschluss kamen heute schon mehrere Meldungen. Bitte versuch es morgen wieder oder leg ein kostenloses Konto an.' => 'З твого підключення сьогодні вже надійшло кілька повідомлень. Спробуй ще раз завтра або створи безкоштовний обліковий запис.',
     'Die Meldung konnte nicht gespeichert werden. Bitte später noch einmal versuchen.' => 'Не вдалося зберегти повідомлення. Спробуй, будь ласка, пізніше.',
+    'Deine Meldung ist eingegangen. Die Bestätigungsmail konnten wir gerade nicht verschicken, deshalb bekommst du keine Infos per E-Mail.' => 'Твоє повідомлення отримано. Лист із підтвердженням зараз надіслати не вдалося, тому ти не отримуватимеш новин електронною поштою.',
     'Die Meldung wurde ohne diese Fotos gespeichert.' => 'Повідомлення збережено без цих фото.',
     'Bitte mindestens 3 Zeichen eingeben.' => 'Будь ласка, введи щонайменше 3 символи.',
     'Zu viele Suchen. Bitte später noch einmal oder den Ort in der Karte markieren.' => 'Забагато пошуків. Спробуй пізніше або познач місце на мапі.',

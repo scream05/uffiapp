@@ -56,8 +56,8 @@ class Ueberblick
         $jetzt ??= time();
         $von = self::start($jetzt);
         $bis = date('Y-m-d', strtotime($von . ' +6 days')); // Freitag, einschließlich
-        [$abfuhr, $gebiet] = self::abfuhr($user, $von, $bis);
-        [$termine, $mehr] = self::termine($von, $bis);
+        [$abfuhr, $gebiet] = self::teil('abfuhr', fn() => self::abfuhr($user, $von, $bis), [[], null]);
+        [$termine, $mehr] = self::teil('termine', fn() => self::termine($von, $bis), [[], 0]);
         return [
             'von' => $von,
             'bis' => $bis,
@@ -65,12 +65,23 @@ class Ueberblick
             'gebiet' => $gebiet,
             'termine' => $termine,
             'mehrTermine' => $mehr,
-            'spiele' => self::spiele($von),
-            'wetter' => self::wetter($von),
-            'mb' => self::mitteilungsblatt($jetzt),
-            'gutscheine' => self::gutscheine($jetzt),
-            'sitzungen' => self::sitzungen($user, $von, $bis),
+            'spiele' => self::teil('spiele', fn() => self::spiele($von), []),
+            'wetter' => self::teil('wetter', fn() => self::wetter($von), []),
+            'mb' => self::teil('mitteilungsblatt', fn() => self::mitteilungsblatt($jetzt), null),
+            'gutscheine' => self::teil('gutscheine', fn() => self::gutscheine($jetzt), []),
+            'sitzungen' => self::teil('sitzungen', fn() => self::sitzungen($user, $von, $bis), []),
         ];
+    }
+
+    /** Fällt eine Quelle aus, fehlt nur dieser Teil – nicht der ganze Überblick */
+    private static function teil(string $name, callable $f, mixed $leer): mixed
+    {
+        try {
+            return $f();
+        } catch (\Throwable $e) {
+            Yii::error("Wochenüberblick, Teil „$name“: $e", 'wochenblick');
+            return $leer;
+        }
     }
 
     /** Abfuhren im Zeitraum fürs Gebiet aus der Abfuhr-Erinnerung (sonst Kernstadt): [[tag, text]], gebiet */
@@ -101,7 +112,7 @@ class Ueberblick
         $query = CalendarEntry::find()->contentContainer($space)
             ->andWhere(['content.state' => Content::STATE_PUBLISHED, 'content.visibility' => Content::VISIBILITY_PUBLIC, 'content.hidden' => 0])
             ->andWhere(['or', ['content.archived' => 0], ['content.archived' => null]])
-            ->andWhere(['>=', 'calendar_entry.end_datetime', $von])
+            ->andWhere(['>', 'calendar_entry.end_datetime', $von]) // Ende ganztägiger Termine = Folgetag 0 Uhr
             ->andWhere(['<', 'calendar_entry.start_datetime', date('Y-m-d', strtotime($bis . ' +1 day'))])
             ->orderBy(['calendar_entry.start_datetime' => SORT_ASC]);
         $alle = $query->all();
@@ -169,14 +180,15 @@ class Ueberblick
             $url = 'https://api.brightsky.dev/weather?lat=' . $mitte['lat'] . '&lon=' . $mitte['lng'] . '&tz=Europe/Berlin&date=' . $samstag
                 . '&last_date=' . date('Y-m-d', strtotime($samstag . ' +2 days'));
             $ch = curl_init($url);
-            curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 8, CURLOPT_USERAGENT => 'rundumuffni.de']);
+            curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 8, CURLOPT_CONNECTTIMEOUT => 3, CURLOPT_USERAGENT => 'rundumuffni.de']);
             $json = json_decode((string)curl_exec($ch), true);
             $ok = curl_getinfo($ch, CURLINFO_HTTP_CODE) === 200;
             curl_close($ch);
             return $ok && !empty($json['weather']) ? $json['weather'] : false;
         }, 3600);
         if ($daten === false) {
-            Yii::$app->cache->delete('wochenblick-wetter-' . $samstag);
+            // sonst wartete beim Versand jede einzelne Mail wieder auf die Zeitüberschreitung
+            Yii::$app->cache->set('wochenblick-wetter-' . $samstag, [], 300);
             return [];
         }
         $zone = new \DateTimeZone('Europe/Berlin');
@@ -393,6 +405,6 @@ class Ueberblick
     /** Für die Ansichten: Link-HTML mit Inline-Stil (Mail) */
     public static function link(string $text, string $url): string
     {
-        return Html::a(Html::encode($text), $url, ['style' => 'color:#446e88;text-decoration:underline']);
+        return Html::a(Html::encode($text), $url, ['style' => 'color:' . \humhub\modules\designwahl\components\Gemeinde::get('design.primaer', '#446e88') . ';text-decoration:underline']);
     }
 }

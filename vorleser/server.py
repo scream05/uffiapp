@@ -27,14 +27,26 @@ SATZPAUSE = float(os.environ.get('PIPER_SATZPAUSE', '0.35'))
 ABSATZPAUSE = float(os.environ.get('PIPER_ABSATZPAUSE', '0.8'))
 TEMPO = float(os.environ.get('PIPER_TEMPO', '1.0'))  # length_scale: >1 langsamer
 WHISPER = os.environ.get('WHISPER_MODELL', 'small')  # small: ~1 s je Sekunde Audio auf 4 Kernen, ~1 GB Speicher
+ZEITLIMIT = int(os.environ.get('VORLESER_ZEITLIMIT', '1800'))  # Sekunden je Auftrag
 lock = threading.Lock()  # ein Auftrag zur Zeit
 # Jeder Auftrag in einem eigenen Prozess, der danach endet: onnxruntime/CTranslate2 geben sonst ~400 MB nicht zurück
 _ctx = multiprocessing.get_context('spawn')
 
 
 def im_prozess(funktion, *args):
-    with lock, ProcessPoolExecutor(max_workers=1, mp_context=_ctx, max_tasks_per_child=1) as pool:
-        return pool.submit(funktion, *args).result()
+    with lock:
+        pool = ProcessPoolExecutor(max_workers=1, mp_context=_ctx, max_tasks_per_child=1)
+        auftrag = pool.submit(funktion, *args)
+        kinder = list((pool._processes or {}).values())
+        try:
+            return auftrag.result(timeout=ZEITLIMIT)
+        except TimeoutError:
+            # Hängender Auftrag: Prozess beenden, sonst blockiert er alle weiteren
+            for p in kinder:
+                p.kill()
+            raise RuntimeError(f'Zeitlimit von {ZEITLIMIT} s überschritten') from None
+        finally:
+            pool.shutdown(wait=True, cancel_futures=True)
 
 
 def vorlesen(text: str) -> bytes:

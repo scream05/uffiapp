@@ -59,7 +59,7 @@ class TerminForm extends Model
             ['ort', 'string', 'max' => 255],
             ['beschreibung', 'string', 'max' => 20000],
             [['start_datum', 'ende_datum'], 'date', 'format' => 'php:Y-m-d'],
-            [['start_zeit', 'ende_zeit'], 'match', 'pattern' => '/^\d{1,2}:\d{2}$/', 'message' => Yii::t('VereineModule.base', 'Bitte als hh:mm angeben.')],
+            [['start_zeit', 'ende_zeit'], 'match', 'pattern' => '/^([01]?\d|2[0-3]):[0-5]\d$/', 'message' => Yii::t('VereineModule.base', 'Bitte als hh:mm angeben.')],
             ['start_zeit', 'required', 'when' => fn() => !$this->ganztaegig, 'message' => Yii::t('VereineModule.base', 'Bitte eine Uhrzeit angeben oder „ganztägig“ wählen.')],
             [['ganztaegig', 'trotzdem'], 'boolean'],
             ['ende_datum', 'validateEnd', 'skipOnEmpty' => false],
@@ -82,6 +82,11 @@ class TerminForm extends Model
 
     public function validateEnd()
     {
+        if (!$this->ganztaegig && $this->ende_datum && $this->ende_datum !== $this->start_datum && (string)$this->ende_zeit === '') {
+            // sonst würde aus einem mehrtägigen Termin still einer von zwei Stunden
+            $this->addError('ende_zeit', Yii::t('VereineModule.base', 'Bitte als hh:mm angeben.'));
+            return;
+        }
         [$start, $end] = $this->range();
         if ($start && $end && $end <= $start) {
             $this->addError('ende_datum', Yii::t('VereineModule.base', 'Das Ende muss nach dem Beginn liegen.'));
@@ -99,7 +104,7 @@ class TerminForm extends Model
             return [$start ?: null, $end ? $end->modify('+1 day') : null];
         }
         $start = DateTime::createFromFormat('Y-m-d H:i', "$this->start_datum $this->start_zeit", $tz) ?: null;
-        if ($this->ende_zeit === '') {
+        if ((string)$this->ende_zeit === '') {
             // Ohne Endzeit zwei Stunden (HumHub verlangt ein Ende nach dem Beginn)
             $end = $start ? (clone $start)->modify('+2 hours') : null;
         } else {

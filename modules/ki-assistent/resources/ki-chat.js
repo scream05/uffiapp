@@ -196,13 +196,26 @@ window.kiChat = function (root, opts) {
             else { res = ev; return; }
             if (!frame) frame = setTimeout(zeigen, 40); // nicht requestAnimationFrame: läuft in Hintergrund-Tabs nicht
         }
-        fetch(opts.askUrl, {method: 'POST', body: data, credentials: 'same-origin'})
+        // Kommt 90 Sekunden lang gar nichts mehr (Funkloch, Server weg), abbrechen statt ewig „überlegt …“
+        var abbruch = window.AbortController ? new AbortController() : null, wache = null;
+        function lebt() {
+            clearTimeout(wache);
+            if (abbruch) wache = setTimeout(function () { abbruch.abort(); }, 90000);
+        }
+        // Bei einem Fehler die Frage zurück ins Eingabefeld, damit niemand sie neu tippen muss
+        function zurueck() {
+            history.pop();
+            if (!input.value) { input.value = q; saveEntwurf(); }
+        }
+        lebt();
+        fetch(opts.askUrl, {method: 'POST', body: data, credentials: 'same-origin', signal: abbruch ? abbruch.signal : undefined})
             .then(function (r) {
                 if (!r.ok) throw new Error(r.status);
                 if (!r.body || !window.TextDecoder) return r.text().then(function (all) { all.split('\n').forEach(zeile); });
                 var reader = r.body.getReader(), decoder = new TextDecoder(), rest = '';
                 return (function lesen() {
                     return reader.read().then(function (chunk) {
+                        lebt();
                         rest += decoder.decode(chunk.value || new Uint8Array(), {stream: !chunk.done});
                         var lines = rest.split('\n');
                         rest = chunk.done ? '' : lines.pop();
@@ -215,7 +228,7 @@ window.kiChat = function (root, opts) {
                 if (frame) { clearTimeout(frame); frame = null; }
                 if (!res) throw new Error('unvollständig');
                 if (res.error) {
-                    history.pop();
+                    zurueck();
                     pending.innerHTML = '<span class="text-danger">' + esc(res.error) + '</span>';
                     return;
                 }
@@ -229,10 +242,11 @@ window.kiChat = function (root, opts) {
             })
             .catch(function () {
                 if (frame) { clearTimeout(frame); frame = null; }
-                history.pop();
+                if (history.length && history[history.length - 1].role === 'user') zurueck();
                 pending.innerHTML = '<span class="text-danger">' + esc(t('Verbindungsfehler')) + '</span>';
             })
             .finally(function () {
+                clearTimeout(wache);
                 laeuft = false;
                 input.disabled = false;
                 // Handy/Tablet: Bildschirmtastatur nicht wieder über die Antwort legen

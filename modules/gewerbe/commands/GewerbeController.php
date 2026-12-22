@@ -203,48 +203,53 @@ class GewerbeController extends Controller
         }
         $geaendert = $hinweise = 0;
         foreach (Betrieb::find()->where(['!=', 'status', Betrieb::STATUS_VORGESCHLAGEN])->orderBy('name')->all() as $b) {
-            $notizen = [];
-            if ($b->osm_ref !== null) {
-                $e = $elemente[$b->osm_ref] ?? null;
-                if ($e === null) {
-                    $notizen[] = 'Der Eintrag ist nicht mehr in OpenStreetMap – ist der Betrieb geschlossen oder umgezogen?';
-                } elseif ($b->status === Betrieb::STATUS_OFFEN) {
-                    $aenderungen = $this->uebernehmen($b, $e, null, (bool)$probe);
-                    if ($aenderungen) {
-                        $geaendert++;
-                        $this->stdout("~ {$b->name}: " . implode(', ', $aenderungen) . "\n");
+            try {
+                $notizen = [];
+                if ($b->osm_ref !== null) {
+                    $e = $elemente[$b->osm_ref] ?? null;
+                    if ($e === null) {
+                        $notizen[] = 'Der Eintrag ist nicht mehr in OpenStreetMap – ist der Betrieb geschlossen oder umgezogen?';
+                    } elseif ($b->status === Betrieb::STATUS_OFFEN) {
+                        $aenderungen = $this->uebernehmen($b, $e, null, (bool)$probe);
+                        if ($aenderungen) {
+                            $geaendert++;
+                            $this->stdout("~ {$b->name}: " . implode(', ', $aenderungen) . "\n");
+                        }
+                    } else {
+                        // Gepflegte Seite: nichts überschreiben, nur auf Abweichungen hinweisen
+                        foreach ($this->abweichungen($b, $e) as $feld => $wert) {
+                            $notizen[] = self::FELDER[$feld] . " laut OpenStreetMap: $wert";
+                        }
                     }
-                } else {
-                    // Gepflegte Seite: nichts überschreiben, nur auf Abweichungen hinweisen
-                    foreach ($this->abweichungen($b, $e) as $feld => $wert) {
-                        $notizen[] = self::FELDER[$feld] . " laut OpenStreetMap: $wert";
+                }
+                if ($b->website) {
+                    $status = null;
+                    $html = Logo::laden($b->website, 500_000, $endUrl, $status);
+                    if ($html === null && in_array($status, [403, 429], true)) {
+                        // Server antwortet, wehrt aber automatische Abrufe ab – gilt als erreichbar
+                    } elseif ($html === null) {
+                        $notizen[] = 'Die Website ' . $b->website . ' war beim Abgleich nicht erreichbar' . ($status ? " (HTTP $status)" : '') . '.';
+                    } elseif (Logo::geparkt($html)) {
+                        $notizen[] = 'Die Website ' . $b->website . ' scheint nicht mehr zum Betrieb zu gehören (Domain geparkt oder zu verkaufen).';
+                    } elseif ($endUrl && Logo::domain($endUrl) !== Logo::domain($b->website)) {
+                        $notizen[] = 'Die Website ' . $b->website . ' leitet auf ' . Logo::host($endUrl) . ' weiter – ist die Adresse noch aktuell?';
                     }
                 }
-            }
-            if ($b->website) {
-                $status = null;
-                $html = Logo::laden($b->website, 500_000, $endUrl, $status);
-                if ($html === null && in_array($status, [403, 429], true)) {
-                    // Server antwortet, wehrt aber automatische Abrufe ab – gilt als erreichbar
-                } elseif ($html === null) {
-                    $notizen[] = 'Die Website ' . $b->website . ' war beim Abgleich nicht erreichbar' . ($status ? " (HTTP $status)" : '') . '.';
-                } elseif (Logo::geparkt($html)) {
-                    $notizen[] = 'Die Website ' . $b->website . ' scheint nicht mehr zum Betrieb zu gehören (Domain geparkt oder zu verkaufen).';
-                } elseif ($endUrl && Logo::domain($endUrl) !== Logo::domain($b->website)) {
-                    $notizen[] = 'Die Website ' . $b->website . ' leitet auf ' . Logo::host($endUrl) . ' weiter – ist die Adresse noch aktuell?';
+                $hinweis = $notizen ? implode("\n", $notizen) : null;
+                if ($hinweis !== null) {
+                    $hinweise++;
+                    $this->stdout("! {$b->name}: " . str_replace("\n", ' | ', $hinweis) . "\n");
                 }
-            }
-            $hinweis = $notizen ? implode("\n", $notizen) : null;
-            if ($hinweis !== null) {
-                $hinweise++;
-                $this->stdout("! {$b->name}: " . str_replace("\n", ' | ', $hinweis) . "\n");
-            }
-            if (!$probe) {
-                $b->updateAttributes(['abgleich_hinweis' => $hinweis, 'abgleich_am' => date('Y-m-d H:i:s')]);
-                if (!$b->logo_guid && $b->website && $b->status === Betrieb::STATUS_OFFEN) {
-                    $grund = Logo::holen($b);
-                    $this->stdout($grund === null ? "+ Logo {$b->name}\n" : '');
+                if (!$probe) {
+                    $b->updateAttributes(['abgleich_hinweis' => $hinweis, 'abgleich_am' => date('Y-m-d H:i:s')]);
+                    if (!$b->logo_guid && $b->website && $b->status === Betrieb::STATUS_OFFEN) {
+                        $grund = Logo::holen($b);
+                        $this->stdout($grund === null ? "+ Logo {$b->name}\n" : '');
+                    }
                 }
+            } catch (\Throwable $ex) { // ein fehlerhafter Eintrag darf den Abgleich der übrigen nicht abbrechen
+                Yii::error($ex, 'gewerbe');
+                $this->stderr("! {$b->name}: {$ex->getMessage()}\n");
             }
         }
         // Neue Betriebe in OSM melden, aber nicht selbst anlegen (das macht gewerbe/import nach Durchsicht)
@@ -466,7 +471,7 @@ class GewerbeController extends Controller
             $werte['quelle'] = OsmQuelle::url($b->osm_ref ?? ($e['type'] . '/' . $e['id']));
             $b->updateAttributes($werte);
             $b->refresh();
-            if ($b->lat === null && $b->adresse) {
+            if ($b->adresse && ($b->lat === null || isset($werte['adresse']))) {
                 $b->updateAttributes(['lat' => round((float)$e['lat'], 6), 'lng' => round((float)$e['lon'], 6)]);
             }
         }

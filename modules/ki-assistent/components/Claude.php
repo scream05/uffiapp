@@ -75,6 +75,10 @@ class Claude implements KiModell
         if ($text === '') {
             throw new \RuntimeException('Claude lieferte keine Antwort');
         }
+        if ($message->stopReason === 'max_tokens') {
+            // Halbe Texte (z. B. Übersetzungen) nicht als fertig weitergeben oder zwischenspeichern
+            throw new \RuntimeException('Antwort von Claude abgeschnitten (Längengrenze)');
+        }
         return [$text, $in, $out];
     }
 
@@ -87,7 +91,7 @@ class Claude implements KiModell
      * @param callable|null $onText fn(string $stueck): Antwort wird gestreamt, sichtbarer Text stückweise übergeben
      * @return array [Message, Eingabe-Tokens, Ausgabe-Tokens]
      */
-    public function generate(string|array $systemPrompt, array $messages, array $tools = [], ?callable $onText = null): array
+    public function generate(string|array $systemPrompt, array $messages, array $tools = [], ?callable $onText = null, bool $nurText = false): array
     {
         $params = [
             'model' => $this->model,
@@ -100,6 +104,9 @@ class Claude implements KiModell
             // low statt medium (26.10.2026): ki-test gleich gut, etwas weniger Denken
             'outputConfig' => ['effort' => 'low'],
         ];
+        if ($tools && $nurText) {
+            $params['toolChoice'] = ['type' => 'none'];
+        }
         if ($this->runtime) {
             unset($params['cacheControl']); // die 1-Stunden-Marke am System-Prompt bleibt
         }

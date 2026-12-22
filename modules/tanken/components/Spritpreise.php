@@ -26,10 +26,10 @@ class Spritpreise
     }
 
     /**
-     * Aktuelle Daten, bei Bedarf neu abgerufen.
+     * Aktuelle Daten, bei Bedarf neu abgerufen; $warten = false: vorhandene Daten sofort liefern, Abruf im Hintergrund.
      * @return array|null ['abgerufen' => ts, 'stationen' => [...]] oder null (kein Schlüssel / noch nie geklappt / veraltet)
      */
-    public static function daten(): ?array
+    public static function daten(bool $warten = true): ?array
     {
         $m = self::modul();
         if (!$m->aktiv()) {
@@ -37,6 +37,13 @@ class Spritpreise
         }
         $daten = json_decode((string)$m->settings->get('daten'), true) ?: null;
         $alt = $daten === null || $daten['abgerufen'] < time() - $m->maxAlterMinuten * 60;
+        if ($alt && !$warten && $daten !== null) {
+            // Startseite: nicht auf die Schnittstelle warten, die nächste Ansicht zeigt die neuen Preise
+            if ((int)$m->settings->get('fehlversuch') < time() - 300 && Yii::$app->cache->add('tanken-abruf-geplant', 1, 120)) {
+                Yii::$app->queue->push(new \humhub\modules\tanken\jobs\Abruf());
+            }
+            $alt = false;
+        }
         // Nach einem Fehlschlag frühestens nach 5 Minuten erneut versuchen
         if ($alt && (int)$m->settings->get('fehlversuch') < time() - 300 && Yii::$app->mutex->acquire('tanken-abruf', 0)) {
             try {
@@ -48,6 +55,9 @@ class Spritpreise
                 } else {
                     $m->settings->set('fehlversuch', time());
                 }
+            } catch (\Throwable $e) {
+                $m->settings->set('fehlversuch', time());
+                Yii::error('Tankerkönig: ' . $e->getMessage(), 'tanken');
             } finally {
                 Yii::$app->mutex->release('tanken-abruf');
             }
@@ -77,6 +87,9 @@ class Spritpreise
         }
         $stationen = [];
         foreach ($json['stations'] as $s) {
+            if (!isset($s['id'], $s['name'], $s['lat'], $s['lng'], $s['dist'])) {
+                continue; // unvollständiger Eintrag
+            }
             $stationen[] = [
                 'id' => (string)$s['id'],
                 'name' => trim((string)$s['name']),
@@ -87,7 +100,7 @@ class Spritpreise
                 'lat' => (float)$s['lat'],
                 'lng' => (float)$s['lng'],
                 'km' => round((float)$s['dist'], 1),
-                'offen' => (bool)$s['isOpen'],
+                'offen' => !empty($s['isOpen']),
                 'e5' => is_numeric($s['e5'] ?? null) && $s['e5'] > 0 ? (float)$s['e5'] : null,
                 'e10' => is_numeric($s['e10'] ?? null) && $s['e10'] > 0 ? (float)$s['e10'] : null,
                 'diesel' => is_numeric($s['diesel'] ?? null) && $s['diesel'] > 0 ? (float)$s['diesel'] : null,

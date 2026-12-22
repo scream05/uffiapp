@@ -20,11 +20,26 @@ class Ris
         return Yii::$app->getModule('stadtrat');
     }
 
+    /** Bis zu drei Versuche; das RIS antwortet nachts gelegentlich mit 502 oder gar nicht */
     private static function get(string $pfad, array $params = []): array
+    {
+        for ($versuch = 1; ; $versuch++) {
+            try {
+                return self::abrufen($pfad, $params);
+            } catch (\RuntimeException $e) {
+                if ($versuch >= 3 || in_array($e->getCode(), [400, 401, 403, 404, 410], true)) {
+                    throw $e;
+                }
+                sleep(3 * $versuch);
+            }
+        }
+    }
+
+    private static function abrufen(string $pfad, array $params): array
     {
         $m = self::module();
         $ch = curl_init($m->api . $pfad . ($params ? '?' . http_build_query($params) : ''));
-        curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 20, CURLOPT_USERAGENT => 'uffni.app Stadtrat',
+        curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 20, CURLOPT_CONNECTTIMEOUT => 8, CURLOPT_USERAGENT => 'uffni.app Stadtrat',
             CURLOPT_HTTPHEADER => ['x-orgkey: ' . $m->orgKey, 'x-uniqueid: ' . parse_url($m->risUrl, PHP_URL_HOST) . parse_url($m->risUrl, PHP_URL_PATH),
                 'x-customname: ' . trim(parse_url($m->risUrl, PHP_URL_PATH), '/'), 'Accept: application/json']]);
         $raw = curl_exec($ch);
@@ -32,7 +47,7 @@ class Ris
         curl_close($ch);
         $d = $status === 200 ? json_decode((string)$raw, true) : null;
         if (!is_array($d)) {
-            throw new \RuntimeException("RIS $pfad: HTTP $status");
+            throw new \RuntimeException("RIS $pfad: HTTP $status", (int)$status);
         }
         return $d;
     }
@@ -83,7 +98,13 @@ class Ris
             if ($s !== null && $s->ris_stand === (string)$eintrag['opdatetime'] && $s->abgerufen_am > date('Y-m-d H:i:s', strtotime('-1 day'))) {
                 continue; // unverändert (spätestens täglich trotzdem neu, falls sich nur Texte ändern)
             }
-            $d = self::get('web/guestmeetings/' . $id);
+            try {
+                $d = self::get('web/guestmeetings/' . $id);
+            } catch (\RuntimeException $e) { // eine defekte Sitzung darf die übrigen nicht aufhalten; nächster Lauf versucht es wieder
+                Yii::warning($e->getMessage(), 'stadtrat');
+                $log[] = '! ' . $e->getMessage();
+                continue;
+            }
             usleep(300000);
             $punkte = [];
             foreach ($d['parts'] ?? [] as $teil) {
@@ -125,8 +146,18 @@ class Ris
         }
         // Im RIS gelöschte (abgesagte) künftige Sitzungen entfernen; vergangene bleiben, bis sie aus dem Zeitraum fallen
         if ($ids && !$dryRun) {
-            $weg = Sitzung::deleteAll(['and', ['not in', 'id', $ids], ['>=', 'datum', date('Y-m-d')]]);
-            $alt = Sitzung::deleteAll(['<', 'datum', date('Y-m-d', strtotime("-{$m->tageZurueck} days"))]);
+            $abgesagt = Sitzung::find()->select('id')->where(['and', ['not in', 'id', $ids], ['>=', 'datum', date('Y-m-d')]])->column();
+            $kuenftig = (int)Sitzung::find()->where(['>=', 'datum', date('Y-m-d')])->count();
+            $weg = 0;
+            if (count($abgesagt) > 2 && count($abgesagt) * 2 > $kuenftig) {
+                // Mehr als die Hälfte auf einmal weg: eher eine unvollständige Liste als lauter Absagen
+                $log[] = '! ' . count($abgesagt) . " von $kuenftig künftigen Sitzungen fehlen in der Liste – nichts entfernt";
+            } elseif ($abgesagt) {
+                $weg = Sitzung::deleteAll(['id' => $abgesagt]);
+            }
+            // Sitzungen mit Kurzfassung bleiben, sonst verlöre die Kurzfassung Titel und Datum
+            $alt = Sitzung::deleteAll(['and', ['<', 'datum', date('Y-m-d', strtotime("-{$m->tageZurueck} days"))],
+                ['not in', 'id', \humhub\modules\stadtrat\models\Kurzfassung::find()->select('sitzung_id')]]);
             if ($weg + $alt) {
                 $log[] = "entfernt: $weg abgesagt, $alt zu alt";
             }

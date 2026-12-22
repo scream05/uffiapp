@@ -25,7 +25,7 @@ class StatusController extends ContentContainerController
             throw new ForbiddenHttpException('Keine Berechtigung, den Status zu ändern.');
         }
         $content = Content::findOne(['id' => (int)$id, 'contentcontainer_id' => $this->contentContainer->contentcontainer_id,
-            'object_model' => Post::class]);
+            'object_model' => Post::class, 'state' => Content::STATE_PUBLISHED]);
         if ($content === null) {
             throw new NotFoundHttpException();
         }

@@ -22,6 +22,7 @@ Aufruf: scripts/ausflugsziele.py [--probe]   (--probe = nur zählen und Lage-Que
 """
 import html
 import json
+import math
 import os
 import re
 import subprocess
@@ -41,7 +42,10 @@ API = f'https://public-api.wordpress.com/wp/v2/sites/{SITE}/'
 QUELLE = 'Ausflugsziele Uffenheim – Freizeitideen mit der Familie rund um Uffenheim'
 ORTE = os.path.join(ROOT, 'scripts', 'ausflugsziele-orte.json')
 GEO_CACHE = os.path.join(ROOT, 'rss', 'ausflugsziele-geo.json')
-BC_DATEI = os.path.join(ROOT, 'humhub-data', 'bayerncloud', 'daten.json')
+INSTANZ = os.environ.get('INSTANZ') or ROOT  # Compose-Ordner einer Gemeinde-Instanz
+ANDERE = os.environ.get('GEMEINDE', 'uffenheim') not in ('', 'uffenheim')
+BEZUG = (49.5446, 10.2337)  # Marktplatz Uffenheim: ab hier zählen die Kilometer in den Titeln des Blogs
+BC_DATEI = os.path.join(INSTANZ, 'humhub-data', 'bayerncloud', 'daten.json')
 OUT_CONTAINER = '/data/bayerncloud/ausflugsziele.json'
 UA = 'UffiApp-Ausflugsziele/1.0 (uffni.app)'
 MAX_KM = 60
@@ -132,8 +136,13 @@ def nominatim(q, cache):
         return cache['osm:' + q]
     url = 'https://nominatim.openstreetmap.org/search?' + urllib.parse.urlencode(
         {'q': q, 'format': 'jsonv2', 'limit': 3, 'countrycodes': 'de'})
-    d, _ = holen(url, 1)
-    time.sleep(1.2)
+    try:
+        d, _ = holen(url, 1)
+    except Exception as e:  # Dienst gestört: nicht merken, nächstes Mal erneut; die übrigen Einträge gehen weiter
+        print(f'Nominatim: {e}', file=sys.stderr)
+        return []
+    finally:
+        time.sleep(1.2)
     cache['osm:' + q] = [[float(x['lat']), float(x['lon']), x.get('display_name', '')[:80]] for x in d]
     return cache['osm:' + q]
 
@@ -143,6 +152,8 @@ def passt(lat, lng, fahrt_km):
     k = km(lat, lng)
     if k > MAX_KM:
         return False
+    if ANDERE:
+        k = math.hypot((lat - BEZUG[0]) * 111.3, (lng - BEZUG[1]) * 111.3 * math.cos(math.radians(BEZUG[0])))
     return fahrt_km is None or (0.4 * fahrt_km - 2 <= k <= fahrt_km + 3)
 
 
@@ -264,7 +275,7 @@ def main():
             'lat': round(lat, 6),
             'lng': round(lng, 6),
             'km': km(lat, lng),
-            'fahrt_km': fahrt,
+            'fahrt_km': None if ANDERE else fahrt,  # Fahrstrecke gilt ab Uffenheim
             'lage_genau': genau,
             'lage_hinweis': hinweis,
             'merkmale': kategorien,
@@ -295,7 +306,7 @@ def main():
                          'eintraege': liste}, ensure_ascii=False, separators=(',', ':'))
     subprocess.run(['docker', 'compose', 'exec', '-T', '-u', 'www-data', 'humhub', 'sh', '-c',
                     f'mkdir -p {os.path.dirname(OUT_CONTAINER)} && cat > {OUT_CONTAINER}.neu && mv {OUT_CONTAINER}.neu {OUT_CONTAINER}'],
-                   input=inhalt.encode("utf-8"), cwd=os.environ.get("INSTANZ") or ROOT, check=True)  # INSTANZ: Compose-Ordner einer Gemeinde-Instanz
+                   input=inhalt.encode("utf-8"), cwd=INSTANZ, check=True)
     print(f'{stamp}: {len(liste)} Einträge {rubriken} ({info})')
 
 

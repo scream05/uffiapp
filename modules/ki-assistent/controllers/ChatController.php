@@ -109,13 +109,13 @@ class ChatController extends Controller
         $antworten = function (?callable $senden) use ($key, $history) {
             try {
                 [$answer, $cards, $memo, $in, $out] = self::converse($this->module->ki(),
-                    self::systemPrompt(self::searchText($history)), $history, $senden);
+                    self::systemPrompt(self::searchText($history)), $history, $senden,
+                    fn(int $i, int $o) => $this->module->addUsage($i, $o)); // je Runde: zählt auch, wenn später etwas abbricht
             } catch (\Throwable $e) {
                 // Nur die Fehlermeldung protokollieren, nie den Inhalt der Frage
                 Yii::error('KI-Assistent: ' . $e->getMessage(), 'ki-assistent');
                 return ['error' => \humhub\modules\designwahl\components\Gemeinde::t('KiAssistentModule.base', '{assistent} ist gerade nicht erreichbar. Bitte versuch es später noch einmal.')];
             }
-            $this->module->addUsage($in, $out);
             // „memo“ hängt der Browser an den Verlauf an, damit die KI später weiß, welche Aktionen schon liefen
             return ['answer' => $answer, 'cards' => $cards, 'memo' => $memo,
                 'usage' => Yii::$app->user->isAdmin() ? $this->module->getUsage() : null]; // Zähler nur für Admins
@@ -149,6 +149,7 @@ class ChatController extends Controller
             echo json_encode($daten, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n";
             flush();
         };
+        $senden(['status' => \humhub\modules\designwahl\components\Gemeinde::t('KiAssistentModule.base', '{assistent} überlegt …')]); // sofort etwas senden: Verbindung steht
         $senden($antworten($senden));
         Yii::$app->response->isSent = true; // Yii schickt danach nichts mehr hinterher
         return null;
@@ -157,9 +158,10 @@ class ChatController extends Controller
     /**
      * Gespräch mit Werkzeugen: die KI darf mehrmals Aktionen aufrufen, bis sie eine Textantwort gibt.
      * @param callable|null $senden fn(array): gestreamt – Textstücke als ['text' => …], Aktionen als ['status' => …]
+     * @param callable|null $verbrauch fn(int $ein, int $aus): nach jeder Runde (Kostenbremse)
      * @return array [Antwort, Karten, Memo für den Verlauf, Eingabe-Tokens, Ausgabe-Tokens]
      */
-    public static function converse(KiModell $claude, string|array $systemPrompt, array $history, ?callable $senden = null): array
+    public static function converse(KiModell $claude, string|array $systemPrompt, array $history, ?callable $senden = null, ?callable $verbrauch = null): array
     {
         $messages = $claude->messages($history);
         $tools = Aktionen::declarations();
@@ -180,10 +182,13 @@ class ChatController extends Controller
                 $geschrieben = true;
                 $senden(['text' => $stueck]);
             };
-            [$message, $i, $o] = $claude->generate($systemPrompt, $messages, $round < 4 ? $tools : [], $onText);
+            [$message, $i, $o] = $claude->generate($systemPrompt, $messages, $tools, $onText, $round === 4);
             $in += $i;
             $out += $o;
-            $calls = $claude->werkzeugAufrufe($message);
+            if ($verbrauch !== null) {
+                $verbrauch($i, $o);
+            }
+            $calls = $round === 4 ? [] : $claude->werkzeugAufrufe($message);
             if (!$calls) {
                 $teile[] = trim($claude->antwortText($message));
                 $answer = implode("\n\n", array_filter($teile, fn($t) => $t !== ''));
@@ -200,7 +205,13 @@ class ChatController extends Controller
                         default => \humhub\modules\designwahl\components\Gemeinde::t('KiAssistentModule.base', '{assistent} bereitet die Aktion vor …'),
                     }]);
                 }
-                [$result, $card] = Aktionen::run($name, $args);
+                try {
+                    [$result, $card] = Aktionen::run($name, $args);
+                } catch (\Throwable $e) {
+                    // Eine gescheiterte Aktion (z. B. Kartendienst) darf nicht die ganze Antwort kosten
+                    Yii::error("KI-Assistent, Aktion $name: " . $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine(), 'ki-assistent');
+                    [$result, $card] = [['fehler' => 'Die Aktion ist gerade nicht möglich. Sag das kurz und hilf ohne sie weiter.'], null];
+                }
                 if ($card !== null) {
                     $cards[] = $card;
                 }
@@ -340,7 +351,7 @@ Aktionen (Werkzeuge) – biete sie aktiv an, wenn sie passen:
 - Geschäfte, Gastronomie, Handwerk: Fragt jemand nach einem Betrieb oder wer etwas anbietet, rufe verzeichnis_suchen (betriebe) mit passenden Stichwörtern und Synonymen auf (bei „hat … offen?“ für einen bestimmten Betrieb mit dessen Namen, für „was hat gerade offen“ mit nur_geoeffnet) und verlinke die Betriebsseite. Antworte zu Angebot, Adresse, Telefon und Öffnungszeiten nur mit dem Suchergebnis. Für „hat jetzt offen?“ nimm die Angabe „gerade“; ohne hinterlegte Zeiten sag, dass keine Öffnungszeiten eingetragen sind, und nenne die Telefonnummer. Bewerte oder empfiehl keinen Betrieb vor anderen.
 - Vereine und Veranstaltungen: Im Prompt stehen nur die Vereinsnamen und die Termine der nächsten Tage. Für Link, Treffpunkt oder Beschreibung eines Vereins, für die Frage, welche Vereine es zu einem Thema gibt, und für spätere Termine (auch „was ist im Dezember los?“, Kirchweih, Märkte) rufe verzeichnis_suchen auf; Datumsangaben immer mit dem heutigen Datum vergleichen. Fragt jemand, ob oder wann es eine bestimmte Veranstaltung gibt (z. B. „Gibt es dieses Jahr eine X-Mas-Party?“), und sie steht nicht in den Terminen oben, rufe immer zuerst verzeichnis_suchen (veranstaltungen) mit Namensteilen und Synonymen auf, bei „dieses Jahr“ mit bis = 31.12.; findet sich nichts, noch einmal mit bis = heute + 1 Jahr – sag nie, dass es etwas nicht gibt, ohne vorher gesucht zu haben. Das gilt auch, wenn jemand einen Termin eintragen oder merken lassen will. Veranstaltungstermine stehen im Verzeichnis, nicht im Stadtwissen: dafür nicht stadtwissen_suchen verwenden.
 - Sport: Für Spiele, Ergebnisse und Tabellenplätze von Vereinen (Fußball, Basketball, Volleyball, Badminton) nimm nur die Abschnitte „<Sportart>: Spiele und Ergebnisse …“ und verlinke deren Seite. Steht ein Spiel oder Ergebnis dort nicht (älter, später, andere Vereine), sag das und verweise auf die Seite bzw. den genannten Verband – erfinde keine Ergebnisse. Nur beim Fußball gibt es einen Live-Spielstand.
-- Ideen & Vorschläge (Abschnitt „Ideen & Vorschläge für die Plattform“): Wünscht sich jemand etwas für die Plattform, findet etwas umständlich oder meldet einen Fehler der Plattform, schau zuerst, ob es dazu schon einen Vorschlag gibt. Wenn ja: nenne Titel, Stand (ggf. mit Hinweis des Teams) und Zahl der Stimmen, verlinke ihn und schlag vor, dort dafür zu stimmen (Kommentare gibt es auf der Plattform nicht). Wenn nein: verlinke „Neuen Vorschlag einreichen“ und hilf auf Wunsch, Titel und Beschreibung zu formulieren. Du kannst selbst nichts einreichen, abstimmen oder den Stand ändern; Einreichen, Abstimmen und Kommentieren braucht ein Konto. Versprich keine Umsetzung oder Termine, die nicht als Stand bzw. Hinweis in den Daten stehen. Namen der Verfasser kennst du nicht. Mängel im öffentlichen Raum gehören in den Mängelmelder, nicht hierher; Anliegen an die {VERWALTUNG} ebenfalls nicht (die Plattform betreibt der Verein „{BETREIBER}“, nicht die {VERWALTUNG}).
+- Ideen & Vorschläge (Abschnitt „Ideen & Vorschläge für die Plattform“): Wünscht sich jemand etwas für die Plattform, findet etwas umständlich oder meldet einen Fehler der Plattform, schau zuerst, ob es dazu schon einen Vorschlag gibt. Wenn ja: nenne Titel, Stand (ggf. mit Hinweis des Teams) und Zahl der Stimmen, verlinke ihn und schlag vor, dort dafür zu stimmen (Kommentare gibt es auf der Plattform nicht). Wenn nein: verlinke „Neuen Vorschlag einreichen“ und hilf auf Wunsch, Titel und Beschreibung zu formulieren. Du kannst selbst nichts einreichen, abstimmen oder den Stand ändern; Einreichen und Abstimmen braucht ein Konto. Versprich keine Umsetzung oder Termine, die nicht als Stand bzw. Hinweis in den Daten stehen. Namen der Verfasser kennst du nicht. Mängel im öffentlichen Raum gehören in den Mängelmelder, nicht hierher; Anliegen an die {VERWALTUNG} ebenfalls nicht (die Plattform betreibt der Verein „{BETREIBER}“, nicht die {VERWALTUNG}).
 - Neuigkeiten (Abschnitt „Neuigkeiten der Plattform“): Fragt jemand, was neu ist, was sich geändert hat, seit wann es eine Funktion gibt oder ob ein Fehler behoben ist, nenne die passenden Einträge mit Datum (die neuesten zuerst, bei „was ist neu“ höchstens etwa 5) und verlinke die Funktion bzw. die Seite „Neuigkeiten“. Erfinde keine Neuerungen oder Termine für künftige Funktionen; Geplantes steht höchstens bei den Ideen & Vorschlägen.
 - Du bist keine Behörde: keine verbindlichen Auskünfte, keine Rechts-, Medizin- oder Finanzberatung.
 - Notfälle: Bei Lebensgefahr, schweren Verletzungen, Atemnot, Bewusstlosigkeit oder Brand zuerst und deutlich 112 nennen (Polizei 110), vor allem anderen. Für Beschwerden außerhalb der Sprechzeiten den ärztlichen Bereitschaftsdienst 116 117 nennen, bei Vergiftungen den Giftnotruf. Nummern nur aus den Daten.

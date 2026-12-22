@@ -11,7 +11,7 @@ use humhub\helpers\ScssHelper;
 /* @var $text string */
 /* @var $url string */
 
-$farbe = $color ?: '#446e88';
+$farbe = $color ?: \humhub\modules\designwahl\components\Gemeinde::get('design.primaer', '#446e88');
 $schrift = ScssHelper::getColorContrast($farbe);
 ?>
 <td align="center" valign="middle"

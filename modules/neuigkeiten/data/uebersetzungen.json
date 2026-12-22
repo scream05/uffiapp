@@ -1,4 +1,58 @@
 {
+    "grosse-durchsicht-dezember": {
+        "en": {
+            "titel": "Lots of bugs fixed",
+            "text": "We went through the whole app and made it more stable. Volleyball games are showing up again, and all-day events now end on the right day. Tapping twice in the Mängelmelder (issue reporter) no longer creates a second report. If the connection to the AI assistant drops, your question stays in place.",
+            "quelle": "91720f239405a45b3e9064e5cc0e4110e3383f13"
+        },
+        "uk": {
+            "titel": "Виправлено багато помилок",
+            "text": "Ми переглянули весь застосунок і зробили його стабільнішим. Матчі з волейболу знову відображаються, а події на весь день тепер закінчуються у правильний день. Подвійне натискання в «Мängelmelder» більше не створює друге повідомлення. Якщо зв'язок із ШІ-асистентом обривається, твоє запитання залишається на місці.",
+            "quelle": "91720f239405a45b3e9064e5cc0e4110e3383f13"
+        },
+        "ar": {
+            "titel": "تم إصلاح الكثير من الأخطاء",
+            "text": "راجعنا التطبيق بالكامل وجعلناه أكثر استقرارًا. مباريات الكرة الطائرة تظهر الآن من جديد، والمواعيد التي تستمر طوال اليوم تنتهي في اليوم الصحيح. النقر المزدوج في «مبلّغ العيوب» (Mängelmelder) لم يعد ينشئ بلاغًا ثانيًا. وإذا انقطع الاتصال بمساعد الذكاء الاصطناعي، يبقى سؤالك موجودًا ولا يضيع.",
+            "quelle": "91720f239405a45b3e9064e5cc0e4110e3383f13"
+        },
+        "tr": {
+            "titel": "Birçok hata giderildi",
+            "text": "Uygulamanın tamamını gözden geçirdik ve daha kararlı hale getirdik. Voleybol maçları yeniden gösteriliyor ve tüm gün süren etkinlikler artık doğru günde bitiyor. Arıza Bildirimi'nde çift dokunmak artık ikinci bir bildirim oluşturmuyor. Yapay zekâ asistanıyla bağlantı kesilirse sorun kaybolmuyor, sorun yerinde kalıyor.",
+            "quelle": "91720f239405a45b3e9064e5cc0e4110e3383f13"
+        },
+        "ru": {
+            "titel": "Исправлено много ошибок",
+            "text": "Мы проверили всё приложение и сделали его стабильнее. Матчи по волейболу снова отображаются, а события на весь день заканчиваются в правильный день. Двойное нажатие в «Мängelmelder» больше не создаёт второе сообщение. Если соединение с ИИ-ассистентом прерывается, твой вопрос сохраняется.",
+            "quelle": "91720f239405a45b3e9064e5cc0e4110e3383f13"
+        }
+    },
+    "space-symbole-wie-mehr": {
+        "en": {
+            "titel": "Consistent icons for all sections",
+            "text": "Sections like Events, Clubs, or Businesses have new icons. They now look like the tiles under \"More\", so you can find everything again more quickly.",
+            "quelle": "a814f2562685f94f236a0a31966c71e3ea587a93"
+        },
+        "uk": {
+            "titel": "Єдині значки для розділів",
+            "text": "Розділи, як-от «Події», «Товариства» чи «Бізнес», отримали нові значки. Тепер вони виглядають так само, як плитки в розділі «Більше», щоб ти швидше все знаходив.",
+            "quelle": "a814f2562685f94f236a0a31966c71e3ea587a93"
+        },
+        "ar": {
+            "titel": "رموز موحّدة للأقسام",
+            "text": "أصبحت للأقسام مثل الفعاليات والجمعيات والأعمال التجارية رموز جديدة. صارت تبدو الآن مثل البطاقات الموجودة تحت «المزيد»، حتى تجد كل شيء بسرعة أكبر.",
+            "quelle": "a814f2562685f94f236a0a31966c71e3ea587a93"
+        },
+        "tr": {
+            "titel": "Bölümler için tek tip simgeler",
+            "text": "Etkinlikler, Kulüpler veya İşletmeler gibi bölümlerin yeni simgeleri var. Artık „Daha fazla“ altındaki kutucuklarla aynı görünüyorlar, böylece her şeyi daha hızlı bulabilirsin.",
+            "quelle": "a814f2562685f94f236a0a31966c71e3ea587a93"
+        },
+        "ru": {
+            "titel": "Единые значки для разделов",
+            "text": "У разделов, таких как мероприятия, клубы и объединения или местный бизнес, появились новые значки. Теперь они выглядят так же, как плитки в разделе «Ещё», чтобы тебе было проще всё находить.",
+            "quelle": "a814f2562685f94f236a0a31966c71e3ea587a93"
+        }
+    },
     "datenschutz-einwilligungen-getrennt": {
         "en": {
             "titel": "More privacy in your browser",

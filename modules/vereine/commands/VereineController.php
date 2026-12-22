@@ -46,7 +46,23 @@ class VereineController extends Controller
         return ExitCode::OK;
     }
 
+    /** Tagesabgleich und Nachtrag schreiben dieselben Tabellen: nie gleichzeitig */
+    private const SPERRE = 'vereine-abgleich';
+
     public function actionSpiele()
+    {
+        if (!Yii::$app->mutex->acquire(self::SPERRE, 600)) {
+            $this->stderr(date('Y-m-d H:i:s') . " ! Abgleich läuft noch, übersprungen\n");
+            return ExitCode::TEMPFAIL;
+        }
+        try {
+            return $this->spiele();
+        } finally {
+            Yii::$app->mutex->release(self::SPERRE);
+        }
+    }
+
+    private function spiele(): int
     {
         $fehler = false;
         foreach (Verein::find()->where(['not', ['bfv_id' => null]])->all() as $verein) {
@@ -63,6 +79,18 @@ class VereineController extends Controller
     }
 
     public function actionNachtrag()
+    {
+        if (!Yii::$app->mutex->acquire(self::SPERRE, 0)) {
+            return ExitCode::OK; // Tagesabgleich läuft und holt dieselben Ergebnisse
+        }
+        try {
+            return $this->nachtrag();
+        } finally {
+            Yii::$app->mutex->release(self::SPERRE);
+        }
+    }
+
+    private function nachtrag(): int
     {
         // Fußball holt live() selbst nach; hier nur DBB, BVV, BBV (sonst stünde das Ergebnis erst am nächsten Morgen da)
         $vereinIds = [];

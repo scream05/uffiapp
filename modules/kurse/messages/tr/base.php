@@ -147,6 +147,7 @@ return [
     'Kosten' => 'Ücret',
     'Kurs' => 'Kurs',
     'Kurs abgesagt' => 'Kurs iptal edildi',
+    'Nicht per Mail erreicht, bitte anrufen: {namen}' => 'E-posta ile ulaşılamadı, lütfen arayın: {namen}',
     'Kurs abgesagt. Verschickte Mails: {n}' => 'Kurs iptal edildi. Gönderilen e-postalar: {n}',
     'Kurs abgesagt: {kurs}' => 'Kurs iptal edildi: {kurs}',
     'Kurs absagen und Eltern informieren' => 'Kursu iptal et ve velilere bilgi ver',

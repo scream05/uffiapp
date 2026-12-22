@@ -66,7 +66,19 @@ if [ "${1:-}" = uebersetzungen ]; then
   echo "Übersetzungen: $(cd design/messages && find . -name '*.php' | sed 's|^\./||' | tr '\n' ' ')"
   exit 0
 fi
-# Nur ein Lauf gleichzeitig (Cron + manuell), sonst geht die gesicherte console.php verloren
+# Störungsmeldung an den Admin: ohne Sperre und ohne Dateien zu kopieren – sie muss auch gehen, während ein anderer Lauf
+# (Import, Übersetzung) die Sperre hält; die Aufrufer brechen nach 1–3 Minuten ab
+if [ "${1:-}" = admin-hinweis ]; then
+  T=/tmp/hinweis-$$
+  trap 'docker compose exec -T humhub rm -rf "$T"' EXIT
+  docker compose exec -T -u www-data humhub sh -c "umask 077; mkdir $T && cat > $T/SetupController.php" < scripts/SetupController.php
+  echo "<?php spl_autoload_register(static function (\$k) { if (\$k === 'SetupController') { require_once '$T/SetupController.php'; } });" \
+    | docker compose exec -T -u www-data humhub sh -c "cat > $T/laden.php"
+  docker compose exec -T -u www-data -e HUMHUB_CLI_CONFIG__CONTROLLER_MAP__SETUP=SetupController humhub \
+    php -d auto_prepend_file="$T/laden.php" /app/bin/yii setup/admin-hinweis "${@:2}"
+  exit
+fi
+# Nur ein Lauf gleichzeitig (Cron + manuell): alle Läufe teilen sich /tmp/SetupController.php, /tmp/legal und /tmp/design
 exec 9>/tmp/humhub-run-setup${INSTANZ:+-$(basename "$INSTANZ")}.lock
 flock -w 300 9
 C=$(docker compose ps -q humhub)
@@ -81,11 +93,19 @@ G=$(docker compose exec -T humhub printenv GEMEINDE 2>/dev/null | tr -d '\r' || 
 for f in wappen.svg wappen.png; do
   if [ -f "modules/designwahl/gemeinden/$G/$f" ]; then docker cp "modules/designwahl/gemeinden/$G/$f" "$C":/tmp/design/$f; fi
 done
-docker compose exec -T humhub sh -c '
-  cp /data/config/console.php /tmp/console.php.orig
-  printf "<?php\nrequire_once \"/tmp/SetupController.php\";\nreturn [\"controllerMap\" => [\"setup\" => \"SetupController\"]];\n" > /data/config/console.php
-'
-# Zusätzlich /app/runtime zurück an www-data: Cache-Dateien, die ein Befehl als root angelegt hat,
+# SetupController ohne Eingriff in /data/config/console.php laden: Registrierung per Umgebungsvariable (HUMHUB_CLI_CONFIG__…),
+# Klasse per auto_prepend_file. Früher wurde console.php für die Dauer des Laufs ausgetauscht – brach der Lauf hart ab oder
+# startete der Container dabei neu, fehlte /tmp/SetupController.php und jeder Konsolenbefehl (Cron, Queue) wäre gescheitert.
+docker compose exec -T humhub sh -c 'cat > /tmp/setup-laden.php' <<'PHP'
+<?php
+spl_autoload_register(static function ($k) {
+    if ($k === 'SetupController') {
+        require_once '/tmp/SetupController.php';
+    }
+});
+PHP
+# /app/runtime zurück an www-data: Cache-Dateien, die ein Befehl als root angelegt hat,
 # kann HumHub nicht überschreiben und liest dann veraltete Werte (am 17.10.2026: 2FA-Code galt sofort als abgelaufen)
-trap 'docker compose exec -T humhub sh -c "cp /tmp/console.php.orig /data/config/console.php && chown www-data:www-data /data/config/console.php; chown -R www-data:www-data /app/runtime"' EXIT
-docker compose exec -T -u www-data ${KI_TEST_ENV:+-e "$KI_TEST_ENV"} humhub /app/yii "setup/$1" "${@:2}"
+trap 'docker compose exec -T humhub chown -R www-data:www-data /app/runtime' EXIT
+docker compose exec -T -u www-data -e HUMHUB_CLI_CONFIG__CONTROLLER_MAP__SETUP=SetupController ${KI_TEST_ENV:+-e "$KI_TEST_ENV"} humhub \
+  php -d auto_prepend_file=/tmp/setup-laden.php /app/bin/yii "setup/$1" "${@:2}"

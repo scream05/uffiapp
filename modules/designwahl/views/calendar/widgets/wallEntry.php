@@ -42,7 +42,7 @@ $dnUrl = Url::to($calendarEntry->getUrl(), true);
 $dnOrt = $calendarEntry->online ? '' : trim((string)$calendarEntry->location);
 $dnUtc = fn(DateTimeInterface $d) => (clone $d)->setTimezone(new DateTimeZone('UTC'))->format('Ymd\THis\Z');
 if ($calendarEntry->isAllDay()) {
-    $dnGoogleZeit = $calendarEntry->getStartDateTime()->format('Ymd') . '/' . $calendarEntry->getEndDateTime()->modify('+1 day')->format('Ymd');
+    $dnGoogleZeit = $calendarEntry->getStartDateTime()->format('Ymd') . '/' . max($calendarEntry->getEndDateTime(), $calendarEntry->getStartDateTime()->modify('+1 day'))->format('Ymd'); // Ende = Folgetag, wie Google es erwartet
 } else {
     $dnGoogleZeit = $dnUtc($calendarEntry->getStartDateTime()) . '/' . $dnUtc($calendarEntry->getEndDateTime());
 }

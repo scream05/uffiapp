@@ -21,6 +21,40 @@ class Kasse
         return (int)$this->verein->space->id;
     }
 
+    /**
+     * Mehrere Schritte als Einheit: Kasse des Vereins sperren (auch gegen Doppelklick), bei Fehlertext alles zurücknehmen.
+     * Der Stand der beteiligten Datensätze muss in $f neu gelesen werden (refresh).
+     */
+    private function alsEinheit(callable $f): mixed
+    {
+        $tx = Yii::$app->db->beginTransaction();
+        try {
+            Yii::$app->db->createCommand('SELECT id FROM space WHERE id = :s FOR UPDATE', [':s' => $this->sid()])->execute();
+            $r = $f();
+            is_string($r) ? $tx->rollBack() : $tx->commit();
+            return $r;
+        } catch (\Throwable $e) {
+            $tx->rollBack();
+            Yii::error($e, 'vereinsverwaltung');
+            return 'Das konnte nicht gespeichert werden. Es wurde nichts geändert.';
+        }
+    }
+
+    /** Geld zwischen Bank und Barkasse: beide Buchungen oder keine. @return Buchung[]|string */
+    public function umbuchen(string $datum, string $von, int $betrag): array|string
+    {
+        return $this->alsEinheit(function () use ($datum, $von, $betrag) {
+            $text = $von === 'bank' ? 'Barabhebung für die Kasse' : 'Bareinzahlung auf das Bankkonto';
+            $d = ['datum' => $datum, 'sphaere' => 'transit', 'kategorie' => 'transit'];
+            $a = $this->buchen($d + ['konto' => $von, 'betrag' => -$betrag, 'text' => $text]);
+            if (!$a instanceof Buchung) {
+                return $a;
+            }
+            $b = $this->buchen($d + ['konto' => $von === 'bank' ? 'bar' : 'bank', 'betrag' => $betrag, 'text' => $text . ' (Gegenbuchung ' . $a->beleg_nr . ')']);
+            return $b instanceof Buchung ? [$a, $b] : $b;
+        });
+    }
+
     /** Neue Buchung (eigene Transaktion + Sperre für die laufende Belegnummer). Gibt Fehlertext oder Buchung zurück. */
     public function buchen(array $d): Buchung|string
     {
@@ -78,6 +112,11 @@ class Kasse
 
     public function stornieren(Buchung $b, string $grund): Buchung|string
     {
+        return $this->alsEinheit(fn() => $b->refresh() ? $this->storno($b, $grund) : 'Diese Buchung gibt es nicht mehr.');
+    }
+
+    private function storno(Buchung $b, string $grund): Buchung|string
+    {
         if ($b->storniert_durch || $b->storno_von) {
             return 'Diese Buchung ist schon storniert bzw. selbst ein Storno.';
         }
@@ -94,9 +133,16 @@ class Kasse
         if ($s instanceof Buchung) {
             $b->storniert_durch = $s->id;
             $b->save(false);
+            // Sammelbuchung eines Einzugs: Der Einzug ist wieder „vorbereitet“ und kann richtig gebucht oder verworfen werden
+            $einzug = Lastschrift::findOne(['buchung_id' => $b->id, 'space_id' => $this->sid()]);
+            if ($einzug) {
+                $einzug->status = 'vorbereitet';
+                $einzug->buchung_id = null;
+                $einzug->save(false);
+            }
             // Beitrag, der an dieser Buchung hing, ist wieder offen
             foreach (Forderung::find()->where(['buchung_id' => $b->id])->all() as $f) {
-                $f->status = 'offen';
+                $f->status = $einzug ? 'lastschrift' : 'offen';
                 $f->bezahlt_am = null;
                 $f->buchung_id = null;
                 $f->updated_at = date('Y-m-d H:i:s');
@@ -198,6 +244,11 @@ class Kasse
     /** Zahlungseingang (Überweisung/bar) für einen Beitrag buchen */
     public function zahlungErfassen(Forderung $f, string $datum, string $konto): Buchung|string
     {
+        return $this->alsEinheit(fn() => $f->refresh() ? $this->zahlung($f, $datum, $konto) : 'Diesen Beitrag gibt es nicht mehr.');
+    }
+
+    private function zahlung(Forderung $f, string $datum, string $konto): Buchung|string
+    {
         if (!in_array($f->status, ['offen'], true)) {
             return 'Dieser Beitrag ist nicht offen.';
         }
@@ -219,6 +270,11 @@ class Kasse
 
     /** Lastschrift-Sammler nach Gutschrift auf dem Konto als eine Sammelbuchung erfassen */
     public function lastschriftGebucht(Lastschrift $l, string $datum): Buchung|string
+    {
+        return $this->alsEinheit(fn() => $l->refresh() ? $this->einzugBuchen($l, $datum) : 'Diesen Einzug gibt es nicht mehr.');
+    }
+
+    private function einzugBuchen(Lastschrift $l, string $datum): Buchung|string
     {
         if ($l->status !== 'vorbereitet') {
             return 'Dieser Einzug ist schon erledigt.';
@@ -255,6 +311,11 @@ class Kasse
     /** Rücklastschrift: Beitrag wieder offen, Betrag (und Bankgebühr) als Ausgabe */
     public function ruecklastschrift(Forderung $f, string $datum, int $gebuehr): string|null
     {
+        return $this->alsEinheit(fn() => $f->refresh() ? $this->ruecklauf($f, $datum, $gebuehr) : 'Diesen Beitrag gibt es nicht mehr.');
+    }
+
+    private function ruecklauf(Forderung $f, string $datum, int $gebuehr): string|null
+    {
         if ($f->status !== 'bezahlt' || !$f->lastschrift_id) {
             return 'Nur bezahlte Beiträge aus einem Lastschrifteinzug können zurückgehen.';
         }
@@ -268,10 +329,13 @@ class Kasse
             return $b;
         }
         if ($gebuehr > 0) {
-            $this->buchen([
+            $g = $this->buchen([
                 'datum' => $datum, 'konto' => 'bank', 'betrag' => -$gebuehr,
                 'text' => 'Bankgebühr Rücklastschrift Nr. ' . $m->nr, 'sphaere' => 'ideell', 'kategorie' => 'gebuehren', 'mitglied_id' => $m->id,
             ]);
+            if (!$g instanceof Buchung) {
+                return $g;
+            }
         }
         $f->status = 'offen';
         $f->bezahlt_am = null;

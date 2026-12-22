@@ -147,6 +147,7 @@ return [
     'Kosten' => 'Стоимость',
     'Kurs' => 'Курс',
     'Kurs abgesagt' => 'Курс отменён',
+    'Nicht per Mail erreicht, bitte anrufen: {namen}' => 'Не удалось связаться по электронной почте, пожалуйста, позвоните: {namen}',
     'Kurs abgesagt. Verschickte Mails: {n}' => 'Курс отменён. Отправлено писем: {n}',
     'Kurs abgesagt: {kurs}' => 'Курс отменён: {kurs}',
     'Kurs absagen und Eltern informieren' => 'Отменить курс и сообщить родителям',

@@ -162,7 +162,10 @@ class Freigabe
 
             $veroeffentlichen = in_array($state, [Content::STATE_PUBLISHED, Content::STATE_SCHEDULED], true)
                 && ($neu || $c->isAttributeChanged('state', false));
-            $bearbeitet = !$neu && $state === Content::STATE_PUBLISHED && !empty(self::$bearbeitet[$c->id]);
+            // Aus „nur Mitglieder“ wird „öffentlich“: auch das ist eine Veröffentlichung
+            $oeffentlich = !$neu && $state === Content::STATE_PUBLISHED && (int)$c->visibility === Content::VISIBILITY_PUBLIC
+                && $c->isAttributeChanged('visibility', false);
+            $bearbeitet = !$neu && $state === Content::STATE_PUBLISHED && (!empty(self::$bearbeitet[$c->id]) || $oeffentlich);
             unset(self::$bearbeitet[$c->id]);
             if (!$veroeffentlichen && !$bearbeitet) {
                 return;
@@ -182,6 +185,23 @@ class Freigabe
             $c->visibility = Content::VISIBILITY_PRIVATE;
         } catch (\Throwable $e) {
             Yii::error($e, 'stadtrat');
+        }
+    }
+
+    /**
+     * MoveContentForm nach der Prüfung: Verschieben speichert ohne die Ereignisse oben, ein fertiger Beitrag käme so
+     * ohne Freigabe in den Rathaus-Space. Wer Freigabe braucht, muss den Beitrag dort neu anlegen.
+     */
+    public static function onVerschieben($event)
+    {
+        $form = $event->sender;
+        if (!self::aktiv() || ($user = self::handelnder()) === null) {
+            return;
+        }
+        $ziel = $form->getTargetContainer();
+        $space = $ziel ? self::space($ziel) : null;
+        if ($space !== null && self::brauchtFreigabe($user, $space)) {
+            $form->addError('target', 'Beiträge für „' . $space->name . '“ brauchen eine Freigabe. Bitte lege den Beitrag dort neu an.');
         }
     }
 

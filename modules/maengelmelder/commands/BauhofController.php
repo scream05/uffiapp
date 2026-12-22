@@ -201,8 +201,7 @@ class BauhofController extends Controller
         // Nachrichten mit der meldenden Person: mit derselben Frist wie die Kontaktdaten
         foreach (BauhofNachricht::find()->where(['buerger' => 1, 'content_id' => MaengelStatus::find()->select('content_id')
             ->where(['status' => MaengelStatus::CLOSED])->andWhere(['<', 'updated_at', $kontaktFrist])])->each() as $msg) {
-            $msg->delete();
-            $n++;
+            $n += $this->loesche("Nachricht {$msg->id}", fn() => $msg->delete());
         }
         $k = MaengelKontakt::deleteAll(['or',
             ['content_id' => MaengelStatus::find()->select('content_id')->where(['status' => MaengelStatus::CLOSED])
@@ -213,8 +212,7 @@ class BauhofController extends Controller
         $hoechst = date('Y-m-d H:i:s', time() - $this->module()->kontaktHoechstTage * 86400);
         $uralt = Content::find()->select('id')->where(['<', 'created_at', $hoechst]);
         foreach (BauhofNachricht::find()->where(['buerger' => 1, 'content_id' => $uralt])->each() as $msg) {
-            $msg->delete();
-            $n++;
+            $n += $this->loesche("Nachricht {$msg->id}", fn() => $msg->delete());
         }
         $k += MaengelKontakt::deleteAll(['content_id' => $uralt]);
         // Nie geprüfte Gastmeldungen (Entwürfe des Gast-Kontos) samt Fotos und Kontaktdaten löschen
@@ -225,14 +223,26 @@ class BauhofController extends Controller
                 'object_model' => \humhub\modules\post\models\Post::class])
                          ->andWhere(['<', 'created_at', date('Y-m-d H:i:s', time() - $this->module()->gastEntwurfTage * 86400)])->all() as $c) {
                 MaengelKontakt::deleteAll(['content_id' => $c->id]);
-                $c->getModel()?->hardDelete();
-                $g++;
+                $g += $this->loesche("Gastmeldung {$c->id}", fn() => $c->getModel()?->hardDelete());
             }
         }
         if ($n || $f || $k || $g) {
             $this->stdout(date('Y-m-d H:i:s') . ": $n Nachrichten, $f verwaiste Dateien, $k Kontaktdaten, $g ungeprüfte Gastmeldungen gelöscht\n");
         }
         return ExitCode::OK;
+    }
+
+    /** Löschfristen: Ein Datensatz mit Fehler darf die übrigen nicht aufhalten (nächster Lauf versucht ihn wieder) */
+    private function loesche(string $was, callable $f): int
+    {
+        try {
+            $f();
+            return 1;
+        } catch (\Throwable $e) {
+            Yii::error("Aufräumen, $was: $e", 'maengelmelder');
+            $this->stderr(date('Y-m-d H:i:s') . " ! $was: {$e->getMessage()}\n");
+            return 0;
+        }
     }
 
     /**

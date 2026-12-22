@@ -25,6 +25,7 @@ return [
     'Keine passende Abfuhr in den nächsten 60 Tagen gefunden.' => 'В ближайшие 60 дней подходящего вывоза не найдено.',
     'Erinnerung an die Müllabfuhr (einrichten unter Konto → Abfuhr-Erinnerung).' => 'Напоминание о вывозе мусора (настройка: Аккаунт → Напоминание о вывозе мусора).',
     'Heute ({datum}): {tonnen} – bitte rechtzeitig bereitstellen.' => 'Сегодня ({datum}): {tonnen} — пожалуйста, выставь вовремя.',
+    'Nächste Abfuhr ({datum}): {tonnen}' => 'Следующий вывоз ({datum}): {tonnen}',
     'Morgen ({datum}): {tonnen} – bitte rechtzeitig bereitstellen.' => 'Завтра ({datum}): {tonnen} — пожалуйста, выставь вовремя.',
     'Restmüll' => 'Остаточный мусор',
     'Biotonne' => 'Биоконтейнер',

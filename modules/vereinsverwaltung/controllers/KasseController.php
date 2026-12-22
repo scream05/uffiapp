@@ -65,18 +65,15 @@ class KasseController extends BaseController
         $p = Yii::$app->request->post();
         $betrag = Geld::parse($p['betrag'] ?? '');
         $von = ($p['von'] ?? '') === 'bar' ? 'bar' : 'bank';
-        $nach = $von === 'bank' ? 'bar' : 'bank';
         $datum = $this->datum($p['datum'] ?? '');
         if ($betrag === null || $betrag <= 0) {
             return $this->zurueck('kasse/index', [], null, 'Bitte einen Betrag angeben.');
         }
-        $text = $von === 'bank' ? 'Barabhebung für die Kasse' : 'Bareinzahlung auf das Bankkonto';
-        $a = $this->kasse->buchen(['datum' => $datum, 'konto' => $von, 'betrag' => -$betrag, 'text' => $text, 'sphaere' => 'transit', 'kategorie' => 'transit']);
-        if (!$a instanceof Buchung) {
-            return $this->zurueck('kasse/index', [], null, $a);
+        $r = $this->kasse->umbuchen($datum, $von, $betrag);
+        if (is_string($r)) {
+            return $this->zurueck('kasse/index', [], null, $r);
         }
-        $b = $this->kasse->buchen(['datum' => $datum, 'konto' => $nach, 'betrag' => $betrag, 'text' => $text . ' (Gegenbuchung ' . $a->beleg_nr . ')', 'sphaere' => 'transit', 'kategorie' => 'transit']);
-        return $this->zurueck('kasse/index', [], 'Umbuchung erfasst (' . $a->beleg_nr . ($b instanceof Buchung ? ' / ' . $b->beleg_nr : '') . ').');
+        return $this->zurueck('kasse/index', [], "Umbuchung erfasst ({$r[0]->beleg_nr} / {$r[1]->beleg_nr}).");
     }
 
     public function actionStornieren()

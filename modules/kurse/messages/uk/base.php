@@ -147,6 +147,7 @@ return [
     'Kosten' => 'Вартість',
     'Kurs' => 'Курс',
     'Kurs abgesagt' => 'Курс скасовано',
+    'Nicht per Mail erreicht, bitte anrufen: {namen}' => 'Не вдалося зв’язатися електронною поштою, будь ласка, зателефонуйте: {namen}',
     'Kurs abgesagt. Verschickte Mails: {n}' => 'Курс скасовано. Надіслано листів: {n}',
     'Kurs abgesagt: {kurs}' => 'Курс скасовано: {kurs}',
     'Kurs absagen und Eltern informieren' => 'Скасувати курс і повідомити батьків',

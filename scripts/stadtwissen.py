@@ -6,6 +6,7 @@ Seiten, die die Stadt entfernt hat, werden auch hier gelöscht. Danach Commit im
 Aufruf: scripts/stadtwissen.py  (per Cron täglich)
 """
 import base64
+import glob
 import hashlib
 import html
 import json
@@ -17,6 +18,7 @@ import subprocess
 import tempfile
 import sys
 import time
+import urllib.error
 import urllib.request
 from datetime import datetime, timedelta
 from html.parser import HTMLParser
@@ -153,12 +155,35 @@ HISTORIC = ('erleben/tourismus/rundgang-historische-bauwerke', 'unsere-stadt/ges
 BLOCKLIST = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'wissen-sperrliste.txt')
 
 
-def fetch(path):
+def fetch(path, versuche=3):
+    """Seite der Stadt-Website; Netz- und Serverfehler werden wiederholt, 4xx (z. B. 404) nicht"""
     req = urllib.request.Request(urljoin(BASE, path), headers={'User-Agent': 'uffni.app Stadtwissen'})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        body = r.read().decode('utf-8')
-    time.sleep(1)  # Website der Stadt schonen
-    return body
+    for i in range(1, versuche + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                body = r.read().decode('utf-8')
+            time.sleep(1)  # Website der Stadt schonen
+            return body
+        except urllib.error.HTTPError as e:
+            if e.code < 500 and e.code != 429 or i == versuche:
+                raise
+        except OSError:  # URLError, Timeout, Verbindung abgebrochen
+            if i == versuche:
+                raise
+        time.sleep(10 * i)
+
+
+def kopf_teilen(raw):
+    """Markdown-Datei → (Kopfdaten, Text). Der Kopf endet an einer Zeile „---“, nicht an „---“ mitten in einem Titel."""
+    m = re.match(r'---\n(.*?)\n---\n(.*)', raw, re.S)
+    if not m:
+        raise ValueError('Kopfdaten fehlen')
+    return dict(l.split(': ', 1) for l in m[1].split('\n') if ': ' in l), m[2]
+
+
+def bisherige(*muster):
+    """Vorhandene Dateien (glob relativ zu wissen/) als unverändert melden, damit eine Störung sie nicht löscht"""
+    return [(os.path.relpath(f, ROOT), False, False) for m in muster for f in glob.glob(os.path.join(ROOT, m), recursive=True) if f.endswith('.md')]
 
 
 def clean(s):
@@ -745,7 +770,7 @@ def split_list(body, size=4000):
 def exclude_personal(rels):
     """Seiten mit Personenhinweisen in .git/info/exclude eintragen und, falls schon versioniert, aus dem Index nehmen."""
     personal = sorted(rel for rel in rels if not rel.startswith(HISTORIC)
-                      and PERSON_HINTS.search(open(os.path.join(ROOT, rel), encoding='utf-8').read().split('---', 2)[2]))
+                      and PERSON_HINTS.search(kopf_teilen(open(os.path.join(ROOT, rel), encoding='utf-8').read())[1]))
     with open(os.path.join(ROOT, '.git', 'info', 'exclude'), 'w') as f:
         f.write('# Von scripts/stadtwissen.py erzeugt: Seiten mit Personendaten, nicht versionieren\n' + '\n'.join(personal) + '\n')
     tracked = set(subprocess.run(['git', '-C', ROOT, 'ls-files'], capture_output=True, text=True, check=True).stdout.split('\n'))
@@ -762,7 +787,13 @@ def blocked():
     return [l.strip().lower() for l in open(BLOCKLIST, encoding='utf-8') if l.strip() and not l.startswith('#')]
 
 
+def clean_title(title):
+    """Titel stammen auch aus Beiträgen von Nutzern: einzeilig, damit sie keine Kopfzeilen (space, oeffentlich …) vortäuschen"""
+    return re.sub(r'\s+', ' ', title).strip()
+
+
 def write(rel, title, url, body, always=False, extra=None):
+    title = clean_title(title)
     block = blocked()
     if block:
         body = '\n'.join(l for l in body.split('\n') if not any(b in l.lower() for b in block))
@@ -861,19 +892,27 @@ def embed_model():
 def update_index(rels):
     """Abschnitte aller Seiten mit Vektoren (float32, base64) in .abschnitte.json; liefert Anzahl neu berechneter."""
     model = embed_model()
+    for warten in (15, 30, 60):  # Dienst startet gerade neu? Laden des Modells dauert bis zu einer Minute
+        if model is not None:
+            break
+        time.sleep(warten)
+        model = embed_model()
+    alt = json.load(open(INDEX_FILE)) if os.path.exists(INDEX_FILE) else {}
+    old = {c['hash']: c['vec'] for c in alt.get('abschnitte', []) if c.get('vec')}
+    # Ausfall des Dienstes: mit dem bisherigen Modell weiterrechnen, damit alle vorhandenen Vektoren erhalten bleiben
+    name = model or alt.get('modell')
     if model is None:
-        print('! Embedding-Dienst nicht erreichbar, nur Stichwortsuche möglich', file=sys.stderr)
-    old = {}
-    if os.path.exists(INDEX_FILE):
-        old = {c['hash']: c['vec'] for c in json.load(open(INDEX_FILE))['abschnitte'] if c.get('vec')}
+        print('! Embedding-Dienst nicht erreichbar: vorhandene Vektoren bleiben, neue Texte nur per Stichwortsuche', file=sys.stderr)
     entries, todo = [], []
     for rel in sorted(rels):
         raw = open(os.path.join(ROOT, rel), encoding='utf-8').read()
-        head, body = raw.split('---', 2)[1:]
-        meta = dict(l.split(': ', 1) for l in head.strip().split('\n') if ': ' in l)
+        meta, body = kopf_teilen(raw)
+        if rel.startswith('community/inhalte/') and not meta.get('space'):
+            print(f'! {rel}: Angabe zum Space fehlt, nicht im Suchindex', file=sys.stderr)  # sonst für alle sichtbar
+            continue
         for nr, (label, text) in enumerate(chunks(body.strip())):
             embed_text = f"{meta['titel']}\n{label}\n{text}"[:6000]
-            digest = hashlib.sha256(f'{model}\n{embed_text}'.encode()).hexdigest()[:16]
+            digest = hashlib.sha256(f'{name}\n{embed_text}'.encode()).hexdigest()[:16]
             entry = {'rel': rel, 'titel': meta['titel'], 'quelle': meta.get('quelle', ''), 'immer': meta.get('immer') == 'ja',
                      'nr': nr, 'abschnitt': label, 'text': text, 'hash': digest, 'vec': old.get(digest)}
             if meta.get('space'):
@@ -894,7 +933,7 @@ def update_index(rels):
             entry['vec'] = vec
     tmp = INDEX_FILE + '.tmp'
     with open(tmp, 'w') as f:
-        json.dump({'modell': model, 'abschnitte': entries}, f, ensure_ascii=False, separators=(',', ':'))
+        json.dump({'modell': name, 'abschnitte': entries}, f, ensure_ascii=False, separators=(',', ':'))
     os.replace(tmp, INDEX_FILE)
     old_file = os.path.join(ROOT, '.embeddings.json')
     if os.path.exists(old_file):
@@ -1037,18 +1076,36 @@ def main():
     home = fetch('/')
     written.append(write('rathaus-kontakt-oeffnungszeiten.md', 'Stadtverwaltung Uffenheim: Kontakt und Öffnungszeiten',
                          BASE + '/', contact_and_hours(home), always=True))
-    body, n = staff(fetch(STAFF))
-    written.append(write(STAFF.strip('/') + '.md', 'Mitarbeiter der Stadtverwaltung (A-Z)', BASE + STAFF,
-                         'Ansprechpersonen im Rathaus mit Aufgabe, Abteilung und dienstlichen Kontaktdaten.\n\n' + body,
-                         always=True))
+    n, gestoert = 0, []
+    try:
+        body, n = staff(fetch(STAFF))
+        written.append(write(STAFF.strip('/') + '.md', 'Mitarbeiter der Stadtverwaltung (A-Z)', BASE + STAFF,
+                             'Ansprechpersonen im Rathaus mit Aufgabe, Abteilung und dienstlichen Kontaktdaten.\n\n' + body,
+                             always=True))
+    except OSError as e:
+        gestoert.append(f'{STAFF}: {e}')
+        written += bisherige(STAFF.strip('/') + '.md')
     paths = list(PAGES)
     for tree, with_root in TREES:
-        top = fetch(tree)
+        try:
+            top = fetch(tree)
+        except OSError as e:
+            gestoert.append(f'{tree}: {e}')
+            written += bisherige(tree.strip('/') + '.md', tree.strip('/') + '-*.md', tree.strip('/') + '/**/*.md')
+            continue
         if with_root:
             paths.append((tree, top))
         paths += [p for p in links_below(tree, top) if p not in paths]
     for item in paths:
-        path, text = item if isinstance(item, tuple) else (item, fetch(item))
+        try:
+            path, text = item if isinstance(item, tuple) else (item, fetch(item))
+        except OSError as e:
+            if getattr(e, 'code', 0) in (404, 410):
+                print(f'! {item}: gibt es auf der Website nicht mehr ({e.code})', file=sys.stderr)
+            else:  # Störung: bisherigen Stand der Seite behalten
+                gestoert.append(f'{item}: {e}')
+                written += bisherige(item.strip('/') + '.md', item.strip('/') + '-uebersicht.md', item.strip('/') + '-teil-*.md')
+            continue
         title, body = page_markdown(path, text)
         if len(body) < 50:
             print(f'! {path}: kaum Inhalt, übersprungen', file=sys.stderr)
@@ -1066,6 +1123,11 @@ def main():
             first, last = first.split(' - ')[0], last.split(' - ')[0]
             written.append(write(f"{path.strip('/')}-teil-{k}.md", f'{title} (Teil {k}: {first} bis {last})',
                                  BASE + path, part))
+
+    if gestoert:
+        print(f'! {len(gestoert)} Seiten nicht geladen, bisheriger Stand bleibt: ' + '; '.join(gestoert[:5]), file=sys.stderr)
+        if len(gestoert) > 20:
+            raise RuntimeError('Website der Stadt gestört')
 
     # Satzungen (Text aus den PDFs); Quelle ist das PDF selbst
     found, ocr_count = statutes()
@@ -1184,8 +1246,8 @@ def community_ausflug():
                                                ('Telefon', e.get('telefon')), ('Website', e.get('web'))) if v]
         if kontakt:
             lines += ['', *kontakt]
-        lines += ['', f"Quelle: {e.get('urheber') or 'unbekannt'}, Lizenz {e['lizenz']}, über BayernCloud Tourismus "
-                      f"(Stand {d.get('stand', '')[:10]}). Angaben ohne Gewähr."]
+        lines += ['', f"Quelle: {e.get('urheber') or 'unbekannt'}, Lizenz {e['lizenz']}, über BayernCloud Tourismus. "
+                      "Angaben ohne Gewähr."]
         slug = re.sub(r'[^a-z0-9]+', '-', e['name'].lower().translate(str.maketrans({'ä': 'ae', 'ö': 'oe', 'ü': 'ue', 'ß': 'ss'}))).strip('-')[:60]
         found.append((f"community/ausflug/{e['rubrik']}/{slug}-{e['id'][:8]}.md", titel,
                       f"{APP}/ausflug/index/eintrag?id={e['id']}", '\n'.join(lines)))

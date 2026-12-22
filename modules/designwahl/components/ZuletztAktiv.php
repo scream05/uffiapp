@@ -2,6 +2,7 @@
 
 namespace humhub\modules\designwahl\components;
 
+use humhub\modules\user\components\Impersonation;
 use Yii;
 use yii\db\Query;
 
@@ -20,7 +21,7 @@ class ZuletztAktiv
     {
         try {
             $user = Yii::$app->user;
-            if ($user->isGuest || $user->impersonation->isActive()
+            if ($user->isGuest || self::alsAndererNutzer()
                 || str_contains((string)Yii::$app->request->userAgent, 'UffiTest')) {
                 return;
             }
@@ -36,6 +37,17 @@ class ZuletztAktiv
         } catch (\Throwable $e) {
             Yii::error($e, 'designwahl');
         }
+    }
+
+    /**
+     * „Als Benutzer anmelden“ aktiv? Gestreamte Antworten (Uffi-Chat) haben die Sitzung hier schon geschlossen und die Header
+     * gesendet – dann nicht neu öffnen (ErrorException), die gelesenen Werte stehen noch in $_SESSION.
+     */
+    private static function alsAndererNutzer(): bool
+    {
+        return headers_sent() && !Yii::$app->session->getIsActive()
+            ? isset($_SESSION[Impersonation::SESSION_KEY])
+            : Yii::$app->user->impersonation->isActive();
     }
 
     /** SQL-Ausdruck für Sortierung: letzte Nutzung, sonst letzte Anmeldung (Konten vor Einführung am 05.12.2026) */

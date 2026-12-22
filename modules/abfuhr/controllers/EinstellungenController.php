@@ -46,7 +46,7 @@ class EinstellungenController extends BaseAccountController
         foreach (Erinnerung::termine(date('Y-m-d'), date('Y-m-d', strtotime('+60 days')), $gebiet) as $tag => $keys) {
             $keys = array_values(array_intersect($keys, $tonnen ?: array_keys($this->module->tonnen)));
             if ($keys) {
-                AbfuhrMorgen::instance()->payload(['tag' => $tag, 'tonnen' => $keys, 'heute' => $tag === date('Y-m-d')])->send($user);
+                AbfuhrMorgen::instance()->payload(['tag' => $tag, 'tonnen' => $keys, 'heute' => $tag === date('Y-m-d'), 'probe' => $tag > date('Y-m-d', strtotime('+1 day'))])->send($user);
                 $this->view->success(Yii::t('AbfuhrModule.base', 'Test-Erinnerung verschickt – sie erscheint gleich in der Glocke und, falls erlaubt, als Push.'));
                 return $this->redirect(['index']);
             }

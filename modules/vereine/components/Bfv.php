@@ -145,7 +145,8 @@ class Bfv
                     $spiel->save(false);
                 }
                 // Spiele, die der BFV nicht mehr führt (verlegt mit neuer Kennung, gestrichen)
-                $weg = VereinSpiel::deleteAll(['and', ['mannschaft_id' => $teamId], ['not in', 'spiel_id', $spielIds ?: ['-']]]);
+                // Leere Liste (Störung, Saisonpause): bisherige Spiele behalten
+                $weg = $spielIds ? VereinSpiel::deleteAll(['and', ['mannschaft_id' => $teamId], ['not in', 'spiel_id', $spielIds]]) : 0;
                 $log[] = sprintf('%s (%s): %d Spiele%s', $mannschaft->name, $mannschaft->typ, count($spielIds), $weg ? ", $weg entfernt" : '');
             } catch (\Throwable $e) {
                 $log[] = "! Mannschaft $teamId: " . $e->getMessage();
@@ -244,7 +245,8 @@ class Bfv
             }
             if (!$mitNamen) {
                 // „Tor durch Vorname Name (9)“ → „Tor“; Mannschaftsnamen („Tor für TSV …“) bleiben
-                $text = trim(preg_replace('/\s+(durch|für)\s+[^()]*?\s*\(\d+\)/u', '', $text));
+                $text = preg_replace('/\s+(durch|für)\s+[^()]*?\s*\(\d+\)/u', '', $text);
+                $text = trim(preg_replace('/\s+durch\s+.*$/u', '', $text)); // auch ohne Rückennummer kein Name
                 $kommentar = '';
             }
             if ($text === '' && $kommentar === '') {
@@ -294,6 +296,11 @@ class Bfv
     {
         $mitNamen = in_array($spiel->mannschaft->typ ?? '', self::MIT_NAMEN, true);
         $t = self::ticker($spiel->spiel_id, $mitNamen);
+        if ($t === null && $spiel->ticker_status === 'live') {
+            // Kurze Störung während des Spiels: bisherigen Ticker behalten, nächste Minute wieder versuchen
+            VereinSpiel::updateAll(['ticker_am' => date('Y-m-d H:i:s')], ['spiel_id' => $spiel->spiel_id]);
+            return 'live';
+        }
         $werte = $t === null
             ? ['ticker' => null, 'ticker_status' => 'keiner', 'ticker_stand' => null, 'ticker_minute' => null]
             : ['ticker' => json_encode($t['ereignisse'], JSON_UNESCAPED_UNICODE), 'ticker_status' => $t['status'],
@@ -314,16 +321,20 @@ class Bfv
     {
         $jetzt ??= time();
         $log = [];
+        if (intdiv($jetzt, 60) % 15 === 0) {
+            // Nach einem Ausfall über das Spielende hinaus bliebe der Ticker sonst für immer „live“
+            VereinSpiel::updateAll(['ticker_status' => 'beendet'], ['and', ['ticker_status' => 'live'], ['<', 'datum', date('Y-m-d', $jetzt - 86400)]]);
+        }
         // Nur Fußball: die anderen Quellen haben keinen Liveticker
         $spiele = VereinSpiel::find()->innerJoinWith('mannschaft.verein v')->where(['datum' => [date('Y-m-d', $jetzt - 86400), date('Y-m-d', $jetzt)]])
             ->andWhere(['not', ['uhrzeit' => null]])->andWhere(['v.spiele_quelle' => 'bfv'])->all();
         $ergebnisTeams = [];
         foreach ($spiele as $spiel) {
             $seit = intdiv($jetzt - $spiel->getZeitpunkt(), 60);
-            if ($seit < -self::LIVE_VORHER || $spiel->getZustand() !== null || $spiel->ticker_status === 'beendet') {
+            if ($seit < -self::LIVE_VORHER || $spiel->getZustand() !== null) {
                 continue;
             }
-            if ($seit > self::LIVE_NACHHER || $spiel->getTore() !== null) {
+            if ($spiel->ticker_status === 'beendet' || $seit > self::LIVE_NACHHER || $spiel->getTore() !== null) {
                 if ($spiel->ticker_status === 'live') {
                     VereinSpiel::updateAll(['ticker_status' => 'beendet'], ['spiel_id' => $spiel->spiel_id]); // Ticker nicht zu Ende geführt
                     $log[] = "{$spiel->heim} – {$spiel->gast}: Ticker ohne Abpfiff, als beendet markiert";

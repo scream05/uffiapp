@@ -99,8 +99,16 @@ class VersammlungController extends BaseController
             }
             $v->einladung_text = $text;
             $ok = $fehler = 0;
+            $schon = $this->ebenVerschickt('einladung', $v);
+            if ($schon === null) {
+                return $this->zurueck('versammlung/ansehen', ['id' => $v->id], null, 'Die Einladung wird gerade schon verschickt.');
+            }
             $ics = [[$v->ics($this->verein->get('name')), 'termin.ics', 'text/calendar']];
             foreach ($empf['mail'] as $e) {
+                if (isset($schon[mb_strtolower($e['email'])])) {
+                    $ok++;
+                    continue;
+                }
                 $t = str_replace('{name}', $e['name'], $text);
                 if ($v->anmeldung_aktiv && $v->anmeldeUrl() && !str_contains($t, $v->anmeldeUrl())) {
                     $t .= "\n\nBitte melden Sie sich bis " . date('d.m.Y, H:i', strtotime($v->anmeldeschluss())) . " Uhr an (gerne auch mit Begleitpersonen):\n" . $v->anmeldeUrl();
@@ -110,8 +118,10 @@ class VersammlungController extends BaseController
                 }
                 $this->verein->mail($e['email'], $betreff, $t, 'einladung', $v->id, $e['mitglied_id'] ?? null, $e['user_id'] ?? null, $ics) ? $ok++ : $fehler++;
             }
-            $v->eingeladen_am = date('Y-m-d H:i:s');
-            $v->eingeladen_von = Yii::$app->user->id;
+            if ($ok || count($empf['post'])) { // ging gar nichts raus, gilt die Sitzung nicht als eingeladen
+                $v->eingeladen_am = date('Y-m-d H:i:s');
+                $v->eingeladen_von = Yii::$app->user->id;
+            }
             $v->save(false);
             $this->verein->log('einladung', "{$v->titel}: $ok versandt, $fehler Fehler, " . count($empf['post']) . ' per Post');
             return $this->zurueck('versammlung/ansehen', ['id' => $v->id], "Einladung an $ok Empfänger versandt."
@@ -132,7 +142,9 @@ class VersammlungController extends BaseController
         if ($v->protokoll_status === 'freigegeben') {
             return $this->zurueck('versammlung/ansehen', ['id' => $v->id], null, 'Das Protokoll ist freigegeben und kann nicht mehr geändert werden.');
         }
-        $mitglieder = Mitglied::find()->where(['space_id' => $this->contentContainer->id, 'status' => 'aktiv'])->orderBy(['nachname' => SORT_ASC, 'organisation' => SORT_ASC])->all();
+        // Wer damals anwesend war und inzwischen ausgetreten ist, bleibt in der Liste
+        $mitglieder = Mitglied::find()->where(['space_id' => $this->contentContainer->id])
+            ->andWhere(['or', ['status' => 'aktiv'], ['id' => $v->anwesendIds()]])->orderBy(['nachname' => SORT_ASC, 'organisation' => SORT_ASC])->all();
         if (Yii::$app->request->isPost) {
             $p = Yii::$app->request->post();
             $ids = array_map('intval', (array)($p['anwesend'] ?? []));
@@ -190,13 +202,41 @@ class VersammlungController extends BaseController
         $text = "Guten Tag {name},\n\nanbei das Protokoll: {$v->titel} vom " . date('d.m.Y', strtotime($v->beginn)) . ".\n\n"
             . "----------------------------------------\n" . $this->protokollText($v) . "\n----------------------------------------\n\n" . $this->verein->gruss();
         $ok = 0;
+        $schon = $this->ebenVerschickt('protokoll', $v);
+        if ($schon === null) {
+            return $this->zurueck('versammlung/ansehen', ['id' => $v->id], null, 'Das Protokoll wird gerade schon verschickt.');
+        }
         foreach ($this->empfaenger($v)['mail'] as $e) {
+            if (isset($schon[mb_strtolower($e['email'])])) {
+                $ok++;
+                continue;
+            }
             $ok += (int)$this->verein->mail($e['email'], 'Protokoll: ' . $v->titel . ' vom ' . date('d.m.Y', strtotime($v->beginn)), str_replace('{name}', $e['name'], $text), 'protokoll', $v->id, $e['mitglied_id'] ?? null, $e['user_id'] ?? null);
         }
-        $v->protokoll_versandt_am = date('Y-m-d H:i:s');
-        $v->save(false);
+        if ($ok) {
+            $v->protokoll_versandt_am = date('Y-m-d H:i:s');
+            $v->save(false);
+        }
         $this->verein->log('protokoll-versandt', "{$v->titel}: $ok");
         return $this->zurueck('versammlung/ansehen', ['id' => $v->id], "Protokoll an $ok Empfänger versandt.");
+    }
+
+    /**
+     * Gegen doppelten Versand (Doppelklick, Seite neu geladen, Abbruch mittendrin): Adressen, an die in den letzten
+     * 10 Minuten schon etwas zu dieser Sitzung ging. null = ein Versand läuft gerade.
+     * @return array<string, int>|null
+     */
+    private function ebenVerschickt(string $anlass, Versammlung $v): ?array
+    {
+        if (!Yii::$app->mutex->acquire("vv-$anlass-{$v->id}", 0)) { // endet mit dem Seitenaufruf
+            return null;
+        }
+        ignore_user_abort(true);
+        set_time_limit(300);
+        $adressen = \humhub\modules\vereinsverwaltung\models\Versand::find()->select('email')
+            ->where(['anlass' => $anlass, 'bezug_id' => $v->id, 'space_id' => $v->space_id, 'ok' => 1])
+            ->andWhere(['>=', 'gesendet_am', date('Y-m-d H:i:s', time() - 600)])->column();
+        return array_flip(array_map('mb_strtolower', $adressen));
     }
 
     /** Anmeldung von Hand nachtragen (Telefon, Zuruf) */

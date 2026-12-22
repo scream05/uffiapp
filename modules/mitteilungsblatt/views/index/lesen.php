@@ -97,6 +97,8 @@ $pdfLang = in_array(Yii::$app->language, ['de', 'en-US', 'uk', 'ar', 'tr', 'ru']
         reader.classList.toggle('mb-vollbild', an);
         document.body.classList.toggle('mb-vollbild-offen', an);
     }
+    // Seitenwechsel ohne Neuladen: Scrollsperre nicht mitnehmen
+    if (window.jQuery) window.jQuery(document).one('pjax:end', function () { document.body.classList.remove('mb-vollbild-offen'); });
     document.getElementById('mb-vollbild').addEventListener('click', function () { vollbild(true); });
     reader.querySelector('.mb-schliessen').addEventListener('click', function () { vollbild(false); });
 })();

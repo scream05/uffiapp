@@ -26,6 +26,7 @@ class MailEingang
     public const LABEL = 'Maengelmelder';
     public const LOESCHEN_TAGE = 30;
     private const MAX_TEXT = 3000;
+    private const MAX_MB = 30;
 
     private static function module(): Module
     {
@@ -34,9 +35,16 @@ class MailEingang
 
     // ------------------------------------------------------------------ Antwortadresse
 
-    /** Antwortadresse für Mails zu einer Meldung, z. B. app+m123-a1b2c3d4e5@rundumuffni.de */
+    /**
+     * Antwortadresse für Mails zu einer Meldung, z. B. app+m123-a1b2c3d4e5@rundumuffni.de. Nur, wenn diese Instanz das
+     * Postfach auch abruft (bauhof/mail-abrufen lief in den letzten 2 Tagen) – sonst käme die Antwort, auch ein STOPP,
+     * nie an. Dann die gewöhnliche Kontaktadresse, die ein Mensch liest.
+     */
     public static function antwortAdresse(int $contentId): string
     {
+        if ((int)self::module()->settings->get('mailAbrufZuletzt') < time() - 2 * 86400) {
+            return self::module()->kontaktMail;
+        }
         [$lokal, $domain] = explode('@', self::module()->kontaktMail, 2);
         return "$lokal+m$contentId-" . self::pruefcode($contentId) . "@$domain";
     }
@@ -83,20 +91,32 @@ class MailEingang
             }
             $seit = date('d-M-Y', strtotime('-3 days'));
             foreach ($imap->suche("SINCE $seit") as $uid) {
-                if (in_array($uid, $erledigt['uids'], true) || !preg_match('/\+m\d+-[0-9a-f]{10}@/i', $imap->kopfzeilen($uid))) {
+                if (in_array($uid, $erledigt['uids']) || !preg_match('/\+m\d+-[0-9a-f]{10}@/i', $imap->kopfzeilen($uid))) {
                     continue;
                 }
+                $fremd = false;
                 try {
-                    $log[] = "UID $uid: " . self::verarbeiten($imap->hole($uid), $probelauf);
+                    $groesse = preg_match('/RFC822\.SIZE (\d+)/', $imap->befehl("UID FETCH $uid (RFC822.SIZE)"), $g) ? (int)$g[1] : 0;
+                    $zeile = $groesse > self::MAX_MB * 1048576
+                        ? 'zu groß (' . round($groesse / 1048576) . ' MB) – bitte im Postfach ansehen'
+                        : self::verarbeiten($imap->hole($uid), $probelauf);
+                    // Nicht für uns (Prüfcode einer anderen Instanz) oder zu groß: ungelesen lassen, damit es jemand sieht
+                    $fremd = str_starts_with($zeile, 'keine gültige') || str_starts_with($zeile, 'zu groß');
+                    $log[] = "UID $uid: $zeile";
                 } catch (\Throwable $e) {
                     $log[] = "UID $uid: Fehler " . $e->getMessage();
                     Yii::error("Mail-Eingang UID $uid: " . $e->getMessage(), 'maengelmelder');
                     continue; // beim nächsten Lauf erneut versuchen
                 }
                 if (!$probelauf) {
+                    // Sofort merken: Bricht der Lauf danach ab, wird die Mail nicht noch einmal übernommen
                     $erledigt['uids'][] = $uid;
-                    $imap->befehl("UID STORE $uid +FLAGS (\\Seen)");
+                    self::module()->settings->set('mailErledigt', json_encode($erledigt));
+                    if ($fremd) {
+                        continue;
+                    }
                     try {
+                        $imap->befehl("UID STORE $uid +FLAGS (\\Seen)");
                         $imap->befehl("UID STORE $uid +X-GM-LABELS (" . self::LABEL . ")"); // für das Aufräumen (nur Gmail)
                     } catch (\Throwable $e) {
                     }
@@ -105,6 +125,7 @@ class MailEingang
             if (!$probelauf) {
                 $erledigt['uids'] = array_slice($erledigt['uids'], -500);
                 self::module()->settings->set('mailErledigt', json_encode($erledigt));
+                self::module()->settings->set('mailAbrufZuletzt', time());
             }
             // Einmal täglich: verarbeitete Antworten nach LOESCHEN_TAGE in den Papierkorb (Gmail leert ihn nach 30 Tagen)
             if (!$probelauf && self::module()->settings->get('mailAufgeraeumt') !== date('Y-m-d')) {
@@ -195,24 +216,32 @@ class MailEingang
         }
         // Text mit dem ersten Foto, weitere Fotos als eigene Einträge (wie bei WhatsApp)
         $teile = $files ?: [null];
-        foreach ($teile as $i => $file) {
-            $n = new BauhofNachricht([
-                'content_id' => $contentId,
-                'richtung' => BauhofNachricht::EIN,
-                'buerger' => 1,
-                'typ' => 'mail',
-                'text' => $i === 0 ? ($text !== '' ? mb_substr($text, 0, self::MAX_TEXT) : null) : null,
-                'wamid' => $i === 0 ? $messageId : mb_substr("$messageId#$i", 0, 190),
-                'created_at' => date('Y-m-d H:i:s'),
-            ]);
-            $n->save(false);
-            if ($file) {
-                $file->object_model = BauhofNachricht::class;
-                $file->object_id = $n->id;
-                $file->save(false);
-                $n->updateAttributes(['file_id' => $file->id]);
+        // Ganz oder gar nicht: sonst gälte die Mail beim nächsten Versuch als „schon übernommen“ und Fotos fehlten
+        $tx = Yii::$app->db->beginTransaction();
+        try {
+            foreach ($teile as $i => $file) {
+                $n = new BauhofNachricht([
+                    'content_id' => $contentId,
+                    'richtung' => BauhofNachricht::EIN,
+                    'buerger' => 1,
+                    'typ' => 'mail',
+                    'text' => $i === 0 ? ($text !== '' ? mb_substr($text, 0, self::MAX_TEXT) : null) : null,
+                    'wamid' => $i === 0 ? $messageId : mb_substr("$messageId#$i", 0, 190),
+                    'created_at' => date('Y-m-d H:i:s'),
+                ]);
+                $n->save(false);
+                if ($file) {
+                    $file->object_model = BauhofNachricht::class;
+                    $file->object_id = $n->id;
+                    $file->save(false);
+                    $n->updateAttributes(['file_id' => $file->id]);
+                }
+                $erste ??= $n;
             }
-            $erste ??= $n;
+            $tx->commit();
+        } catch (\Throwable $e) {
+            $tx->rollBack();
+            throw $e;
         }
         Yii::$app->queue->push(new BuergerJob(['id' => $erste->id]));
         return "Meldung $contentId: übernommen (" . mb_strlen($text) . ' Zeichen, ' . count($files) . ' Foto(s))';
@@ -269,14 +298,14 @@ class Imap
         fgets($this->s);
     }
 
-    public function login(string $user, string $pass): void
+    public function login(string $user, #[\SensitiveParameter] string $pass): void
     {
         $q = fn($v) => '"' . addcslashes($v, '"\\') . '"';
         $this->befehl('LOGIN ' . $q($user) . ' ' . $q($pass), 'Anmeldung');
     }
 
     /** Befehl senden, Antwort (inkl. Literale) zurückgeben; wirft bei NO/BAD */
-    public function befehl(string $cmd, ?string $alsText = null): string
+    public function befehl(#[\SensitiveParameter] string $cmd, ?string $alsText = null): string
     {
         $tag = 'A' . (++$this->tag);
         fwrite($this->s, "$tag $cmd\r\n");
@@ -406,7 +435,12 @@ class Mime
         }
         if ($typ === 'text/plain' || $typ === 'text/html') {
             $charset = preg_match('/charset="?([^";]+)"?/i', $ct, $m) ? $m[1] : 'UTF-8';
-            $text = @mb_convert_encoding($daten, 'UTF-8', $charset) ?: $daten;
+            try {
+                $text = mb_convert_encoding($daten, 'UTF-8', trim($charset)) ?: $daten;
+            } catch (\ValueError) { // Zeichensatz, den mbstring nicht kennt (z. B. windows-1250, x-mac-roman)
+                $text = @iconv(trim($charset), 'UTF-8//IGNORE', $daten) ?: $daten;
+            }
+            $text = mb_scrub($text, 'UTF-8');
             $erg[$typ === 'text/plain' ? 'text' : 'html'] .= $text;
         }
     }

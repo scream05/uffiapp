@@ -62,7 +62,7 @@ class MeldungController extends ContentContainerController
         }
 
         if (Yii::$app->request->isPost && $canPost) {
-            $data = array_merge($data, array_map('trim', (array)Yii::$app->request->post('Meldung', [])));
+            $data = array_merge($data, array_map('trim', array_filter((array)Yii::$app->request->post('Meldung', []), 'is_string')));
             $lat = (float)str_replace(',', '.', $data['lat']);
             $lng = (float)str_replace(',', '.', $data['lng']);
             if (!in_array($data['kategorie'], $this->module->categories, true)) {
@@ -196,14 +196,15 @@ class MeldungController extends ContentContainerController
         } catch (\Throwable $e) {
             Yii::error('Gastmeldung-Benachrichtigung: ' . $e->getMessage(), 'maengelmelder');
         }
-        if ($kontaktZeile->email) {
-            $this->bestaetigungsMail($kontaktZeile);
+        $mailWeg = $kontaktZeile->email && $this->bestaetigungsMail($kontaktZeile);
+        if ($kontaktZeile->email && !$mailWeg) {
+            $this->view->warn(Yii::t('MaengelmelderModule.base', 'Deine Meldung ist eingegangen. Die Bestätigungsmail konnten wir gerade nicht verschicken, deshalb bekommst du keine Infos per E-Mail.'));
         }
         if ($fotoFehler) {
             $this->view->warn(implode(' ', $fotoFehler) . ' ' . Yii::t('MaengelmelderModule.base', 'Die Meldung wurde ohne diese Fotos gespeichert.'));
         }
         return $this->redirect($space->createUrl('/maengelmelder/meldung/create', ['danke' => $post->content->id,
-            'wa' => $kontaktZeile->info_whatsapp && $kontaktZeile->wa_id ? 1 : null, 'mail' => $kontaktZeile->email ? 1 : null]));
+            'wa' => $kontaktZeile->info_whatsapp && $kontaktZeile->wa_id ? 1 : null, 'mail' => $mailWeg ? 1 : null]));
     }
 
     /**
@@ -211,14 +212,14 @@ class MeldungController extends ContentContainerController
      * könnte fremd sein). Erst nach dem Klick schicken wir Infos und Nachrichten des Bauhofs per E-Mail.
      * Höchstens bestaetigungsMailsProTag Mails am Tag (für alle zusammen).
      */
-    private function bestaetigungsMail(MaengelKontakt $k): void
+    private function bestaetigungsMail(MaengelKontakt $k): bool
     {
         try {
             $key = 'maengel-bestaetigungsmails-' . date('Ymd');
             $n = (int)Yii::$app->cache->get($key);
             if ($n >= $this->module->bestaetigungsMailsProTag) {
                 Yii::warning("Bestätigungsmail für Meldung {$k->content_id} nicht gesendet: Tagesgrenze erreicht", 'maengelmelder');
-                return;
+                return false;
             }
             Yii::$app->cache->set($key, $n + 1, 86400);
             $k->updateAttributes(['mail_token' => bin2hex(random_bytes(24))]);
@@ -235,12 +236,14 @@ class MeldungController extends ContentContainerController
                 ->setSubject($betreff);
             // Text/HTML direkt setzen: HumHubs Link-Dienst (go.humhub.com) würde den Link sonst umleiten
             $mail->getSymfonyEmail()->text($text)->html($html);
-            if (!$mail->send()) {
-                Yii::warning("Bestätigungsmail Nr. {$k->content_id} nicht versendet", 'maengelmelder');
+            if ($mail->send()) {
+                return true;
             }
+            Yii::warning("Bestätigungsmail Nr. {$k->content_id} nicht versendet", 'maengelmelder');
         } catch (\Throwable $e) {
             Yii::error('Bestätigungsmail: ' . $e->getMessage(), 'maengelmelder');
         }
+        return false;
     }
 
     /** Link aus der Bestätigungsmail: E-Mail-Adresse einer Gastmeldung bestätigen */
@@ -273,7 +276,11 @@ class MeldungController extends ContentContainerController
     /** Gastmeldungen je IP-Adresse und Tag zählen (nur im Cache, gespeichert wird die Adresse nicht) */
     private function gastZaehlen(bool $erhoehen): bool
     {
-        $key = 'maengel-gast-' . date('Ymd') . '-' . hash('sha256', (string)Yii::$app->request->userIP);
+        $ip = (string)Yii::$app->request->userIP;
+        if (str_contains($ip, ':') && ($bin = @inet_pton($ip)) !== false) {
+            $ip = bin2hex(substr($bin, 0, 8)) . '::/64'; // ein IPv6-Anschluss hat beliebig viele Adressen
+        }
+        $key = 'maengel-gast-' . date('Ymd') . '-' . hash('sha256', $ip);
         $n = (int)Yii::$app->cache->get($key);
         if ($erhoehen) {
             Yii::$app->cache->set($key, $n + 1, 86400);
@@ -297,7 +304,7 @@ class MeldungController extends ContentContainerController
             'lat' => (string)$mangel->lat, 'lng' => (string)$mangel->lng];
         $errors = [];
         if (Yii::$app->request->isPost) {
-            $data = array_merge($data, array_map('trim', (array)Yii::$app->request->post('Meldung', [])));
+            $data = array_merge($data, array_map('trim', array_filter((array)Yii::$app->request->post('Meldung', []), 'is_string')));
             $lat = (float)str_replace(',', '.', $data['lat']);
             $lng = (float)str_replace(',', '.', $data['lng']);
             if (!in_array($data['kategorie'], $this->module->categories, true)) {

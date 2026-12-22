@@ -34,7 +34,7 @@ class Module extends \humhub\components\Module
      * Vier-Augen-Freigabe (components/Freigabe.php) für Beiträge in diesen Spaces (URLs).
      * Ein-/Ausschalten und strenger Modus: /app/yii stadtrat/vieraugen [an|aus|strikt|normal]. Seit 03.12.2026.
      */
-    public array $freigabeSpaces = [''];
+    public array $freigabeSpaces = []; // leer = Rathaus-Space der Gemeinde (init); nicht [''], das gilt als gesetzt und schaltet die Freigabe ab
 
     /** Ratsinformationssystem der VG Uffenheim (komuna/KIC): öffentliche Gast-Schnittstelle */
     public string $api = 'https://risapi3.komuna.net/';

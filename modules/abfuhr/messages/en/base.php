@@ -25,6 +25,7 @@ return [
     'Keine passende Abfuhr in den nächsten 60 Tagen gefunden.' => 'No matching collection found in the next 60 days.',
     'Erinnerung an die Müllabfuhr (einrichten unter Konto → Abfuhr-Erinnerung).' => 'Reminder of the bin collection (set up under Account → Bin collection reminder).',
     'Heute ({datum}): {tonnen} – bitte rechtzeitig bereitstellen.' => 'Today ({datum}): {tonnen} – please put it out in time.',
+    'Nächste Abfuhr ({datum}): {tonnen}' => 'Next collection ({datum}): {tonnen}',
     'Morgen ({datum}): {tonnen} – bitte rechtzeitig bereitstellen.' => 'Tomorrow ({datum}): {tonnen} – please put it out in time.',
     'Restmüll' => 'General waste',
     'Biotonne' => 'Organic bin',

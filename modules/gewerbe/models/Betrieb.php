@@ -145,7 +145,7 @@ class Betrieb extends ActiveRecord implements ViewableInterface
                 if ($von === '' && $bis === '') {
                     continue;
                 }
-                if (!Oeffnungszeiten::gueltig($von) || !Oeffnungszeiten::gueltig($bis) || $von === $bis) {
+                if (!Oeffnungszeiten::gueltig($von) || !Oeffnungszeiten::gueltig($bis) || ($von === $bis && $von !== '00:00')) { // 00:00–00:00 = rund um die Uhr
                     $this->addError('zeitenRows', Yii::t('GewerbeModule.base', '{tag}: Bitte Anfang und Ende als Uhrzeit angeben, z. B. 08:00 und 12:00.',
                         ['tag' => Oeffnungszeiten::tagName($tag, false, true)]));
                     continue;
@@ -252,6 +252,7 @@ class Betrieb extends ActiveRecord implements ViewableInterface
                 }
             } catch (\Throwable $e) {
                 Yii::warning('Gewerbe-Ort: ' . $e->getMessage(), 'gewerbe');
+                return; // Störung der Ortssuche: bisherige Lage behalten
             }
         }
         $this->updateAttributes(['lat' => $hit[0] ?? null, 'lng' => $hit[1] ?? null]);
