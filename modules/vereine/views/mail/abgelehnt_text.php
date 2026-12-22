@@ -24,7 +24,7 @@ $t = fn($s, $p = []) => \humhub\modules\designwahl\components\Gemeinde::t('Verei
 
 <?= $t('Dein Text:') ?>
 
-<?= $beitrag->text ?>
+<?= $beitrag->klartext() ?>
 
 
 

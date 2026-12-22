@@ -24,7 +24,7 @@ $t = fn($s, $p = []) => \humhub\modules\designwahl\components\Gemeinde::t('Gewer
 
 <?= $t('Dein Text:') ?>
 
-<?= $beitrag->text ?>
+<?= $beitrag->klartext() ?>
 
 
 

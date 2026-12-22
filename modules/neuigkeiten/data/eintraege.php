@@ -10,6 +10,9 @@
  * link   optional [Space-URL oder null, Route] für den Knopf „Ansehen“
  */
 return [
+    ['id' => 'verein-beitrag-editor', 'datum' => '2026-12-22', 'art' => 'besser', 'popup' => false,
+        'titel' => 'Vereinsbeiträge schöner gestalten',
+        'text' => 'Beiträge für deinen Verein oder Betrieb schreibst du jetzt im gleichen Editor wie andere Beiträge. Du kannst Text fett setzen, Listen, Links und Tabellen einfügen und Bilder direkt in den Text setzen.'],
     ['id' => 'verein-verwalten-anmeldung', 'datum' => '2026-12-22', 'art' => 'besser', 'popup' => false,
         'titel' => 'Leichter zur eigenen Vereinsseite',
         'text' => 'Du bist im Vorstand und willst die Seite deines Vereins pflegen? Ohne Anmeldung erklärt dir die App jetzt, dass du dafür ein Konto brauchst. Nach dem Anmelden oder Registrieren landest du wieder bei deinem Verein und gibst dort deine Funktion an. Bei Betrieben geht das genauso.'],

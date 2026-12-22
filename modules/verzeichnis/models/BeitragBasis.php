@@ -5,6 +5,7 @@ namespace humhub\modules\verzeichnis\models;
 use humhub\components\ActiveRecord;
 use humhub\interfaces\ViewableInterface;
 use humhub\modules\content\models\Content;
+use humhub\modules\content\widgets\richtext\RichText;
 use humhub\modules\file\models\File;
 use humhub\modules\user\helpers\AuthHelper;
 use humhub\modules\user\models\User;
@@ -54,7 +55,7 @@ abstract class BeitragBasis extends ActiveRecord implements ViewableInterface
         return [
             ['text', 'trim'],
             ['text', 'required', 'message' => Yii::t(static::kategorie(), 'Bitte einen Text schreiben.')],
-            ['text', 'string', 'min' => 10, 'max' => 5000],
+            ['text', 'string', 'min' => 10, 'max' => 10000],
         ];
     }
 
@@ -69,6 +70,15 @@ abstract class BeitragBasis extends ActiveRecord implements ViewableInterface
             $this->created_at = date('Y-m-d H:i:s');
         }
         return parent::beforeSave($insert);
+    }
+
+    public function afterSave($insert, $changedAttributes)
+    {
+        parent::afterSave($insert, $changedAttributes);
+        if ($insert) {
+            // Im Text eingefügte Bilder (file-guid:…) an den Beitrag hängen
+            RichText::postProcess($this->text, $this, 'text');
+        }
     }
 
     public function afterDelete()
@@ -104,11 +114,32 @@ abstract class BeitragBasis extends ActiveRecord implements ViewableInterface
         return !Yii::$app->user->isGuest && (Yii::$app->user->id === $this->user_id || static::darfAllesVerwalten());
     }
 
-    /** @return File[] Bilder – nach Freigabe für die Übersicht hängen sie am HumHub-Beitrag */
-    public function getBilder(): array
+    /** Text ohne Formatierungszeichen (Mails) */
+    public function klartext(): string
+    {
+        return trim(RichText::convert($this->text, RichText::FORMAT_PLAINTEXT));
+    }
+
+    /** Anfang des Textes in einer Zeile, ohne Formatierungszeichen (Listen) */
+    public function auszug(int $laenge): string
+    {
+        // Bilder weglassen, von Links nur den Text
+        $text = (string)preg_replace(['~!\[[^\]]*\]\([^)]*\)~u', '~\[([^\]]*)\]\([^)]*\)~u'], ['', '$1'], (string)$this->text);
+        $text = RichText::convert($text, RichText::FORMAT_PLAINTEXT);
+        return mb_strimwidth(trim((string)preg_replace('~\s+~u', ' ', $text)), 0, $laenge, '…');
+    }
+
+    /**
+     * Bilder – nach Freigabe für die Übersicht hängen sie am HumHub-Beitrag. Ohne $auchImText nur die für die Galerie
+     * unter dem Text (die im Text eingefügten zeigt der Text selbst).
+     *
+     * @return File[]
+     */
+    public function getBilder(bool $auchImText = false): array
     {
         $record = $this->content?->getModel() ?? $this;
-        return array_values(array_filter($record->fileManager->findAll(), fn($f) => str_starts_with((string)$f->mime_type, 'image/')));
+        return array_values(array_filter($record->fileManager->findAll(), fn($f) => str_starts_with((string)$f->mime_type, 'image/')
+            && ($auchImText || !str_contains((string)$this->text, $f->guid))));
     }
 
     public function getStatusLabel(): string

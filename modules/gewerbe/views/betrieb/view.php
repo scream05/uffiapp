@@ -163,7 +163,7 @@ $stand = $betrieb->getStand(true);
             <div class="alert <?= $b->status === BetriebBeitrag::STATUS_ABGELEHNT ? 'alert-danger' : 'alert-warning' ?>" style="margin-bottom:12px">
                 <strong><?= $b->status === BetriebBeitrag::STATUS_ABGELEHNT ? Yii::t('GewerbeModule.base', 'Nicht veröffentlicht') : Yii::t('GewerbeModule.base', 'Wartet auf Prüfung') ?></strong>
                 (<?= Yii::t('GewerbeModule.base', 'eingereicht {zeit} von {name}', ['zeit' => Yii::$app->formatter->asDatetime($b->created_at, 'short'), 'name' => Html::encode($b->user->displayName ?? '')]) ?>):
-                <?= Html::encode(mb_strimwidth($b->text, 0, 120, '…')) ?>
+                <?= Html::encode($b->auszug(120)) ?>
                 <?php if ($b->status === BetriebBeitrag::STATUS_ABGELEHNT && $b->begruendung): ?>
                     <br><small><?= Yii::t('GewerbeModule.base', 'Begründung:') ?> <?= Html::encode($b->begruendung) ?></small>
                 <?php endif ?>

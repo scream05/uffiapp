@@ -1,4 +1,31 @@
 {
+    "verein-beitrag-editor": {
+        "en": {
+            "titel": "Make your club posts look better",
+            "text": "You now write posts for your club or business in the same editor as other posts. You can make text bold, add lists, links and tables, and place images directly in the text.",
+            "quelle": "dbc6092ef4b5091928df80f4f06b042afc4b4ac3"
+        },
+        "uk": {
+            "titel": "Гарніші дописи для товариств",
+            "text": "Дописи для твого товариства чи закладу ти тепер пишеш в тому самому редакторі, що й інші дописи. Можеш виділяти текст жирним, додавати списки, посилання й таблиці та вставляти зображення прямо в текст.",
+            "quelle": "dbc6092ef4b5091928df80f4f06b042afc4b4ac3"
+        },
+        "ar": {
+            "titel": "تصميم أجمل لمنشورات الجمعيات",
+            "text": "صار بإمكانك الآن كتابة منشورات جمعيتك أو نشاطك التجاري في نفس المحرر الذي تكتب فيه المنشورات الأخرى. يمكنك تمييز النص بالخط العريض، وإدراج القوائم والروابط والجداول، ووضع الصور مباشرة داخل النص.",
+            "quelle": "dbc6092ef4b5091928df80f4f06b042afc4b4ac3"
+        },
+        "tr": {
+            "titel": "Dernek gönderilerini daha güzel tasarla",
+            "text": "Derneğin veya işletmen için gönderileri artık diğer gönderilerle aynı editörde yazıyorsun. Metni kalın yapabilir, listeler, bağlantılar ve tablolar ekleyebilir, görselleri doğrudan metnin içine yerleştirebilirsin.",
+            "quelle": "dbc6092ef4b5091928df80f4f06b042afc4b4ac3"
+        },
+        "ru": {
+            "titel": "Оформляй публикации объединений красивее",
+            "text": "Публикации для твоего клуба или предприятия теперь пишутся в том же редакторе, что и другие публикации. Ты можешь выделять текст жирным, вставлять списки, ссылки и таблицы, а также размещать изображения прямо в тексте.",
+            "quelle": "dbc6092ef4b5091928df80f4f06b042afc4b4ac3"
+        }
+    },
     "verein-verwalten-anmeldung": {
         "en": {
             "titel": "Easier access to your club's page",

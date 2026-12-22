@@ -60,7 +60,7 @@ $space = $this->context->contentContainer;
                 <li style="margin-bottom:10px;display:flex;gap:10px;align-items:flex-start">
                     <span style="flex:1;min-width:0">
                         <strong><?= Html::a(Html::encode($b->verein->name), $b->verein->getUrl()) ?></strong>
-                        – <?= Html::encode(mb_strimwidth($b->text, 0, 80, '…')) ?><br>
+                        – <?= Html::encode($b->auszug(80)) ?><br>
                         <small class="text-muted">
                             <?= Html::encode($b->user->displayName ?? '') ?> ·
                             <?php if ($b->status === VereinBeitrag::STATUS_ABGELEHNT): ?>

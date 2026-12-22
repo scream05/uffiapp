@@ -73,7 +73,7 @@ abstract class BeitragDienstBasis
                     throw new Exception('Beitrag konnte nicht angelegt werden: ' . json_encode($post->getErrors()));
                 }
                 // Bilder an den Beitrag hängen (sie wurden vom Verfasser hochgeladen, daher „steal“)
-                $post->fileManager->attach($b->getBilder(), true);
+                $post->fileManager->attach($b->getBilder(true), true);
                 $b->content_id = $post->content->id;
             }
             $b->status = BeitragBasis::STATUS_VEROEFFENTLICHT;

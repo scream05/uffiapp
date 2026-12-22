@@ -9,8 +9,8 @@ use humhub\modules\content\widgets\richtext\RichText;
 
 $bilder = $beitrag->getBilder();
 ?>
-<?php // Markdown wie im HumHub-Beitrag (fett, Links, Zeilenumbrüche); Text kommt vom Verwalter bzw. aus dem Mitteilungsblatt ?>
-<div class="verein-beitrag-text" style="overflow-wrap:anywhere"><?= RichText::convert($beitrag->text, RichText::FORMAT_HTML) ?></div>
+<?php // Ausgabe wie im HumHub-Beitrag; Text kommt vom Verwalter bzw. aus dem Mitteilungsblatt ?>
+<div class="verein-beitrag-text" style="overflow-wrap:anywhere"><?= RichText::output($beitrag->text) ?></div>
 <?php if ($bilder): ?>
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:10px">
         <?php foreach (array_values($bilder) as $nr => $file): ?>

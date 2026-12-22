@@ -56,11 +56,14 @@ abstract class BeitragControllerBasis extends ContentContainerController
         }
         $klasse = $this->beitragKlasse();
         $beitrag = new $klasse([$rel . '_id' => $v->id, 'user_id' => Yii::$app->user->id, 'status' => BeitragBasis::STATUS_EINGEREICHT]);
-        if ($beitrag->load(Yii::$app->request->post()) && $beitrag->save()) {
+        $bilder = [];
+        if ($beitrag->load(Yii::$app->request->post())) {
             $bilder = array_slice(array_values(array_filter((array)Yii::$app->request->post('bilderList', []))), 0, $klasse::MAX_BILDER);
             // Nur Bilder: andere Dateien sähe der Prüfer nicht, sie würden aber mit veröffentlicht
             $bilder = $bilder ? \humhub\modules\file\models\File::find()->select('guid')->where(['guid' => $bilder, 'created_by' => Yii::$app->user->id])
                 ->andWhere(['like', 'mime_type', 'image/%', false])->column() : [];
+        }
+        if (Yii::$app->request->isPost && $beitrag->save()) {
             if ($bilder) {
                 $beitrag->fileManager->attach($bilder);
             }
@@ -68,7 +71,7 @@ abstract class BeitragControllerBasis extends ContentContainerController
             $this->view->success($this->t('Danke! Dein Beitrag wird geprüft und danach veröffentlicht. Du bekommst Bescheid.'));
             return $this->redirect($v->getUrl());
         }
-        return $this->render('create', [$rel => $v, 'beitrag' => $beitrag]);
+        return $this->render('create', [$rel => $v, 'beitrag' => $beitrag, 'bilder' => $bilder]); // Bilder bleiben nach einem Eingabefehler erhalten
     }
 
     /** Eingereichte Beiträge prüfen */

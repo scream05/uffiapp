@@ -157,7 +157,7 @@ $module = Yii::$app->getModule('vereine');
             <div class="alert <?= $b->status === VereinBeitrag::STATUS_ABGELEHNT ? 'alert-danger' : 'alert-warning' ?>" style="margin-bottom:12px">
                 <strong><?= $b->status === VereinBeitrag::STATUS_ABGELEHNT ? Yii::t('VereineModule.base', 'Nicht veröffentlicht') : Yii::t('VereineModule.base', 'Wartet auf Prüfung') ?></strong>
                 (<?= Yii::t('VereineModule.base', 'eingereicht {zeit} von {name}', ['zeit' => Yii::$app->formatter->asDatetime($b->created_at, 'short'), 'name' => Html::encode($b->user->displayName ?? '')]) ?>):
-                <?= Html::encode(mb_strimwidth($b->text, 0, 120, '…')) ?>
+                <?= Html::encode($b->auszug(120)) ?>
                 <?php if ($b->status === VereinBeitrag::STATUS_ABGELEHNT && $b->begruendung): ?>
                     <br><small><?= Yii::t('VereineModule.base', 'Begründung') ?>: <?= Html::encode($b->begruendung) ?></small>
                 <?php endif ?>
