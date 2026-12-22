@@ -10,6 +10,9 @@
  * link   optional [Space-URL oder null, Route] für den Knopf „Ansehen“
  */
 return [
+    ['id' => 'verein-verwalten-anmeldung', 'datum' => '2026-12-22', 'art' => 'besser', 'popup' => false,
+        'titel' => 'Leichter zur eigenen Vereinsseite',
+        'text' => 'Du bist im Vorstand und willst die Seite deines Vereins pflegen? Ohne Anmeldung erklärt dir die App jetzt, dass du dafür ein Konto brauchst. Nach dem Anmelden oder Registrieren landest du wieder bei deinem Verein und gibst dort deine Funktion an. Bei Betrieben geht das genauso.'],
     ['id' => 'grosse-durchsicht-dezember', 'datum' => '2026-12-22', 'art' => 'behoben', 'popup' => false,
         'titel' => 'Viele Fehler behoben',
         'text' => 'Wir haben die ganze App durchgesehen und stabiler gemacht. Volleyball-Spiele werden wieder angezeigt, und ganztägige Termine enden am richtigen Tag. Doppeltes Tippen im Mängelmelder legt keine zweite Meldung mehr an. Bricht die Verbindung zum KI-Assistenten ab, bleibt deine Frage stehen.'],

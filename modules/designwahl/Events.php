@@ -393,6 +393,7 @@ class Events
     border-radius: 999px; background: rgba(255,255,255,.92); color: #1f2a37; font-weight: 600; text-decoration: none; }
 .dn-abbrechen:hover, .dn-abbrechen:focus { background: #fff; color: #1f2a37; text-decoration: none; }
 .dn-abbrechen-zeile { max-width: 380px; margin: 0 auto; text-align: left; }
+.dn-grund { margin: 0 0 14px; padding: 10px 12px; border-radius: 10px; background: #eef3f7; color: #1f2a37; text-align: left; font-size: 14px; line-height: 1.45; }
 CSS);
         $view->registerJs(strtr(<<<'JS'
 (function () {
@@ -416,8 +417,17 @@ CSS);
     zeile.firstChild.appendChild(document.createTextNode(DN_ABBRECHEN));
     zeile.firstChild.href = ziel || '/';
     form.parentNode.insertBefore(zeile, form);
+    // Grund für die Anmeldung (components/Ruecksprung.php), im Kasten über den Feldern
+    var grund = DN_GRUND, koerper = form.querySelector('.panel-body') || form;
+    if (grund) {
+        var p = document.createElement('p');
+        p.className = 'dn-grund';
+        p.setAttribute('role', 'note');
+        p.textContent = grund;
+        koerper.insertBefore(p, koerper.firstChild);
+    }
 })();
-JS, ['DN_ABBRECHEN' => json_encode(Yii::t('DesignwahlModule.base', 'Abbrechen'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG)]), \yii\web\View::POS_END);
+JS, ['DN_GRUND' => json_encode(components\Ruecksprung::hinweis(), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG), 'DN_ABBRECHEN' => json_encode(Yii::t('DesignwahlModule.base', 'Abbrechen'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG)]), \yii\web\View::POS_END);
     }
 
     /** Eigene Views: Original-Ordner => Ordner in designwahl */
@@ -439,6 +449,11 @@ JS, ['DN_ABBRECHEN' => json_encode(Yii::t('DesignwahlModule.base', 'Abbrechen'),
     /** Nach erfolgreicher Kontolöschung (Status „gelöscht“) mit Häkchen: Inhalte im Hintergrund löschen */
     public static function onControllerAfterAction($event)
     {
+        try {
+            components\Ruecksprung::nachAktion($event);
+        } catch (\Throwable $e) {
+            Yii::error($e, 'designwahl'); // Anmeldung und Registrierung dürfen daran nicht scheitern
+        }
         if (self::$inhalteLoeschenFuer === null) {
             return;
         }
@@ -473,6 +488,7 @@ JS, ['DN_ABBRECHEN' => json_encode(Yii::t('DesignwahlModule.base', 'Abbrechen'),
             return;
         }
         self::gastOhneServiceWorker($event->action->controller->uniqueId);
+        components\Ruecksprung::vorAktion($event);
         // Teilnehmerlisten von Terminen (Namen der Teilnehmer) nur für alle, die den Termin bearbeiten dürfen
         // (Ersteller, Space-Admins, Admins) – Gäste und Mitglieder sehen nur die Anzahl, auch nicht über die Adresse
         if ($event->action->controller->uniqueId === 'calendar/entry'

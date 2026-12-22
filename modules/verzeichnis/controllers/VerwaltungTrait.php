@@ -44,6 +44,21 @@ trait VerwaltungTrait
     /** Eintrag laden (vorgeschlagene nur für Verwalter und Anfragende), sonst 404 */
     abstract protected function findEintrag($id);
 
+    /**
+     * Knopf „Anmelden“ bzw. „Konto anlegen“ für Gäste, die einen Eintrag verwalten wollen: nach der Anmeldung oder
+     * Registrierung zurück zum Eintrag, dort ist das Formular für die Anfrage aufgeklappt (verwalten=1).
+     */
+    public function actionVerwalten($id, $neu = 0)
+    {
+        $eintrag = $this->findEintrag($id);
+        $url = $this->contentContainer->createUrl('/' . $this->module->id . '/' . $this->id . '/view', ['id' => $eintrag->id, 'verwalten' => 1], true) . '#verwalten';
+        if (!Yii::$app->user->isGuest) {
+            return $this->redirect($url);
+        }
+        \humhub\modules\designwahl\components\Ruecksprung::starten($url, (string)$eintrag->name);
+        return $this->redirect([$neu ? '/user/auth/register' : '/user/auth/login']);
+    }
+
     /** Verwaltung anfragen */
     public function actionAnfrage($id)
     {

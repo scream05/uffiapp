@@ -1,4 +1,31 @@
 {
+    "verein-verwalten-anmeldung": {
+        "en": {
+            "titel": "Easier access to your club's page",
+            "text": "Are you on the board and want to manage your club's page? If you're not logged in, the app now explains that you need an account to do so. After logging in or registering, you'll land back on your club's page and can enter your role there. It works the same way for businesses.",
+            "quelle": "995bdf0cfd0036aee6800e5af8d02f58899e5fa2"
+        },
+        "uk": {
+            "titel": "Простіше потрапити на сторінку свого товариства",
+            "text": "Ти в правлінні й хочеш вести сторінку свого товариства? Якщо ти ще не увійшов(-ла), застосунок тепер пояснить, що для цього потрібен обліковий запис. Після входу або реєстрації ти знову опинишся на сторінці свого товариства й зможеш вказати там свою посаду. Для підприємств усе працює так само.",
+            "quelle": "995bdf0cfd0036aee6800e5af8d02f58899e5fa2"
+        },
+        "ar": {
+            "titel": "وصول أسهل إلى صفحة ناديك",
+            "text": "هل أنت في هيئة إدارة ناديك وتريد الاعتناء بصفحة النادي؟ إذا لم تكن مسجّلًا، سيشرح لك التطبيق الآن أنك تحتاج إلى حساب لذلك. بعد تسجيل الدخول أو إنشاء حساب جديد ستعود مباشرةً إلى صفحة ناديك، وهناك تحدّد وظيفتك. والأمر نفسه ينطبق على الشركات والمحلات.",
+            "quelle": "995bdf0cfd0036aee6800e5af8d02f58899e5fa2"
+        },
+        "tr": {
+            "titel": "Kendi dernek sayfana daha kolay ulaş",
+            "text": "Yönetim kurulundasın ve derneğinin sayfasını yönetmek mi istiyorsun? Giriş yapmadıysan uygulama artık bunun için bir hesaba ihtiyacın olduğunu sana açıklıyor. Giriş yaptıktan veya kayıt olduktan sonra tekrar derneğinin sayfasına geliyorsun ve orada görevini belirtiyorsun. İşletmelerde de aynı şekilde çalışıyor.",
+            "quelle": "995bdf0cfd0036aee6800e5af8d02f58899e5fa2"
+        },
+        "ru": {
+            "titel": "Проще попасть на страницу своего клуба",
+            "text": "Ты в правлении и хочешь вести страницу своего клуба? Если ты ещё не вошёл в аккаунт, приложение теперь объяснит, что для этого нужен аккаунт. После входа или регистрации ты снова окажешься на странице своего клуба и сможешь указать там свою должность. Для предприятий всё работает точно так же.",
+            "quelle": "995bdf0cfd0036aee6800e5af8d02f58899e5fa2"
+        }
+    },
     "grosse-durchsicht-dezember": {
         "en": {
             "titel": "Lots of bugs fixed",

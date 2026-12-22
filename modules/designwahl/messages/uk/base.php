@@ -32,6 +32,8 @@ return [
     'Auswahl' => 'Вибір',
     'Tabelle, seitlich scrollbar' => 'Таблиця, прокручується вбік',
     'ALTCHA-Website öffnen' => 'Відкрити сайт ALTCHA',
+    'Um die Seite von „{name}“ zu pflegen, brauchst du ein eigenes Konto. Melde dich an oder registriere dich. Danach kommst du dorthin zurück und kannst deine Funktion angeben.' => 'Щоб вести сторінку «{name}», потрібен власний акаунт. Увійди або зареєструйся. Після цього ти повернешся туди й зможеш указати свою роль.',
+    'Um einen neuen Eintrag vorzuschlagen, brauchst du ein eigenes Konto. Melde dich an oder registriere dich. Danach geht es an dieser Stelle weiter.' => 'Щоб запропонувати новий запис, потрібен власний акаунт. Увійди або зареєструйся. Після цього ти продовжиш із цього самого місця.',
     'Abbrechen' => 'Скасувати',
     'Veranstaltungen' => 'Події',
     'Kernstadt Uffenheim' => 'Центр Уффенгайма',

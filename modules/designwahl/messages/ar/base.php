@@ -32,6 +32,8 @@ return [
     'Auswahl' => 'اختيار',
     'Tabelle, seitlich scrollbar' => 'جدول، يمكن تمريره أفقيًا',
     'ALTCHA-Website öffnen' => 'افتح موقع ALTCHA',
+    'Um die Seite von „{name}“ zu pflegen, brauchst du ein eigenes Konto. Melde dich an oder registriere dich. Danach kommst du dorthin zurück und kannst deine Funktion angeben.' => 'لإدارة صفحة «{name}» تحتاج إلى حساب خاص بك. سجّل الدخول أو أنشئ حسابًا. بعد ذلك تعود إلى هناك ويمكنك إدخال وظيفتك.',
+    'Um einen neuen Eintrag vorzuschlagen, brauchst du ein eigenes Konto. Melde dich an oder registriere dich. Danach geht es an dieser Stelle weiter.' => 'لاقتراح إدخال جديد تحتاج إلى حساب خاص بك. سجّل الدخول أو أنشئ حسابًا. بعد ذلك تتابع من حيث توقفت.',
     'Abbrechen' => 'إلغاء',
     'Veranstaltungen' => 'الفعاليات',
     'Kernstadt Uffenheim' => 'وسط مدينة أوفنهايم',

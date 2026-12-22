@@ -95,6 +95,7 @@ return [
     'Seite und Termine selbst pflegen' => 'Вести страницу и события самому',
     'Deine Anfrage geht an die Verwalter des Vereins bzw. an die Betreiber der Plattform. Wir prüfen kurz, ob du zum Verein gehörst.' => 'Твой запрос получат администраторы клуба или команда платформы. Мы коротко проверим, что ты из этого клуба.',
     'z. B. 2. Vorsitzende, Schriftführer, Jugendwart' => 'напр. заместитель председателя, секретарь, ответственный за молодёжь',
+    'Um die Seite und Termine dieses Vereins zu pflegen, brauchst du ein eigenes Konto. Melde dich an oder registriere dich kostenlos. Danach kommst du hierher zurück und kannst deine Funktion im Verein angeben.' => 'Чтобы вести страницу и события этого клуба, нужен собственный аккаунт. Войди или бесплатно зарегистрируйся. После этого ты вернёшься сюда и сможешь указать свою роль в клубе.',
     'Als Verwalter anfragen' => 'Запросить права администратора',
     'Termin bearbeiten' => 'Редактировать событие',
     'Der Termin erscheint im gemeinsamen Kalender unter „Veranstaltungen“ und auf der Seite deines Vereins. Alle Verwalter des Vereins können ihn später ändern.' => 'Событие появится в общем календаре в разделе «Veranstaltungen» и на странице твоего клуба. Все администраторы клуба смогут изменить его позже.',

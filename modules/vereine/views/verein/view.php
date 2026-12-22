@@ -246,17 +246,26 @@ $module = Yii::$app->getModule('vereine');
         <?php if ($own && $own->status === VereinVerwalter::STATUS_ANGEFRAGT): ?>
             <p class="text-muted"><i class="fa fa-hourglass-half"></i> <?= Yii::t('VereineModule.base', 'Deine Anfrage, diesen Verein zu verwalten, wartet auf Bestätigung.') ?></p>
         <?php else: ?>
-            <details>
+            <?php $offen = (bool)Yii::$app->request->get('verwalten') // zurück von der Anmeldung (VerwaltungTrait::actionVerwalten) ?>
+            <details id="verwalten" style="scroll-margin-top:80px"<?= $offen ? ' open' : '' ?>>
                 <summary style="cursor:pointer"><strong><?= Yii::t('VereineModule.base', 'Du bist im Vorstand dieses Vereins?') ?></strong> <?= Yii::t('VereineModule.base', 'Seite und Termine selbst pflegen') ?></summary>
+                <?php if (Yii::$app->user->isGuest): ?>
+                <p style="margin-top:10px"><?= Yii::t('VereineModule.base', 'Um die Seite und Termine dieses Vereins zu pflegen, brauchst du ein eigenes Konto. Melde dich an oder registriere dich kostenlos. Danach kommst du hierher zurück und kannst deine Funktion im Verein angeben.') ?></p>
+                <div style="display:flex;flex-wrap:wrap;gap:8px">
+                    <?= Html::a(Yii::t('DesignwahlModule.base', 'Anmelden'), $space->createUrl('/vereine/verein/verwalten', ['id' => $verein->id]), ['class' => 'btn btn-primary btn-sm', 'data-pjax-prevent' => 1, 'rel' => 'nofollow']) ?>
+                    <?= Html::a(Yii::t('DesignwahlModule.base', 'Konto anlegen'), $space->createUrl('/vereine/verein/verwalten', ['id' => $verein->id, 'neu' => 1]), ['class' => 'btn btn-light btn-sm', 'data-pjax-prevent' => 1, 'rel' => 'nofollow']) ?>
+                </div>
+                <?php else: ?>
                 <?= Html::beginForm($space->createUrl('/vereine/verein/anfrage', ['id' => $verein->id]), 'post', ['style' => 'margin-top:10px']) ?>
                     <p class="help-block"><?= Yii::t('VereineModule.base', 'Deine Anfrage geht an die Verwalter des Vereins bzw. an die Betreiber der Plattform. Wir prüfen kurz, ob du zum Verein gehörst.') ?></p>
                     <div class="form-group">
                         <label for="verein-nachricht"><?= Yii::t('VereineModule.base', 'Deine Funktion im Verein') ?></label>
                         <?= Html::textInput('nachricht', '', ['id' => 'verein-nachricht', 'class' => 'form-control', 'maxlength' => 1000,
-                            'placeholder' => Yii::t('VereineModule.base', 'z. B. 2. Vorsitzende, Schriftführer, Jugendwart'), 'required' => true]) ?>
+                            'placeholder' => Yii::t('VereineModule.base', 'z. B. 2. Vorsitzende, Schriftführer, Jugendwart'), 'required' => true, 'autofocus' => $offen]) ?>
                     </div>
                     <button type="submit" class="btn btn-primary btn-sm"><?= Yii::t('VereineModule.base', 'Als Verwalter anfragen') ?></button>
                 <?= Html::endForm() ?>
+                <?php endif ?>
             </details>
         <?php endif ?>
     </div>

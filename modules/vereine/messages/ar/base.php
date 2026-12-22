@@ -95,6 +95,7 @@ return [
     'Seite und Termine selbst pflegen' => 'أدِر الصفحة والمواعيد بنفسك',
     'Deine Anfrage geht an die Verwalter des Vereins bzw. an die Betreiber der Plattform. Wir prüfen kurz, ob du zum Verein gehörst.' => 'يصل طلبك إلى مديري الجمعية أو إلى القائمين على المنصة. سنتحقق بسرعة من انتمائك إلى الجمعية.',
     'z. B. 2. Vorsitzende, Schriftführer, Jugendwart' => 'مثلًا: نائبة الرئيس، أمين السر، مسؤول الشباب',
+    'Um die Seite und Termine dieses Vereins zu pflegen, brauchst du ein eigenes Konto. Melde dich an oder registriere dich kostenlos. Danach kommst du hierher zurück und kannst deine Funktion im Verein angeben.' => 'لإدارة صفحة هذه الجمعية ومواعيدها تحتاج إلى حساب خاص بك. سجّل الدخول أو أنشئ حسابًا مجانًا. بعد ذلك تعود إلى هنا ويمكنك إدخال وظيفتك في الجمعية.',
     'Als Verwalter anfragen' => 'طلب الإدارة',
     'Termin bearbeiten' => 'تعديل الموعد',
     'Der Termin erscheint im gemeinsamen Kalender unter „Veranstaltungen“ und auf der Seite deines Vereins. Alle Verwalter des Vereins können ihn später ändern.' => 'يظهر الموعد في التقويم المشترك تحت „Veranstaltungen“ وفي صفحة جمعيتك. ويمكن لجميع مديري الجمعية تعديله لاحقًا.',

@@ -95,6 +95,7 @@ return [
     'Seite und Termine selbst pflegen' => 'Вести сторінку й події самостійно',
     'Deine Anfrage geht an die Verwalter des Vereins bzw. an die Betreiber der Plattform. Wir prüfen kurz, ob du zum Verein gehörst.' => 'Твій запит отримають адміністратори клубу або команда платформи. Ми коротко перевіримо, чи ти належиш до клубу.',
     'z. B. 2. Vorsitzende, Schriftführer, Jugendwart' => 'напр. заступниця голови, секретар, відповідальний за молодь',
+    'Um die Seite und Termine dieses Vereins zu pflegen, brauchst du ein eigenes Konto. Melde dich an oder registriere dich kostenlos. Danach kommst du hierher zurück und kannst deine Funktion im Verein angeben.' => 'Щоб вести сторінку та події цього клубу, потрібен власний акаунт. Увійди або безкоштовно зареєструйся. Після цього ти повернешся сюди й зможеш указати свою роль у клубі.',
     'Als Verwalter anfragen' => 'Подати запит на адміністрування',
     'Termin bearbeiten' => 'Редагувати подію',
     'Der Termin erscheint im gemeinsamen Kalender unter „Veranstaltungen“ und auf der Seite deines Vereins. Alle Verwalter des Vereins können ihn später ändern.' => 'Подія з’явиться у спільному календарі в розділі «Veranstaltungen» і на сторінці твого клубу. Усі адміністратори клубу зможуть змінити її пізніше.',

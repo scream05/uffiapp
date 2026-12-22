@@ -32,6 +32,8 @@ return [
     'Auswahl' => 'Seçim',
     'Tabelle, seitlich scrollbar' => 'Tablo, yana kaydırılabilir',
     'ALTCHA-Website öffnen' => 'ALTCHA web sitesini aç',
+    'Um die Seite von „{name}“ zu pflegen, brauchst du ein eigenes Konto. Melde dich an oder registriere dich. Danach kommst du dorthin zurück und kannst deine Funktion angeben.' => '“{name}” sayfasını yönetmek için kendi hesabına ihtiyacın var. Giriş yap veya kaydol. Ardından oraya geri dönersin ve görevini belirtebilirsin.',
+    'Um einen neuen Eintrag vorzuschlagen, brauchst du ein eigenes Konto. Melde dich an oder registriere dich. Danach geht es an dieser Stelle weiter.' => 'Yeni bir kayıt önermek için kendi hesabına ihtiyacın var. Giriş yap veya kaydol. Ardından kaldığın yerden devam edebilirsin.',
     'Abbrechen' => 'İptal',
     'Veranstaltungen' => 'Etkinlikler',
     'Kernstadt Uffenheim' => 'Uffenheim merkez',

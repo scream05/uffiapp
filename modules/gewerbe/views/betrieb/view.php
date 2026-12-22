@@ -211,11 +211,11 @@ $stand = $betrieb->getStand(true);
 <div class="panel panel-default">
     <div class="panel-body">
         <?php if (Yii::$app->user->isGuest): ?>
-            <p class="text-muted"><?= Yii::t('GewerbeModule.base', 'Das ist dein Betrieb? {link}, um die Seite selbst zu pflegen.', ['link' => Html::a(Yii::t('GewerbeModule.base', 'Melde dich an'), ['/user/auth/login'], ['data-pjax-prevent' => 1, 'data-action-click' => 'ui.modal.load', 'data-action-url' => Url::to(['/user/auth/login'])])]) ?></p>
+            <p class="text-muted"><?= Yii::t('GewerbeModule.base', 'Das ist dein Betrieb? {link}, um die Seite selbst zu pflegen.', ['link' => Html::a(Yii::t('GewerbeModule.base', 'Melde dich an'), $space->createUrl('/gewerbe/betrieb/verwalten', ['id' => $betrieb->id]), ['data-pjax-prevent' => 1, 'rel' => 'nofollow'])]) ?></p>
         <?php elseif ($own && $own->status === BetriebVerwalter::STATUS_ANGEFRAGT): ?>
             <p class="text-muted"><i class="fa fa-hourglass-half" aria-hidden="true"></i> <?= Yii::t('GewerbeModule.base', 'Deine Anfrage, diesen Betrieb zu verwalten, wartet auf Bestätigung.') ?></p>
         <?php else: ?>
-            <details>
+            <details id="verwalten" style="scroll-margin-top:80px"<?= Yii::$app->request->get('verwalten') ? ' open' : '' // zurück von der Anmeldung ?>>
                 <summary style="cursor:pointer"><strong><?= Yii::t('GewerbeModule.base', 'Das ist dein Betrieb?') ?></strong> <?= Yii::t('GewerbeModule.base', 'Seite selbst pflegen') ?></summary>
                 <?= Html::beginForm($space->createUrl('/gewerbe/betrieb/anfrage', ['id' => $betrieb->id]), 'post', ['style' => 'margin-top:10px']) ?>
                     <p class="help-block"><?= Yii::t('GewerbeModule.base', 'Deine Anfrage geht an die Verwalter des Betriebs bzw. an die Betreiber der Plattform. Wir prüfen kurz, ob du zum Betrieb gehörst.') ?></p>

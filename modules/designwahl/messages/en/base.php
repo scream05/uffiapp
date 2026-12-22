@@ -32,6 +32,8 @@ return [
     'Auswahl' => 'Selection',
     'Tabelle, seitlich scrollbar' => 'Table, scrolls sideways',
     'ALTCHA-Website öffnen' => 'Open ALTCHA website',
+    'Um die Seite von „{name}“ zu pflegen, brauchst du ein eigenes Konto. Melde dich an oder registriere dich. Danach kommst du dorthin zurück und kannst deine Funktion angeben.' => 'To manage the page of “{name}”, you need your own account. Log in or register. Afterwards you will return there and can enter your role.',
+    'Um einen neuen Eintrag vorzuschlagen, brauchst du ein eigenes Konto. Melde dich an oder registriere dich. Danach geht es an dieser Stelle weiter.' => 'To suggest a new entry, you need your own account. Log in or register. Afterwards you can continue right where you left off.',
     'Abbrechen' => 'Cancel',
     'Veranstaltungen' => 'Events',
     'Kernstadt Uffenheim' => 'Uffenheim town centre',

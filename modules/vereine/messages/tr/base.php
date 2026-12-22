@@ -95,6 +95,7 @@ return [
     'Seite und Termine selbst pflegen' => 'Sayfayı ve etkinlikleri kendin yönet',
     'Deine Anfrage geht an die Verwalter des Vereins bzw. an die Betreiber der Plattform. Wir prüfen kurz, ob du zum Verein gehörst.' => 'Talebin derneğin yöneticilerine ya da platform ekibine gider. Derneğe ait olup olmadığını kısaca kontrol ederiz.',
     'z. B. 2. Vorsitzende, Schriftführer, Jugendwart' => 'ör. başkan yardımcısı, sekreter, gençlik sorumlusu',
+    'Um die Seite und Termine dieses Vereins zu pflegen, brauchst du ein eigenes Konto. Melde dich an oder registriere dich kostenlos. Danach kommst du hierher zurück und kannst deine Funktion im Verein angeben.' => 'Bu derneğin sayfasını ve etkinliklerini yönetmek için kendi hesabına ihtiyacın var. Giriş yap veya ücretsiz kaydol. Ardından buraya geri dönersin ve dernekteki görevini belirtebilirsin.',
     'Als Verwalter anfragen' => 'Yönetici olmak için talep et',
     'Termin bearbeiten' => 'Etkinliği düzenle',
     'Der Termin erscheint im gemeinsamen Kalender unter „Veranstaltungen“ und auf der Seite deines Vereins. Alle Verwalter des Vereins können ihn später ändern.' => 'Etkinlik ortak takvimde „Veranstaltungen“ altında ve derneğinin sayfasında görünür. Derneğin tüm yöneticileri daha sonra değiştirebilir.',

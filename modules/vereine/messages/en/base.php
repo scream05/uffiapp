@@ -95,6 +95,7 @@ return [
     'Seite und Termine selbst pflegen' => 'Manage the page and events yourself',
     'Deine Anfrage geht an die Verwalter des Vereins bzw. an die Betreiber der Plattform. Wir prüfen kurz, ob du zum Verein gehörst.' => 'Your request goes to the club’s managers or the platform team. We’ll quickly check that you belong to the club.',
     'z. B. 2. Vorsitzende, Schriftführer, Jugendwart' => 'e.g. vice-chair, secretary, youth officer',
+    'Um die Seite und Termine dieses Vereins zu pflegen, brauchst du ein eigenes Konto. Melde dich an oder registriere dich kostenlos. Danach kommst du hierher zurück und kannst deine Funktion im Verein angeben.' => 'To manage this club\'s page and events, you need your own account. Log in or register for free. Afterwards you will come back here and can enter your role in the club.',
     'Als Verwalter anfragen' => 'Request to be a manager',
     'Termin bearbeiten' => 'Edit event',
     'Der Termin erscheint im gemeinsamen Kalender unter „Veranstaltungen“ und auf der Seite deines Vereins. Alle Verwalter des Vereins können ihn später ändern.' => 'The event appears in the shared calendar under “Veranstaltungen” and on your club’s page. All managers of the club can change it later.',
