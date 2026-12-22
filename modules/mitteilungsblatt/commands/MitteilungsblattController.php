@@ -121,7 +121,7 @@ class MitteilungsblattController extends Controller
     }
 
     /**
-     * Falsch erkannte Bekanntmachung aus der Übersicht nehmen (1) oder wieder zeigen (0); absichtlich nicht in der App.
+     * Falsch erkannte Bekanntmachung aus der Übersicht nehmen (1) oder wieder zeigen (0); in der App über „Bearbeiten“ (Admins).
      * Die Nummer steht in der Adresse des Eintrags (#bm-<id>).
      */
     public function actionBekanntmachungAusblenden($id, $aus = 1)

@@ -45,6 +45,7 @@ $gefiltert = $art !== '' || $jahr !== '' || $frist || $q !== '' || $hinweise;
     .bm-filter .bm-suche { flex: 3 1 220px; }
     .bm-eintrag { scroll-margin-top: 90px; padding: 14px 0; border-top: 1px solid var(--hh-border-color, #e5e5e5); }
     .bm-eintrag:first-child { border-top: 0; padding-top: 0; }
+    .bm-eintrag.bm-aus { opacity: .6; }
     .bm-oben { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; font-size: .85em; margin-bottom: 4px; }
     .bm-art { display: inline-block; padding: 1px 8px; border-radius: 999px; background: var(--hh-primary, #1f5f8b); color: #fff; font-weight: 600; text-decoration: none; }
     .bm-art-zustellung, .bm-art-sonstiges, .bm-art-hinweis { background: #5c6670; }
@@ -113,10 +114,11 @@ $gefiltert = $art !== '' || $jahr !== '' || $frist || $q !== '' || $hinweise;
                 <?= $gefiltert ? Yii::t('MitteilungsblattModule.base', 'Keine Bekanntmachungen für diese Auswahl.') : Yii::t('MitteilungsblattModule.base', 'Noch keine Bekanntmachungen erfasst.') ?>
             <?php endif ?>
             <?php foreach ($liste as $b): ?>
-                <div class="bm-eintrag" id="bm-<?= $b->id ?>">
+                <div class="bm-eintrag<?= $b->ausgeblendet ? ' bm-aus' : '' ?>" id="bm-<?= $b->id ?>">
                     <div class="bm-oben">
                         <?= Html::a(Html::encode(Bekanntmachung::artName($b->art)), $url(['art' => $b->art]), ['class' => 'bm-art bm-art-' . $b->art]) ?>
                         <?php if ($b->stelle): ?><span><?= Html::encode($b->stelle) ?></span><?php endif ?>
+                        <?php if ($b->ausgeblendet): ?><span class="badge text-bg-secondary"><?= Yii::t('MitteilungsblattModule.base', 'ausgeblendet') ?></span><?php endif ?>
                     </div>
                     <strong class="bm-titel"><?= Html::encode($b->titel) ?></strong>
                     <div class="bm-meta">
@@ -140,6 +142,11 @@ $gefiltert = $art !== '' || $jahr !== '' || $frist || $q !== '' || $hinweise;
                         <?= Html::a('<i class="fa fa-file-text-o"></i> ' . Yii::t('MitteilungsblattModule.base', 'Original im Amtsblatt'),
                             $this->context->url('/mitteilungsblatt/index/lesen', ['id' => $b->ausgabe_id, 'seite' => $b->seite, 'zurueck' => $url() . '#bm-' . $b->id]),
                             ['class' => 'btn btn-sm btn-primary']) ?>
+                        <?php if ($admin): ?>
+                            <?= Html::a('<i class="fa fa-pencil"></i> ' . Yii::t('MitteilungsblattModule.base', 'Bearbeiten'),
+                                $this->context->url('/mitteilungsblatt/index/bekanntmachung-bearbeiten', ['id' => $b->id, 'zurueck' => $url() . '#bm-' . $b->id]),
+                                ['class' => 'btn btn-sm btn-light']) ?>
+                        <?php endif ?>
                     </div>
                 </div>
             <?php endforeach ?>

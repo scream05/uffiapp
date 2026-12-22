@@ -134,19 +134,38 @@ TXT;
         return [$gueltig, $in, $out];
     }
 
-    /** Ersetzt die Einträge der Ausgabe; per Konsole ausgeblendete bleiben ausgeblendet (gleiche Seite + Titel) */
-    private static function speichern(Ausgabe $a, array $eintraege): void
+    /**
+     * Ersetzt die Einträge der Ausgabe. Von Admins bearbeitete oder ausgeblendete bleiben unverändert stehen; der dazu passende
+     * neu erkannte Eintrag (gleiche Seite, ähnlichster Titel) wird weggelassen, sonst stünde die Bekanntmachung doppelt da.
+     */
+    public static function speichern(Ausgabe $a, array $eintraege): void
     {
-        $ausgeblendet = Bekanntmachung::find()->select(['titel', 'seite'])
-            ->where(['ausgabe_id' => $a->id, 'ausgeblendet' => 1])->asArray()->all();
-        $schluessel = array_map(fn($b) => $b['seite'] . '|' . $b['titel'], $ausgeblendet);
+        $fest = Bekanntmachung::find()->where(['ausgabe_id' => $a->id])
+            ->andWhere(['or', ['ausgeblendet' => 1], ['not', ['bearbeitet_am' => null]]])->all();
+        foreach ($fest as $f) {
+            $beste = null;
+            $wert = 60.0; // Mindestähnlichkeit in Prozent: die KI formuliert Titel nicht jedes Mal gleich
+            foreach ($eintraege as $i => $e) {
+                if ((int)$e['seite'] !== (int)$f->seite) {
+                    continue;
+                }
+                foreach (array_filter([$f->ki_titel, $f->titel]) as $t) {
+                    similar_text(mb_strtolower($t), mb_strtolower($e['titel']), $p);
+                    if ($p >= $wert) {
+                        [$beste, $wert] = [$i, $p];
+                    }
+                }
+            }
+            if ($beste !== null) {
+                unset($eintraege[$beste]);
+            }
+        }
         $tx = Yii::$app->db->beginTransaction();
         try {
-            Bekanntmachung::deleteAll(['ausgabe_id' => $a->id]);
+            Bekanntmachung::deleteAll(['and', ['ausgabe_id' => $a->id], ['not in', 'id', array_map(fn($f) => $f->id, $fest)]]);
             foreach ($eintraege as $e) {
                 (new Bekanntmachung(array_merge($e, [
                     'ausgabe_id' => $a->id,
-                    'ausgeblendet' => in_array($e['seite'] . '|' . $e['titel'], $schluessel, true) ? 1 : 0,
                     'created_at' => date('Y-m-d H:i:s'),
                 ])))->save(false);
             }

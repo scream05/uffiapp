@@ -73,7 +73,7 @@ class IndexController extends ContentContainerController
 
     /**
      * Verzeichnis der amtlichen Bekanntmachungen (nichtamtlich, verlinkt auf die Originalseite im Amtsblatt).
-     * Niemand kann hier etwas ändern, auch Admins nicht; falsch erkannte Einträge nur per Konsole (mitteilungsblatt/bekanntmachung-ausblenden).
+     * Admins können falsch erkannte Einträge bearbeiten und ausblenden (actionBekanntmachungBearbeiten).
      * Filter: ?art=…, ?jahr=…, ?frist=1 (nur laufende Fristen), ?q= (Titel), ?hinweise=1 (auch Hinweise der Verwaltung)
      */
     public function actionBekanntmachungen(string $art = '', string $jahr = '', $frist = 0, string $q = '', $hinweise = 0)
@@ -82,9 +82,12 @@ class IndexController extends ContentContainerController
             throw new ForbiddenHttpException(Yii::t('MitteilungsblattModule.base', 'Diese Seite ist noch nicht freigegeben.'));
         }
         $this->view->setPageTitle(Yii::t('MitteilungsblattModule.base', 'Amtliche Bekanntmachungen'));
+        $admin = Yii::$app->user->isAdmin();
         $query = Bekanntmachung::find()->alias('b')->innerJoinWith('ausgabe a')
-            ->where(['b.ausgeblendet' => 0])
             ->orderBy(['a.datum' => SORT_DESC, 'b.seite' => SORT_ASC, 'b.id' => SORT_ASC]);
+        if (!$admin) {
+            $query->andWhere(['b.ausgeblendet' => 0]);
+        }
         $art = in_array($art, Bekanntmachung::ARTEN, true) ? $art : '';
         if ($art !== '') {
             $query->andWhere(['b.art' => $art]);
@@ -109,11 +112,42 @@ class IndexController extends ContentContainerController
             'laufend' => Bekanntmachung::find()->where(['>=', 'frist_bis', date('Y-m-d')])->andWhere(['ausgeblendet' => 0])
                 ->andWhere($hinweise ? [] : ['not in', 'art', Bekanntmachung::NUR_AUF_WUNSCH])->count(),
             'art' => $art, 'jahr' => $jahr, 'frist' => (bool)$frist, 'q' => $q, 'hinweise' => (bool)$hinweise,
-            'admin' => Yii::$app->user->isAdmin(),
+            'admin' => $admin,
             'frei' => $this->module->bekanntmachungenFrei(),
             'geprueft' => Ausgabe::find()->where(['not', ['bm_geprueft' => null]])->count(),
             'ausgaben' => Ausgabe::find()->count(),
         ]);
+    }
+
+    /** Admins: automatisch erkannte Angaben zu einer Bekanntmachung korrigieren (das Original im Amtsblatt bleibt unberührt) */
+    public function actionBekanntmachungBearbeiten($id, $zurueck = null)
+    {
+        if (!Yii::$app->user->isAdmin()) {
+            throw new ForbiddenHttpException();
+        }
+        $b = Bekanntmachung::findOne((int)$id) ?? throw new NotFoundHttpException();
+        $zurueck = $this->listenAdresse($zurueck) ?? $this->url('/mitteilungsblatt/index/bekanntmachungen') . '#bm-' . $b->id;
+        $titelVorher = $b->titel;
+        if ($b->load(Yii::$app->request->post()) && $b->validate()) {
+            if ($b->titel !== $titelVorher && $b->ki_titel === null) {
+                $b->ki_titel = $titelVorher;
+            }
+            $b->bearbeitet_am = date('Y-m-d H:i:s');
+            $b->bearbeitet_von = Yii::$app->user->id;
+            $b->save(false);
+            $this->view->saved();
+            return $this->redirect($zurueck);
+        }
+        $this->view->setPageTitle(Yii::t('MitteilungsblattModule.base', 'Bekanntmachung bearbeiten'));
+        return $this->render('bekanntmachung-bearbeiten', ['b' => $b, 'zurueck' => $zurueck]);
+    }
+
+    /** Nur eigene Adressen der Bekanntmachungsliste zulassen (kein Sprung auf fremde Seiten) */
+    private function listenAdresse($zurueck): ?string
+    {
+        $liste = $this->url('/mitteilungsblatt/index/bekanntmachungen');
+        return is_string($zurueck) && str_starts_with($zurueck, $liste) && !preg_match('/[\s\\\\"<>]/', $zurueck) && mb_strlen($zurueck) < 500
+            ? $zurueck : null;
     }
 
     /** @param string|null $zurueck Liste der Bekanntmachungen (mit Filtern), zu der der Zurück-Knopf führt */
@@ -121,10 +155,7 @@ class IndexController extends ContentContainerController
     {
         $this->view->setPageTitle(Yii::t('MitteilungsblattModule.base', 'Mitteilungsblatt'));
         $q = $q !== null ? mb_substr(trim((string)$q), 0, 100) : null;
-        // Nur eigene Adressen der Bekanntmachungsliste zulassen (kein Sprung auf fremde Seiten)
-        $liste = $this->url('/mitteilungsblatt/index/bekanntmachungen');
-        $zurueck = is_string($zurueck) && str_starts_with($zurueck, $liste) && !preg_match('/[\s\\\\"<>]/', $zurueck) && mb_strlen($zurueck) < 500
-            ? $zurueck : null;
+        $zurueck = $this->listenAdresse($zurueck);
         return $this->render('lesen', [
             'ausgabe' => $this->ausgabe($id),
             'seite' => $seite !== null ? max(1, (int)$seite) : null,
