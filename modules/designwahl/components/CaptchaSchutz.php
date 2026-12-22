@@ -25,9 +25,11 @@ class CaptchaSchutz
     public static function vorAktion(ActionEvent $event): void
     {
         $request = Yii::$app->request;
-        if (!$request instanceof \yii\web\Request || !$request->isPost) {
+        if (!$request instanceof \yii\web\Request) {
             return;
         }
+        // Bewusst ohne isPost: Der Kern verarbeitet das Formular bei jeder Methode mit Inhalt, und die gemeldete Methode
+        // lässt sich fälschen (X-Http-Method-Override, _method) – damit war das Limit zu umgehen (22.12.2026).
         $route = $event->action->controller->uniqueId . '/' . $event->action->id;
         if ($event->isValid && in_array($route, self::LIMIT_ROUTEN, true) && self::captchaGeloest($request)) {
             self::limit($route);
