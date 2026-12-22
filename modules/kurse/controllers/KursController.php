@@ -3,6 +3,7 @@
 namespace humhub\modules\kurse\controllers;
 
 use humhub\modules\content\components\ContentContainerController;
+use humhub\modules\kurse\components\Anhang;
 use humhub\modules\kurse\components\Dienst;
 use humhub\modules\kurse\models\Anmeldung;
 use humhub\modules\kurse\models\Kurs;
@@ -12,6 +13,7 @@ use humhub\modules\vereine\models\Verein;
 use Yii;
 use yii\web\ForbiddenHttpException;
 use yii\web\NotFoundHttpException;
+use yii\web\UploadedFile;
 
 /**
  * Kursliste, Kursseite und Verwaltung (anlegen, bearbeiten, Teilnehmerliste, Export, Rundmail, Absage).
@@ -229,16 +231,28 @@ class KursController extends ContentContainerController
         $nachricht = trim((string)Yii::$app->request->post('nachricht', ''));
         $an = Yii::$app->request->post('an', 'platz');
         if (Yii::$app->request->isPost) {
+            [$anhaenge, $fehler] = Anhang::pruefen(UploadedFile::getInstancesByName('anhang'));
             if ($betreff === '' || $nachricht === '') {
-                $this->view->error(Yii::t('KurseModule.base', 'Bitte Betreff und Nachricht ausfüllen.'));
+                $fehler = Yii::t('KurseModule.base', 'Bitte Betreff und Nachricht ausfüllen.');
+            }
+            // Mit Anhang sendet das Formular per fetch (siehe views/kurs/rundmail.php) und erwartet JSON
+            $fetch = Yii::$app->request->isAjax && !Yii::$app->request->isPjax;
+            if ($fehler !== null) {
+                if ($fetch) {
+                    return $this->asJson(['fehler' => $fehler]);
+                }
+                $this->view->error($fehler);
             } else {
+                // Mit Anhang dauert der Versand länger: auch zu Ende bringen, wenn der Browser nicht mehr wartet
+                ignore_user_abort(true);
                 $status = self::rundmailStatus($an);
                 $n = 0;
                 foreach (Anmeldung::find()->where(['kurs_id' => $kurs->id, 'status' => $status])->andWhere(['not', ['email' => null]])->all() as $a) {
-                    $n += Dienst::mailRundmail($a, $betreff, $nachricht) ? 1 : 0;
+                    $n += Dienst::mailRundmail($a, $betreff, $nachricht, $anhaenge) ? 1 : 0;
                 }
                 $this->view->success(Yii::t('KurseModule.base', 'Verschickte Mails: {n}', ['n' => $n]));
-                return $this->redirect($kurs->createUrl('/kurse/kurs/teilnehmer', ['id' => $kurs->id]));
+                $ziel = $kurs->createUrl('/kurse/kurs/teilnehmer', ['id' => $kurs->id]);
+                return $fetch ? $this->asJson(['url' => $ziel]) : $this->redirect($ziel);
             }
         }
         $anzahl = [];

@@ -2,6 +2,7 @@
 
 namespace humhub\modules\kurse\commands;
 
+use humhub\modules\kurse\components\Anhang;
 use humhub\modules\kurse\components\Dienst;
 use humhub\modules\kurse\models\Anmeldung;
 use humhub\modules\kurse\models\Kurs;
@@ -324,6 +325,26 @@ class KurseController extends Controller
         $gina->refresh();
         $pruefe(strtotime($gina->created_at) > time() - 60 && str_contains($neueste(), $gina->token), 'Link mit gleichem Token, Löschfrist beginnt neu');
         $gina->delete();
+
+        // Rundmail mit Anhang: erlaubte Dateien gehen mit, falsche Typen und zu große werden abgelehnt
+        $tmp = [];
+        $datei = function (string $name, string $inhalt, ?int $groesse = null) use (&$tmp) {
+            $tmp[] = $p = tempnam(sys_get_temp_dir(), 'kurs');
+            file_put_contents($p, $inhalt);
+            return new \yii\web\UploadedFile(['name' => $name, 'tempName' => $p, 'size' => $groesse ?? strlen($inhalt), 'error' => UPLOAD_ERR_OK]);
+        };
+        $pdf = "%PDF-1.4\n%Selbsttest\n%%EOF\n";
+        [$anh, $f] = Anhang::pruefen([$datei('Packliste für Eltern.pdf', $pdf)]);
+        $pruefe($f === null && count($anh) === 1, 'Anhang: PDF angenommen');
+        $vorher = count($emls());
+        $pruefe(Dienst::mailRundmail($b, 'SELBSTTEST Rundmail', 'Text', $anh) && count($emls()) === $vorher + 1
+            && str_contains($neueste(), base64_encode($pdf)) && str_contains($neueste(), 'application/pdf'), 'Rundmail enthält die Datei unverändert');
+        $pruefe(Dienst::mailRundmail($b, 'SELBSTTEST Rundmail', 'Text') && !str_contains($neueste(), 'attachment'), 'Rundmail ohne Anhang wie bisher');
+        $pruefe(Anhang::pruefen([$datei('x.exe', 'MZ')])[1] !== null && Anhang::pruefen([$datei('x.docm', 'PK')])[1] !== null
+            && Anhang::pruefen([$datei('getarnt.pdf', '<?php echo 1;')])[1] !== null, 'Anhang: Programm, Makro-Datei und getarnte Datei abgelehnt');
+        $pruefe(Anhang::pruefen([$datei('a.pdf', $pdf, 6 << 20), $datei('b.pdf', $pdf, 6 << 20)])[1] !== null, 'Anhang: zusammen zu groß abgelehnt');
+        $pruefe(Anhang::pruefen(array_fill(0, 6, $datei('a.pdf', $pdf)))[1] !== null, 'Anhang: mehr als 5 Dateien abgelehnt');
+        array_map('unlink', $tmp);
 
         $kurs->plaetze = 4;
         $kurs->save();

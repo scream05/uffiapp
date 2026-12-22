@@ -534,13 +534,13 @@ class Dienst
     }
 
     /** Rundmail des Kursverwalters (Betreff und Text vom Verein wie geschrieben, Rahmen in der Sprache der Eltern) */
-    public static function mailRundmail(Anmeldung $a, string $betreff, string $nachricht): bool
+    public static function mailRundmail(Anmeldung $a, string $betreff, string $nachricht, array $anhaenge = []): bool
     {
-        return $a->inSprache(function () use ($a, $betreff, $nachricht) {
+        return $a->inSprache(function () use ($a, $betreff, $nachricht, $anhaenge) {
             $text = self::anrede($a) . "\n\n" . $nachricht . "\n\n"
                 . Yii::t('KurseModule.base', '(Diese Nachricht betrifft den Kurs „{kurs}“ von {kind}.)', ['kurs' => $a->kurs->titel, 'kind' => $a->getKindName()])
                 . "\n\n" . self::fuss($a);
-            return self::senden($a, $betreff, $text);
+            return self::senden($a, $betreff, $text, null, $anhaenge);
         });
     }
 
@@ -619,7 +619,8 @@ class Dienst
         return $ok;
     }
 
-    public static function senden(Anmeldung $a, string $betreff, string $text, ?array $knopf = null): bool
+    /** @param array[] $anhaenge aus Anhang::pruefen (name, typ, inhalt) */
+    public static function senden(Anmeldung $a, string $betreff, string $text, ?array $knopf = null, array $anhaenge = []): bool
     {
         if (!$a->email) {
             return false;
@@ -645,6 +646,9 @@ class Dienst
                 ->setReplyTo($a->kurs->kontakt_email)
                 ->setSubject($betreff);
             $mail->getSymfonyEmail()->text($text)->html($html);
+            foreach ($anhaenge as $d) {
+                $mail->attachContent($d['inhalt'], ['fileName' => $d['name'], 'contentType' => $d['typ']]);
+            }
             // Zuordnung, falls die Mail unzustellbar zurückkommt (Unzustellbar::abrufen)
             $mail->getSymfonyEmail()->getHeaders()->addTextHeader(Unzustellbar::KOPF, (string)$a->id);
             $ok = $mail->send();

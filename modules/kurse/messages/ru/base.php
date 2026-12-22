@@ -433,4 +433,13 @@ return [
     'Zahlungserinnerung' => 'Напоминание об оплате',
     'Änderungen bei {kind} gespeichert, aber die Mail an {email} konnte nicht verschickt werden.' => 'Изменения для {kind} сохранены, но письмо на {email} отправить не удалось.',
     'Änderungen bei {kind} gespeichert. Mail „{mail}“ an {email} verschickt.' => 'Изменения для {kind} сохранены. Письмо «{mail}» отправлено на {email}.',
+    'Anhänge (freiwillig)' => 'Вложения (необязательно)',
+    'Bis zu {n} Dateien, zusammen höchstens {mb} MB: PDF, JPG, PNG, Word, Excel oder OpenDocument. Alle Empfänger bekommen dieselben Dateien, also bitte keine Listen mit Daten anderer Familien anhängen.' => 'До {n} файлов, всего не более {mb} МБ: PDF, JPG, PNG, Word, Excel или OpenDocument. Все получатели получат одни и те же файлы, поэтому не прикрепляйте списки с данными других семей.',
+    'Höchstens {n} Dateien je Mail.' => 'Не более {n} файлов в одном письме.',
+    'Die Dateien sind zusammen zu groß. Erlaubt sind {mb} MB.' => 'Общий размер файлов слишком велик. Допускается {mb} МБ.',
+    'Die Datei „{datei}“ konnte nicht hochgeladen werden.' => 'Не удалось загрузить файл «{datei}».',
+    'Die Datei „{datei}“ kann nicht angehängt werden. Erlaubt sind PDF, Bilder (JPG, PNG) sowie Word-, Excel- und OpenDocument-Dateien ohne Makros.' => 'Файл «{datei}» нельзя прикрепить. Разрешены PDF, изображения (JPG, PNG), а также файлы Word, Excel и OpenDocument без макросов.',
+    'Zu viele oder zu große Dateien: höchstens {n} Dateien, zusammen {mb} MB.' => 'Слишком много файлов или они слишком большие: не более {n} файлов, всего {mb} МБ.',
+    'Wird verschickt …' => 'Отправляется …',
+    'Die Verbindung ist abgebrochen. Ein Teil der Mails kann schon verschickt sein, bitte nicht sofort noch einmal senden.' => 'Соединение прервано. Часть писем могла уже уйти, поэтому не отправляйте сразу ещё раз.',
 ];

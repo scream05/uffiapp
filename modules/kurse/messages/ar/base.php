@@ -433,4 +433,13 @@ return [
     'Zahlungserinnerung' => 'تذكير بالدفع',
     'Änderungen bei {kind} gespeichert, aber die Mail an {email} konnte nicht verschickt werden.' => 'تم حفظ التغييرات الخاصة بـ {kind}، لكن تعذّر إرسال الرسالة إلى {email}.',
     'Änderungen bei {kind} gespeichert. Mail „{mail}“ an {email} verschickt.' => 'تم حفظ التغييرات الخاصة بـ {kind}. تم إرسال الرسالة «{mail}» إلى {email}.',
+    'Anhänge (freiwillig)' => 'المرفقات (اختياري)',
+    'Bis zu {n} Dateien, zusammen höchstens {mb} MB: PDF, JPG, PNG, Word, Excel oder OpenDocument. Alle Empfänger bekommen dieselben Dateien, also bitte keine Listen mit Daten anderer Familien anhängen.' => 'حتى {n} ملفات، بحجم إجمالي لا يتجاوز {mb} ميغابايت: PDF أو JPG أو PNG أو Word أو Excel أو OpenDocument. يحصل جميع المستلمين على الملفات نفسها، لذا يُرجى عدم إرفاق قوائم تحتوي على بيانات عائلات أخرى.',
+    'Höchstens {n} Dateien je Mail.' => '{n} ملفات كحد أقصى لكل رسالة.',
+    'Die Dateien sind zusammen zu groß. Erlaubt sind {mb} MB.' => 'الحجم الإجمالي للملفات كبير جدًا. الحد المسموح {mb} ميغابايت.',
+    'Die Datei „{datei}“ konnte nicht hochgeladen werden.' => 'تعذّر رفع الملف «{datei}».',
+    'Die Datei „{datei}“ kann nicht angehängt werden. Erlaubt sind PDF, Bilder (JPG, PNG) sowie Word-, Excel- und OpenDocument-Dateien ohne Makros.' => 'لا يمكن إرفاق الملف «{datei}». المسموح: PDF والصور (JPG وPNG) وملفات Word وExcel وOpenDocument بدون وحدات ماكرو.',
+    'Zu viele oder zu große Dateien: höchstens {n} Dateien, zusammen {mb} MB.' => 'ملفات كثيرة جدًا أو كبيرة جدًا: {n} ملفات كحد أقصى، بحجم إجمالي {mb} ميغابايت.',
+    'Wird verschickt …' => 'جارٍ الإرسال …',
+    'Die Verbindung ist abgebrochen. Ein Teil der Mails kann schon verschickt sein, bitte nicht sofort noch einmal senden.' => 'انقطع الاتصال. ربما أُرسل بعض الرسائل بالفعل، لذا يُرجى عدم الإرسال مرة أخرى فورًا.',
 ];

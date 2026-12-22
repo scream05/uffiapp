@@ -433,4 +433,13 @@ return [
     'Zahlungserinnerung' => 'Нагадування про оплату',
     'Änderungen bei {kind} gespeichert, aber die Mail an {email} konnte nicht verschickt werden.' => 'Зміни для {kind} збережено, але лист на {email} надіслати не вдалося.',
     'Änderungen bei {kind} gespeichert. Mail „{mail}“ an {email} verschickt.' => 'Зміни для {kind} збережено. Лист «{mail}» надіслано на {email}.',
+    'Anhänge (freiwillig)' => 'Вкладення (необов’язково)',
+    'Bis zu {n} Dateien, zusammen höchstens {mb} MB: PDF, JPG, PNG, Word, Excel oder OpenDocument. Alle Empfänger bekommen dieselben Dateien, also bitte keine Listen mit Daten anderer Familien anhängen.' => 'До {n} файлів, разом не більше {mb} МБ: PDF, JPG, PNG, Word, Excel або OpenDocument. Усі одержувачі отримають ті самі файли, тому не додавайте списки з даними інших родин.',
+    'Höchstens {n} Dateien je Mail.' => 'Не більше {n} файлів в одному листі.',
+    'Die Dateien sind zusammen zu groß. Erlaubt sind {mb} MB.' => 'Загальний розмір файлів завеликий. Дозволено {mb} МБ.',
+    'Die Datei „{datei}“ konnte nicht hochgeladen werden.' => 'Не вдалося завантажити файл «{datei}».',
+    'Die Datei „{datei}“ kann nicht angehängt werden. Erlaubt sind PDF, Bilder (JPG, PNG) sowie Word-, Excel- und OpenDocument-Dateien ohne Makros.' => 'Файл «{datei}» не можна додати. Дозволено PDF, зображення (JPG, PNG), а також файли Word, Excel та OpenDocument без макросів.',
+    'Zu viele oder zu große Dateien: höchstens {n} Dateien, zusammen {mb} MB.' => 'Забагато файлів або вони завеликі: не більше {n} файлів, разом {mb} МБ.',
+    'Wird verschickt …' => 'Надсилається …',
+    'Die Verbindung ist abgebrochen. Ein Teil der Mails kann schon verschickt sein, bitte nicht sofort noch einmal senden.' => 'З’єднання перервано. Частину листів могло вже бути надіслано, тому не надсилайте відразу ще раз.',
 ];

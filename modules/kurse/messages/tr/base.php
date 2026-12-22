@@ -433,4 +433,13 @@ return [
     'Zahlungserinnerung' => 'Ödeme hatırlatması',
     'Änderungen bei {kind} gespeichert, aber die Mail an {email} konnte nicht verschickt werden.' => '{kind} için değişiklikler kaydedildi, ancak {email} adresine e-posta gönderilemedi.',
     'Änderungen bei {kind} gespeichert. Mail „{mail}“ an {email} verschickt.' => '{kind} için değişiklikler kaydedildi. “{mail}” e-postası {email} adresine gönderildi.',
+    'Anhänge (freiwillig)' => 'Ekler (isteğe bağlı)',
+    'Bis zu {n} Dateien, zusammen höchstens {mb} MB: PDF, JPG, PNG, Word, Excel oder OpenDocument. Alle Empfänger bekommen dieselben Dateien, also bitte keine Listen mit Daten anderer Familien anhängen.' => 'En fazla {n} dosya, toplam en çok {mb} MB: PDF, JPG, PNG, Word, Excel veya OpenDocument. Tüm alıcılar aynı dosyaları alır; lütfen başka ailelerin verilerini içeren listeler eklemeyin.',
+    'Höchstens {n} Dateien je Mail.' => 'E-posta başına en fazla {n} dosya.',
+    'Die Dateien sind zusammen zu groß. Erlaubt sind {mb} MB.' => 'Dosyalar toplamda çok büyük. Sınır {mb} MB.',
+    'Die Datei „{datei}“ konnte nicht hochgeladen werden.' => '“{datei}” dosyası yüklenemedi.',
+    'Die Datei „{datei}“ kann nicht angehängt werden. Erlaubt sind PDF, Bilder (JPG, PNG) sowie Word-, Excel- und OpenDocument-Dateien ohne Makros.' => '“{datei}” dosyası eklenemez. PDF, resimler (JPG, PNG) ve makrosuz Word, Excel ve OpenDocument dosyalarına izin verilir.',
+    'Zu viele oder zu große Dateien: höchstens {n} Dateien, zusammen {mb} MB.' => 'Çok fazla veya çok büyük dosya: en fazla {n} dosya, toplam {mb} MB.',
+    'Wird verschickt …' => 'Gönderiliyor …',
+    'Die Verbindung ist abgebrochen. Ein Teil der Mails kann schon verschickt sein, bitte nicht sofort noch einmal senden.' => 'Bağlantı kesildi. E-postaların bir kısmı gönderilmiş olabilir, lütfen hemen yeniden göndermeyin.',
 ];
