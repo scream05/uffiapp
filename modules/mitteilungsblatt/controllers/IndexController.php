@@ -73,6 +73,7 @@ class IndexController extends ContentContainerController
 
     /**
      * Verzeichnis der amtlichen Bekanntmachungen (nichtamtlich, verlinkt auf die Originalseite im Amtsblatt).
+     * Niemand kann hier etwas ändern, auch Admins nicht; falsch erkannte Einträge nur per Konsole (mitteilungsblatt/bekanntmachung-ausblenden).
      * Filter: ?art=…, ?jahr=…, ?frist=1 (nur laufende Fristen), ?q= (Titel), ?hinweise=1 (auch Hinweise der Verwaltung)
      */
     public function actionBekanntmachungen(string $art = '', string $jahr = '', $frist = 0, string $q = '', $hinweise = 0)
@@ -81,12 +82,9 @@ class IndexController extends ContentContainerController
             throw new ForbiddenHttpException(Yii::t('MitteilungsblattModule.base', 'Diese Seite ist noch nicht freigegeben.'));
         }
         $this->view->setPageTitle(Yii::t('MitteilungsblattModule.base', 'Amtliche Bekanntmachungen'));
-        $admin = Yii::$app->user->isAdmin();
         $query = Bekanntmachung::find()->alias('b')->innerJoinWith('ausgabe a')
+            ->where(['b.ausgeblendet' => 0])
             ->orderBy(['a.datum' => SORT_DESC, 'b.seite' => SORT_ASC, 'b.id' => SORT_ASC]);
-        if (!$admin) {
-            $query->andWhere(['b.ausgeblendet' => 0]);
-        }
         $art = in_array($art, Bekanntmachung::ARTEN, true) ? $art : '';
         if ($art !== '') {
             $query->andWhere(['b.art' => $art]);
@@ -108,26 +106,14 @@ class IndexController extends ContentContainerController
             'liste' => $query->limit(300)->all(),
             'jahre' => Ausgabe::find()->alias('a')->select('a.jahr')->distinct()
                 ->innerJoin(Bekanntmachung::tableName() . ' b', 'b.ausgabe_id = a.id')->orderBy(['a.jahr' => SORT_DESC])->column(),
-            'laufend' => Bekanntmachung::find()->where(['>=', 'frist_bis', date('Y-m-d')])->andWhere($admin ? [] : ['ausgeblendet' => 0])
+            'laufend' => Bekanntmachung::find()->where(['>=', 'frist_bis', date('Y-m-d')])->andWhere(['ausgeblendet' => 0])
                 ->andWhere($hinweise ? [] : ['not in', 'art', Bekanntmachung::NUR_AUF_WUNSCH])->count(),
             'art' => $art, 'jahr' => $jahr, 'frist' => (bool)$frist, 'q' => $q, 'hinweise' => (bool)$hinweise,
-            'admin' => $admin,
+            'admin' => Yii::$app->user->isAdmin(),
             'frei' => $this->module->bekanntmachungenFrei(),
             'geprueft' => Ausgabe::find()->where(['not', ['bm_geprueft' => null]])->count(),
             'ausgaben' => Ausgabe::find()->count(),
         ]);
-    }
-
-    /** Admins: falsch erkannte Bekanntmachung aus- bzw. wieder einblenden */
-    public function actionBekanntmachungUmschalten($id)
-    {
-        $this->forcePostRequest();
-        if (!Yii::$app->user->isAdmin()) {
-            throw new ForbiddenHttpException();
-        }
-        $b = Bekanntmachung::findOne((int)$id) ?? throw new NotFoundHttpException();
-        $b->updateAttributes(['ausgeblendet' => $b->ausgeblendet ? 0 : 1]);
-        return $this->redirect(Yii::$app->request->referrer ?: $this->url('/mitteilungsblatt/index/bekanntmachungen'));
     }
 
     /** @param string|null $zurueck Liste der Bekanntmachungen (mit Filtern), zu der der Zurück-Knopf führt */

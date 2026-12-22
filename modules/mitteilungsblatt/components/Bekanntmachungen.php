@@ -134,7 +134,7 @@ TXT;
         return [$gueltig, $in, $out];
     }
 
-    /** Ersetzt die Einträge der Ausgabe; von Admins ausgeblendete bleiben ausgeblendet (gleiche Seite + Titel) */
+    /** Ersetzt die Einträge der Ausgabe; per Konsole ausgeblendete bleiben ausgeblendet (gleiche Seite + Titel) */
     private static function speichern(Ausgabe $a, array $eintraege): void
     {
         $ausgeblendet = Bekanntmachung::find()->select(['titel', 'seite'])

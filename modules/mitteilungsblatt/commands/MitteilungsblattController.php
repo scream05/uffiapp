@@ -120,6 +120,22 @@ class MitteilungsblattController extends Controller
         return ExitCode::OK;
     }
 
+    /**
+     * Falsch erkannte Bekanntmachung aus der Übersicht nehmen (1) oder wieder zeigen (0); absichtlich nicht in der App.
+     * Die Nummer steht in der Adresse des Eintrags (#bm-<id>).
+     */
+    public function actionBekanntmachungAusblenden($id, $aus = 1)
+    {
+        $b = Bekanntmachung::findOne((int)$id);
+        if ($b === null) {
+            $this->stderr("Bekanntmachung nicht gefunden\n");
+            return ExitCode::DATAERR;
+        }
+        $b->updateAttributes(['ausgeblendet' => $aus ? 1 : 0]);
+        $this->stdout(($aus ? 'ausgeblendet: ' : 'sichtbar: ') . $b->titel . "\n");
+        return ExitCode::OK;
+    }
+
     /** Beitrag im Space zur neuesten Ausgabe (falls es noch keinen gibt) */
     public function actionBeitrag()
     {
