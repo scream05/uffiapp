@@ -64,4 +64,6 @@ return [
     'Tablet' => 'Tablet',
     'PC' => 'PC',
     'App' => 'Uygulama',
+    'Vom {von} bis {bis} haben sich viele Programme als Besucher ausgegeben. Besucher- und Aufrufzahlen dieser Tage (*) sind deutlich zu hoch. Die Zahlen zu Konten stimmen.' => '{von} ile {bis} arasında birçok program ziyaretçi gibi davrandı. Bu günlerin (*) ziyaretçi ve görüntüleme sayıları çok yüksek görünüyor. Hesap sayıları doğrudur.',
+    'Gäste zählen erst, wenn ihr Browser nach der Seite auch deren Gestaltung lädt. Nicht mitgezählt, weil vermutlich Programme: {aufrufe} Aufrufe von {besucher} Absendern im Zeitraum. Ganz ausschließen lassen sich Programme damit nicht.' => 'Misafirler ancak tarayıcıları sayfanın stil dosyasını da yüklediğinde sayılır. Muhtemelen program oldukları için sayılmayanlar: bu dönemde {besucher} göndericiden {aufrufe} görüntüleme. Programlar bununla tamamen dışlanamaz.',
 ];

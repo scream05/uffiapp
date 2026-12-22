@@ -13,6 +13,8 @@ use yii\web\Response;
  * - IP-Adresse und Browserkennung gehen nur in einen Hash mit Tages-Salz ein und werden nicht gespeichert,
  * - das Salz wird jeden Tag neu gewürfelt und das alte gelöscht (nur auf dem Server, nicht in Datenbank/Sicherung) → Besucher sind nur innerhalb
  *   eines Tages wiedererkennbar, danach ist der Hash keiner Person mehr zuzuordnen,
+ * - Gäste zählen erst, wenn ihr Browser nach der Seite auch deren Gestaltung lädt (siehe bestaetigen()); Programme, die
+ *   sich als Browser ausgeben, holen meist nur die Seite,
  * - Bots, Admins (einstellbar) und Browser mit DNT/GPC werden nicht gezählt.
  */
 class Erfassung
@@ -30,6 +32,9 @@ class Erfassung
         /** @var Module $modul */
         $modul = $app->getModule('statistik');
 
+        if (self::bestaetigen()) {
+            return;
+        }
         if (!$req->isGet || $res->statusCode !== 200 || $res->format !== Response::FORMAT_HTML) {
             return;
         }
@@ -70,7 +75,7 @@ class Erfassung
             // Wer sich heute erst als Gast umgesehen und dann angemeldet hat, ist derselbe Besucher:
             // Gast-Aufrufe mit gleicher IP und Browserkennung dem Konto zuordnen (sonst zählt die Person doppelt)
             $gast = substr(hash('sha256', self::salz($tag) . '|' . $req->userIP . '|' . $ua), 0, 16);
-            $db->createCommand()->update('statistik_aufruf', ['besucher' => $besucher], ['besucher' => $gast, 'tag' => $tag])->execute();
+            $db->createCommand()->update('statistik_aufruf', ['besucher' => $besucher, 'bestaetigt' => 1], ['besucher' => $gast, 'tag' => $tag])->execute();
         }
         // Massenabruf eines Gasts (Programm mit Browserkennung): nicht zählen und seine Aufrufe des Tages löschen
         if ($user->isGuest) {
@@ -94,11 +99,18 @@ class Erfassung
         }
 
         // Besuch fortsetzen, wenn der letzte Aufruf weniger als 30 Minuten zurückliegt
-        $letzter = $db->createCommand('SELECT besuch, zeit FROM statistik_aufruf WHERE besucher = :b AND tag = :t ORDER BY id DESC LIMIT 1',
+        $letzter = $db->createCommand('SELECT besuch, zeit, bestaetigt FROM statistik_aufruf WHERE besucher = :b AND tag = :t ORDER BY id DESC LIMIT 1',
             [':b' => $besucher, ':t' => $tag])->queryOne();
         $neu = !$letzter || strtotime($letzter['zeit']) < $jetzt - $modul->besuchPauseMinuten * 60;
 
+        // Angemeldete, Seitenwechsel per Pjax (braucht JavaScript) und heute schon bestätigte Gäste zählen sofort
+        $bestaetigt = !$user->isGuest || $req->isPjax || ($letzter && (int)$letzter['bestaetigt'] === 1);
+        if ($bestaetigt && $letzter && $letzter['bestaetigt'] !== null && !(int)$letzter['bestaetigt']) {
+            $db->createCommand()->update('statistik_aufruf', ['bestaetigt' => 1], ['besucher' => $besucher, 'tag' => $tag, 'bestaetigt' => 0])->execute();
+        }
+
         $db->createCommand()->insert('statistik_aufruf', [
+            'bestaetigt' => $bestaetigt ? 1 : 0,
             'zeit' => date('Y-m-d H:i:s', $jetzt),
             'tag' => $tag,
             'pfad' => self::pfad(),
@@ -119,6 +131,32 @@ class Erfassung
             $db->createCommand('INSERT IGNORE INTO statistik_konto_tag (tag, user_id) VALUES (:t, :u)',
                 [':t' => $tag, ':u' => $user->id])->execute();
         }
+    }
+
+    /**
+     * Lädt ein Gast nach der Seite auch deren Gestaltung (Theme-CSS, auf den Kursseiten das Vereinslogo), war es ein Browser:
+     * seine Aufrufe von heute zählen. Die Adresse trägt dafür das Tagesdatum (Events::tagesadresse), sonst käme die Datei
+     * bei wiederkehrenden Gästen aus dem Zwischenspeicher. Das Datum ist für alle gleich, es ist keine Kennung.
+     * @return bool true, wenn die Anfrage eine solche Datei war (sie ist selbst kein Seitenaufruf)
+     */
+    private static function bestaetigen(): bool
+    {
+        $app = Yii::$app;
+        $req = $app->request;
+        if (!in_array($app->requestedRoute, ['clean-theme/css/index', 'file/file/download'], true)) {
+            return false;
+        }
+        $tag = date('Y-m-d');
+        if (!$app->user->isGuest || $req->get('tag') !== date('Ymd') || !$req->isGet || $app->response->statusCode >= 400) {
+            return true;
+        }
+        // Direkt aufgerufen statt von einer Seite geladen (ältere Browser senden die Angabe nicht)
+        if (!in_array($req->headers->get('Sec-Fetch-Dest'), [null, 'style', 'image'], true)) {
+            return true;
+        }
+        $gast = substr(hash('sha256', self::salz($tag) . '|' . $req->userIP . '|' . $req->userAgent), 0, 16);
+        $app->db->createCommand()->update('statistik_aufruf', ['bestaetigt' => 1], ['besucher' => $gast, 'tag' => $tag, 'bestaetigt' => 0])->execute();
+        return true;
     }
 
     /**

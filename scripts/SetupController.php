@@ -4976,6 +4976,15 @@ class SetupController extends Controller
             $pruef(array_sum(array_column($b->seiten(100000, true), 'aufrufe')) == $k['besuche'], 'Einstiegsseiten = Besuche');
             $gast = array_sum(array_column($t, 'gaeste'));
             $pruef($gast <= $k['besucher'] - $k['angemeldet'] + 0, "Gäste ohne Doppelte ($gast ≤ " . ($k['besucher'] - $k['angemeldet']) . ')');
+            // Unbestätigte Gäste (vermutlich Programme) zählen nirgends, bestätigte schon
+            $aus = $b->aussortiert();
+            $zeile = fn($wer, $wert) => $db->createCommand()->insert('statistik_aufruf', ['zeit' => date('Y-m-d H:i:s'), 'tag' => $heute, 'pfad' => '/test',
+                'besucher' => $wer, 'besuch' => $wer, 'neuer_besuch' => 1, 'angemeldet' => 0, 'geraet' => 'PC', 'browser' => 'Firefox', 'system' => 'Linux', 'bestaetigt' => $wert])->execute();
+            $zeile('testprogramm0000', 0);
+            $k2 = $b->kennzahlen();
+            $pruef($k2 === $k && $b->aussortiert()['besucher'] === $aus['besucher'] + 1, 'Unbestätigter Gast zählt nicht, steht bei den aussortierten');
+            $zeile('testbrowser00000', 1);
+            $pruef($b->kennzahlen()['besucher'] === $k['besucher'] + 1, 'Bestätigter Gast zählt');
             // Seite rendern
             $c = new \humhub\modules\statistik\controllers\AdminController('admin', Yii::$app->getModule('statistik'));
             $html = '';

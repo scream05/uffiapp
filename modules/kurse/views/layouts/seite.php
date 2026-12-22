@@ -137,7 +137,7 @@ $rtl = in_array(strtolower(substr($sprache, 0, 2)), ['ar', 'fa', 'he', 'ur'], tr
 <header class="kopf">
     <div class="breite">
         <a class="marke" href="<?= Html::encode($seite->seiteUrl()) ?>">
-            <?php if ($logo): ?><img src="<?= Html::encode($logo->getUrl()) ?>" alt=""><?php endif ?>
+            <?php if ($logo): ?><img src="<?= Html::encode($logo->getUrl() . '&tag=' . date('Ymd')) ?>" alt=""><?php endif ?>
             <span><?= Html::encode($verein->name) ?></span>
         </a>
         <nav aria-label="<?= Html::encode(Yii::t('KurseModule.base', 'Seitenmenü')) ?>">

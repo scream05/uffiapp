@@ -64,4 +64,6 @@ return [
     'Tablet' => 'Планшет',
     'PC' => 'ПК',
     'App' => 'Застосунок',
+    'Vom {von} bis {bis} haben sich viele Programme als Besucher ausgegeben. Besucher- und Aufrufzahlen dieser Tage (*) sind deutlich zu hoch. Die Zahlen zu Konten stimmen.' => 'З {von} до {bis} багато програм видавали себе за відвідувачів. Кількість відвідувачів і переглядів за ці дні (*) значно завищена. Дані про облікові записи правильні.',
+    'Gäste zählen erst, wenn ihr Browser nach der Seite auch deren Gestaltung lädt. Nicht mitgezählt, weil vermutlich Programme: {aufrufe} Aufrufe von {besucher} Absendern im Zeitraum. Ganz ausschließen lassen sich Programme damit nicht.' => 'Гості враховуються, лише якщо їхній браузер завантажує й оформлення сторінки. Не враховано, бо це, ймовірно, програми: переглядів — {aufrufe}, відправників — {besucher} за період. Повністю виключити програми так не можна.',
 ];

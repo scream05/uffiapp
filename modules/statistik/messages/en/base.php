@@ -64,4 +64,6 @@ return [
     'Tablet' => 'Tablet',
     'PC' => 'PC',
     'App' => 'App',
+    'Vom {von} bis {bis} haben sich viele Programme als Besucher ausgegeben. Besucher- und Aufrufzahlen dieser Tage (*) sind deutlich zu hoch. Die Zahlen zu Konten stimmen.' => 'From {von} to {bis}, many programs posed as visitors. Visitor and page view figures for these days (*) are far too high. The account figures are correct.',
+    'Gäste zählen erst, wenn ihr Browser nach der Seite auch deren Gestaltung lädt. Nicht mitgezählt, weil vermutlich Programme: {aufrufe} Aufrufe von {besucher} Absendern im Zeitraum. Ganz ausschließen lassen sich Programme damit nicht.' => 'Guests are only counted once their browser also loads the page’s styling. Not counted because they are probably programs: {aufrufe} page views from {besucher} senders in this period. This cannot rule out programs entirely.',
 ];

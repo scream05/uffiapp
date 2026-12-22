@@ -64,4 +64,6 @@ return [
     'Tablet' => 'جهاز لوحي',
     'PC' => 'حاسوب',
     'App' => 'التطبيق',
+    'Vom {von} bis {bis} haben sich viele Programme als Besucher ausgegeben. Besucher- und Aufrufzahlen dieser Tage (*) sind deutlich zu hoch. Die Zahlen zu Konten stimmen.' => 'من {von} إلى {bis} تظاهرت برامج كثيرة بأنها زوار. أعداد الزوار والمشاهدات في هذه الأيام (*) مرتفعة جدًا عن الواقع. أما أعداد الحسابات فصحيحة.',
+    'Gäste zählen erst, wenn ihr Browser nach der Seite auch deren Gestaltung lädt. Nicht mitgezählt, weil vermutlich Programme: {aufrufe} Aufrufe von {besucher} Absendern im Zeitraum. Ganz ausschließen lassen sich Programme damit nicht.' => 'لا يُحتسب الضيوف إلا إذا حمّل متصفحهم تنسيق الصفحة أيضًا. لم تُحتسب لأنها على الأرجح برامج: {aufrufe} مشاهدة من {besucher} مرسلًا في هذه الفترة. ولا يمكن بذلك استبعاد البرامج تمامًا.',
 ];

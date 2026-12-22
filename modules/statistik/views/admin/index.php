@@ -32,8 +32,10 @@ $zahl = fn($n) => Yii::$app->formatter->asInteger($n);
 $datum = fn($d) => date('d.m.Y', strtotime($d));
 
 // Veränderung zum gleich langen Zeitraum davor
-$delta = function ($neu, $alt) use ($t) {
-    if (!$alt) {
+$verfaelscht = $bericht->verfaelscht();
+$ohneVergleich = $verfaelscht || $bericht->vorher()->verfaelscht();
+$delta = function ($neu, $alt) use ($t, $ohneVergleich) {
+    if (!$alt || $ohneVergleich) {
         return '';
     }
     $p = round(($neu - $alt) / $alt * 100);
@@ -112,6 +114,10 @@ $csv = Url::to(['/statistik/admin/csv'] + Yii::$app->request->get());
             <a href="<?= Html::encode($csv) ?>" class="btn btn-sm btn-default st-csv" data-pjax-prevent><i class="fa fa-download"></i> CSV</a>
         </div>
 
+        <?php if ($verfaelscht): ?>
+            <div class="alert alert-warning"><?= $t('Vom {von} bis {bis} haben sich viele Programme als Besucher ausgegeben. Besucher- und Aufrufzahlen dieser Tage (*) sind deutlich zu hoch. Die Zahlen zu Konten stimmen.',
+                ['von' => $datum(Bericht::VERFAELSCHT[0]), 'bis' => $datum(Bericht::VERFAELSCHT[1])]) ?></div>
+        <?php endif ?>
         <div class="st-kacheln">
             <div class="st-kachel"><div class="st-k-titel"><?= $t('Seitenaufrufe') ?></div>
                 <div class="st-k-wert"><?= $zahl($k['aufrufe']) ?></div><?= $delta($k['aufrufe'], $vorher['aufrufe']) ?></div>
@@ -244,6 +250,9 @@ $csv = Url::to(['/statistik/admin/csv'] + Yii::$app->request->get());
                <sup>4</sup> <?= $t('Konten mit mindestens einem Seitenaufruf am Tag (ohne Admins), erfasst seit {seit}. Wöchentliche und monatliche Werte sind erst 7 bzw. 30 Tage danach vollständig.', ['seit' => $app['seit'] ? $datum($app['seit']) : $datum(date('Y-m-d'))]) ?>
                <sup>5</sup> <?= $t('Durchschnittlich täglich aktive Konten der letzten 30 Tage geteilt durch die monatlich aktiven: Wie viel Prozent der Monatsnutzer kommen an einem typischen Tag?') ?>
                <sup>6</sup> <?= $t('Geräte, die Push-Benachrichtigungen angemeldet haben – HumHub-App oder Browser. Geräte, die sich abmelden oder ungültig werden, fallen heraus.') ?></p>
+            <?php $aus = $bericht->aussortiert() ?>
+            <p><?= $t('Gäste zählen erst, wenn ihr Browser nach der Seite auch deren Gestaltung lädt. Nicht mitgezählt, weil vermutlich Programme: {aufrufe} Aufrufe von {besucher} Absendern im Zeitraum. Ganz ausschließen lassen sich Programme damit nicht.',
+                ['aufrufe' => $zahl($aus['aufrufe']), 'besucher' => $zahl($aus['besucher'])]) ?></p>
             <p><i class="fa fa-shield"></i> <?= $t('Datenschutz: Gezählt wird auf unserem Server, ohne Cookies und ohne externe Dienste. IP-Adressen werden nicht gespeichert, sondern nur mit einem täglich wechselnden Zufallswert zu einer nicht umkehrbaren Prüfsumme verrechnet. Nicht gezählt werden Bots, Admins und Browser mit „Do Not Track“. Rohdaten werden nach {n} Monaten gelöscht.', ['n' => $modul->aufbewahrungMonate]) ?></p>
         </div>
     </div>

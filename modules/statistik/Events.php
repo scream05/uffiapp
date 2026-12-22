@@ -20,6 +20,21 @@ class Events
         }
     }
 
+    /** Gäste: Tagesdatum an die Adresse des Theme-CSS hängen, siehe Erfassung::bestaetigen() */
+    public static function onEndPage($event)
+    {
+        try {
+            if (!Yii::$app->user->isGuest) {
+                return;
+            }
+            foreach ($event->sender->cssFiles as $k => $html) {
+                $event->sender->cssFiles[$k] = preg_replace('~(/clean-theme-config-css\?v=[^"&]+)(?=")~', '$1&amp;tag=' . date('Ymd'), $html);
+            }
+        } catch (\Throwable $e) {
+            Yii::error($e, 'statistik');
+        }
+    }
+
     /** Administration: Menüpunkt „Statistik“ (nur Admins) */
     public static function onAdminMenuInit($event)
     {

@@ -10,7 +10,13 @@ use yii\db\Query;
 /** Auswertung der Seitenaufrufe für einen Zeitraum [von, bis] (jeweils ganze Tage) */
 class Bericht
 {
+    /** Gezählt werden bestätigte Aufrufe (1) und solche von vor der Umstellung (NULL) */
+    private const ZAEHLT = '(bestaetigt = 1 OR bestaetigt IS NULL)';
+
     public const ZEITRAEUME = ['heute', 'gestern', '7', '30', '90', '365'];
+
+    /** Tage, deren Besucherzahlen durch Programme verfälscht sind (neue Domain uffni.app bis zur Umstellung der Zählung) */
+    public const VERFAELSCHT = ['2026-12-19', '2026-12-22'];
 
     public string $von;
     public string $bis;
@@ -48,7 +54,25 @@ class Bericht
 
     private function q(): Query
     {
-        return (new Query())->from('statistik_aufruf')->where(['between', 'tag', $this->von, $this->bis]);
+        return (new Query())->from('statistik_aufruf')->where(['between', 'tag', $this->von, $this->bis])->andWhere(self::ZAEHLT);
+    }
+
+    /** Liegt ein verfälschter Tag im Zeitraum? */
+    public function verfaelscht(): bool
+    {
+        return $this->von <= self::VERFAELSCHT[1] && $this->bis >= self::VERFAELSCHT[0];
+    }
+
+    private static function tagVerfaelscht(string $tag): string
+    {
+        return $tag >= self::VERFAELSCHT[0] && $tag <= self::VERFAELSCHT[1] ? ' *' : '';
+    }
+
+    /** Aufrufe im Zeitraum, die vermutlich von Programmen stammen und deshalb nicht zählen */
+    public function aussortiert(): array
+    {
+        return array_map('intval', (new Query())->from('statistik_aufruf')->where(['between', 'tag', $this->von, $this->bis])
+            ->andWhere(['bestaetigt' => 0])->select(['aufrufe' => 'COUNT(*)', 'besucher' => 'COUNT(DISTINCT besucher)'])->one());
     }
 
     /** Kennzahlen: Aufrufe, Besucher, Besuche, Absprungrate, Seiten je Besuch, angemeldete Besucher */
@@ -126,7 +150,7 @@ class Bericht
         $z = [];
         for ($t = strtotime($this->bis); $t >= strtotime($this->von); $t = strtotime('-1 day', $t)) {
             $d = date('Y-m-d', $t);
-            $z[] = ['label' => $wt[date('w', $t)] . ', ' . date('d.m.Y', $t), 'konten' => (int)($konten[$d] ?? 0),
+            $z[] = ['label' => $wt[date('w', $t)] . ', ' . date('d.m.Y', $t) . self::tagVerfaelscht($d), 'konten' => (int)($konten[$d] ?? 0),
                 'gaeste' => (int)($gaeste[$d] ?? 0), 'neu' => (int)($neu[$d] ?? 0), 'geraete' => (int)($geraete[$d] ?? 0)];
         }
         return $z;
@@ -142,7 +166,7 @@ class Bericht
     public static function jetztAktiv(): int
     {
         return (int)(new Query())->from('statistik_aufruf')
-            ->where(['>=', 'zeit', date('Y-m-d H:i:s', time() - 300)])->count('DISTINCT besucher');
+            ->where(['>=', 'zeit', date('Y-m-d H:i:s', time() - 300)])->andWhere(self::ZAEHLT)->count('DISTINCT besucher');
     }
 
     /**
@@ -165,7 +189,7 @@ class Bericht
             $schritte = [];
             $wt = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
             for ($t = strtotime($this->von); $t <= strtotime($this->bis); $t = strtotime('+1 day', $t)) {
-                $schritte[date('Y-m-d', $t)] = [$wt[date('w', $t)] . ', ' . date('d.m.Y', $t), date('d.m.', $t)];
+                $schritte[date('Y-m-d', $t)] = [$wt[date('w', $t)] . ', ' . date('d.m.Y', $t) . self::tagVerfaelscht(date('Y-m-d', $t)), date('d.m.', $t)];
             }
         } else {
             // Besucher je Monat = Summe der Tagesbesucher (Tages-Salz)
