@@ -26,6 +26,12 @@ class DesignNeu extends Widget
         'abfall-and-termine' => 'abfall',
         'gewerbe' => 'gewerbe',
         'vorschlaege' => 'vorschlaege',
+        'rundumuffni-ev' => 'verein', // Vereinslogo, nur in gemeinden/uffenheim/symbole (nicht im öffentlichen Code)
+        'nachbargemeinden' => 'nachbargemeinden',
+        'nachbarn-helfen' => 'nachbarschaftshilfe',
+        'nachbarschaftshilfe' => 'nachbarschaftshilfe',
+        'schwarzes-brett' => 'schwarzes-brett',
+        'burgerbeteiligung' => 'buergerbeteiligung',
     ];
 
     /** Import-Konten, deren Profilbild im neuen Design das Symbol ihres Spaces zeigt (Benutzername => Symbol) */
@@ -41,7 +47,9 @@ class DesignNeu extends Widget
         if ($tabelle === null) {
             $tabelle = [];
             foreach (self::SPACE_SYMBOLE as $url => $symbol) {
-                $tabelle[\humhub\modules\designwahl\components\Gemeinde::spaceUrl($url) ?? $url] = $symbol;
+                if (is_file(self::symbolDatei($symbol, 'svg'))) {
+                    $tabelle[\humhub\modules\designwahl\components\Gemeinde::spaceUrl($url) ?? $url] = $symbol;
+                }
             }
         }
         return $tabelle[$spaceUrl] ?? null;
@@ -180,9 +188,15 @@ class DesignNeu extends Widget
     {
         $css = '';
         $urls = array_map(fn($u) => \humhub\modules\designwahl\components\Gemeinde::spaceUrl($u) ?? $u, array_keys(self::SPACE_SYMBOLE));
-        $spaces = Space::find()->select(['id', 'url'])->where(['url' => $urls])->all();
+        $spaces = Space::find()->select(['id', 'url', 'visibility'])->where(['url' => $urls])->all();
         foreach ($spaces as $space) {
-            $svg = self::symbolUrl(self::spaceSymbol($space->url));
+            $symbol = self::spaceSymbol($space->url);
+            // Private Spaces nicht im Quelltext verraten: nur Mitgliedern und Administratoren
+            if ($symbol === null || (int)$space->visibility === Space::VISIBILITY_NONE
+                && (Yii::$app->user->isGuest || !Yii::$app->user->isAdmin() && !$space->isMember())) {
+                continue;
+            }
+            $svg = self::symbolUrl($symbol);
             $css .= "html.design-neu img.space-profile-image-{$space->id}{display:inline-block!important;object-position:-9999px 0;"
                 . "background:url(\"{$svg}\") center/cover no-repeat;border-radius:50%!important}"
                 . "html.design-neu .space-profile-acronym-{$space->id}{display:none!important}";

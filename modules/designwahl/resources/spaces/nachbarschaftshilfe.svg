@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Nachbarschaftshilfe">
+  <!-- Space-Symbol im Design „Uffi frisch“ (eigene Zeichnung): Herz über offener Hand -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0936f"/>
+      <stop offset="1" stop-color="#97301c"/>
+    </linearGradient>
+    <radialGradient id="l" cx=".25" cy=".15" r=".8">
+      <stop offset="0" stop-color="#fff" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="128" height="128" fill="url(#g)"/>
+  <rect width="128" height="128" fill="url(#l)"/>
+  <path d="M0 104 C24 94 44 110 70 102 S108 90 128 98 V128 H0 Z" fill="#fff" opacity=".14"/>
+  <path d="M0 114 C30 104 52 120 82 112 S116 104 128 110 V128 H0 Z" fill="#fff" opacity=".12"/>
+  <g fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M66 58 C50 47 46 39 46 33 a10 10 0 0 1 20-3 a10 10 0 0 1 20 3 C86 39 82 47 66 58 Z"/>
+    <path d="M22 72 H34 V96 H22"/>
+    <path d="M34 76 C42 69 50 69 57 74 H70 a5.500 5.500 0 0 1 0 11 H56"/>
+    <path d="M74 81 L94 71 a5.800 5.800 0 0 1 6 10 L76 95 C72 97 68 97 64 96 L34 92"/>
+  </g>
+</svg>
