@@ -192,4 +192,5 @@ return [
     '{ziel} unter „Mehr“' => '{ziel}: до розділу «Більше»',
     '{ziel} nach oben' => '{ziel}: вгору',
     '{ziel} nach unten' => '{ziel}: вниз',
+    'Externen Inhalt bei {anbieter} öffnen' => 'Відкрити зовнішній вміст на {anbieter}',
 ];

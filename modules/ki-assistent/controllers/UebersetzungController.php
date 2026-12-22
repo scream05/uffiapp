@@ -32,7 +32,7 @@ class UebersetzungController extends Controller
         if ($lang === null || $this->module->getApiKey() === null) {
             return $this->asJson(['fehler' => Yii::t('KiAssistentModule.base', 'Übersetzen ist gerade nicht verfügbar.')]);
         }
-        if (!$this->module->isAgeConfirmed()) {
+        if (!$this->module->isAgeConfirmed($this->module::ZWECK_UEBERSETZEN)) {
             return $this->asJson(['alter' => true]);
         }
         $quelle = $this->quelle((string)Yii::$app->request->post('typ'), (int)Yii::$app->request->post('id'));

@@ -102,9 +102,10 @@ return [
     'Auf der Karte (OpenStreetMap)' => 'На мапі (OpenStreetMap)',
     'In Google Maps' => 'У Google Maps',
     'Google Maps ist ein Dienst von Google; erst beim Klick werden Daten an Google übertragen.' => 'Google Maps – сервіс Google; дані передаються Google лише після натискання.',
-    'Ich bin einverstanden, dass meine Eingaben samt Gesprächsverlauf an {firma} übermittelt werden, damit die KI {anbieter} antworten kann.' => 'Я погоджуюся, що мої запити разом з історією розмови передаються компанії {firma}, щоб ШІ {anbieter} міг відповісти.',
+    'Ich bin einverstanden, dass meine Eingaben samt Gesprächsverlauf an {firma} übermittelt werden, damit die KI {anbieter} antworten kann. Dabei ist eine Verarbeitung in den USA möglich.' => 'Я погоджуюся, що мої запити разом з історією розмови передаються компанії {firma}, щоб ШІ {anbieter} міг відповісти. При цьому можлива обробка у США.',
     'Bitte gib keine sensiblen persönlichen Daten ein. Die Einwilligung kannst du jederzeit unter dem Chat widerrufen.' => 'Будь ласка, не вводьте чутливі персональні дані. Згоду можна будь-коли відкликати під чатом.',
-    'Die Übersetzung nutzt die KI {anbieter}. Dafür wird der Text an {firma} übermittelt. Die Funktion ist ab 18 Jahren freigegeben. Bist du mindestens 18 Jahre alt und damit einverstanden?' => 'Переклад використовує ШІ {anbieter}. Для цього текст передається компанії {firma}. Функція доступна з 18 років. Вам щонайменше 18 років і ви погоджуєтеся?',
+    'Die Übersetzung nutzt die KI {anbieter}. Dafür wird der Text dieses Inhalts an {firma} übermittelt, eine Verarbeitung in den USA ist möglich. Die Einwilligung gilt nur für das Übersetzen. Du kannst sie jederzeit unter einem übersetzten Text widerrufen. Bist du mindestens 18 Jahre alt und damit einverstanden?' => 'Переклад використовує ШІ {anbieter}. Для цього текст цієї публікації передається компанії {firma}, можлива його обробка у США. Згода діє лише для перекладу. Ти можеш відкликати її будь-коли під перекладеним текстом. Тобі є 18 років і ти погоджуєшся?',
+    'Einwilligung widerrufen. Vor der nächsten Übersetzung fragen wir dich wieder.' => 'Згоду відкликано. Перед наступним перекладом ми запитаємо знову.',
     'Bitte bestätige zuerst dein Alter und dein Einverständnis.' => 'Спершу підтвердьте свій вік і згоду.',
     'Einwilligung widerrufen' => 'Відкликати згоду',
     // Rathaus-Chat (03.12.2026)

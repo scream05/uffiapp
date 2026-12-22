@@ -1,4 +1,31 @@
 {
+    "datenschutz-einwilligungen-getrennt": {
+        "en": {
+            "titel": "More privacy in your browser",
+            "text": "Without logging in, the app now stores less in your browser. The AI assistant and \"Translate\" will ask for your consent once more, separately. You can withdraw both at any time.",
+            "quelle": "cbf7a67155e805b684a87c30863041536141966c"
+        },
+        "uk": {
+            "titel": "Більше захисту даних у браузері",
+            "text": "Без входу в обліковий запис застосунок тепер зберігає у твоєму браузері менше даних. ШІ-асистент і «Переклад» один раз заново й окремо запитають твою згоду. Кожну з них ти можеш відкликати будь-коли.",
+            "quelle": "cbf7a67155e805b684a87c30863041536141966c"
+        },
+        "ar": {
+            "titel": "حماية أكبر لبياناتك في المتصفح",
+            "text": "بدون تسجيل دخول، صار التطبيق يخزّن في متصفحك أقل مما كان يخزّنه من قبل. سيطلب منك المساعد الذكي وخاصية «الترجمة» موافقتك من جديد، مرة واحدة ولكلٍّ منهما على حدة. ويمكنك سحب موافقتك على كليهما في أي وقت.",
+            "quelle": "cbf7a67155e805b684a87c30863041536141966c"
+        },
+        "tr": {
+            "titel": "Tarayıcıda daha fazla veri gizliliği",
+            "text": "Giriş yapmadan kullandığında uygulama artık tarayıcında daha az veri saklıyor. Yapay zekâ asistanı ve „Çeviri“ için iznini bir kez yeniden ve ayrı ayrı soruyoruz. İkisini de istediğin zaman geri alabilirsin.",
+            "quelle": "cbf7a67155e805b684a87c30863041536141966c"
+        },
+        "ru": {
+            "titel": "Больше конфиденциальности в браузере",
+            "text": "Если ты не вошёл в аккаунт, приложение теперь сохраняет в твоём браузере меньше данных. ИИ-ассистент и функция «Перевести» один раз заново и по отдельности спросят твоё согласие. Ты можешь отозвать любое из них в любое время.",
+            "quelle": "cbf7a67155e805b684a87c30863041536141966c"
+        }
+    },
     "angemeldet-bleiben-abgewaehlt": {
         "en": {
             "titel": "You now choose \"Stay logged in\" yourself",

@@ -82,7 +82,7 @@ class Bericht
     /**
      * App-Kennzahlen wie im App Store, bezogen auf den letzten Tag des Zeitraums:
      * täglich/wöchentlich/monatlich aktive Konten (statistik_konto_tag), Bindung (Ø täglich ÷ monatlich),
-     * neue Konten, neue Push-Geräte (App oder Browser), Starts vom Startbildschirm.
+     * neue Konten, neue Push-Geräte (App oder Browser).
      */
     public function app(): array
     {
@@ -93,7 +93,6 @@ class Bericht
         $tageMitDaten = (int)(new Query())->from('statistik_konto_tag')->where(['between', 'tag', $ab(30), $bis])->count('DISTINCT tag');
         $summe30 = (int)(new Query())->from('statistik_konto_tag')->where(['between', 'tag', $ab(30), $bis])->count();
         $mau = $aktiv($ab(30));
-        $starts = $this->q()->andWhere(['start' => 1])->select(['n' => 'COUNT(*)', 'geraete' => 'COUNT(DISTINCT besucher)'])->one();
         return [
             'dau' => $aktiv($bis),
             'wau' => $aktiv($ab(7)),
@@ -106,13 +105,11 @@ class Bericht
             'neueGeraete' => self::hatTabelle('fcmpush_user') ? (int)(new Query())->from('fcmpush_user')
                 ->where(['between', 'created_at', "$this->von 00:00:00", "$bis 23:59:59"])->count() : 0,
             'geraete' => self::hatTabelle('fcmpush_user') ? (int)(new Query())->from('fcmpush_user')->count() : 0,
-            'starts' => (int)$starts['n'],
-            'startGeraete' => (int)$starts['geraete'],
             'seit' => (new Query())->from('statistik_konto_tag')->min('tag'),
         ];
     }
 
-    /** Tageswerte der App-Kennzahlen (neueste zuerst): aktive Konten, Gäste, neue Konten, neue Push-Geräte, Starts */
+    /** Tageswerte der App-Kennzahlen (neueste zuerst): aktive Konten, Gäste, neue Konten, neue Push-Geräte */
     public function appTage(): array
     {
         $konten = (new Query())->from('statistik_konto_tag')->where(['between', 'tag', $this->von, $this->bis])
@@ -120,7 +117,6 @@ class Bericht
         // Gäste: Besucher, die am Tag nie angemeldet waren (wer sich angemeldet hat, steht schon bei den Konten)
         $gaeste = (new Query())->from(['b' => $this->q()->select(['tag', 'besucher'])->groupBy(['tag', 'besucher'])->having('MAX(angemeldet) = 0')])
             ->select(['n' => 'COUNT(*)', 'tag'])->groupBy('tag')->indexBy('tag')->column();
-        $starts = $this->q()->andWhere(['start' => 1])->select(['n' => 'COUNT(*)'])->groupBy('tag')->indexBy('tag')->column();
         $proTag = fn(string $tabelle) => self::hatTabelle($tabelle) ? (new Query())->from($tabelle)
             ->where(['between', 'created_at', "$this->von 00:00:00", "$this->bis 23:59:59"])
             ->select(['n' => 'COUNT(*)', 'd' => 'DATE(created_at)'])->groupBy('d')->indexBy('d')->column() : [];
@@ -131,8 +127,7 @@ class Bericht
         for ($t = strtotime($this->bis); $t >= strtotime($this->von); $t = strtotime('-1 day', $t)) {
             $d = date('Y-m-d', $t);
             $z[] = ['label' => $wt[date('w', $t)] . ', ' . date('d.m.Y', $t), 'konten' => (int)($konten[$d] ?? 0),
-                'gaeste' => (int)($gaeste[$d] ?? 0), 'neu' => (int)($neu[$d] ?? 0), 'geraete' => (int)($geraete[$d] ?? 0),
-                'starts' => (int)($starts[$d] ?? 0)];
+                'gaeste' => (int)($gaeste[$d] ?? 0), 'neu' => (int)($neu[$d] ?? 0), 'geraete' => (int)($geraete[$d] ?? 0)];
         }
         return $z;
     }

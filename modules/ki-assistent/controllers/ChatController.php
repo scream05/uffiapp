@@ -43,18 +43,27 @@ class ChatController extends Controller
     public function actionConfirmAge()
     {
         if (Yii::$app->request->post('adult') === '1' && Yii::$app->request->post('einwilligung') === '1') {
-            $this->module->confirmAge();
+            $this->module->confirmAge($this->zweck());
         }
         if (Yii::$app->request->isAjax) { // Chatfenster unten rechts
-            return $this->asJson(['ok' => $this->module->isAgeConfirmed()]);
+            return $this->asJson(['ok' => $this->module->isAgeConfirmed($this->zweck())]);
         }
         return $this->redirect(['index']);
+    }
+
+    /** Wofür die Einwilligung gilt: Chat oder „Übersetzen“ (POST zweck=uebersetzen) */
+    private function zweck(): string
+    {
+        return Yii::$app->request->post('zweck') === 'uebersetzen' ? $this->module::ZWECK_UEBERSETZEN : $this->module::ZWECK_CHAT;
     }
 
     /** Einwilligung widerrufen (Link „Einwilligung widerrufen“ auf der Chat-Seite und im Chatfenster) */
     public function actionWiderrufen()
     {
-        $this->module->widerrufen();
+        $this->module->widerrufen($this->zweck());
+        if (Yii::$app->request->isAjax) { // Link unter einem übersetzten Text
+            return $this->asJson(['ok' => true]);
+        }
         return $this->redirect(['index']);
     }
 

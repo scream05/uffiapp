@@ -102,9 +102,10 @@ return [
     'Auf der Karte (OpenStreetMap)' => 'على الخريطة (OpenStreetMap)',
     'In Google Maps' => 'في خرائط Google',
     'Google Maps ist ein Dienst von Google; erst beim Klick werden Daten an Google übertragen.' => 'خرائط Google خدمة من Google؛ لا تُرسل البيانات إلى Google إلا عند النقر.',
-    'Ich bin einverstanden, dass meine Eingaben samt Gesprächsverlauf an {firma} übermittelt werden, damit die KI {anbieter} antworten kann.' => 'أوافق على إرسال مدخلاتي مع سجل المحادثة إلى {firma} حتى يتمكن الذكاء الاصطناعي {anbieter} من الرد.',
+    'Ich bin einverstanden, dass meine Eingaben samt Gesprächsverlauf an {firma} übermittelt werden, damit die KI {anbieter} antworten kann. Dabei ist eine Verarbeitung in den USA möglich.' => 'أوافق على إرسال مدخلاتي مع سجل المحادثة إلى {firma} حتى يتمكن الذكاء الاصطناعي {anbieter} من الرد. وقد تتم معالجتها في الولايات المتحدة الأمريكية.',
     'Bitte gib keine sensiblen persönlichen Daten ein. Die Einwilligung kannst du jederzeit unter dem Chat widerrufen.' => 'يرجى عدم إدخال بيانات شخصية حساسة. يمكنك سحب موافقتك في أي وقت أسفل المحادثة.',
-    'Die Übersetzung nutzt die KI {anbieter}. Dafür wird der Text an {firma} übermittelt. Die Funktion ist ab 18 Jahren freigegeben. Bist du mindestens 18 Jahre alt und damit einverstanden?' => 'تستخدم الترجمة الذكاء الاصطناعي {anbieter}. ولهذا يُرسَل النص إلى {firma}. هذه الميزة متاحة لمن بلغ 18 عامًا. هل عمرك 18 عامًا على الأقل وتوافق على ذلك؟',
+    'Die Übersetzung nutzt die KI {anbieter}. Dafür wird der Text dieses Inhalts an {firma} übermittelt, eine Verarbeitung in den USA ist möglich. Die Einwilligung gilt nur für das Übersetzen. Du kannst sie jederzeit unter einem übersetzten Text widerrufen. Bist du mindestens 18 Jahre alt und damit einverstanden?' => 'تستخدم الترجمة الذكاء الاصطناعي {anbieter}. ولهذا يُرسَل نص هذا المحتوى إلى {firma}، وقد تتم معالجته في الولايات المتحدة الأمريكية. تسري الموافقة على الترجمة فقط. يمكنك سحبها في أي وقت أسفل نص مترجَم. هل عمرك 18 عامًا على الأقل وهل توافق على ذلك؟',
+    'Einwilligung widerrufen. Vor der nächsten Übersetzung fragen wir dich wieder.' => 'تم سحب الموافقة. سنسألك مجددًا قبل الترجمة التالية.',
     'Bitte bestätige zuerst dein Alter und dein Einverständnis.' => 'يرجى أولًا تأكيد عمرك وموافقتك.',
     'Einwilligung widerrufen' => 'سحب الموافقة',
     // Rathaus-Chat (03.12.2026)

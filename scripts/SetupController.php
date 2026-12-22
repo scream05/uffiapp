@@ -1868,6 +1868,7 @@ class SetupController extends Controller
             $module->confirmAge();
         } elseif ($mode === 'zuruecksetzen') {
             $module->settings->user()->delete('ki-einwilligung');
+            $module->settings->user()->delete('ki-einwilligung-uebersetzen');
         }
         $this->stdout("$username: " . ($module->settings->user()->get('ki-einwilligung') ?: 'nicht bestätigt')
             . ($module->isAgeConfirmed() ? '' : ' (gilt nicht für den aktuellen Anbieter ' . $module->getAnbieterFirma() . ')') . "\n");
@@ -4961,7 +4962,7 @@ class SetupController extends Controller
             $pruef($a['wau'] >= 2 && $a['wau'] >= $a['dau'], "wöchentlich aktiv: {$a['wau']}");
             $pruef($a['mau'] >= 3 && $a['mau'] >= $a['wau'], "monatlich aktiv: {$a['mau']}");
             $pruef($a['bindung'] !== null && $a['bindung'] <= 100, "Bindung: {$a['bindung']} %");
-            $pruef($a['geraete'] >= 0 && $a['neueKonten'] >= 0, "Konten neu {$a['neueKonten']}, Push-Geräte {$a['geraete']} (neu {$a['neueGeraete']}), Starts {$a['starts']}");
+            $pruef($a['geraete'] >= 0 && $a['neueKonten'] >= 0, "Konten neu {$a['neueKonten']}, Push-Geräte {$a['geraete']} (neu {$a['neueGeraete']})");
             $t = $b->appTage();
             $pruef(count($t) === 30 && $t[0]['label'] !== '' && $t[0]['konten'] >= 1, 'Tageswerte: 30 Zeilen, heute ' . json_encode($t[0], JSON_UNESCAPED_UNICODE));
             $pruef(\humhub\modules\statistik\components\Bericht::fuer('365')->app()['mau'] >= 3, '12 Monate: Kennzahlen gehen');
@@ -4997,7 +4998,7 @@ class SetupController extends Controller
             if (getenv('STATISTIK_HTML')) {
                 file_put_contents(getenv('STATISTIK_HTML'), $html);
             }
-            $pruef(str_contains($html, 'Monatlich aktive Konten') && str_contains($html, 'Starts vom Startbildschirm') && str_contains($html, 'Tageswerte'),
+            $pruef(str_contains($html, 'Monatlich aktive Konten') && !str_contains($html, 'Startbildschirm') && str_contains($html, 'Tageswerte'),
                 'Admin-Seite rendert mit App-Kennzahlen (' . strlen($html) . ' Zeichen)');
         } finally {
             $tx->rollBack();

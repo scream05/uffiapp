@@ -213,34 +213,39 @@ class Module extends \humhub\components\Module
      * KI-Anbieters) und ausdrückliche Einwilligung in die Übermittlung an den KI-Anbieter (Apple-Richtlinie 5.1.2(i)).
      * Einmal je Konto (Benutzereinstellung „ki-einwilligung“ mit Zeitpunkt und Anbieter, wird mit dem Konto gelöscht),
      * bei Gästen je Browser-Sitzung. Die frühere reine Altersbestätigung („age-confirmed“) reicht nicht mehr.
-     * Wechselt der Anbieter, wird erneut gefragt.
+     * Wechselt der Anbieter oder ändert sich der Text ({@see EINWILLIGUNG_FASSUNG}), wird erneut gefragt.
+     * Chat und „Übersetzen“ sind getrennte Zwecke mit eigener Einwilligung (OH Digitale Dienste der DSK, 22.12.2026).
      */
-    public function isAgeConfirmed(): bool
+    public const EINWILLIGUNG_FASSUNG = '2026-12-22';
+    public const ZWECK_CHAT = 'ki-einwilligung';
+    public const ZWECK_UEBERSETZEN = 'ki-einwilligung-uebersetzen';
+
+    public function isAgeConfirmed(string $zweck = self::ZWECK_CHAT): bool
     {
         $wert = \Yii::$app->user->isGuest
-            ? (string)\Yii::$app->session->get('ki-einwilligung')
-            : (string)$this->settings->user()?->get('ki-einwilligung');
-        return $wert !== '' && str_ends_with($wert, '|' . $this->getAnbieterFirma());
+            ? (string)\Yii::$app->session->get($zweck)
+            : (string)$this->settings->user()?->get($zweck);
+        return $wert !== '' && str_ends_with($wert, '|' . $this->getAnbieterFirma() . '|' . self::EINWILLIGUNG_FASSUNG);
     }
 
-    public function confirmAge(): void
+    public function confirmAge(string $zweck = self::ZWECK_CHAT): void
     {
-        $wert = date('Y-m-d H:i:s') . '|' . $this->getAnbieterFirma();
+        $wert = date('Y-m-d H:i:s') . '|' . $this->getAnbieterFirma() . '|' . self::EINWILLIGUNG_FASSUNG;
         if (\Yii::$app->user->isGuest) {
-            \Yii::$app->session->set('ki-einwilligung', $wert);
+            \Yii::$app->session->set($zweck, $wert);
             return;
         }
-        $this->settings->user()?->set('ki-einwilligung', $wert);
+        $this->settings->user()?->set($zweck, $wert);
     }
 
-    /** Einwilligung widerrufen (Link unter dem Chat): danach fragen Uffi und „Übersetzen“ erneut */
-    public function widerrufen(): void
+    /** Einwilligung widerrufen (Link unter dem Chat bzw. unter einem übersetzten Text): danach wird erneut gefragt */
+    public function widerrufen(string $zweck = self::ZWECK_CHAT): void
     {
         if (\Yii::$app->user->isGuest) {
-            \Yii::$app->session->remove('ki-einwilligung');
+            \Yii::$app->session->remove($zweck);
             return;
         }
-        $this->settings->user()?->delete('ki-einwilligung');
+        $this->settings->user()?->delete($zweck);
     }
 
     /** Wer die Daten erhält (für die Einwilligung): bei Bedrock Amazon, sonst der Hersteller */
@@ -256,7 +261,7 @@ class Module extends \humhub\components\Module
     /** Text der Einwilligung (Chat-Seite, Chatfenster) */
     public function einwilligungText(): string
     {
-        return \Yii::t('KiAssistentModule.base', 'Ich bin einverstanden, dass meine Eingaben samt Gesprächsverlauf an {firma} übermittelt werden, damit die KI {anbieter} antworten kann.', [
+        return \Yii::t('KiAssistentModule.base', 'Ich bin einverstanden, dass meine Eingaben samt Gesprächsverlauf an {firma} übermittelt werden, damit die KI {anbieter} antworten kann. Dabei ist eine Verarbeitung in den USA möglich.', [
             'firma' => $this->getAnbieterFirma(),
             'anbieter' => $this->getAnbieterName(),
         ]);

@@ -111,8 +111,8 @@ class Erfassung
             'browser' => self::browser($ua),
             'system' => self::system($ua),
             'herkunft' => $neu ? self::herkunft() : null,
-            // Start über das Symbol auf dem Startbildschirm (start_url im Manifest, siehe Events::onManifest)
-            'start' => $req->get('quelle') === Module::START_QUELLE ? 1 : 0,
+            // Spalte „start“ (Öffnen über das Startbildschirm-Symbol) seit 22.12.2026 ungenutzt: Dafür musste der Browser
+            // ausgelesen werden (§ 25 TDDDG, OH Digitale Dienste der DSK)
         ])->execute();
         if (!$user->isGuest) {
             // Aktive Konten je Tag (für täglich/wöchentlich/monatlich aktive Konten): nur Konto-Nr. und Datum
@@ -126,30 +126,6 @@ class Erfassung
      * nicht in den Sicherungen (sonst ließen sich Konto-ID bzw. IP-Adresse mit dem Salz des Tages zurückrechnen) und
      * nicht im Cache (cache/flush-all läuft stündlich). Dateien früherer Tage werden gelöscht.
      */
-    /** Besucher-Kennung des aktuellen Zugriffs (angemeldet: je Konto, sonst je IP+Browserkennung), wie in erfassen() */
-    public static function besucherId(?string $tag = null): string
-    {
-        $tag ??= date('Y-m-d');
-        $req = Yii::$app->request;
-        $user = Yii::$app->user;
-        return substr(hash('sha256', self::salz($tag) . '|'
-            . ($user->isGuest ? $req->userIP . '|' . (string)$req->userAgent : 'konto|' . $user->id)), 0, 16);
-    }
-
-    /**
-     * Start vom Startbildschirm nachträglich kennzeichnen: markiert den jüngsten heutigen Aufruf dieses Besuchers
-     * als Start (start=1). Wird vom Client nach einem Standalone-Start per Beacon ausgelöst (statt über das Manifest,
-     * das sonst die HumHub-App-Anmeldung bricht). Zählt selbst nicht als Aufruf (Antwort ist kein HTML).
-     */
-    public static function markiereStart(): void
-    {
-        $tag = date('Y-m-d');
-        Yii::$app->db->createCommand(
-            'UPDATE statistik_aufruf SET start = 1 WHERE besucher = :b AND tag = :t AND start = 0 ORDER BY id DESC LIMIT 1',
-            [':b' => self::besucherId($tag), ':t' => $tag]
-        )->execute();
-    }
-
     private static function salz(string $tag): string
     {
         $dir = Yii::getAlias('@runtime/statistik');

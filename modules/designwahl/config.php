@@ -36,6 +36,8 @@ return [
         // Kommentare plattformweit aus (Module::$kommentareErlaubt): Link „Kommentieren“ und Kommentarliste entfernen
         ['class' => 'humhub\modules\content\widgets\WallEntryLinks', 'event' => 'run', 'callback' => [Events::class, 'onWallEntryLinksRun']],
         ['class' => 'humhub\modules\content\widgets\WallEntryAddons', 'event' => 'run', 'callback' => [Events::class, 'onWallEntryAddonsRun']],
+        // Gäste: eingebettete Inhalte (YouTube …) nur als Link, der Kern lädt sie für Gäste ohne Rückfrage
+        ['class' => 'humhub\models\UrlOembed', 'event' => 'fetch', 'callback' => [Events::class, 'onOembedFetch']],
         ['class' => 'yii\web\Response', 'event' => 'beforeSend', 'callback' => [Events::class, 'onResponseBeforeSend']],
         ['class' => LayoutAddons::class, 'event' => LayoutAddons::EVENT_BEFORE_RUN, 'callback' => [Events::class, 'onLayoutAddons']],
         // Zahl am App-Symbol auch bei neuen Meldungen/Nachrichten per stiller Nachricht nachziehen (siehe Events::kennzeichenNachziehen)

@@ -192,4 +192,5 @@ return [
     '{ziel} unter „Mehr“' => 'Move {ziel} to “More”',
     '{ziel} nach oben' => 'Move {ziel} up',
     '{ziel} nach unten' => 'Move {ziel} down',
+    'Externen Inhalt bei {anbieter} öffnen' => 'Open external content at {anbieter}',
 ];

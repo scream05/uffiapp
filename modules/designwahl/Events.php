@@ -472,6 +472,7 @@ JS, ['DN_ABBRECHEN' => json_encode(Yii::t('DesignwahlModule.base', 'Abbrechen'),
         if (!$event->isValid) {
             return;
         }
+        self::gastOhneServiceWorker($event->action->controller->uniqueId);
         // Teilnehmerlisten von Terminen (Namen der Teilnehmer) nur für alle, die den Termin bearbeiten dürfen
         // (Ersteller, Space-Admins, Admins) – Gäste und Mitglieder sehen nur die Anzahl, auch nicht über die Adresse
         if ($event->action->controller->uniqueId === 'calendar/entry'
@@ -751,6 +752,38 @@ self.addEventListener('push', function (event) {
     }
 });
 JS;
+    }
+
+    /**
+     * Gäste brauchen weder Push noch die Offline-Seite: Service Worker, Offline-Cache und die Firebase-Datenbank erst nach
+     * der Anmeldung im Browser anlegen (§ 25 TDDDG, OH Digitale Dienste der DSK, 22.12.2026). Nicht für die PWA-Adressen
+     * selbst: Ohne den Schalter fehlt im Manifest „standalone“, das Symbol auf dem Startbildschirm öffnete dann nur den Browser.
+     */
+    private static function gastOhneServiceWorker(string $controller): void
+    {
+        if (Yii::$app->user->isGuest && !str_starts_with($controller, 'web/pwa') && ($web = Yii::$app->getModule('web'))) {
+            $web->enableServiceWorker = false;
+        }
+    }
+
+    /**
+     * Eingebettete Inhalte für Gäste: nur ein Link. Der Kern fragt nur Angemeldete nach der Zustimmung
+     * (UrlOembed::isAllowedDomain) und lädt für Gäste sofort vom fremden Anbieter.
+     */
+    public static function onOembedFetch($event)
+    {
+        if (!Yii::$app instanceof \yii\web\Application || !Yii::$app->user->isGuest) {
+            return;
+        }
+        $url = trim((string)$event->url);
+        if (!preg_match('~^https?://~i', $url) || !\humhub\models\UrlOembed::hasOEmbedSupport($url)) {
+            return;
+        }
+        $host = (string)parse_url($url, PHP_URL_HOST);
+        $event->setResult(\yii\helpers\Html::tag('div', \yii\helpers\Html::a(
+            \yii\helpers\Html::encode(Yii::t('DesignwahlModule.base', 'Externen Inhalt bei {anbieter} öffnen', ['anbieter' => $host])),
+            $url, ['target' => '_blank', 'rel' => 'noopener noreferrer']
+        ), ['class' => 'oembed_snippet']));
     }
 
     /** Registrierung: unter „Benutzername“ sagen, welche Zeichen erlaubt sind (HumHub sagt es erst nach dem Fehler, und ungenau) */

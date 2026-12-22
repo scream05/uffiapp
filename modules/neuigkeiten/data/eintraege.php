@@ -10,6 +10,9 @@
  * link   optional [Space-URL oder null, Route] für den Knopf „Ansehen“
  */
 return [
+    ['id' => 'datenschutz-einwilligungen-getrennt', 'datum' => '2026-12-22', 'art' => 'besser', 'popup' => false,
+        'titel' => 'Mehr Datenschutz im Browser',
+        'text' => 'Ohne Anmeldung legt die App jetzt weniger in deinem Browser ab. Der KI-Assistent und „Übersetzen“ fragen dich einmal neu und getrennt nach deiner Einwilligung. Beide kannst du jederzeit widerrufen.'],
     ['id' => 'angemeldet-bleiben-abgewaehlt', 'datum' => '2026-12-21', 'art' => 'besser', 'popup' => false,
         'titel' => '„Angemeldet bleiben“ wählst du jetzt selbst',
         'text' => 'Beim Anmelden ist „Angemeldet bleiben“ nicht mehr vorausgewählt. Setz das Häkchen auf deinem eigenen Gerät, dann bleibst du dort 30 Tage angemeldet. An fremden Geräten lässt du es weg.'],

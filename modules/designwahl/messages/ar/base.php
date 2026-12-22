@@ -192,4 +192,5 @@ return [
     '{ziel} unter „Mehr“' => '{ziel}: إلى «المزيد»',
     '{ziel} nach oben' => '{ziel}: إلى الأعلى',
     '{ziel} nach unten' => '{ziel}: إلى الأسفل',
+    'Externen Inhalt bei {anbieter} öffnen' => 'فتح المحتوى الخارجي على {anbieter}',
 ];

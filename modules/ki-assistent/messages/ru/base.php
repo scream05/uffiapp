@@ -102,9 +102,10 @@ return [
     'Auf der Karte (OpenStreetMap)' => 'На карте (OpenStreetMap)',
     'In Google Maps' => 'В Google Maps',
     'Google Maps ist ein Dienst von Google; erst beim Klick werden Daten an Google übertragen.' => 'Google Maps — сервис Google; данные передаются Google только после нажатия.',
-    'Ich bin einverstanden, dass meine Eingaben samt Gesprächsverlauf an {firma} übermittelt werden, damit die KI {anbieter} antworten kann.' => 'Я согласен(на), что мои запросы вместе с историей разговора передаются компании {firma}, чтобы ИИ {anbieter} мог ответить.',
+    'Ich bin einverstanden, dass meine Eingaben samt Gesprächsverlauf an {firma} übermittelt werden, damit die KI {anbieter} antworten kann. Dabei ist eine Verarbeitung in den USA möglich.' => 'Я согласен(на), что мои запросы вместе с историей разговора передаются компании {firma}, чтобы ИИ {anbieter} мог ответить. При этом возможна обработка в США.',
     'Bitte gib keine sensiblen persönlichen Daten ein. Die Einwilligung kannst du jederzeit unter dem Chat widerrufen.' => 'Пожалуйста, не вводите конфиденциальные персональные данные. Согласие можно в любой момент отозвать под чатом.',
-    'Die Übersetzung nutzt die KI {anbieter}. Dafür wird der Text an {firma} übermittelt. Die Funktion ist ab 18 Jahren freigegeben. Bist du mindestens 18 Jahre alt und damit einverstanden?' => 'Перевод использует ИИ {anbieter}. Для этого текст передаётся компании {firma}. Функция доступна с 18 лет. Вам есть 18 лет и вы согласны?',
+    'Die Übersetzung nutzt die KI {anbieter}. Dafür wird der Text dieses Inhalts an {firma} übermittelt, eine Verarbeitung in den USA ist möglich. Die Einwilligung gilt nur für das Übersetzen. Du kannst sie jederzeit unter einem übersetzten Text widerrufen. Bist du mindestens 18 Jahre alt und damit einverstanden?' => 'Перевод использует ИИ {anbieter}. Для этого текст этой публикации передаётся компании {firma}, возможна его обработка в США. Согласие действует только для перевода. Ты можешь отозвать его в любое время под переведённым текстом. Тебе есть 18 лет и ты согласен(на)?',
+    'Einwilligung widerrufen. Vor der nächsten Übersetzung fragen wir dich wieder.' => 'Согласие отозвано. Перед следующим переводом мы спросим снова.',
     'Bitte bestätige zuerst dein Alter und dein Einverständnis.' => 'Сначала подтвердите свой возраст и согласие.',
     'Einwilligung widerrufen' => 'Отозвать согласие',
     // Rathaus-Chat (03.12.2026)

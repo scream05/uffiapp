@@ -12,6 +12,7 @@
     var L = JSON.parse(cfgEl.getAttribute('data-labels'));
     var url = cfgEl.getAttribute('data-url');
     var ageUrl = cfgEl.getAttribute('data-age-url');
+    var widerrufUrl = cfgEl.getAttribute('data-widerruf-url');
 
     function csrf() {
         var p = document.querySelector('meta[name="csrf-param"]'), t = document.querySelector('meta[name="csrf-token"]');
@@ -70,7 +71,7 @@
                         if (!window.confirm(L.alter)) {
                             return {fehler: ''};
                         }
-                        return post(ageUrl, 'adult=1&einwilligung=1').then(anfrage);
+                        return post(ageUrl, 'adult=1&einwilligung=1&zweck=uebersetzen').then(anfrage);
                     }
                     return res;
                 });
@@ -101,7 +102,17 @@
             }
             target.setAttribute('data-ki-ue-zeigt', '1');
             a.lastChild.nodeValue = L.original;
-            hint.textContent = ' · ' + L.hinweis;
+            hint.textContent = ' · ' + L.hinweis + ' · ';
+            var w = document.createElement('a');
+            w.href = '#';
+            w.textContent = L.widerrufen;
+            w.addEventListener('click', function (e) {
+                e.preventDefault();
+                post(widerrufUrl, 'zweck=uebersetzen').then(function () {
+                    hint.textContent = ' · ' + L.widerrufenOk;
+                }).catch(function () { hint.textContent = ' ' + L.fehler; });
+            });
+            hint.appendChild(w);
         }
     }
 

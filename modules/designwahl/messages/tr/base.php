@@ -192,4 +192,5 @@ return [
     '{ziel} unter „Mehr“' => '{ziel}: “Daha fazla” altına taşı',
     '{ziel} nach oben' => '{ziel}: yukarı',
     '{ziel} nach unten' => '{ziel}: aşağı',
+    'Externen Inhalt bei {anbieter} öffnen' => 'Harici içeriği {anbieter} sitesinde aç',
 ];

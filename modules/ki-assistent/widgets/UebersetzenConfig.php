@@ -20,13 +20,16 @@ class UebersetzenConfig extends Widget
             'style' => 'display:none',
             'data-url' => Url::to(['/ki-assistent/uebersetzung/text']),
             'data-age-url' => Url::to(['/ki-assistent/chat/confirm-age']),
+            'data-widerruf-url' => Url::to(['/ki-assistent/chat/widerrufen']),
             'data-labels' => json_encode([
                 'uebersetzen' => $t('Übersetzen'),
                 'original' => $t('Original anzeigen'),
                 'laedt' => $t('Wird übersetzt …'),
                 'hinweis' => $t('Maschinell übersetzt (KI), Fehler möglich'),
+                'widerrufen' => $t('Einwilligung widerrufen'),
+                'widerrufenOk' => $t('Einwilligung widerrufen. Vor der nächsten Übersetzung fragen wir dich wieder.'),
                 'fehler' => $t('Die Übersetzung hat nicht geklappt. Bitte versuch es später noch einmal.'),
-                'alter' => Yii::t('KiAssistentModule.base', 'Die Übersetzung nutzt die KI {anbieter}. Dafür wird der Text an {firma} übermittelt. Die Funktion ist ab 18 Jahren freigegeben. Bist du mindestens 18 Jahre alt und damit einverstanden?', [
+                'alter' => Yii::t('KiAssistentModule.base', 'Die Übersetzung nutzt die KI {anbieter}. Dafür wird der Text dieses Inhalts an {firma} übermittelt, eine Verarbeitung in den USA ist möglich. Die Einwilligung gilt nur für das Übersetzen. Du kannst sie jederzeit unter einem übersetzten Text widerrufen. Bist du mindestens 18 Jahre alt und damit einverstanden?', [
                     'anbieter' => Yii::$app->getModule('ki-assistent')->getAnbieterName(),
                     'firma' => Yii::$app->getModule('ki-assistent')->getAnbieterFirma(),
                 ]),

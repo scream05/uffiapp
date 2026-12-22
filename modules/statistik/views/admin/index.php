@@ -142,19 +142,17 @@ $csv = Url::to(['/statistik/admin/csv'] + Yii::$app->request->get());
                 <div class="st-k-wert"><?= $zahl($app['neueKonten']) ?></div><span class="st-k-zusatz"><?= $t('{n} insgesamt', ['n' => $zahl($konten['gesamt'])]) ?></span></div>
             <div class="st-kachel"><div class="st-k-titel"><?= $t('Neue Push-Geräte') ?> <sup>6</sup></div>
                 <div class="st-k-wert"><?= $zahl($app['neueGeraete']) ?></div><span class="st-k-zusatz"><?= $t('{n} insgesamt', ['n' => $zahl($app['geraete'])]) ?></span></div>
-            <div class="st-kachel"><div class="st-k-titel"><?= $t('Starts vom Startbildschirm') ?> <sup>7</sup></div>
-                <div class="st-k-wert"><?= $zahl($app['starts']) ?></div></div>
         </div>
         <?php if ($appTage): ?>
             <details class="st-tabelle">
                 <summary><?= $t('Tageswerte') ?></summary>
                 <table class="table table-condensed">
                     <thead><tr><th><?= $t('Tag') ?></th><th class="text-right"><?= $t('Aktive Konten') ?></th><th class="text-right"><?= $t('Gäste') ?></th>
-                        <th class="text-right"><?= $t('Neue Konten') ?></th><th class="text-right"><?= $t('Neue Push-Geräte') ?></th><th class="text-right"><?= $t('Starts Startbildschirm') ?></th></tr></thead>
+                        <th class="text-right"><?= $t('Neue Konten') ?></th><th class="text-right"><?= $t('Neue Push-Geräte') ?></th></tr></thead>
                     <tbody>
                     <?php foreach ($appTage as $d): ?>
                         <tr><td><?= Html::encode($d['label']) ?></td><td class="text-right"><?= $zahl($d['konten']) ?></td><td class="text-right"><?= $zahl($d['gaeste']) ?></td>
-                            <td class="text-right"><?= $zahl($d['neu']) ?></td><td class="text-right"><?= $zahl($d['geraete']) ?></td><td class="text-right"><?= $zahl($d['starts']) ?></td></tr>
+                            <td class="text-right"><?= $zahl($d['neu']) ?></td><td class="text-right"><?= $zahl($d['geraete']) ?></td></tr>
                     <?php endforeach ?>
                     </tbody>
                 </table>
@@ -245,8 +243,7 @@ $csv = Url::to(['/statistik/admin/csv'] + Yii::$app->request->get());
                <sup>3</sup> <?= $t('Anteil der Besuche mit nur einer Seite.') ?>
                <sup>4</sup> <?= $t('Konten mit mindestens einem Seitenaufruf am Tag (ohne Admins), erfasst seit {seit}. Wöchentliche und monatliche Werte sind erst 7 bzw. 30 Tage danach vollständig.', ['seit' => $app['seit'] ? $datum($app['seit']) : $datum(date('Y-m-d'))]) ?>
                <sup>5</sup> <?= $t('Durchschnittlich täglich aktive Konten der letzten 30 Tage geteilt durch die monatlich aktiven: Wie viel Prozent der Monatsnutzer kommen an einem typischen Tag?') ?>
-               <sup>6</sup> <?= $t('Geräte, die Push-Benachrichtigungen angemeldet haben – HumHub-App oder Browser. Geräte, die sich abmelden oder ungültig werden, fallen heraus.') ?>
-               <sup>7</sup> <?= $t('Öffnen über das Symbol auf dem Startbildschirm (Web-App). Gezählt seit 11.11.2026; auf dem iPhone nur bei Symbolen, die danach angelegt wurden.') ?></p>
+               <sup>6</sup> <?= $t('Geräte, die Push-Benachrichtigungen angemeldet haben – HumHub-App oder Browser. Geräte, die sich abmelden oder ungültig werden, fallen heraus.') ?></p>
             <p><i class="fa fa-shield"></i> <?= $t('Datenschutz: Gezählt wird auf unserem Server, ohne Cookies und ohne externe Dienste. IP-Adressen werden nicht gespeichert, sondern nur mit einem täglich wechselnden Zufallswert zu einer nicht umkehrbaren Prüfsumme verrechnet. Nicht gezählt werden Bots, Admins und Browser mit „Do Not Track“. Rohdaten werden nach {n} Monaten gelöscht.', ['n' => $modul->aufbewahrungMonate]) ?></p>
         </div>
     </div>
