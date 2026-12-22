@@ -11,8 +11,8 @@ use yii\web\UploadedFile;
 
 /**
  * Antworten der meldenden Person per E-Mail. Mails an sie (Eingangsbestätigung, Statusinfos, Nachrichten des
- * Bauhofs) haben als Antwortadresse „app+m<Nr>-<Prüfcode>@…“ (Plus-Adresse, landet im Postfach von
- * kontaktMail). `yii bauhof/mail-abrufen` holt ungelesene Mails der letzten 3 Tage per IMAP, nimmt die an diese Adressen (Zugang wie der
+ * Bauhofs) haben als Antwortadresse „info+m<Nr>-<Prüfcode>@…“ (Plus-Adresse des Postfachs, über das
+ * die Plattform Mails verschickt). `yii bauhof/mail-abrufen` holt ungelesene Mails der letzten 3 Tage per IMAP, nimmt die an diese Adressen (Zugang wie der
  * Mailversand: Benutzer/Passwort aus den HumHub-Mail-Einstellungen), legt Text und Fotos im Verlauf der Meldung ab
  * (bauhof_nachricht, buerger = 1, typ mail) und reicht sie an BuergerJob weiter (Glocke an den Bauhof, Weiterleitung
  * an den zugewiesenen Mitarbeiter). Zitierte alte Mail, Signatur und Abwesenheitsnotizen werden verworfen.
@@ -36,7 +36,8 @@ class MailEingang
     // ------------------------------------------------------------------ Antwortadresse
 
     /**
-     * Antwortadresse für Mails zu einer Meldung, z. B. app+m123-a1b2c3d4e5@rundumuffni.de. Nur, wenn diese Instanz das
+     * Antwortadresse für Mails zu einer Meldung, z. B. info+m123-a1b2c3d4e5@uffni.app: Plus-Adresse des Postfachs, das
+     * abrufen() liest (Benutzername des Mailversands), nicht die Kontaktadresse des Vereins (app@rundumuffni.de). Nur, wenn diese Instanz das
      * Postfach auch abruft (bauhof/mail-abrufen lief in den letzten 2 Tagen) – sonst käme die Antwort, auch ein STOPP,
      * nie an. Dann die gewöhnliche Kontaktadresse, die ein Mensch liest.
      */
@@ -45,7 +46,11 @@ class MailEingang
         if ((int)self::module()->settings->get('mailAbrufZuletzt') < time() - 2 * 86400) {
             return self::module()->kontaktMail;
         }
-        [$lokal, $domain] = explode('@', self::module()->kontaktMail, 2);
+        $postfach = (string)Yii::$app->settings->get('mailerUsername');
+        if (!filter_var($postfach, FILTER_VALIDATE_EMAIL)) {
+            return self::module()->kontaktMail;
+        }
+        [$lokal, $domain] = explode('@', $postfach, 2);
         return "$lokal+m$contentId-" . self::pruefcode($contentId) . "@$domain";
     }
 
