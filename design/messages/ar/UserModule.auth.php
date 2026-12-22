@@ -1,0 +1,25 @@
+<?php
+// Anmeldung/Einladung: diese Texte fehlen in der Übersetzung von HumHub 1.19.6 und erschienen auf Englisch (22.12.2026)
+return [
+    'Admin login' => 'دخول المسؤول',
+    'Almost there!' => 'أوشكت على الانتهاء!',
+    'An email has been sent to {emailAddress}. Please check your inbox to complete the registration.' => 'تم إرسال رسالة إلى {emailAddress}. يرجى التحقق من بريدك الوارد لإكمال التسجيل.',
+    'Change your password' => 'تغيير كلمة المرور',
+    'Continue' => 'متابعة',
+    'Don\'t have an account?' => 'ليس لديك حساب؟',
+    'Email or Username' => 'البريد الإلكتروني أو اسم المستخدم',
+    'Enter your email address and click Send. We will email you a sign-up link to create your account.' => 'أدخل عنوان بريدك الإلكتروني واضغط على زر الإرسال. سنرسل إليك رابطًا لإنشاء حسابك.',
+    'Forgot password?' => 'نسيت كلمة المرور؟',
+    'If a user account associated with this email address exists, further instructions will be sent to you by email shortly.' => 'إذا كان هناك حساب مرتبط بهذا العنوان، فستصلك قريبًا رسالة تتضمن الخطوات التالية.',
+    'If you don\'t see the email, please check your spam folder.' => 'إذا لم تجد الرسالة، فتحقق من مجلد الرسائل غير المرغوب فيها.',
+    'Keep me Signed In' => 'إبقائي مسجّل الدخول',
+    'Maintenance mode is active.' => 'وضع الصيانة مفعّل.',
+    'Only administrators can access the platform during maintenance.' => 'أثناء الصيانة يمكن للمسؤولين فقط الوصول إلى المنصة.',
+    'Only administrators can sign in during maintenance mode.' => 'في وضع الصيانة يمكن للمسؤولين فقط تسجيل الدخول.',
+    'Or continue with' => 'أو تابع باستخدام',
+    'Password changed!' => 'تم تغيير كلمة المرور!',
+    'Sign In' => 'تسجيل الدخول',
+    'Sign In as {username}' => 'تسجيل الدخول باسم {username}',
+    'Sign Up' => 'إنشاء حساب',
+    'Your session expired. Please try signing in again.' => 'انتهت صلاحية الجلسة. يرجى تسجيل الدخول مرة أخرى.',
+];

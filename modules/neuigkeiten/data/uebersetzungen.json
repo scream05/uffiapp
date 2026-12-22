@@ -1,4 +1,31 @@
 {
+    "anmeldung-uebersetzt": {
+        "en": {
+            "titel": "Login fully translated",
+            "text": "The pages for logging in and signing up are now available completely in Arabic, Russian, Turkish and Ukrainian. Until now, many of the texts there were shown in English.",
+            "quelle": "da638c7ef3794d8cb6e70f7a6d81dbe26feef029"
+        },
+        "uk": {
+            "titel": "Вхід і реєстрація повністю перекладені",
+            "text": "Сторінки входу та реєстрації тепер повністю доступні арабською, російською, турецькою та українською мовами. Раніше багато текстів там було англійською.",
+            "quelle": "da638c7ef3794d8cb6e70f7a6d81dbe26feef029"
+        },
+        "ar": {
+            "titel": "تسجيل الدخول مترجم بالكامل",
+            "text": "صفحات تسجيل الدخول وإنشاء الحساب متوفرة الآن بالكامل باللغات العربية والروسية والتركية والأوكرانية. وكانت الكثير من النصوص فيها حتى الآن تظهر باللغة الإنجليزية.",
+            "quelle": "da638c7ef3794d8cb6e70f7a6d81dbe26feef029"
+        },
+        "tr": {
+            "titel": "Giriş ve kayıt tamamen çevrildi",
+            "text": "Giriş yapma ve kayıt olma sayfaları artık tamamen Arapça, Rusça, Türkçe ve Ukraynaca olarak mevcut. Şimdiye kadar bu sayfalardaki birçok metin İngilizceydi.",
+            "quelle": "da638c7ef3794d8cb6e70f7a6d81dbe26feef029"
+        },
+        "ru": {
+            "titel": "Вход и регистрация полностью переведены",
+            "text": "Страницы для входа и регистрации теперь полностью доступны на арабском, русском, турецком и украинском языках. Раньше многие тексты там были на английском.",
+            "quelle": "da638c7ef3794d8cb6e70f7a6d81dbe26feef029"
+        }
+    },
     "verein-beitrag-editor": {
         "en": {
             "titel": "Make your club posts look better",

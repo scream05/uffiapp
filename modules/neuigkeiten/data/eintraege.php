@@ -10,6 +10,9 @@
  * link   optional [Space-URL oder null, Route] für den Knopf „Ansehen“
  */
 return [
+    ['id' => 'anmeldung-uebersetzt', 'datum' => '2026-12-22', 'art' => 'behoben', 'popup' => false,
+        'titel' => 'Anmeldung vollständig übersetzt',
+        'text' => 'Die Seiten zum Anmelden und Registrieren gibt es jetzt vollständig auf Arabisch, Russisch, Türkisch und Ukrainisch. Bisher standen dort viele Texte auf Englisch.'],
     ['id' => 'verein-beitrag-editor', 'datum' => '2026-12-22', 'art' => 'besser', 'popup' => false,
         'titel' => 'Vereinsbeiträge schöner gestalten',
         'text' => 'Beiträge für deinen Verein oder Betrieb schreibst du jetzt im gleichen Editor wie andere Beiträge. Du kannst Text fett setzen, Listen, Links und Tabellen einfügen und Bilder direkt in den Text setzen.'],
