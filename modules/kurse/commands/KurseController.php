@@ -165,7 +165,8 @@ class KurseController extends Controller
             $n += Anmeldung::updateAll([
                 'kind_vorname' => '–', 'kind_nachname' => '–', 'kind_geburtsdatum' => null, 'schwimmstand' => null,
                 'eltern_name' => '–', 'email' => null, 'telefon' => null, 'notfall_telefon' => null, 'notiz' => null,
-                'user_id' => null, 'anonymisiert_am' => date('Y-m-d H:i:s'),
+                'user_id' => null, 'unzustellbar_am' => null, 'unzustellbar_grund' => null,
+                'anonymisiert_am' => date('Y-m-d H:i:s'),
             ], ['kurs_id' => $kurs->id, 'anonymisiert_am' => null]);
         }
         return $n;
