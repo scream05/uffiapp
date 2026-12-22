@@ -201,6 +201,7 @@
   "plattform": {
     "name": "Uffni.App",
     "url": "https://uffni.app",
+    "alte_adressen": ["community.rundumuffni.de"],
     "betreiber": "Rund um Uffni e. V.",
     "betreiber_zusatz": "in Gründung",
     "strasse": "Am Hessbach 13",

@@ -39,6 +39,7 @@ class Events
      */
     public static function onBeforeRequest($event)
     {
+        components\Umzug::weiterleiten(); // Aufrufe unter einer früheren Adresse
         Yii::$container->set(\humhub\modules\space\widgets\HeaderCounterSet::class, widgets\SpaceZaehler::class);
         Yii::$container->set(\humhub\modules\space\widgets\Members::class, widgets\SpaceMitglieder::class);
         Yii::$container->set(\humhub\modules\space\widgets\SpaceDirectoryIcons::class, widgets\SpaceVerzeichnisSymbole::class);
