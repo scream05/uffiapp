@@ -682,21 +682,27 @@ class SetupController extends Controller
     }
 
     /**
-     * Space-Bilder aus design/spaces/<space-url>.png setzen (Stil wie die übrigen: Petrol-Verlauf, Symbol orange/weiß):
-     * setup/spacebilder – nur Spaces, zu denen es eine Datei gibt; dazu Profilbilder von Import-Konten. Vorlage ist die SVG daneben; ImageMagick darf
-     * hier kein SVG lesen (design/imagemagick-policy.xml), die PNG (600 px) wird darum im Browser gerendert.
+     * Space-Bilder = Symbole, wie sie die App zeigt (DesignNeu::SPACE_SYMBOLE, PNG neben der SVG in
+     * modules/designwahl/resources/spaces bzw. gemeinden/<slug>/symbole): setup/spacebilder – ersetzt das bisherige Bild;
+     * Spaces ohne Symbol bleiben, wie sie sind. Dazu Profilbilder von Import-Konten. ImageMagick darf hier kein SVG
+     * lesen (design/imagemagick-policy.xml), die PNG (600 px) wird darum im Browser gerendert.
      */
     public function actionSpacebilder()
     {
-        foreach (glob('/tmp/design/spaces/*.png') as $png) {
-            $space = Space::findOne(['url' => basename($png, '.png')]);
-            if ($space === null) {
-                $this->stderr('Space fehlt: ' . basename($png) . "\n");
+        $design = \humhub\modules\designwahl\widgets\DesignNeu::class;
+        foreach (Space::find()->orderBy('id')->all() as $space) {
+            $symbol = $design::spaceSymbol((string)$space->url);
+            if ($symbol === null) {
+                continue;
+            }
+            $png = $design::symbolDatei($symbol);
+            if (!is_file($png)) {
+                $this->stderr("PNG fehlt: $png\n");
                 continue;
             }
             copy($png, '/tmp/spacebild.png'); // Arbeitskopie, das Original bleibt
             $space->image->setByFile('/tmp/spacebild.png');
-            $this->stdout("Bild gesetzt: {$space->name}\n");
+            $this->stdout("Bild gesetzt: {$space->name} ($symbol)\n");
         }
         // Import-Konten ohne eigenes Bild bekommen das Bild ihres Spaces (auch in Kommentaren, Profil, Erwähnungen)
         foreach (['mitteilungsblatt' => 'vereine-and-ehrenamt'] as $name => $url) {

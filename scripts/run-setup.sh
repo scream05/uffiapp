@@ -76,11 +76,8 @@ docker cp legal "$C":/tmp/legal
 docker compose exec -T humhub rm -rf /tmp/design
 docker cp design "$C":/tmp/design
 # GEMEINDE fehlt in der Uffni.App: ohne „|| true“ bricht pipefail still ab (alle Uffenheimer Läufe 20.12. 11:15–12:45)
-# Gemeinde-Profil: Space-Bilder (gemeinden/<slug>/spaces/<space-url>.png) ergänzen design/spaces, Wappen (wappen.svg/.png) nach /tmp/design/
+# Gemeinde-Profil: Wappen (wappen.svg/.png) nach /tmp/design/
 G=$(docker compose exec -T humhub printenv GEMEINDE 2>/dev/null | tr -d '\r' || true); G=${G:-uffenheim}
-if [ -d "modules/designwahl/gemeinden/$G/spaces" ]; then
-  docker cp "modules/designwahl/gemeinden/$G/spaces/." "$C":/tmp/design/spaces/
-fi
 for f in wappen.svg wappen.png; do
   if [ -f "modules/designwahl/gemeinden/$G/$f" ]; then docker cp "modules/designwahl/gemeinden/$G/$f" "$C":/tmp/design/$f; fi
 done

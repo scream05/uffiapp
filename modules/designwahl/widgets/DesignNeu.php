@@ -53,10 +53,20 @@ class DesignNeu extends Widget
      */
     public static function symbolUrl(string $symbol, string $endung = 'svg'): string
     {
-        $eigen = \humhub\modules\designwahl\components\Gemeinde::ordner() . '/symbole';
-        $ordner = is_file("$eigen/$symbol.$endung") ? $eigen : '@designwahl/resources/spaces';
-        [, $url] = Yii::$app->assetManager->publish($ordner);
+        [, $url] = Yii::$app->assetManager->publish(self::symbolOrdner($symbol, $endung));
         return "$url/$symbol.$endung";
+    }
+
+    /** Dateipfad eines Symbols auf dem Server (setup/spacebilder setzt damit die Space-Bilder) */
+    public static function symbolDatei(string $symbol, string $endung = 'png'): string
+    {
+        return Yii::getAlias(self::symbolOrdner($symbol, $endung)) . "/$symbol.$endung";
+    }
+
+    private static function symbolOrdner(string $symbol, string $endung): string
+    {
+        $eigen = \humhub\modules\designwahl\components\Gemeinde::ordner() . '/symbole';
+        return is_file("$eigen/$symbol.$endung") ? $eigen : '@designwahl/resources/spaces';
     }
 
     public function run()
