@@ -12,11 +12,20 @@
   "ars_kreis": "095750000000",
   "bundesland": "Bayern",
   "zeitzone": "Europe/Berlin",
-  "website": "https://www.hemmersheim.de",
+  "website": "https://hemmersheim.de",
   "link_domains": [
     "hemmersheim.de",
     "verwaltungsgemeinschaft-uffenheim.de"
   ],
+  "wissen": {
+    "_hinweis": "scripts/gemeindewissen.py: Seiten der Gemeinde-Website als Wissen für den Assistenten (www.hemmersheim.de hat ein Zertifikat nur ohne www)",
+    "start": "https://hemmersheim.de/v4/",
+    "ohne": "/component/|[?&](task|format|tmpl|print|layout)=|option=com_|/media/|/images/|limit=|datenschutzerklaerung|raumbuchung|index\\.php/kontakt$",
+    "nur_links": "[?&]start=\\d|^https://hemmersheim\\.de/v4/index\\.php/sitzungsprotokolle(/sitzungsprotokolle|/archiv)?$|^https://hemmersheim\\.de/v4/?$",
+    "pdf": "/Satzungen/|Abfallkalender|Sperrm|Mitteilungsblatt|Hebesatz|Stellplatz|GRSitzung20|Konzeption_Lindenbaum|Kinderschutzkonzept|Familienst|bildstock|Kriegsende|Zaub",
+    "pdf_personen": "Mitteilungsblatt|Familienst",
+    "immer": "index\\.php/impressum-neu$|rathaus-online-services$"
+  },
   "verwaltung": {
     "wer": "der Verwaltungsgemeinschaft Uffenheim",
     "stelle": "Verwaltungsgemeinschaft Uffenheim",
