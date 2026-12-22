@@ -1,24 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Abfall und Termine">
-  <!-- Space-Symbol im Design „Uffi frisch“ (eigene Zeichnung) -->
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#9cc522"/>
-      <stop offset="1" stop-color="#46610a"/>
-    </linearGradient>
-    <radialGradient id="l" cx=".25" cy=".15" r=".8">
-      <stop offset="0" stop-color="#fff" stop-opacity=".35"/>
-      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect width="128" height="128" fill="url(#g)"/>
-  <rect width="128" height="128" fill="url(#l)"/>
-  <path d="M0 104 C24 94 44 110 70 102 S108 90 128 98 V128 H0 Z" fill="#fff" opacity=".14"/>
-  <path d="M0 114 C30 104 52 120 82 112 S116 104 128 110 V128 H0 Z" fill="#fff" opacity=".12"/>
-  <g fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M36 44 H92"/>
-    <path d="M54 44 V36 H74 V44"/>
-    <path d="M42 44 L46 96 H82 L86 44"/>
-    <path d="M64 86 C64 72 70 62 80 58 C82 70 76 80 64 86 z" fill="#fff" stroke-width="3"/>
-    <path d="M64 86 C60 78 56 74 50 72" stroke-width="4"/>
-  </g>
+  <!-- Space-Symbol wie die Kacheln unter „Mehr“ (design/space-symbole/bauen.py); Zeichen „trash“: Font Awesome 4, SIL OFL 1.1 -->
+  <rect width="128" height="128" fill="#eef5d9"/>
+  <path fill="#4f6c08" transform="translate(64 64) scale(0.029503 -0.029503) translate(-704 -640)" d="M512 160v704q0 14 -9 23t-23 9h-64q-14 0 -23 -9t-9 -23v-704q0 -14 9 -23t23 -9h64q14 0 23 9t9 23zM768 160v704q0 14 -9 23t-23 9h-64q-14 0 -23 -9t-9 -23v-704q0 -14 9 -23t23 -9h64q14 0 23 9t9 23zM1024 160v704q0 14 -9 23t-23 9h-64q-14 0 -23 -9t-9 -23v-704
+q0 -14 9 -23t23 -9h64q14 0 23 9t9 23zM480 1152h448l-48 117q-7 9 -17 11h-317q-10 -2 -17 -11zM1408 1120v-64q0 -14 -9 -23t-23 -9h-96v-948q0 -83 -47 -143.5t-113 -60.5h-832q-66 0 -113 58.5t-47 141.5v952h-96q-14 0 -23 9t-9 23v64q0 14 9 23t23 9h309l70 167
+q15 37 54 63t79 26h320q40 0 79 -26t54 -63l70 -167h309q14 0 23 -9t9 -23z"/>
 </svg>

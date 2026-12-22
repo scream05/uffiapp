@@ -1,25 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Vereine und Ehrenamt">
-  <!-- Space-Symbol im Design „Uffi frisch“ (eigene Zeichnung) -->
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#2fb0d6"/>
-      <stop offset="1" stop-color="#0a5873"/>
-    </linearGradient>
-    <radialGradient id="l" cx=".25" cy=".15" r=".8">
-      <stop offset="0" stop-color="#fff" stop-opacity=".35"/>
-      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect width="128" height="128" fill="url(#g)"/>
-  <rect width="128" height="128" fill="url(#l)"/>
-  <path d="M0 104 C24 94 44 110 70 102 S108 90 128 98 V128 H0 Z" fill="#fff" opacity=".14"/>
-  <path d="M0 114 C30 104 52 120 82 112 S116 104 128 110 V128 H0 Z" fill="#fff" opacity=".12"/>
-  <g fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="64" cy="44" r="11"/>
-    <path d="M42 90 v-6 a22 22 0 0 1 44 0 v6"/>
-    <circle cx="35" cy="54" r="8"/>
-    <path d="M20 88 v-3 a15 15 0 0 1 18-14.7"/>
-    <circle cx="93" cy="54" r="8"/>
-    <path d="M108 88 v-3 a15 15 0 0 0 -18-14.7"/>
-  </g>
+  <!-- Space-Symbol wie die Kacheln unter „Mehr“ (design/space-symbole/bauen.py); Zeichen „users“: Font Awesome 4, SIL OFL 1.1 -->
+  <rect width="128" height="128" fill="#dcf0f7"/>
+  <path fill="#0f7a9e" transform="translate(64 64) scale(0.029503 -0.029503) translate(-960 -640)" d="M593 640q-162 -5 -265 -128h-134q-82 0 -138 40.5t-56 118.5q0 353 124 353q6 0 43.5 -21t97.5 -42.5t119 -21.5q67 0 133 23q-5 -37 -5 -66q0 -139 81 -256zM1664 3q0 -120 -73 -189.5t-194 -69.5h-874q-121 0 -194 69.5t-73 189.5q0 53 3.5 103.5t14 109t26.5 108.5
+t43 97.5t62 81t85.5 53.5t111.5 20q10 0 43 -21.5t73 -48t107 -48t135 -21.5t135 21.5t107 48t73 48t43 21.5q61 0 111.5 -20t85.5 -53.5t62 -81t43 -97.5t26.5 -108.5t14 -109t3.5 -103.5zM640 1280q0 -106 -75 -181t-181 -75t-181 75t-75 181t75 181t181 75t181 -75
+t75 -181zM1344 896q0 -159 -112.5 -271.5t-271.5 -112.5t-271.5 112.5t-112.5 271.5t112.5 271.5t271.5 112.5t271.5 -112.5t112.5 -271.5zM1920 671q0 -78 -56 -118.5t-138 -40.5h-134q-103 123 -265 128q81 117 81 256q0 29 -5 66q66 -23 133 -23q59 0 119 21.5t97.5 42.5
+t43.5 21q124 0 124 -353zM1792 1280q0 -106 -75 -181t-181 -75t-181 75t-75 181t75 181t181 75t181 -75t75 -181z"/>
 </svg>

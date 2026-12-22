@@ -1,24 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Ideen und Vorschläge">
-  <!-- Space-Symbol im Design „Uffi frisch“ (eigene Zeichnung): Glühbirne -->
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#a479d4"/>
-      <stop offset="1" stop-color="#43226e"/>
-    </linearGradient>
-    <radialGradient id="l" cx=".25" cy=".15" r=".8">
-      <stop offset="0" stop-color="#fff" stop-opacity=".35"/>
-      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect width="128" height="128" fill="url(#g)"/>
-  <rect width="128" height="128" fill="url(#l)"/>
-  <path d="M0 104 C24 94 44 110 70 102 S108 90 128 98 V128 H0 Z" fill="#fff" opacity=".14"/>
-  <path d="M0 114 C30 104 52 120 82 112 S116 104 128 110 V128 H0 Z" fill="#fff" opacity=".12"/>
-  <g fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 5)">
-    <path d="M53 82 v-5 c0-6-3-9-8-14 a24 24 0 1 1 38 0 c-5 5-8 8-8 14 v5 Z"/>
-    <path d="M54 91 h20 M57 99 h14"/>
-    <path d="M58 64 l6 6 6-6"/>
-    <path d="M64 70 v12"/>
-    <path d="M64 15 v4 M34 27 l4 4 M94 27 l-4 4 M23 50 h5 M105 50 h-5"/>
-  </g>
+  <!-- Space-Symbol wie die Kacheln unter „Mehr“ (design/space-symbole/bauen.py); Zeichen „lightbulb-o“: Font Awesome 4, SIL OFL 1.1 -->
+  <rect width="128" height="128" fill="#fbf0cc"/>
+  <path fill="#b98a00" transform="translate(64 64) scale(0.029503 -0.029503) translate(-512 -640)" d="M736 960q0 -13 -9.5 -22.5t-22.5 -9.5t-22.5 9.5t-9.5 22.5q0 46 -54 71t-106 25q-13 0 -22.5 9.5t-9.5 22.5t9.5 22.5t22.5 9.5q50 0 99.5 -16t87 -54t37.5 -90zM896 960q0 72 -34.5 134t-90 101.5t-123 62t-136.5 22.5t-136.5 -22.5t-123 -62t-90 -101.5t-34.5 -134
+q0 -101 68 -180q10 -11 30.5 -33t30.5 -33q128 -153 141 -298h228q13 145 141 298q10 11 30.5 33t30.5 33q68 79 68 180zM1024 960q0 -155 -103 -268q-45 -49 -74.5 -87t-59.5 -95.5t-34 -107.5q47 -28 47 -82q0 -37 -25 -64q25 -27 25 -64q0 -52 -45 -81q13 -23 13 -47
+q0 -46 -31.5 -71t-77.5 -25q-20 -44 -60 -70t-87 -26t-87 26t-60 70q-46 0 -77.5 25t-31.5 71q0 24 13 47q-45 29 -45 81q0 37 25 64q-25 27 -25 64q0 54 47 82q-4 50 -34 107.5t-59.5 95.5t-74.5 87q-103 113 -103 268q0 99 44.5 184.5t117 142t164 89t186.5 32.5
+t186.5 -32.5t164 -89t117 -142t44.5 -184.5z"/>
 </svg>

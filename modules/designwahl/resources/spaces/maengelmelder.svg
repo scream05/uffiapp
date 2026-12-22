@@ -1,22 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Mängelmelder">
-  <!-- Space-Symbol im Design „Uffi frisch“ (eigene Zeichnung) -->
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f2b62e"/>
-      <stop offset="1" stop-color="#a86a00"/>
-    </linearGradient>
-    <radialGradient id="l" cx=".25" cy=".15" r=".8">
-      <stop offset="0" stop-color="#fff" stop-opacity=".35"/>
-      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect width="128" height="128" fill="url(#g)"/>
-  <rect width="128" height="128" fill="url(#l)"/>
-  <path d="M0 104 C24 94 44 110 70 102 S108 90 128 98 V128 H0 Z" fill="#fff" opacity=".14"/>
-  <path d="M0 114 C30 104 52 120 82 112 S116 104 128 110 V128 H0 Z" fill="#fff" opacity=".12"/>
-  <g fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M64 100 C64 100 36 72 36 52 a28 28 0 0 1 56 0 C92 72 64 100 64 100 z"/>
-    <path d="M64 38 V56"/>
-    <circle cx="64" cy="67" r="4" fill="#fff" stroke="none"/>
-  </g>
+  <!-- Space-Symbol wie die Kacheln unter „Mehr“ (design/space-symbole/bauen.py); Zeichen „exclamation-triangle“: Font Awesome 4, SIL OFL 1.1 -->
+  <rect width="128" height="128" fill="#fbf0cc"/>
+  <path fill="#b98a00" transform="translate(64 64) scale(0.029503 -0.029503) translate(-896 -640)" d="M1024 161v190q0 14 -9.5 23.5t-22.5 9.5h-192q-13 0 -22.5 -9.5t-9.5 -23.5v-190q0 -14 9.5 -23.5t22.5 -9.5h192q13 0 22.5 9.5t9.5 23.5zM1022 535l18 459q0 12 -10 19q-13 11 -24 11h-220q-11 0 -24 -11q-10 -7 -10 -21l17 -457q0 -10 10 -16.5t24 -6.5h185
+q14 0 23.5 6.5t10.5 16.5zM1008 1469l768 -1408q35 -63 -2 -126q-17 -29 -46.5 -46t-63.5 -17h-1536q-34 0 -63.5 17t-46.5 46q-37 63 -2 126l768 1408q17 31 47 49t65 18t65 -18t47 -49z"/>
 </svg>

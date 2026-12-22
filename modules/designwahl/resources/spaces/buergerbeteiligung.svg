@@ -1,22 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Bürgerbeteiligung">
-  <!-- Space-Symbol im Design „Uffi frisch“ (eigene Zeichnung): zwei Sprechblasen, eine mit Haken -->
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#35c9ab"/>
-      <stop offset="1" stop-color="#08564a"/>
-    </linearGradient>
-    <radialGradient id="l" cx=".25" cy=".15" r=".8">
-      <stop offset="0" stop-color="#fff" stop-opacity=".35"/>
-      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect width="128" height="128" fill="url(#g)"/>
-  <rect width="128" height="128" fill="url(#l)"/>
-  <path d="M0 104 C24 94 44 110 70 102 S108 90 128 98 V128 H0 Z" fill="#fff" opacity=".14"/>
-  <path d="M0 114 C30 104 52 120 82 112 S116 104 128 110 V128 H0 Z" fill="#fff" opacity=".12"/>
-  <g fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M34 28 H76 a10 10 0 0 1 10 10 V56 a10 10 0 0 1 -10 10 H50 L36 78 V66 H34 a10 10 0 0 1 -10-10 V38 a10 10 0 0 1 10-10 Z"/>
-    <path d="M44 47 l8 8 15-16"/>
-    <path d="M98 50 a9 9 0 0 1 8 9 V76 a9 9 0 0 1 -9 9 H96 V96 L83 85 H66 a9 9 0 0 1 -7-3"/>
-  </g>
+  <!-- Space-Symbol wie die Kacheln unter „Mehr“ (design/space-symbole/bauen.py); Zeichen „bullhorn“: Font Awesome 4, SIL OFL 1.1 -->
+  <rect width="128" height="128" fill="#dcf0f7"/>
+  <path fill="#0f7a9e" transform="translate(64 64) scale(0.029503 -0.029503) translate(-896 -640)" d="M1664 896q53 0 90.5 -37.5t37.5 -90.5t-37.5 -90.5t-90.5 -37.5v-384q0 -52 -38 -90t-90 -38q-417 347 -812 380q-58 -19 -91 -66t-31 -100.5t40 -92.5q-20 -33 -23 -65.5t6 -58t33.5 -55t48 -50t61.5 -50.5q-29 -58 -111.5 -83t-168.5 -11.5t-132 55.5q-7 23 -29.5 87.5
+t-32 94.5t-23 89t-15 101t3.5 98.5t22 110.5h-122q-66 0 -113 47t-47 113v192q0 66 47 113t113 47h480q435 0 896 384q52 0 90 -38t38 -90v-384zM1536 292v954q-394 -302 -768 -343v-270q377 -42 768 -341z"/>
 </svg>
