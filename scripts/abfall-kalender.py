@@ -74,6 +74,19 @@ def fields(page):
 
 
 def fetch_ics(street, number):
+    """Termine des vom Portal vorgewählten Zeitraums; steht dort schon das neue Jahr (Dezember),
+    zusätzlich die Resttermine des laufenden Jahres (Feld „Zeitraum“)."""
+    ics, zeitraum = fetch_zeitraum(street, number)
+    jahr = str(datetime.now().year)
+    if zeitraum and jahr not in zeitraum:
+        try:
+            ics += "\n" + fetch_zeitraum(street, number, "Jahresübersicht " + jahr)[0]
+        except (RuntimeError, OSError) as e:
+            print("Hinweis: keine Resttermine %s: %s" % (jahr, e), file=sys.stderr)
+    return ics
+
+
+def fetch_zeitraum(street, number, zeitraum=None):
     opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
 
     def post(data):
@@ -86,6 +99,9 @@ def fetch_ics(street, number):
     f.update(Ort=ORT, SubmitAction="CITYCHANGED")
     f = fields(post(f))
     f.update(Ort=ORT, Strasse=street, Hausnummer=number, SubmitAction="forward")
+    if zeitraum:
+        f["Zeitraum"] = zeitraum
+    gewaehlt = f.get("Zeitraum", "")
     for i in range(1, 12):
         f["ContainerGewaehlt_%d" % i] = "on"
     page = post(f)
@@ -96,7 +112,7 @@ def fetch_ics(street, number):
     ics = post(f)
     if "BEGIN:VCALENDAR" not in ics:
         raise RuntimeError("Keine iCal-Datei für %s %s" % (street, number))
-    return ics
+    return ics, gewaehlt
 
 
 def events(ics):
@@ -183,8 +199,8 @@ def main():
         # Lieber alte Datei behalten als einen halbleeren Kalender ausliefern
         raise RuntimeError("Zu wenige Tonnenarten gefunden: %s" % sorted({t for _, t in found}))
 
-    # Zum Jahreswechsel (Dezember 2026) zeigt das Portal nur noch das neue Jahr, die restlichen
-    # Termine des laufenden Jahres fehlen dann. Bekannte künftige Termine aus der bisherigen Datei
+    # Zum Jahreswechsel wählt das Portal das neue Jahr vor; die Resttermine holt fetch_ics eigens.
+    # Falls das einmal nicht klappt: bekannte künftige Termine aus der bisherigen Datei
     # deshalb behalten, soweit sie vor dem ersten neuen Termin derselben Tonnenart liegen.
     found |= carry_over(found)
 
