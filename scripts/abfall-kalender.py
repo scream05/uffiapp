@@ -74,19 +74,25 @@ def fields(page):
 
 
 def fetch_ics(street, number):
-    """Termine des vom Portal vorgewählten Zeitraums; steht dort schon das neue Jahr (Dezember),
-    zusätzlich die Resttermine des laufenden Jahres (Feld „Zeitraum“)."""
-    ics, zeitraum = fetch_zeitraum(street, number)
-    jahr = str(datetime.now().year)
-    if zeitraum and jahr not in zeitraum:
+    """Regel: alle Termine ab heute, einschließlich des nächsten Jahres, sobald das Portal es anbietet.
+    Das Portal liefert je Abruf nur ein Jahr, deshalb jeden angebotenen Zeitraum einzeln holen."""
+    ics, angeboten, gewaehlt = fetch_zeitraum(street, number)
+    heute = datetime.now()
+    for zeitraum in angeboten:
+        if zeitraum == gewaehlt:
+            continue
         try:
-            ics += "\n" + fetch_zeitraum(street, number, "Jahresübersicht " + jahr)[0]
-        except (RuntimeError, OSError) as e:
-            print("Hinweis: keine Resttermine %s: %s" % (jahr, e), file=sys.stderr)
+            ics += "\n" + fetch_zeitraum(street, number, zeitraum)[0]
+        except RuntimeError as e:
+            # Ende Dezember kann das laufende Jahr leer sein; sonst abbrechen, dann bleibt die alte Datei stehen
+            if not (heute.month == 12 and str(heute.year) in zeitraum):
+                raise
+            print("Hinweis: %s ohne Termine: %s" % (zeitraum, e), file=sys.stderr)
     return ics
 
 
 def fetch_zeitraum(street, number, zeitraum=None):
+    """(iCal-Text, angebotene Zeiträume, abgerufener Zeitraum); ohne Angabe der im Portal vorgewählte."""
     opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
 
     def post(data):
@@ -95,13 +101,17 @@ def fetch_zeitraum(street, number, zeitraum=None):
 
     with opener.open(BASE + "?SubmitAction=wasteDisposalServices&InFrameMode=TRUE", timeout=60) as r:
         page = r.read().decode("utf-8", "replace")
+    radios = [t for t in re.findall(r"<INPUT[^>]*>", page, re.I) if re.search(r'NAME="Zeitraum"', t, re.I)]
+    wert = {t: html.unescape(re.search(r'VALUE="([^"]*)"', t, re.I).group(1)) for t in radios}
+    angeboten = list(wert.values())
+    if not angeboten:
+        raise RuntimeError("Portal bietet keinen Zeitraum an (Seite geändert?)")
+    if zeitraum is None:
+        zeitraum = next((wert[t] for t in radios if re.search(r"\bCHECKED\b", t, re.I)), angeboten[-1])
     f = fields(page)
-    f.update(Ort=ORT, SubmitAction="CITYCHANGED")
+    f.update(Ort=ORT, SubmitAction="CITYCHANGED", Zeitraum=zeitraum)
     f = fields(post(f))
-    f.update(Ort=ORT, Strasse=street, Hausnummer=number, SubmitAction="forward")
-    if zeitraum:
-        f["Zeitraum"] = zeitraum
-    gewaehlt = f.get("Zeitraum", "")
+    f.update(Ort=ORT, Strasse=street, Hausnummer=number, SubmitAction="forward", Zeitraum=zeitraum)
     for i in range(1, 12):
         f["ContainerGewaehlt_%d" % i] = "on"
     page = post(f)
@@ -112,7 +122,7 @@ def fetch_zeitraum(street, number, zeitraum=None):
     ics = post(f)
     if "BEGIN:VCALENDAR" not in ics:
         raise RuntimeError("Keine iCal-Datei für %s %s" % (street, number))
-    return ics, gewaehlt
+    return ics, angeboten, zeitraum
 
 
 def events(ics):
@@ -199,8 +209,7 @@ def main():
         # Lieber alte Datei behalten als einen halbleeren Kalender ausliefern
         raise RuntimeError("Zu wenige Tonnenarten gefunden: %s" % sorted({t for _, t in found}))
 
-    # Zum Jahreswechsel wählt das Portal das neue Jahr vor; die Resttermine holt fetch_ics eigens.
-    # Falls das einmal nicht klappt: bekannte künftige Termine aus der bisherigen Datei
+    # fetch_ics holt alle angebotenen Jahre. Falls das laufende Jahr im Dezember schon fehlt: bekannte künftige Termine aus der bisherigen Datei
     # deshalb behalten, soweit sie vor dem ersten neuen Termin derselben Tonnenart liegen.
     found |= carry_over(found)
 
