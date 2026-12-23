@@ -30,9 +30,45 @@ $gesperrt = $v->anmeldungGesperrt();
         </p>
         <div class="input-group mb-2" style="max-width:44rem">
             <input type="text" class="form-control" readonly value="<?= Html::encode($v->anmeldeUrl()) ?>" id="vv-anmeldelink" onclick="this.select()">
-            <button type="button" class="btn btn-light" onclick="navigator.clipboard.writeText(document.getElementById('vv-anmeldelink').value).then(() => { this.textContent = 'Kopiert'; })"><i class="fa fa-clipboard"></i> Kopieren</button>
+            <button type="button" class="btn btn-light vv-link-kopieren"><i class="fa fa-clipboard"></i> <span>Kopieren</span></button>
+            <button type="button" class="btn btn-light vv-link-teilen" hidden><i class="fa fa-share-alt"></i> Teilen</button>
             <a class="btn btn-light" href="<?= Html::encode($v->anmeldeUrl()) ?>" target="_blank" rel="noopener" data-pjax-prevent>Öffnen</a>
         </div>
+        <p class="vv-hinweis text-danger" id="vv-kopierhinweis" role="status" hidden>Der Browser lässt das Kopieren nicht zu. Der Link ist markiert: gedrückt halten (oder Strg+C) und „Kopieren“ wählen.</p>
+        <?php $this->registerJs(<<<'JS'
+(function () {
+    // Handler nur einmal binden (Seitenwechsel per PJAX), Teilen nur zeigen, wenn das Gerät es kann
+    if (navigator.share) $('.vv-link-teilen').prop('hidden', false);
+    if (window.vvLinkKopieren) return;
+    window.vvLinkKopieren = true;
+    $(document).on('click', '.vv-link-kopieren', function () {
+        var $text = $(this).find('span'), feld = document.getElementById('vv-anmeldelink'), ok = false;
+        var melden = function (geklappt) {
+            $('#vv-kopierhinweis').prop('hidden', geklappt);
+            if (geklappt) {
+                $text.text('Kopiert ✓');
+                setTimeout(function () { $text.text('Kopieren'); }, 2500);
+            } else {
+                feld.focus();
+                feld.setSelectionRange(0, feld.value.length);
+            }
+        };
+        // Zuerst der alte Weg: läuft sofort im Klick und auch dort, wo die Zwischenablage-Schnittstelle gesperrt ist
+        feld.focus();
+        feld.setSelectionRange(0, feld.value.length);
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        if (ok) return melden(true);
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(feld.value).then(function () { melden(true); }, function () { melden(false); });
+        } else {
+            melden(false);
+        }
+    });
+    $(document).on('click', '.vv-link-teilen', function () {
+        navigator.share({url: document.getElementById('vv-anmeldelink').value}).catch(function () {});
+    });
+})();
+JS) ?>
         <p class="vv-hinweis">Diesen Link per Mail, Messenger oder Aushang weitergeben. In der Einladungsmail steht er automatisch.</p>
     <?php elseif (!$v->anmeldung_aktiv): ?>
         <p class="vv-hinweis">Die Anmeldung per Link ist aus; neue Anmeldungen nur von Hand.</p>
