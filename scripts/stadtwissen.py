@@ -1272,7 +1272,7 @@ def community_ausflug_blog(d):
         elif e.get('lage_hinweis'):
             lines.append(f"Lage: {e['lage_hinweis']}.")
         if e.get('text'):
-            lines += ['', e['text'][:800] + (' …' if len(e['text']) > 800 else '')]
+            lines += ['', e['text'][:1800] + (' …' if len(e['text']) > 1800 else '')]
         if e.get('links'):
             lines += ['', *[f'- Link: {u}' for _, u in e['links']]]
         lines += ['', f"Quelle: Blog „{d.get('quelle', 'Ausflugsziele Uffenheim')}“, Beitrag vom {e['datum']} "
