@@ -196,6 +196,7 @@ def links(inhalt):
     out, gesehen = [], set()
     for u in re.findall(r'href="(https?://[^"]+)"', inhalt):
         u = html.unescape(u)
+        u = LINKS_NEU.get(u.rstrip('/'), u)
         host = urllib.parse.urlsplit(u).netloc.lower()
         if (SITE in host or 'wordpress.com' in host or 'wp.com' in host or 'goo.gl' in host or 'google.' in host
                 or 'g.co' == host or re.search(r'\.(jpe?g|png|gif|webp)(\?|$)', u, re.I) or u in gesehen):
@@ -261,6 +262,10 @@ def eiszeit(t):
 
 # Beiträge mit veralteten Angaben, die laufend von anderer Stelle ergänzt werden: Beitrags-ID → Funktion(Text)
 AKTUELL = {591: eiszeit}
+
+
+# Umgezogene Seiten: alte Adresse im Blog → neue
+LINKS_NEU = {'https://www.uffenheim.de/erleben/sport-freizeiteinrichtungen/freibad-hallenbad': 'https://www.uffenheim.de/erleben/sport-freizeiteinrichtungen/freibad'}
 
 
 def bc_verknuepfen(liste):

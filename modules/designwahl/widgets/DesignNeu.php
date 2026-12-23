@@ -125,14 +125,19 @@ class DesignNeu extends Widget
     }
 
     /**
-     * Texte für neu.js (deutsch geschrieben: Schlüssel = deutscher Text). Bei Deutsch leer – neu.js nimmt dann
-     * seine eigenen Texte und deutschen Tages-/Monatsnamen. Sonst übersetzte Texte und die Datumsangaben für heute
+     * Texte für neu.js (deutsch geschrieben: Schlüssel = deutscher Text). Bei Deutsch nur die mit Ortsnamen –
+     * neu.js nimmt sonst seine eigenen Texte und deutschen Tages-/Monatsnamen. Sonst übersetzte Texte und die Datumsangaben für heute
      * und morgen (ICU über den Formatter, in der Sprache der Seite).
      */
     public static function texte(): array
     {
         if (str_starts_with(Yii::$app->language, 'de')) {
-            return [];
+            // Nur die Texte mit Ortsnamen – neu.js kennt den Ort nicht und zeigte sonst „{ort}“
+            $texte = [];
+            foreach (['Wetter in {ort}: {text}, {grad} Grad. Vorhersage öffnen', 'Keine Wetterwarnungen für {ort}'] as $text) {
+                $texte[$text] = str_replace('{ort}', \humhub\modules\designwahl\components\Gemeinde::platzhalter('de')['ort'], $text);
+            }
+            return ['t' => $texte];
         }
         $zone = new \DateTimeZone(Yii::$app->formatter->timeZone ?: 'Europe/Berlin');
         $heute = new \DateTimeImmutable('today', $zone);

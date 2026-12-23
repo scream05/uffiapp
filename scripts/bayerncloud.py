@@ -319,6 +319,8 @@ def eintrag(x, rubrik, jetzt):
     e.update(adresse(x.get('address')))
     if not e.get('web') and isinstance(x.get('sameAs'), str) and x['sameAs'].startswith('http'):
         e['web'] = x['sameAs']
+    if re.fullmatch(r'https?://www\.uffenheim\.de/erleben/sport-freizeiteinrichtungen/freibad-hallenbad/?', e.get('web') or ''):
+        e['web'] = 'https://www.uffenheim.de/erleben/sport-freizeiteinrichtungen/freibad'  # Seite der Stadt ist umgezogen
     if rubrik == 'veranstaltungen':
         t = termine(x, jetzt)
         if not t:
