@@ -219,6 +219,50 @@ def text_sauber(inhalt):
     return re.sub(r'\n{3,}', '\n\n', t).strip(' \n:')
 
 
+def eiszeit_zeiten():
+    """Öffnungszeiten der laufenden Saison von eiszeit-uffenheim.de (Zeilen) oder [] (Seite gestört, geändert, Saison vorbei)"""
+    try:
+        for v in range(3):
+            try:
+                req = urllib.request.Request('https://eiszeit-uffenheim.de/', headers={'User-Agent': UA})
+                with urllib.request.urlopen(req, timeout=30) as r:
+                    seite = r.read().decode('utf-8', 'replace')
+                break
+            except Exception:
+                if v == 2:
+                    raise
+                time.sleep(5)
+        seite = re.sub(r'<(script|style)\b.*?</\1>', ' ', seite, flags=re.S)
+        zeilen = [' '.join(z.split()) for z in html.unescape(re.sub(r'<[^>]+>', '\n', seite)).split('\n')]
+        m = re.search(r'Tagen ist die Eisbahn geöffnet\n(.*?)\nDie schnellsten Infos', '\n'.join(z for z in zeilen if z), re.S)
+        out = []
+        for z in (m.group(1).split('\n') if m else []):
+            if re.match(r'\d{1,2}\.\d{1,2}\.', z):
+                out.append(z)
+            elif out:  # Zusatz wie „(kein Schlittschuhbetrieb)“
+                out[-1] += ' ' + z
+        tage = [f'{j}-{int(mo):02}-{int(t):02}' for t, mo, j in re.findall(r'(\d{1,2})\.(\d{1,2})\.(\d{4})', ' '.join(out))]
+        if not tage:
+            print('Eiszeit: keine Öffnungszeiten auf der Website erkannt', file=sys.stderr)
+        return out if tage and max(tage) >= datetime.now().strftime('%Y-%m-%d') and len(out) <= 20 else []
+    except Exception as e:
+        print(f'Eiszeit: {e}', file=sys.stderr)
+        return []
+
+
+def eiszeit(t):
+    """Der Blogbeitrag nennt die Zeiten von 2023/24: durch die aktuellen der Website ersetzen, nie die alten zeigen"""
+    zeiten = eiszeit_zeiten()
+    t = re.split(r'\n\s*Öffnungszeiten', t)[0].strip()
+    if zeiten:
+        return (t + '\n\nÖffnungszeiten (laut eiszeit-uffenheim.de, Änderungen möglich):\n\n' + '\n\n'.join('• ' + z for z in zeiten))
+    return t + '\n\nDie aktuellen Öffnungszeiten stehen auf eiszeit-uffenheim.de.'
+
+
+# Beiträge mit veralteten Angaben, die laufend von anderer Stelle ergänzt werden: Beitrags-ID → Funktion(Text)
+AKTUELL = {591: eiszeit}
+
+
 def bc_verknuepfen(liste):
     """Gleicher Ort in der BayernCloud (≤ 400 m, ein Name steckt im anderen und ist mind. 40 % so lang, nur bei genauer Lage) → Feld „bc“"""
     try:
@@ -264,6 +308,8 @@ def main():
         lat, lng, genau, hinweis, woher = l
         herkunft[woher] = herkunft.get(woher, 0) + 1
         t = text_sauber(inhalt)
+        if p['id'] in AKTUELL:
+            t = AKTUELL[p['id']](t)
         lk = links(inhalt)
         liste.append({
             'id': f"wp-{p['id']}",

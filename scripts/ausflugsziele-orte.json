@@ -27,10 +27,10 @@
   "hinweis": "Wald östlich des Heßbachs"
  },
  "591": {
-  "lat": 49.5446,
-  "lng": 10.2337,
-  "genau": false,
-  "hinweis": "Uffenheim"
+  "lat": 49.544455,
+  "lng": 10.229601,
+  "genau": true,
+  "hinweis": "Schlosspark"
  },
  "586": {
   "lat": 49.364353,
