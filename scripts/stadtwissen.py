@@ -1240,7 +1240,7 @@ def community_ausflug():
             fakten.append('Rundweg' if e.get('rundweg') else 'Streckenweg')
             lines.append('Tour: ' + ', '.join(fakten))
         if e.get('text'):
-            lines += ['', e['text'][:800] + (' …' if len(e['text']) > 800 else '')]
+            lines += ['', e['text'][:1800] + (' …' if len(e['text']) > 1800 else '')]
         kontakt = [f'- {l}: {v}' for l, v in (('Adresse', ', '.join(x for x in (e.get('strasse'), f"{e.get('plz', '')} {ort}".strip()) if x)),
                                                ('Veranstaltungsort', e.get('ort_name') if e.get('ort_name') != e['name'] else ''),
                                                ('Telefon', e.get('telefon')), ('Website', e.get('web'))) if v]

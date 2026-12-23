@@ -1,0 +1,146 @@
+{
+ "3c9cc07e-1620-4c05-8f7e-7ed668fe1f56": {
+  "name": "Meyers-Das Bistro",
+  "geprueft": "2026-12-23",
+  "quelle": "https://meyers-das-bistro.de",
+  "ersetzen": [
+   [
+    "Freitag – Mittwoch: 11 Uhr – 21 Uhr",
+    "Freitag – Montag und Mittwoch: 11 Uhr – 21 Uhr"
+   ],
+   [
+    "Donnerstag Ruhetag",
+    "Dienstag und Donnerstag Ruhetag (Stand 23.12.2026, laut Website)"
+   ]
+  ]
+ },
+ "d4be7fae-2a34-4c74-b93a-a0e98c7ee351": {
+  "name": "Burg Colmberg Hotel & Restaurant",
+  "geprueft": "2026-12-23",
+  "quelle": "https://burg-colmberg.de/kontakt/",
+  "ersetzen": [
+   [
+    "Ruhetag im Restaurant: Dienstag Mittag",
+    "Ruhetag im Restaurant: Dienstag, einzelne weitere Schließtage auf der Website (Stand 23.12.2026, laut Website)"
+   ]
+  ]
+ },
+ "f9a820ed-5d1b-4d4a-a17c-872996424906": {
+  "name": "Rossano Boutique Hotel & Ristorante",
+  "geprueft": "2026-12-23",
+  "quelle": "https://www.hotel-rossano.de/kontakt",
+  "ersetzen": [
+   [
+    "Donnerstag: Ruhetag im Restaurant",
+    "Restaurant Montag bis Samstag 17.30 – 22 Uhr, Sonntag Ruhetag (Stand 23.12.2026, laut Website)"
+   ]
+  ]
+ },
+ "914a976b-80d2-40e2-9baf-9cba4507ebc2": {
+  "name": "Landgasthof-Pension Zur Tenne - Feuchtwangen",
+  "geprueft": "2026-12-23",
+  "quelle": "https://www.landgasthof-zur-tenne.de/",
+  "ersetzen": [
+   [
+    "Ruhetag: Mittwoch",
+    "Ruhetage: Dienstag und Mittwoch (außer feiertags) (Stand 23.12.2026, laut Website)"
+   ]
+  ]
+ },
+ "ded43e44-edea-4781-9098-59e13fb62cf3": {
+  "name": "Hotel-Gasthof Neue Post - Leutershausen",
+  "geprueft": "2026-12-23",
+  "quelle": "https://gasthof-neue-post.de/",
+  "ersetzen": [
+   [
+    "Ruhetage:\nOstern bis Oktober: Montag und Dienstag,\nOktober bis Ostern: Montag, Dienstag und Mittwoch",
+    "Ruhetage: Montag und Dienstag, Mittwoch nur für Hausgäste und auf Anfrage. Donnerstag bis Samstag 15 – 22 Uhr, Sonntag 11 – 21 Uhr (Stand 23.12.2026, laut Website)"
+   ],
+   [
+    ", täglich außer Dienstag, Mittwoch und Donnerstag kein Mittagstisch.",
+    "."
+   ]
+  ]
+ },
+ "cd87e974-0319-4d40-993a-58b428db42f8": {
+  "name": "Gastronomie Taverna Thessa am Golfplatz",
+  "geprueft": "2026-12-23",
+  "quelle": "https://www.golf-ansbach.de/gastronomie/",
+  "ersetzen": [
+   [
+    "Geöffnet während der Saison von April bis Ende Oktober",
+    "April bis Oktober: 10 – 21 Uhr, Montag Ruhetag. Im Winter: Mittwoch bis Samstag 17 – 21 Uhr, Sonntag 11 – 14 und 17 – 21 Uhr (Stand 23.12.2026, laut Website)"
+   ],
+   [
+    "Die warme Küche ist von 11-14 und 17-21 Uhr geöffnet.",
+    "Die warme Küche ist in der Saison von 11-14 und 17-21 Uhr geöffnet."
+   ]
+  ]
+ },
+ "93d3c76c-34e7-4d83-9d47-f9dce3f8bc18": {
+  "name": "Café am Schloss",
+  "geprueft": "2026-12-23",
+  "quelle": "https://www.cafe-am-schloss-schillingsfuerst.de",
+  "ersetzen": [
+   [
+    "Abendküche: So.-Di. 16:30 - 20:00 Uhr\nFr.-Sa. 16:30 - 21:00 Uhr",
+    "Abendtisch: 17:00 - 20:00 Uhr (Stand 23.12.2026, laut Website)"
+   ]
+  ]
+ },
+ "697847dc-d70e-4159-a44f-8493433ae0bb": {
+  "name": "Camping Rothenburg Tauber-Idyll",
+  "geprueft": "2026-12-23",
+  "quelle": "https://www.campingplatz-rothenburg.de/Oeffnungszeiten-Anfahrt",
+  "ersetzen": [
+   [
+    "Öffnungszeiten: 1. April bis Ende September",
+    "Öffnungszeiten: 2. April bis 26. September 2027 (Stand 23.12.2026, laut Website)"
+   ]
+  ]
+ },
+ "095ac8f8-4e0b-4c02-a41d-692741d2df3c": {
+  "name": "Museum der Französischen Fremdenlegion Schloss Schillingsfürst",
+  "geprueft": "2026-12-23",
+  "quelle": "https://www.schloss-schillingsfuerst.de/legionaersmuseum",
+  "ersetzen": [
+   [
+    "Täglich geöffnet (außer Montags, Ausnahme Feiertage) von 12.00 Uhr - 17.00 Uhr",
+    "Geöffnet vor und zwischen den Schlossführungen, letzter Einlass 16 Uhr; die Tage wechseln je nach Saison, siehe Website. Von November bis März geschlossen (Stand 23.12.2026, laut Website)"
+   ]
+  ]
+ },
+ "a40e127d-5073-4ec9-b544-ade0f19434b7": {
+  "name": "St. Johannis in Ansbach",
+  "geprueft": "2026-12-23",
+  "quelle": "https://www.sonntagsblatt.de (Gottesdienstlisten September 2026: wieder Gottesdienste in St. Johannis)",
+  "ersetzen": [
+   [
+    "Die Kirche ist aufgrund von Sanierungsarbeiten bis 6. März 2026 geschlossen.",
+    "(Hinweis auf die Schließung bis März 2026 am 23.12.2026 entfernt.)"
+   ]
+  ]
+ },
+ "8204116a-ef18-4ec9-a427-d7526f0b21ee": {
+  "name": "fuchs+hase Restaurant Schönbronn",
+  "geprueft": "2026-12-23",
+  "quelle": "https://fuchs-hase.com/",
+  "ersetzen": [
+   [
+    "Unser Restaurant bleibt zudem ganzjährig geöffnet und verwöhnt Sie mit köstlichen Speisen.",
+    "Winterpause vom 26. Oktober bis Ende März. In der Saison Mittwoch bis Sonntag geöffnet, Montag und Dienstag Ruhetag (Stand 23.12.2026, laut Website)."
+   ]
+  ]
+ },
+ "25bcfd60-2383-4a99-b443-61b716eaba99": {
+  "name": "Landgasthof Schwarzer Adler - Unteroestheim",
+  "geprueft": "2026-12-23",
+  "quelle": "https://www.landgasthof-schwarzeradler.de/",
+  "ersetzen": [
+   [
+    "Dienstag, Mittwoch, Freitag und Samstag Abendessen nur für Hausgäste.\nRuhetag: Sonntag Abend und Montag",
+    "Derzeit eingeschränkte Öffnungszeiten, Essen à la carte nur mit Reservierung: bitte telefonisch nachfragen (Stand 23.12.2026, laut Website)"
+   ]
+  ]
+ }
+}

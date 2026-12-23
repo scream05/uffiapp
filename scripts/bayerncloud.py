@@ -33,6 +33,8 @@ KEY_FILE = os.path.join(ROOT, 'secrets', 'bayerncloud_api_key')
 # Datenordner gehört www-data → Schreiben über den Container (Host liest humhub-data/bayerncloud/daten.json)
 OUT = os.path.join(ROOT, 'humhub-data', 'bayerncloud', 'daten.json')
 OUT_CONTAINER = '/data/bayerncloud/daten.json'
+# Von Hand geprüfte Berichtigungen veralteter Öffnungszeiten: ID → {geprueft, quelle, ersetzen: [[alt, neu], …]}
+KORREKTUREN = os.path.join(ROOT, 'scripts', 'ausflug-korrekturen.json')
 # Nur zum Entwickeln: Rohdaten in diesem Ordner zwischenspeichern/wiederverwenden (keine wiederholten Abrufe)
 ROH_CACHE = os.environ.get('BCT_ROH_CACHE')
 API = 'https://data.bayerncloud.digital/api/v4/endpoints/'
@@ -265,6 +267,26 @@ def mobil_rubrik(name):
     return 'freizeit'
 
 
+def korrigieren(eid, t, _liste={}):
+    """Veraltete Angaben berichtigen – nur solange der alte Text noch in der BayernCloud steht. Hat der Anbieter ihn
+    dort geändert, gilt wieder das Original (Hinweis im Log: Korrektur prüfen/entfernen)."""
+    if not _liste:
+        try:
+            _liste.update(json.load(open(KORREKTUREN, encoding='utf-8')))
+        except Exception as ex:
+            print(f'! {KORREKTUREN}: {ex}', file=sys.stderr)
+            _liste[''] = {}
+    k = _liste.get(eid)
+    if not k:
+        return t
+    if not all(alt in t for alt, _ in k['ersetzen']):
+        print(f"Hinweis: Korrektur passt nicht mehr, Original gilt: {k.get('name')} ({eid})", file=sys.stderr)
+        return t
+    for alt, neu in k['ersetzen']:
+        t = t.replace(alt, neu)
+    return t
+
+
 def eintrag(x, rubrik, jetzt):
     lic = lizenz(x.get('sdLicense'))
     if not lic:
@@ -280,6 +302,7 @@ def eintrag(x, rubrik, jetzt):
     if rubrik not in ('veranstaltungen', 'touren') and 'spielpl' in name.lower():
         rubrik = 'familie'
     beschreibung = text(x.get('description')) or zusatz(x, 'Kurzbeschreibung') or zusatz(x, 'Text')
+    beschreibung = korrigieren(x['@id'], beschreibung)
     e = {
         'id': x['@id'],
         'rubrik': rubrik,
