@@ -10,6 +10,9 @@
  * link   optional [Space-URL oder null, Route] für den Knopf „Ansehen“
  */
 return [
+    ['id' => 'stadtrat-stimme-gemini', 'datum' => '2026-12-23', 'art' => 'besser', 'popup' => false,
+        'titel' => 'Ratssitzungen: natürlichere Vorlesestimme',
+        'text' => 'Neue Kurzfassungen der Ratssitzungen liest ab jetzt eine natürlicher klingende Stimme von Google vor. Dafür geht nur der geprüfte Vorlesetext an Google, keine Angaben über dich.'],
     ['id' => 'ausflug-alle', 'datum' => '2026-12-22', 'art' => 'besser', 'popup' => false,
         'link' => [null, '/ausflug/index/index'],
         'titel' => 'Ausflugstipps: alles auf einen Blick',
@@ -40,7 +43,7 @@ return [
         'text' => 'Neue Passwörter brauchen jetzt mindestens 10 Zeichen. Dein bisheriges Passwort gilt weiter. Ist es kürzer, ändere es am besten in deinen Kontoeinstellungen.'],
     ['id' => 'stadtrat-vorlesen-lokal', 'datum' => '2026-12-21', 'art' => 'besser', 'popup' => false,
         'titel' => 'Ratssitzungen: neue Vorlesestimme',
-        'text' => 'Die Kurzfassungen der Ratssitzungen zum Anhören liest jetzt eine neue Stimme vor. Die Aufnahmen entstehen direkt auf unserem Server. Alle bisherigen Kurzfassungen sind schon neu vertont.'],
+        'text' => 'Die Kurzfassungen der Ratssitzungen zum Anhören liest jetzt eine neue Stimme vor. Alle bisherigen Kurzfassungen sind schon neu vertont.'],
     ['id' => 'kein-browser-dunkelmodus', 'datum' => '2026-12-20', 'art' => 'behoben', 'popup' => false,
         'titel' => 'Kein ungewolltes dunkles Design mehr',
         'text' => 'Manche Handy-Browser haben die App von sich aus dunkel umgefärbt, wenn das Handy im Dunkelmodus war. Dabei waren Farben und Kontraste teils schlecht. Jetzt erscheint sie immer im gewohnten hellen Design.'],

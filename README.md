@@ -32,7 +32,7 @@ nach § 13 der AGPL-3.0 veröffentlicht.
 | `scripts/` | Einrichtung (`run-setup.sh` + `SetupController.php`), Importe, Sicherung |
 | `design/` | Theme-Anpassungen (SCSS), App-Symbol, Schrift Nunito Sans (SIL OFL) |
 | `embeddings/` | Lokaler Dienst für Text-Embeddings der Stadtwissen-Suche |
-| `vorleser/` | Lokale Sprachausgabe (Piper) und Abschrift zur Prüfung (Whisper) für die Hörfassung „Stadtrat kurz erklärt“; Stimme separat laden, siehe `vorleser/LIESMICH.md` |
+| `vorleser/` | Sprachausgabe (Google Gemini oder lokal Piper) und lokale Abschrift zur Prüfung (Whisper) für die Hörfassung „Stadtrat kurz erklärt“; Stimme separat laden, siehe `vorleser/LIESMICH.md` |
 
 ## Betrieb
 

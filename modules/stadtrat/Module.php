@@ -56,14 +56,21 @@ class Module extends \humhub\components\Module
     public string $modellPruefung = 'claude-sonnet-5-5';
 
     /**
-     * Vorleser-Dienst (vorleser/server.py in compose.yml): Piper spricht den Vorlesetext, Whisper schreibt die Aufnahme
-     * zur Prüfung ab – beides lokal, seit 21.12.2026 ohne Gemini (Wunsch des Nutzers, auch für die Gemeinde-Instanzen,
-     * die den Dienst über das Docker-Netz der Uffni.App erreichen).
+     * Vorleser-Dienst (vorleser/server.py in compose.yml), auch für die Gemeinde-Instanzen über das Docker-Netz der
+     * Uffni.App: spricht den Vorlesetext, Whisper schreibt die Aufnahme zur Prüfung lokal ab.
      */
     public string $vorleserUrl = 'http://vorleser:5000/';
 
     /**
-     * Aussprachehilfen für Piper (Regex => Ersatz, der Vorlesetext selbst bleibt unverändert);
+     * Wer spricht: 'gemini' (Google, seit 23.12.2026 auf Wunsch des Nutzers; nur der Vorlesetext geht an Google) oder
+     * 'piper' (lokal, 21.–23.12.2026). Beim Umstellen auch legal/datenschutz.md anpassen.
+     */
+    public string $sprecher = 'gemini';
+    public string $ttsModell = 'gemini-3.8-flash-tts';
+    public string $stimme = 'Kore';
+
+    /**
+     * Aussprachehilfen nur für Piper (Regex => Ersatz, der Vorlesetext selbst bleibt unverändert);
      * [[…]] sind Lautschrift (IPA wie espeak-ng). „Uffni“ spricht Piper ohne Hilfe richtig.
      */
     public array $aussprache = [

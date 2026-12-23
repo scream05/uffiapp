@@ -12,8 +12,8 @@ use yii\helpers\Html;
 
 /**
  * „Stadtrat kurz erklärt“: Admin lädt die Niederschrift hoch → Claude schreibt Kurzfassung, ausführliche Fassung und
- * Vorlesetext → Admin prüft und ändert → Piper liest vor, Whisper schreibt die Aufnahme ab (beides lokal im Dienst
- * „vorleser“, seit 21.12.2026 statt Gemini), Claude vergleicht → Admin hört an und gibt frei
+ * Vorlesetext → Admin prüft und ändert → Gemini liest vor (wahlweise Piper), Whisper schreibt die Aufnahme lokal ab
+ * (beides über den Dienst „vorleser“), Claude vergleicht → Admin hört an und gibt frei
  * → Anzeige auf der Seite „Stadtrat“ und Push an alle mit Abo.
  */
 class Erklaert
@@ -145,7 +145,7 @@ class Erklaert
         $k->save(false);
     }
 
-    // ---- Vorleser (lokal: Piper + Whisper) ----
+    // ---- Vorleser (Gemini oder Piper, Abschrift lokal mit Whisper) ----
 
     private static function vorleser(string $pfad, string $body, string $typ): string
     {
@@ -162,13 +162,18 @@ class Erklaert
         return $antwort;
     }
 
-    /** Vorlesen (Piper, Stimme Thorsten, ~1,5 s Rechenzeit je Sekunde Audio), Ergebnis als WAV */
+    /** Vorlesen (Module::$sprecher), Ergebnis als WAV */
     private static function vorlesen(string $text): string
     {
-        foreach (self::module()->aussprache as $muster => $ersatz) {
-            $text = preg_replace($muster, $ersatz, $text) ?? $text;
+        $m = self::module();
+        if ($m->sprecher === 'gemini') {
+            $wav = self::vorleser('/gemini', json_encode(['text' => $text, 'modell' => $m->ttsModell, 'stimme' => $m->stimme]), 'application/json');
+        } else {
+            foreach ($m->aussprache as $muster => $ersatz) {
+                $text = preg_replace($muster, $ersatz, $text) ?? $text;
+            }
+            $wav = self::vorleser('/', json_encode(['text' => $text]), 'application/json');
         }
-        $wav = self::vorleser('/', json_encode(['text' => $text]), 'application/json');
         if (!str_starts_with($wav, 'RIFF')) {
             throw new \RuntimeException('Vorleser lieferte keine Aufnahme');
         }
@@ -204,11 +209,18 @@ class Erklaert
                 throw new \RuntimeException('Kein Vorlesetext');
             }
             FileHelper::createDirectory(self::module()->verzeichnis, 0770);
-            // Piper und Whisper arbeiten gleichbleibend: ein Versuch genügt, eine Wiederholung brächte dasselbe Ergebnis
-            $wav = self::vorlesen($k->vorlese);
-            $k->audio_text = self::abschrift($wav);
-            [$ok, $b] = self::vergleich($k->vorlese, $k->audio_text);
-            $bericht = ['Versuch 1: ' . ($ok ? 'ok' : trim($b))];
+            // Gemini spricht jedes Mal etwas anders: bei Abweichung ein zweiter Versuch. Piper bleibt gleich, da genügt einer
+            $bericht = [];
+            $versuche = self::module()->sprecher === 'gemini' ? 2 : 1;
+            for ($versuch = 1; $versuch <= $versuche; $versuch++) {
+                $wav = self::vorlesen($k->vorlese);
+                $k->audio_text = self::abschrift($wav);
+                [$ok, $b] = self::vergleich($k->vorlese, $k->audio_text);
+                $bericht[] = "Versuch $versuch: " . ($ok ? 'ok' : trim($b));
+                if ($ok) {
+                    break;
+                }
+            }
             self::speichernAudio($id, $wav);
             $k->audio_pruefung = implode("\n", $bericht);
             $k->fehler = null;

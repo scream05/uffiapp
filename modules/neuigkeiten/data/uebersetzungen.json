@@ -1,4 +1,31 @@
 {
+    "stadtrat-stimme-gemini": {
+        "en": {
+            "titel": "Council meetings: more natural reading voice",
+            "text": "From now on, the new summaries of council meetings are read aloud by a more natural-sounding voice from Google. Only the reviewed text to be read aloud is sent to Google, no information about you.",
+            "quelle": "b278c77e5ee6d995fe6af7df73797a902e677739"
+        },
+        "uk": {
+            "titel": "Засідання ради: більш природний голос озвучення",
+            "text": "Нові короткі підсумки засідань ради тепер озвучує голос від Google, який звучить природніше. До Google передається лише перевірений текст для озвучення, жодних даних про тебе.",
+            "quelle": "b278c77e5ee6d995fe6af7df73797a902e677739"
+        },
+        "ar": {
+            "titel": "جلسات المجلس البلدي: صوت قراءة أكثر طبيعية",
+            "text": "من الآن فصاعدًا، سيقرأ صوتٌ من Google يبدو أكثر طبيعية الملخصات القصيرة الجديدة لجلسات المجلس البلدي. يُرسَل إلى Google فقط نص القراءة الذي تمت مراجعته، ولا تُرسَل أي معلومات عنك.",
+            "quelle": "b278c77e5ee6d995fe6af7df73797a902e677739"
+        },
+        "tr": {
+            "titel": "Meclis oturumları: daha doğal bir okuma sesi",
+            "text": "Meclis oturumlarının yeni özetlerini artık Google'ın daha doğal duyulan bir sesi okuyor. Bunun için Google'a yalnızca kontrol edilmiş okuma metni gönderiliyor, senin hakkında hiçbir bilgi gönderilmiyor.",
+            "quelle": "b278c77e5ee6d995fe6af7df73797a902e677739"
+        },
+        "ru": {
+            "titel": "Заседания совета: более естественный голос озвучки",
+            "text": "Новые краткие изложения заседаний совета теперь читает более естественно звучащий голос от Google. В Google передаётся только проверенный текст для озвучки, никаких данных о тебе.",
+            "quelle": "b278c77e5ee6d995fe6af7df73797a902e677739"
+        }
+    },
     "ausflug-alle": {
         "en": {
             "titel": "Excursion tips: everything at a glance",
@@ -245,28 +272,28 @@
     "stadtrat-vorlesen-lokal": {
         "en": {
             "titel": "Council meetings: new reading voice",
-            "text": "The summaries of the council meetings that you can listen to are now read aloud by a new voice. The recordings are created directly on our server. All previous summaries have already been re-recorded.",
-            "quelle": "a36624781c0a37c6b7c93f166c400db9d8b1ace9"
+            "text": "The summaries of council meetings that you can listen to are now read aloud by a new voice. All previous summaries have already been re-recorded.",
+            "quelle": "c356290323838ff14c61ceb64d9c52529d124dfa"
         },
         "uk": {
             "titel": "Засідання ради: новий голос озвучення",
-            "text": "Короткі версії засідань ради, які можна послухати, тепер читає новий голос. Записи створюються безпосередньо на нашому сервері. Усі попередні короткі версії вже озвучено заново.",
-            "quelle": "a36624781c0a37c6b7c93f166c400db9d8b1ace9"
+            "text": "Короткі підсумки засідань ради, які можна послухати, тепер озвучує новий голос. Усі попередні підсумки вже озвучено заново.",
+            "quelle": "c356290323838ff14c61ceb64d9c52529d124dfa"
         },
         "ar": {
             "titel": "جلسات المجلس البلدي: صوت قراءة جديد",
-            "text": "الملخّصات القصيرة لجلسات المجلس البلدي، التي يمكنك الاستماع إليها، صار يقرؤها الآن صوت جديد. يتم إنتاج التسجيلات مباشرةً على خادمنا. وقد أعدنا تسجيل جميع الملخّصات السابقة بالصوت الجديد.",
-            "quelle": "a36624781c0a37c6b7c93f166c400db9d8b1ace9"
+            "text": "صار هناك صوت جديد يقرأ الملخصات القصيرة لجلسات المجلس البلدي لتستمع إليها. وقد أُعيد تسجيل كل الملخصات السابقة بالصوت الجديد.",
+            "quelle": "c356290323838ff14c61ceb64d9c52529d124dfa"
         },
         "tr": {
             "titel": "Meclis oturumları: yeni okuma sesi",
-            "text": "Meclis oturumlarının dinlenebilir özetlerini artık yeni bir ses okuyor. Kayıtlar doğrudan kendi sunucumuzda oluşturuluyor. Şimdiye kadarki tüm özetler de zaten yeniden seslendirildi.",
-            "quelle": "a36624781c0a37c6b7c93f166c400db9d8b1ace9"
+            "text": "Meclis oturumlarının dinleyebileceğin özetlerini artık yeni bir ses okuyor. Şimdiye kadarki tüm özetler de zaten yeniden seslendirildi.",
+            "quelle": "c356290323838ff14c61ceb64d9c52529d124dfa"
         },
         "ru": {
-            "titel": "Заседания совета: новый голос для озвучки",
-            "text": "Краткие версии заседаний совета теперь зачитывает новый голос, так что их можно послушать. Записи создаются прямо на нашем сервере. Все прежние краткие версии уже озвучены заново.",
-            "quelle": "a36624781c0a37c6b7c93f166c400db9d8b1ace9"
+            "titel": "Заседания совета: новый голос озвучки",
+            "text": "Краткие изложения заседаний совета, которые можно послушать, теперь читает новый голос. Все прежние краткие изложения уже озвучены заново.",
+            "quelle": "c356290323838ff14c61ceb64d9c52529d124dfa"
         }
     },
     "kein-browser-dunkelmodus": {

@@ -112,12 +112,14 @@ services:
       retries: 5
       start_period: 30s
 
-  # Lokale Sprachausgabe (Piper, Stimme Thorsten) und Abschrift zur Prüfung (Whisper) für „Stadtrat kurz erklärt“
-  # (vorleser/server.py), seit 21.12.2026 statt Gemini. Nur im Docker-Netz (humhub und Gemeinde-Instanzen → http://vorleser:5000).
+  # Sprachausgabe (seit 23.12.2026 Gemini, wahlweise lokal Piper) und lokale Abschrift zur Prüfung (Whisper) für
+  # „Stadtrat kurz erklärt“ (vorleser/server.py). Nur im Docker-Netz (humhub und Gemeinde-Instanzen → http://vorleser:5000).
   # Stimme in vorleser/stimmen, Whisper-Modell in vorleser/whisper (beide nicht im Repo, siehe vorleser/LIESMICH.md).
   vorleser:
     build: ./vorleser
     restart: unless-stopped
+    secrets:
+      - gemini_api_key
     volumes:
       - ./vorleser/stimmen:/stimmen:ro
       - ./vorleser/whisper:/whisper
@@ -198,6 +200,9 @@ secrets:
   # OpenAI-API-Schlüssel (ChatGPT), wenn KI_ANBIETER=openai; leere Datei = nicht eingerichtet
   openai_api_key:
     file: ./secrets/openai_api_key
+  # Gemini (Google): Vorlesestimme „Stadtrat kurz erklärt“, nur im Container vorleser
+  gemini_api_key:
+    file: ./secrets/gemini_api_key
   # Schnittstellen-Link der Bayerischen Landesapothekerkammer (Apotheken-Notdienst), an die Registrierung der BLU gebunden
   blak_notdienst_url:
     file: ./secrets/blak_notdienst_url

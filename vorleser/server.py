@@ -1,13 +1,16 @@
-"""Kleiner HTTP-Dienst für Sprachausgabe und Abschrift, ganz lokal (kein Cloud-Dienst).
+"""Kleiner HTTP-Dienst für Sprachausgabe und Abschrift.
+POST /gemini    {"text", "modell", "stimme"} -> audio/wav (Google Gemini, seit 23.12.2026 Vorgabe): Nur der Vorlesetext
+                geht an Google. Schlüssel: Secret gemini_api_key, liegt nur in diesem Container.
 POST /          {"text": "..."} -> audio/wav (Piper, Stimme thorsten-high, 16 Bit mono). Absätze (Leerzeile) bekommen
                 eine längere Pause als Sätze.
 POST /abschrift audio/wav (16 Bit mono) -> {"text": "..."} (faster-whisper, Modell WHISPER_MODELL, Deutsch) – zur
-                Prüfung, ob die Aufnahme den Vorlesetext richtig wiedergibt.
+                Prüfung, ob die Aufnahme den Vorlesetext richtig wiedergibt. Lokal, auch für Gemini-Aufnahmen.
 GET /           -> {"stimme", "abschrift"}
 
 Jeder Auftrag läuft in einem eigenen Prozess, der danach endet: Der Dienst wird nur bei neuen Kurzfassungen gebraucht,
 im Leerlauf belegt er so kaum Speicher. Ein Auftrag zur Zeit. Das Whisper-Modell wird beim ersten Mal nach /whisper
 geladen. Nur im Docker-Netz erreichbar (http://vorleser:5000, compose.yml; Hemmersheim nutzt ihn über dasselbe Netz)."""
+import base64
 import gc
 import multiprocessing
 from concurrent.futures import ProcessPoolExecutor
@@ -16,6 +19,8 @@ import json
 import os
 import re
 import threading
+import urllib.error
+import urllib.request
 import wave
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -71,6 +76,43 @@ def vorlesen(text: str) -> bytes:
     return buf.getvalue()
 
 
+def gemini(text: str, modell: str, stimme: str) -> bytes:
+    """Vorlesen mit Gemini. Keine Regieanweisung voranstellen: Das Modell liest sie mit vor (01.11.2026)."""
+    if not re.fullmatch(r'[a-z0-9.-]+', modell) or not re.fullmatch(r'[A-Za-z]+', stimme):
+        raise ValueError('Modell oder Stimme ungültig')
+    with open('/run/secrets/gemini_api_key') as f:
+        schluessel = f.read().strip()
+    anfrage = urllib.request.Request(
+        f'https://generativelanguage.googleapis.com/v1beta/models/{modell}:generateContent',
+        data=json.dumps({'contents': [{'parts': [{'text': text}]}], 'generationConfig': {
+            'responseModalities': ['AUDIO'],
+            'speechConfig': {'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': stimme}}}}}).encode(),
+        headers={'Content-Type': 'application/json', 'x-goog-api-key': schluessel})
+    try:
+        with urllib.request.urlopen(anfrage, timeout=240) as r:
+            d = json.load(r)
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f'Gemini HTTP {e.code}: {e.read(500).decode(errors="replace")}') from None
+    try:
+        teil = d['candidates'][0]['content']['parts'][0]['inlineData']
+        daten = base64.b64decode(teil['data'])
+    except (KeyError, IndexError):
+        daten = b''
+    if not daten:
+        raise RuntimeError('Gemini lieferte keine Aufnahme')
+    if daten.startswith(b'RIFF'):
+        return daten
+    # sonst rohes PCM, 16 Bit mono, Rate im MIME-Typ
+    m = re.search(r'rate=(\d+)', teil.get('mimeType', ''))
+    buf = io.BytesIO()
+    with wave.open(buf, 'wb') as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(int(m.group(1)) if m else 24000)
+        w.writeframes(daten)
+    return buf.getvalue()
+
+
 def abschrift(wav: bytes) -> str:
     from faster_whisper import WhisperModel
     with wave.open(io.BytesIO(wav)) as w:
@@ -116,9 +158,12 @@ class Handler(BaseHTTPRequestHandler):
                 if not 0 < laenge <= 100_000_000:
                     return self.antwort(400, 'application/json', b'{"fehler":"keine Aufnahme"}')
                 return self.antwort(200, 'application/json', json.dumps({'text': im_prozess(abschrift, self.rfile.read(laenge))}).encode())
-            text = str(json.loads(self.rfile.read(min(laenge, 200_000)) or b'{}').get('text') or '').strip()
+            auftrag = json.loads(self.rfile.read(min(laenge, 200_000)) or b'{}')
+            text = str(auftrag.get('text') or '').strip()
             if not text:
                 return self.antwort(400, 'application/json', b'{"fehler":"kein Text"}')
+            if self.path.rstrip('/') == '/gemini':
+                return self.antwort(200, 'audio/wav', gemini(text, str(auftrag.get('modell')), str(auftrag.get('stimme'))))
             self.antwort(200, 'audio/wav', im_prozess(vorlesen, text))
         except Exception as e:  # noqa: BLE001
             self.antwort(500, 'application/json', json.dumps({'fehler': str(e)}).encode())

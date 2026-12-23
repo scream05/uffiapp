@@ -14,6 +14,7 @@ $t = fn($x, $p = []) => Yii::$app->i18n->format($x, $p + \humhub\modules\designw
 $hatText = $k->kurz !== null;
 // Name des eingestellten KI-Anbieters (umschaltbar) – nicht fest „Claude“ schreiben
 $ki = Yii::$app->getModule('ki-assistent')?->getAnbieterName() ?? 'KI';
+$gemini = Yii::$app->getModule('stadtrat')->sprecher === 'gemini';
 // data-params: Mit data-confirm schickt yii.js das Formular nach der Rückfrage selbst ab, ohne Namen/Wert des Knopfs –
 // „tun“ kommt dann nur als verstecktes Feld aus data-params an
 $knopf = fn($tun, $label, $klasse = 'btn-light btn-default', $extra = []) => Html::button($label, ['type' => 'submit', 'name' => 'tun', 'value' => $tun,
@@ -40,7 +41,7 @@ $knopf = fn($tun, $label, $klasse = 'btn-light btn-default', $extra = []) => Htm
 
         <h2>1. <?= $t('Niederschrift') ?></h2>
         <?= Html::beginForm(['bearbeiten', 'id' => $s->id], 'post', ['enctype' => 'multipart/form-data', 'id' => 'sr-pdf-form']) ?>
-        <p class="text-muted small"><?= $hatPdf ? $t('Niederschrift ist hochgeladen (nicht öffentlich).') : $t('Niederschrift der öffentlichen Sitzung als PDF. Sie wird nicht veröffentlicht und geht für den Entwurf an {ki}.  Die Aufnahme entsteht später auf diesem Server.', ['ki' => $ki]) ?></p>
+        <p class="text-muted small"><?= $hatPdf ? $t('Niederschrift ist hochgeladen (nicht öffentlich).') : $t('Niederschrift der öffentlichen Sitzung als PDF. Sie wird nicht veröffentlicht und geht für den Entwurf an {ki}. ' . ($gemini ? 'Der Vorlesetext geht später für die Aufnahme an Google (Gemini).' : 'Die Aufnahme entsteht später auf diesem Server.'), ['ki' => $ki]) ?></p>
         <?php if (!$k->istFreigegeben()): ?>
             <div class="sr-knoepfe">
                 <input type="file" name="pdf" accept="application/pdf" <?= $laeuft ? 'disabled' : '' ?>>
@@ -105,7 +106,7 @@ $knopf = fn($tun, $label, $klasse = 'btn-light btn-default', $extra = []) => Htm
                 <?php if ($k->audio_pruefung): ?><div class="sr-pruefung text-muted"><?= Html::encode($k->audio_pruefung) ?></div><?php endif ?>
                 <?php if ($k->audio_text): ?><details><summary class="small"><?= $t('Abschrift der Aufnahme') ?></summary><div class="sr-pruefung"><?= Html::encode($k->audio_text) ?></div></details><?php endif ?>
             <?php else: ?>
-                <p class="text-muted small"><?= $t('Noch keine Aufnahme. Sie entsteht auf diesem Server (Stimme Piper, Prüfung per Abschrift mit Whisper; dauert 2–4 Minuten). Ohne Aufnahme wird nur der Text veröffentlicht.') ?></p>
+                <p class="text-muted small"><?= $t('Noch keine Aufnahme. ' . ($gemini ? 'Der Vorlesetext geht dafür an Google (Gemini), geprüft wird die Aufnahme auf diesem Server; dauert 2–4 Minuten.' : 'Sie entsteht auf diesem Server (Stimme Piper, Prüfung per Abschrift mit Whisper; dauert 2–4 Minuten).') . ' Ohne Aufnahme wird nur der Text veröffentlicht.') ?></p>
             <?php endif ?>
             <div class="sr-knoepfe"><?= $knopf('audio', $hatAudio ? $t('Speichern und Audio neu erzeugen') : $t('Speichern und Audio erzeugen')) ?></div>
 
