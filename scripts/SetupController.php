@@ -1146,6 +1146,10 @@ class SetupController extends Controller
                 }
                 continue;
             }
+            if ($entwurf !== null && $entwurf->stand === null) {
+                $entwurf->updateAttributes(['stand' => $stand]); // von Hand korrigiert (setup/termin-titel): ab jetzt merken
+                continue;
+            }
             if ($entwurf !== null && $entwurf->stand === $stand) {
                 continue; // Stadt hat nichts geändert: Korrekturen beim Freigeben bleiben
             }
@@ -1396,6 +1400,39 @@ class SetupController extends Controller
         $file->updateAttributes(['mime_type' => 'image/jpeg']);
         $file->setStoredFileContent($data, true);
         $this->stdout(sprintf("%s: %d → %d Byte, %dx%d\n", $guid, $vorher, strlen($data), $im->getImageWidth(), $im->getImageHeight()));
+        return ExitCode::OK;
+    }
+
+    /**
+     * Titel eines Termins im Space „Veranstaltungen“ korrigieren: setup/termin-titel <id> <titel>
+     * Stadt-Termine aus dem alten Import bekommen dabei einen übernommenen Eingangs-Eintrag ohne Stand, damit der nächste
+     * Import die Korrektur nicht überschreibt (erst wieder, wenn die Stadt den Termin selbst ändert).
+     */
+    public function actionTerminTitel($id, $titel)
+    {
+        $space = Space::findOne(['url' => 'veranstaltungen']);
+        $entry = $space ? \humhub\modules\calendar\models\CalendarEntry::find()->contentContainer($space)
+            ->andWhere(['calendar_entry.id' => (int)$id])->one() : null;
+        $titel = trim($titel);
+        if ($entry === null || $titel === '') {
+            $this->stderr("Termin nicht gefunden oder Titel leer\n");
+            return ExitCode::DATAERR;
+        }
+        Yii::$app->user->switchIdentity(User::findOne(['username' => self::rssUser()]));
+        $alt = $entry->title;
+        $entry->title = $titel;
+        if (!$entry->save()) {
+            $this->stderr(json_encode($entry->getErrors(), JSON_UNESCAPED_UNICODE) . "\n");
+            return ExitCode::DATAERR;
+        }
+        $klasse = \humhub\modules\whatsapp\models\Entwurf::class;
+        if (str_starts_with((string)$entry->uid, self::eventUid()) && !$klasse::find()->where(['uid' => $entry->uid])->exists()) {
+            $jetzt = date('Y-m-d H:i:s');
+            (new $klasse(['quelle' => 'stadt', 'uid' => $entry->uid, 'gruppe' => 'stadt-korrektur', 'titel' => mb_substr($titel, 0, 200),
+                'start_datum' => substr($entry->start_datetime, 0, 10), 'start_zeit' => substr($entry->start_datetime, 11, 5),
+                'status' => 'uebernommen', 'calendar_entry_id' => $entry->id, 'created_at' => $jetzt, 'bearbeitet_at' => $jetzt]))->save(false);
+        }
+        $this->stdout("#{$entry->id}: {$alt} → {$entry->title}\n");
         return ExitCode::OK;
     }
 
