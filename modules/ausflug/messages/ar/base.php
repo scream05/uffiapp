@@ -57,4 +57,11 @@ return [
     'Quelle: Beitrag vom {datum} im Blog {blog} (Freizeitideen mit der Familie rund um Uffenheim). {original} {gekuerzt}Angaben ohne Gewähr, bitte Öffnungszeiten und Preise beim Anbieter prüfen.' => 'المصدر: منشور بتاريخ {datum} في مدونة {blog} (أفكار للنزهات العائلية حول أوفنهايم). {original} {gekuerzt}دون ضمان، يرجى التحقق من أوقات العمل والأسعار لدى مقدم الخدمة.',
     'Zum Originalbeitrag mit Fotos' => 'المنشور الأصلي مع الصور',
     'Einträge mit „Familientipp“ stammen aus dem Blog {blog}.' => 'الإدخالات المميزة بـ «نصيحة للعائلات» مأخوذة من مدونة {blog}.',
+    'Ganz oben stehen die Sehenswürdigkeiten in {ort} und den Ortsteilen.' => 'تظهر في الأعلى معالم {ort} والأحياء التابعة لها.',
+    'In {ort} und den Ortsteilen' => 'في {ort} والأحياء التابعة لها',
+    'Weitere Tipps nach Entfernung' => 'نصائح أخرى حسب المسافة',
+    'Quelle: {link}' => 'المصدر: {link}',
+    'Die Einträge aus {ort} sind kurz zusammengefasst nach den Angaben auf der Website {link}.' => 'المعلومات عن {ort} ملخّصة باختصار استنادًا إلى موقع {link}.',
+    'Mehr dazu auf {website}' => 'المزيد على {website}',
+    'Kurz zusammengefasst nach den Angaben auf {link}. Kartenpunkt: OpenStreetMap. Angaben ohne Gewähr.' => 'ملخّص قصير استنادًا إلى {link}. النقطة على الخريطة: OpenStreetMap. المعلومات دون ضمان.',
 ];

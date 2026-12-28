@@ -12,11 +12,13 @@ use yii\helpers\Url;
 $t = fn(string $text, array $p = []) => \humhub\modules\designwahl\components\Gemeinde::t('AusflugModule.base', $text, $p);
 $f = Yii::$app->formatter;
 [, $icon, $farbe] = Module::RUBRIKEN[$e['rubrik']] ?? ['', 'map-marker', '#3d5a06'];
-$adresse = trim(implode(', ', array_filter([$e['strasse'] ?? '', trim(($e['plz'] ?? '') . ' ' . ($e['ort'] ?? ''))])));
+$stadt = Daten::ausDerStadt($e);
+$adresse = $stadt && empty($e['strasse']) ? '' : trim(implode(', ', array_filter([$e['strasse'] ?? '', trim(($e['plz'] ?? '') . ' ' . ($e['ort'] ?? ''))])));
 $web = !empty($e['web']) && preg_match('~^https?://~i', $e['web']) ? $e['web'] : null;
 $tel = $e['telefon'] ?? '';
 $blog = ($e['quelle'] ?? '') === 'wp';
-$bc = $blog && !empty($e['bc']) ? Daten::eintrag($e['bc']) : null;
+$lage = $blog || $stadt; // Einträge mit Angabe, wie genau der Kartenpunkt ist
+$bc = ($blog || $stadt) && !empty($e['bc']) ? Daten::eintrag($e['bc']) : null;
 $osm = sprintf('https://www.openstreetmap.org/?mlat=%F&mlon=%F#map=15/%F/%F', $e['lat'], $e['lng'], $e['lat'], $e['lng']);
 ?>
 <?= $this->render('_stil') ?>
@@ -63,7 +65,7 @@ $osm = sprintf('https://www.openstreetmap.org/?mlat=%F&mlon=%F#map=15/%F/%F', $e
                 <div class="af-text"><?= Html::encode($e['text']) ?></div>
             <?php endif ?>
 
-            <?php if ($blog && (!empty($e['links']) || $bc)): ?>
+            <?php if (!empty($e['links']) && $blog || $bc): ?>
                 <div class="af-fakten">
                     <?php foreach ($e['links'] ?? [] as [$text, $link]): ?>
                         <?php if (preg_match('~^https?://~i', $link)): ?><span><i class="fa fa-external-link" aria-hidden="true"></i> <?= Html::a(Html::encode($text), $link, ['target' => '_blank', 'rel' => 'noopener noreferrer nofollow']) ?></span><?php endif ?>
@@ -76,13 +78,13 @@ $osm = sprintf('https://www.openstreetmap.org/?mlat=%F&mlon=%F#map=15/%F/%F', $e
                 <div class="af-fakten">
                     <?php if ($adresse !== ''): ?><span><i class="fa fa-map-marker" aria-hidden="true"></i> <?= Html::encode($adresse) ?></span><?php endif ?>
                     <?php if ($tel !== ''): ?><span><i class="fa fa-phone" aria-hidden="true"></i> <?= Html::a(Html::encode($tel), 'tel:' . preg_replace('/[^\d+]/', '', $tel)) ?></span><?php endif ?>
-                    <?php if ($web && !$blog): ?><span><i class="fa fa-external-link" aria-hidden="true"></i> <?= Html::a($t('Website'), $web, ['target' => '_blank', 'rel' => 'noopener noreferrer']) ?></span><?php endif ?>
+                    <?php if ($web && !$blog): ?><span><i class="fa fa-external-link" aria-hidden="true"></i> <?= Html::a($stadt ? $t('Mehr dazu auf {website}', ['website' => \humhub\modules\designwahl\components\Gemeinde::websiteHost()]) : $t('Website'), $web, ['target' => '_blank', 'rel' => 'noopener noreferrer']) ?></span><?php endif ?>
                 </div>
             <?php endif ?>
 
             <?php if ($blog && empty($e['lage_genau'])): ?>
                 <p class="help-block"><i class="fa fa-map-marker" aria-hidden="true"></i> <?= $t('Lage ungefähr ({hinweis}) – den genauen Ort findest du in der Beschreibung.', ['hinweis' => Html::encode($e['lage_hinweis'] ?: $t('Ortsmitte'))]) ?></p>
-            <?php elseif ($blog && !empty($e['lage_hinweis'])): ?>
+            <?php elseif ($lage && !empty($e['lage_hinweis'])): ?>
                 <p class="help-block"><i class="fa fa-map-marker" aria-hidden="true"></i> <?= Html::encode($e['lage_hinweis']) ?></p>
             <?php endif ?>
             <div id="af-karte" class="af-karte-klein" role="region" aria-label="<?= Html::encode($t('Karte')) ?>"></div>
@@ -112,6 +114,9 @@ $osm = sprintf('https://www.openstreetmap.org/?mlat=%F&mlon=%F#map=15/%F/%F', $e
                         'original' => Html::a($t('Zum Originalbeitrag mit Fotos'), $e['beitrag'], ['target' => '_blank', 'rel' => 'noopener']) . '.',
                         'gekuerzt' => str_ends_with($e['text'] ?? '', '…') ? $t('Beschreibung gekürzt.') . ' ' : '',
                     ]) ?>
+                <?php elseif ($stadt): ?>
+                    <?= $t('Kurz zusammengefasst nach den Angaben auf {link}. Kartenpunkt: OpenStreetMap. Angaben ohne Gewähr.', [
+                        'link' => Html::a(Html::encode(\humhub\modules\designwahl\components\Gemeinde::websiteHost()), $web ?: \humhub\modules\designwahl\components\Gemeinde::get('website'), ['target' => '_blank', 'rel' => 'noopener'])]) ?>
                 <?php else: ?>
                     <?= $t('Quelle: {urheber}, Lizenz {lizenz}, bereitgestellt über {bct}. {gekuerzt}Angaben ohne Gewähr.', [
                         'urheber' => Html::encode($e['urheber'] ?: '–'),

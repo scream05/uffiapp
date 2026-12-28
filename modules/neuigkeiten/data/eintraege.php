@@ -10,6 +10,10 @@
  * link   optional [Space-URL oder null, Route] für den Knopf „Ansehen“
  */
 return [
+    ['id' => 'ausflug-uffenheim-zuerst', 'datum' => '2026-12-28', 'art' => 'besser', 'popup' => false,
+        'link' => [null, '/ausflug/index/index'],
+        'titel' => 'Ausflugstipps: Uffenheim zuerst',
+        'text' => 'Die Ausflugstipps beginnen jetzt mit den Sehenswürdigkeiten in Uffenheim und den Ortsteilen: Stadttore, Türme, Kirchen, Museum, Keltenschanzen und mehr. Danach folgen wie bisher die Tipps aus der Umgebung nach Entfernung.'],
     ['id' => 'meine-daten', 'datum' => '2026-12-28', 'art' => 'neu', 'popup' => true,
         'link' => [null, '/designwahl/auskunft/index'],
         'titel' => 'Meine Daten: Was ist über dich gespeichert?',

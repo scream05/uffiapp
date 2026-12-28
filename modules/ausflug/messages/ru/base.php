@@ -57,4 +57,11 @@ return [
     'Quelle: Beitrag vom {datum} im Blog {blog} (Freizeitideen mit der Familie rund um Uffenheim). {original} {gekuerzt}Angaben ohne Gewähr, bitte Öffnungszeiten und Preise beim Anbieter prüfen.' => 'Источник: запись от {datum} в блоге {blog} (идеи для семейного отдыха вокруг Уффенхайма). {original} {gekuerzt}Без гарантии, пожалуйста, уточняй часы работы и цены у организатора.',
     'Zum Originalbeitrag mit Fotos' => 'Оригинальная запись с фотографиями',
     'Einträge mit „Familientipp“ stammen aus dem Blog {blog}.' => 'Записи с пометкой «Совет для семей» взяты из блога {blog}.',
+    'Ganz oben stehen die Sehenswürdigkeiten in {ort} und den Ortsteilen.' => 'Сначала показаны достопримечательности в {ort_pre} и районах города.',
+    'In {ort} und den Ortsteilen' => 'В {ort_pre} и районах города',
+    'Weitere Tipps nach Entfernung' => 'Другие советы по расстоянию',
+    'Quelle: {link}' => 'Источник: {link}',
+    'Die Einträge aus {ort} sind kurz zusammengefasst nach den Angaben auf der Website {link}.' => 'Записи о {ort_pre} — краткие изложения по данным сайта {link}.',
+    'Mehr dazu auf {website}' => 'Подробнее на {website}',
+    'Kurz zusammengefasst nach den Angaben auf {link}. Kartenpunkt: OpenStreetMap. Angaben ohne Gewähr.' => 'Краткое изложение по данным {link}. Точка на карте: OpenStreetMap. Без гарантии.',
 ];

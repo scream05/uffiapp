@@ -18,8 +18,10 @@ use yii\helpers\Url;
 
 $t = fn(string $text, array $p = []) => \humhub\modules\designwahl\components\Gemeinde::t('AusflugModule.base', $text, $p);
 $proSeite = 40;
+$stadtVorn = $eintraege !== [] && Daten::ausDerStadt($eintraege[0]); // eigene Gemeinde steht zuerst (Daten::filtern)
 $seiten = max(1, (int)ceil(count($eintraege) / $proSeite));
 $seite = min($seite, $seiten);
+$stadtLink = Html::a(Html::encode(\humhub\modules\designwahl\components\Gemeinde::websiteHost()), \humhub\modules\designwahl\components\Gemeinde::get('website'), ['target' => '_blank', 'rel' => 'noopener']);
 $farbe = Module::RUBRIKEN[$rubrik][2] ?? '#446e88';
 $eintragUrl = fn(array $e) => Url::to(['/ausflug/index/eintrag', 'id' => $e['id'], 'alle' => $rubrik === '' ? 1 : null]); // „zurück“ führt wieder zu allen
 $mitte = \humhub\modules\designwahl\components\Gemeinde::mitte();
@@ -35,6 +37,10 @@ $url = fn(array $p = []) => Url::to(array_merge(['/ausflug/index/index'], array_
             <p><?= $t('Sehenswertes, Touren, Veranstaltungen und mehr im Umkreis von 50 km um {ort} – aus den offenen Daten der BayernCloud Tourismus, dazu Familientipps aus dem Blog {blog}. Termine aus {ort} selbst findest du unter {termine}.', [
                     'blog' => Html::a(Module::BLOG_NAME, Module::BLOG_URL, ['target' => '_blank', 'rel' => 'noopener']),
                     'termine' => Html::a($t('Termine'), \humhub\modules\designwahl\Module::zielUrl('veranstaltungen', '/calendar/view/index') ?? Url::to(['/calendar/global/index']))]) ?></p>
+
+            <?php if ($stadtVorn): ?>
+                <p><?= $t('Ganz oben stehen die Sehenswürdigkeiten in {ort} und den Ortsteilen.') ?></p>
+            <?php endif ?>
 
             <?php if ($stand === null): ?>
                 <div class="alert alert-warning"><?= $t('Die Ausflugstipps werden gerade eingerichtet. Schau bitte später noch einmal vorbei.') ?></div>
@@ -111,11 +117,15 @@ $url = fn(array $p = []) => Url::to(array_merge(['/ausflug/index/index'], array_
                 </script>
             <?php else: ?>
                 <div>
-                    <?php $vorher = null; foreach (array_slice($eintraege, ($seite - 1) * $proSeite, $proSeite) as $i => $e): ?>
+                    <?php $vorher = null; $stadtVorher = $seite > 1 ? Daten::ausDerStadt($eintraege[($seite - 1) * $proSeite - 1]) : null; foreach (array_slice($eintraege, ($seite - 1) * $proSeite, $proSeite) as $i => $e): ?>
                         <?php $lauf = $rubrik === 'veranstaltungen' && Daten::laufend($e); ?>
                         <?php if ($lauf && $vorher !== true): ?>
                             <h2 class="h5 af-abschnitt"><?= $t('Läuft bereits: Ausstellungen, Märkte und mehr') ?></h2>
                         <?php endif; $vorher = $lauf; ?>
+                        <?php $ausStadt = Daten::ausDerStadt($e); ?>
+                        <?php if ($stadtVorn && $ausStadt !== $stadtVorher): ?>
+                            <h2 class="h5 af-abschnitt"><?= $ausStadt ? $t('In {ort} und den Ortsteilen') : $t('Weitere Tipps nach Entfernung') ?></h2>
+                        <?php endif; $stadtVorher = $ausStadt; ?>
                         <div class="af-eintrag">
                             <h3><a href="<?= Html::encode($eintragUrl($e)) ?>"><?= Html::encode($e['name']) ?></a></h3>
                             <div class="af-meta">
@@ -133,6 +143,8 @@ $url = fn(array $p = []) => Url::to(array_merge(['/ausflug/index/index'], array_
                             <?php endif ?>
                             <?php if (($e['quelle'] ?? '') === 'wp'): ?>
                                 <div class="af-lizenz"><span class="af-familie"><i class="fa fa-child" aria-hidden="true"></i> <?= $t('Familientipp') ?></span> · <?= Html::encode(Module::BLOG_NAME) ?></div>
+                            <?php elseif ($ausStadt): ?>
+                                <div class="af-lizenz"><?= $t('Quelle: {link}', ['link' => Html::encode(\humhub\modules\designwahl\components\Gemeinde::websiteHost())]) ?></div>
                             <?php else: ?>
                                 <div class="af-lizenz"><?= Html::encode(implode(' · ', array_filter([$e['urheber'] ? '© ' . $e['urheber'] : '', $e['lizenz']]))) ?></div>
                             <?php endif ?>
@@ -153,6 +165,9 @@ $url = fn(array $p = []) => Url::to(array_merge(['/ausflug/index/index'], array_
                     'link' => Html::a('BayernCloud Tourismus', 'https://data.bayerncloud.digital', ['target' => '_blank', 'rel' => 'noopener'])]) ?>
                 <?= $t('Einträge mit „Familientipp“ stammen aus dem Blog {blog}.', [
                     'blog' => Html::a(Module::BLOG_NAME, Module::BLOG_URL, ['target' => '_blank', 'rel' => 'noopener'])]) ?>
+                <?php if ($stadtVorn): ?>
+                    <?= $t('Die Einträge aus {ort} sind kurz zusammengefasst nach den Angaben auf der Website {link}.', ['link' => $stadtLink]) ?>
+                <?php endif ?>
                 <?php if ($stand): ?>
                     <?= $t('Stand: {datum}.', ['datum' => Yii::$app->formatter->asDatetime($stand, 'dd.MM.yyyy HH:mm')]) ?>
                 <?php endif ?>

@@ -2,11 +2,13 @@
 
 namespace humhub\modules\ausflug\components;
 
+use humhub\modules\designwahl\components\Gemeinde;
 use Yii;
 
 /**
  * Lesen der von scripts/bayerncloud.py (BayernCloud) und scripts/ausflugsziele.py (Blog „Ausflugsziele Uffenheim“)
- * geschriebenen Dateien (im Cache, solange sie sich nicht ändern). „stand“ = Stand der BayernCloud.
+ * geschriebenen Dateien (im Cache, solange sie sich nicht ändern) sowie der Sehenswürdigkeiten der eigenen Gemeinde
+ * (designwahl/gemeinden/<slug>/sehenswert.json, optional, quelle „stadt“; stehen in den Listen zuerst). „stand“ = Stand der BayernCloud.
  */
 class Daten
 {
@@ -20,10 +22,12 @@ class Daten
         $modul = Yii::$app->getModule('ausflug');
         $mtime = @filemtime($modul->datei);
         $mtimeWp = (int)@filemtime($modul->dateiBlog);
-        if (!$mtime && !$mtimeWp) {
+        $dateiStadt = Gemeinde::ordner() . '/sehenswert.json';
+        $mtimeStadt = (int)@filemtime($dateiStadt);
+        if (!$mtime && !$mtimeWp && !$mtimeStadt) {
             return self::$daten = ['stand' => null, 'eintraege' => [], 'versteckt' => []];
         }
-        $key = 'ausflug-daten-' . (int)$mtime . '-' . $mtimeWp;
+        $key = 'ausflug-daten-' . (int)$mtime . '-' . $mtimeWp . '-' . $mtimeStadt;
         $d = Yii::$app->cache->get($key);
         if (!is_array($d)) {
             $bc = $mtime ? json_decode((string)@file_get_contents($modul->datei), true) : null;
@@ -40,9 +44,38 @@ class Daten
                     $d['versteckt'][$e['bc']] = $e['id'];
                 }
             }
+            // Sehenswürdigkeiten der eigenen Gemeinde und ihrer Ortsteile, von Hand gepflegt; „rang“ = Reihenfolge der Datei
+            $stadt = $mtimeStadt ? json_decode((string)@file_get_contents($dateiStadt), true) : null;
+            foreach (array_values($stadt['eintraege'] ?? []) as $rang => $e) {
+                $d['eintraege'][$e['id']] = $e + ['quelle' => 'stadt', 'rang' => $rang, 'kurz' => self::kurz($e['text']),
+                    'km' => self::entfernung((float)$e['lat'], (float)$e['lng'])];
+                if (!empty($e['bc'])) {
+                    $d['versteckt'][$e['bc']] = $e['id'];
+                }
+            }
             Yii::$app->cache->set($key, $d, 86400 * 3);
         }
         return self::$daten = $d;
+    }
+
+    /** Anriss: ganze Wörter bis 220 Zeichen */
+    private static function kurz(string $text): string
+    {
+        $t = trim(preg_replace('/\s+/u', ' ', $text));
+        return mb_strlen($t) <= 220 ? $t : preg_replace('/\s+\S*$/u', '', mb_substr($t, 0, 219)) . ' …';
+    }
+
+    /** Luftlinie in km ab der Ortsmitte */
+    private static function entfernung(float $lat, float $lng): float
+    {
+        $m = Gemeinde::mitte();
+        return round(hypot(($lat - $m['lat']) * 111.3, ($lng - $m['lng']) * 111.3 * cos(deg2rad($m['lat']))), 1);
+    }
+
+    /** Sehenswürdigkeit der eigenen Gemeinde (steht in den Listen zuerst) */
+    public static function ausDerStadt(array $e): bool
+    {
+        return ($e['quelle'] ?? '') === 'stadt';
     }
 
     /** Blog-Eintrag, der denselben Ort wie dieser BayernCloud-Eintrag beschreibt (oder null) */
@@ -69,7 +102,7 @@ class Daten
         return $s === null || $s < time() - Yii::$app->getModule('ausflug')->veraltetNachStunden * 3600;
     }
 
-    /** Einträge nach Rubrik, Suchwort und Höchstentfernung; Veranstaltungen nach Datum, sonst nach Entfernung */
+    /** Einträge nach Rubrik, Suchwort und Höchstentfernung; Veranstaltungen nach Datum, sonst zuerst die eigene Gemeinde, dann nach Entfernung */
     public static function filtern(string $rubrik, string $q = '', int $maxKm = 0): array
     {
         $q = mb_strtolower(trim($q));
@@ -95,7 +128,7 @@ class Daten
         }
         usort($out, fn($a, $b) => $rubrik === 'veranstaltungen'
             ? [self::laufend($a), $a['start'], $a['km']] <=> [self::laufend($b), $b['start'], $b['km']]
-            : $a['km'] <=> $b['km']);
+            : [$a['rang'] ?? PHP_INT_MAX, $a['km']] <=> [$b['rang'] ?? PHP_INT_MAX, $b['km']]);
         return $out;
     }
 

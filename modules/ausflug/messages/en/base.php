@@ -57,4 +57,11 @@ return [
     'Quelle: Beitrag vom {datum} im Blog {blog} (Freizeitideen mit der Familie rund um Uffenheim). {original} {gekuerzt}Angaben ohne Gewähr, bitte Öffnungszeiten und Preise beim Anbieter prüfen.' => 'Source: post from {datum} in the blog {blog} (family day trip ideas around Uffenheim). {original} {gekuerzt}No guarantee; please check opening hours and prices with the provider.',
     'Zum Originalbeitrag mit Fotos' => 'Original post with photos',
     'Einträge mit „Familientipp“ stammen aus dem Blog {blog}.' => 'Entries marked “Family tip” come from the blog {blog}.',
+    'Ganz oben stehen die Sehenswürdigkeiten in {ort} und den Ortsteilen.' => 'The sights in {ort} and its districts are listed first.',
+    'In {ort} und den Ortsteilen' => 'In {ort} and its districts',
+    'Weitere Tipps nach Entfernung' => 'More tips by distance',
+    'Quelle: {link}' => 'Source: {link}',
+    'Die Einträge aus {ort} sind kurz zusammengefasst nach den Angaben auf der Website {link}.' => 'The entries from {ort} are short summaries based on the website {link}.',
+    'Mehr dazu auf {website}' => 'More on {website}',
+    'Kurz zusammengefasst nach den Angaben auf {link}. Kartenpunkt: OpenStreetMap. Angaben ohne Gewähr.' => 'Short summary based on {link}. Map point: OpenStreetMap. No guarantee.',
 ];

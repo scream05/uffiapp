@@ -57,4 +57,11 @@ return [
     'Quelle: Beitrag vom {datum} im Blog {blog} (Freizeitideen mit der Familie rund um Uffenheim). {original} {gekuerzt}Angaben ohne Gewähr, bitte Öffnungszeiten und Preise beim Anbieter prüfen.' => 'Kaynak: {blog} blogunda {datum} tarihli yazı (Uffenheim çevresinde aile gezisi fikirleri). {original} {gekuerzt}Garanti verilmez, lütfen açılış saatlerini ve fiyatları işletmeden kontrol et.',
     'Zum Originalbeitrag mit Fotos' => 'Fotoğraflı orijinal yazı',
     'Einträge mit „Familientipp“ stammen aus dem Blog {blog}.' => '„Aile önerisi“ işaretli girişler {blog} blogundan alınmıştır.',
+    'Ganz oben stehen die Sehenswürdigkeiten in {ort} und den Ortsteilen.' => 'En üstte {ort} ve mahallelerindeki gezilecek yerler yer alır.',
+    'In {ort} und den Ortsteilen' => '{ort} ve mahalleleri',
+    'Weitere Tipps nach Entfernung' => 'Uzaklığa göre diğer öneriler',
+    'Quelle: {link}' => 'Kaynak: {link}',
+    'Die Einträge aus {ort} sind kurz zusammengefasst nach den Angaben auf der Website {link}.' => '{ort} kayıtları, {link} web sitesindeki bilgilere göre kısaca özetlenmiştir.',
+    'Mehr dazu auf {website}' => 'Daha fazlası: {website}',
+    'Kurz zusammengefasst nach den Angaben auf {link}. Kartenpunkt: OpenStreetMap. Angaben ohne Gewähr.' => '{link} bilgilerine göre kısaca özetlenmiştir. Harita noktası: OpenStreetMap. Bilgiler garanti edilmez.',
 ];

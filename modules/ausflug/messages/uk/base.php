@@ -57,4 +57,11 @@ return [
     'Quelle: Beitrag vom {datum} im Blog {blog} (Freizeitideen mit der Familie rund um Uffenheim). {original} {gekuerzt}Angaben ohne Gewähr, bitte Öffnungszeiten und Preise beim Anbieter prüfen.' => 'Джерело: допис від {datum} у блозі {blog} (ідеї для родинного відпочинку довкола Уффенгайма). {original} {gekuerzt}Без гарантії, будь ласка, перевіряй години роботи та ціни в організатора.',
     'Zum Originalbeitrag mit Fotos' => 'Оригінальний допис із фотографіями',
     'Einträge mit „Familientipp“ stammen aus dem Blog {blog}.' => 'Записи з позначкою «Порада для родин» узято з блогу {blog}.',
+    'Ganz oben stehen die Sehenswürdigkeiten in {ort} und den Ortsteilen.' => 'Спочатку показано визначні місця в {ort_pre} та районах міста.',
+    'In {ort} und den Ortsteilen' => 'У {ort_pre} та районах міста',
+    'Weitere Tipps nach Entfernung' => 'Інші поради за відстанню',
+    'Quelle: {link}' => 'Джерело: {link}',
+    'Die Einträge aus {ort} sind kurz zusammengefasst nach den Angaben auf der Website {link}.' => 'Записи про {ort} — стислі виклади за даними сайту {link}.',
+    'Mehr dazu auf {website}' => 'Докладніше на {website}',
+    'Kurz zusammengefasst nach den Angaben auf {link}. Kartenpunkt: OpenStreetMap. Angaben ohne Gewähr.' => 'Стислий виклад за даними {link}. Точка на карті: OpenStreetMap. Без гарантії.',
 ];

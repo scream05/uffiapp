@@ -1200,6 +1200,7 @@ def main():
 
 AUSFLUG_DATEI = os.path.join(os.path.dirname(ROOT), 'humhub-data', 'bayerncloud', 'daten.json')
 AUSFLUG_BLOG = os.path.join(os.path.dirname(ROOT), 'humhub-data', 'bayerncloud', 'ausflugsziele.json')  # scripts/ausflugsziele.py
+AUSFLUG_STADT = os.path.join(os.path.dirname(ROOT), 'modules', 'designwahl', 'gemeinden', 'uffenheim', 'sehenswert.json')  # von Hand gepflegt
 AUSFLUG_RUBRIK = {'sehenswert': 'Sehenswürdigkeit', 'touren': 'Tour (Wandern/Rad)', 'veranstaltungen': 'Veranstaltung',
                   'natur': 'Natur', 'familie': 'Spielplatz', 'freizeit': 'Freizeit', 'einkehren': 'Einkehren (Gastronomie)',
                   'uebernachten': 'Unterkunft', 'mobilitaet': 'Mobilität/Ladestation'}
@@ -1210,11 +1211,12 @@ def community_ausflug():
     „Ausflugsziele Uffenheim“ (scripts/ausflugsziele.py) als [(rel, titel, url, text)].
     Nur Einträge, die gerade in der App stehen; Lizenz und Urheber stehen in jedem Text (Namensnennung)."""
     blog = json.load(open(AUSFLUG_BLOG, encoding='utf-8')) if os.path.exists(AUSFLUG_BLOG) else {'eintraege': []}
-    found = community_ausflug_blog(blog)
+    stadt = json.load(open(AUSFLUG_STADT, encoding='utf-8')) if os.path.exists(AUSFLUG_STADT) else {'eintraege': []}
+    found = community_ausflug_stadt(stadt) + community_ausflug_blog(blog)
     if not os.path.exists(AUSFLUG_DATEI):
         return found
     d = json.load(open(AUSFLUG_DATEI, encoding='utf-8'))
-    doppelt = {e['bc'] for e in blog.get('eintraege', []) if e.get('bc')}
+    doppelt = {e['bc'] for e in blog.get('eintraege', []) + stadt['eintraege'] if e.get('bc')}
     for e in d.get('eintraege', []):
         if e['id'] in doppelt:  # gleicher Ort steht schon als Familientipp aus dem Blog drin
             continue
@@ -1250,6 +1252,21 @@ def community_ausflug():
                       "Angaben ohne Gewähr."]
         slug = re.sub(r'[^a-z0-9]+', '-', e['name'].lower().translate(str.maketrans({'ä': 'ae', 'ö': 'oe', 'ü': 'ue', 'ß': 'ss'}))).strip('-')[:60]
         found.append((f"community/ausflug/{e['rubrik']}/{slug}-{e['id'][:8]}.md", titel,
+                      f"{APP}/ausflug/index/eintrag?id={e['id']}", '\n'.join(lines)))
+    return found
+
+
+def community_ausflug_stadt(d):
+    """Sehenswürdigkeiten in Uffenheim und den Ortsteilen (gemeinden/uffenheim/sehenswert.json) als [(rel, titel, url, text)]"""
+    found = []
+    for e in d['eintraege']:
+        art = AUSFLUG_RUBRIK.get(e['rubrik'], 'Ausflugstipp')
+        wo = 'in Uffenheim' if e['ort'] == 'Uffenheim' else f"im Uffenheimer Ortsteil {e['ort']}"
+        lines = [f"{art} {wo}." + (f" {e['lage_hinweis']}." if e.get('lage_hinweis') else ''), '', e['text'], '']
+        lines += [f'- {l}: {v}' for l, v in (('Adresse', e.get('strasse') and f"{e['strasse']}, {e['plz']} {e['ort']}"),
+                                             ('Telefon', e.get('telefon')), ('Mehr dazu', e.get('web'))) if v]
+        lines += ['', 'Quelle: Website der Stadt Uffenheim (zusammengefasst). Angaben ohne Gewähr.']
+        found.append((f"community/ausflug/stadt/{e['id']}.md", f"Ausflugstipp ({art}): {e['name']}, {wo}",
                       f"{APP}/ausflug/index/eintrag?id={e['id']}", '\n'.join(lines)))
     return found
 
