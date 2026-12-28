@@ -18,15 +18,16 @@ use yii\helpers\Url;
 
 $t = fn(string $text, array $p = []) => \humhub\modules\designwahl\components\Gemeinde::t('AusflugModule.base', $text, $p);
 $proSeite = 40;
+$kmUrl = $km === Module::ENTFERNUNG_VORGABE ? null : $km; // nur abweichende Entfernung in die Links
 $stadtVorn = $eintraege !== [] && Daten::ausDerStadt($eintraege[0]); // eigene Gemeinde steht zuerst (Daten::filtern)
 $seiten = max(1, (int)ceil(count($eintraege) / $proSeite));
 $seite = min($seite, $seiten);
 $stadtLink = Html::a(Html::encode(\humhub\modules\designwahl\components\Gemeinde::websiteHost()), \humhub\modules\designwahl\components\Gemeinde::get('website'), ['target' => '_blank', 'rel' => 'noopener']);
 $farbe = Module::RUBRIKEN[$rubrik][2] ?? '#446e88';
-$eintragUrl = fn(array $e) => Url::to(['/ausflug/index/eintrag', 'id' => $e['id'], 'alle' => $rubrik === '' ? 1 : null]); // „zurück“ führt wieder zu allen
+$eintragUrl = fn(array $e) => Url::to(['/ausflug/index/eintrag', 'id' => $e['id'], 'alle' => $rubrik === '' ? 1 : null, 'km' => $kmUrl]); // „zurück“ führt wieder zu allen
 $mitte = \humhub\modules\designwahl\components\Gemeinde::mitte();
 $url = fn(array $p = []) => Url::to(array_merge(['/ausflug/index/index'], array_filter(array_merge(
-    ['rubrik' => $rubrik, 'q' => $q, 'km' => $km ?: null, 'ansicht' => $ansicht === 'karte' ? 'karte' : null], $p),
+    ['rubrik' => $rubrik, 'q' => $q, 'km' => $kmUrl, 'ansicht' => $ansicht === 'karte' ? 'karte' : null], $p),
     fn($v) => $v !== null && $v !== '')));
 ?>
 <?= $this->render('_stil') ?>
@@ -50,13 +51,13 @@ $url = fn(array $p = []) => Url::to(array_merge(['/ausflug/index/index'], array_
 
             <ul class="af-reiter" role="list">
                 <?php if ($anzahl): ?>
-                    <li><a href="<?= Html::encode(Url::to(['/ausflug/index/index', 'ansicht' => $ansicht === 'karte' ? 'karte' : null])) ?>"
+                    <li><a href="<?= Html::encode(Url::to(['/ausflug/index/index', 'km' => $kmUrl, 'ansicht' => $ansicht === 'karte' ? 'karte' : null])) ?>"
                            class="<?= $rubrik === '' ? 'aktiv' : '' ?>" <?= $rubrik === '' ? 'aria-current="page"' : '' ?>>
                             <?= $t('Alle') ?><span class="af-zahl"><?= array_sum($anzahl) ?></span></a></li>
                 <?php endif ?>
                 <?php foreach (Module::RUBRIKEN as $id => [, $icon, $f]): ?>
-                    <?php if (empty($anzahl[$id])) continue; ?>
-                    <li><a href="<?= Html::encode(Url::to(['/ausflug/index/index', 'rubrik' => $id, 'ansicht' => $ansicht === 'karte' ? 'karte' : null])) ?>"
+                    <?php if (!isset($anzahl[$id])) continue; ?>
+                    <li><a href="<?= Html::encode(Url::to(['/ausflug/index/index', 'rubrik' => $id, 'km' => $kmUrl, 'ansicht' => $ansicht === 'karte' ? 'karte' : null])) ?>"
                            class="<?= $id === $rubrik ? 'aktiv' : '' ?>" <?= $id === $rubrik ? 'aria-current="page"' : '' ?>>
                             <i class="fa fa-<?= $icon ?>" aria-hidden="true"></i> <?= Html::encode(Module::rubrikText($id)) ?><span class="af-zahl"><?= (int)$anzahl[$id] ?></span></a></li>
                 <?php endforeach ?>
@@ -67,10 +68,9 @@ $url = fn(array $p = []) => Url::to(array_merge(['/ausflug/index/index'], array_
                 <?php if ($ansicht === 'karte'): ?><input type="hidden" name="ansicht" value="karte"><?php endif ?>
                 <input type="search" name="q" class="form-control" value="<?= Html::encode($q) ?>" placeholder="<?= Html::encode($t('Suchen, z. B. Burg, Rothenburg, Radweg')) ?>" aria-label="<?= Html::encode($t('Suchen')) ?>">
                 <select name="km" class="form-control" aria-label="<?= Html::encode($t('Entfernung')) ?>">
-                    <?php foreach ([10, 20, 30] as $k): ?>
+                    <?php foreach (Module::ENTFERNUNGEN as $k): ?>
                         <option value="<?= $k ?>" <?= $km === $k ? 'selected' : '' ?>><?= $t('bis {km} km', ['km' => $k]) ?></option>
                     <?php endforeach ?>
-                    <option value="" <?= $km === 0 ? 'selected' : '' ?>><?= $t('bis 50 km') ?></option>
                 </select>
                 <button class="btn btn-primary" type="submit"><?= $t('Suchen') ?></button>
                 <span style="flex:1"></span>
@@ -172,6 +172,14 @@ $url = fn(array $p = []) => Url::to(array_merge(['/ausflug/index/index'], array_
                         <?php if ($seite < $seiten): ?><a class="btn btn-light" href="<?= Html::encode($url(['seite' => $seite + 1])) ?>"><?= $t('Weiter') ?> ›</a><?php endif ?>
                     </nav>
                 <?php endif ?>
+            <?php endif ?>
+
+            <?php if ($stand !== null && $km < max(Module::ENTFERNUNGEN)): ?>
+                <p class="af-weiter"><?= $t('Weitere Tipps nach Entfernung') ?>:
+                    <?php foreach (Module::ENTFERNUNGEN as $k): ?>
+                        <?php if ($k > $km): ?><a class="btn btn-light btn-sm" href="<?= Html::encode($url(['km' => $k, 'seite' => null])) ?>"><?= $t('bis {km} km', ['km' => $k]) ?></a><?php endif ?>
+                    <?php endforeach ?>
+                </p>
             <?php endif ?>
 
             <div class="af-quelle">

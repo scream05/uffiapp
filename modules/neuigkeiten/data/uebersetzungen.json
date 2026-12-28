@@ -2,28 +2,28 @@
     "ausflug-uffenheim-zuerst": {
         "en": {
             "titel": "Excursion tips: Uffenheim first",
-            "text": "The excursion tips now start with the sights in Uffenheim and its districts: town gates, towers, churches, the museum, Celtic earthworks and more. After that, the tips from the surrounding area follow as before, sorted by distance. You can now zoom much further into the map.",
-            "quelle": "e632416acdbec7bac43602ccea892f9156c37710"
+            "text": "The excursion tips now start with the sights in Uffenheim and its districts: town gates, towers, churches, the museum, Celtic earthworks and more. After that, as before, come the tips from the surrounding area, sorted by distance. By default, tips within 10 km are shown, and with one tap you can see everything up to 50 km. You can now also zoom much further into the map.",
+            "quelle": "19c734f5640f83cba70259fe53fc1e100daa947b"
         },
         "uk": {
-            "titel": "Поради для екскурсій: спершу Uffenheim",
-            "text": "Поради для екскурсій тепер починаються з визначних місць у самому Uffenheim та його районах: міські ворота, вежі, церкви, музей, кельтські вали та інше. Далі, як і раніше, йдуть поради з околиць, упорядковані за відстанню. Тепер на карті можна набагато сильніше збільшувати масштаб.",
-            "quelle": "e632416acdbec7bac43602ccea892f9156c37710"
+            "titel": "Поради для екскурсій: спочатку Uffenheim",
+            "text": "Тепер поради для екскурсій починаються з пам'яток Uffenheim та його частин міста: міські ворота, вежі, церкви, музей, кельтські вали та багато іншого. Далі, як і раніше, йдуть поради з околиць за відстанню. За замовчуванням показано поради в радіусі до 10 км, а за допомогою одного дотику ти побачиш усе в радіусі до 50 км. Карту тепер можна наближати набагато сильніше.",
+            "quelle": "19c734f5640f83cba70259fe53fc1e100daa947b"
         },
         "ar": {
-            "titel": "نصائح للرحلات: أوفنهايم أولاً",
-            "text": "تبدأ نصائح الرحلات الآن بالمعالم السياحية في أوفنهايم وفي الأحياء التابعة لها: بوابات المدينة والأبراج والكنائس والمتحف وتحصينات السلتيين (Keltenschanzen) وغيرها. بعد ذلك تأتي كما في السابق نصائح المنطقة المحيطة مرتبة حسب المسافة. ويمكنك الآن تكبير الخريطة بشكل أكبر بكثير.",
-            "quelle": "e632416acdbec7bac43602ccea892f9156c37710"
+            "titel": "نصائح للرحلات: أولاً Uffenheim",
+            "text": "تبدأ نصائح الرحلات الآن بالمعالم السياحية في Uffenheim والأحياء التابعة لها: بوابات المدينة، والأبراج، والكنائس، والمتحف، وحصون الكلت (Keltenschanzen) وغير ذلك. بعد ذلك تأتي كما في السابق النصائح من المنطقة المحيطة مرتبةً حسب المسافة. الإعداد الافتراضي يعرض النصائح حتى مسافة 10 كم، ومن خلال نصيحة واحدة يمكنك رؤية كل شيء حتى 50 كم. كما يمكنك الآن التكبير في الخريطة بشكل أكبر بكثير.",
+            "quelle": "19c734f5640f83cba70259fe53fc1e100daa947b"
         },
         "tr": {
             "titel": "Gezi önerileri: Önce Uffenheim",
-            "text": "Gezi önerileri artık Uffenheim'daki ve mahallelerindeki görülmeye değer yerlerle başlıyor: şehir kapıları, kuleler, kiliseler, müze, Kelt tahkimatları ve daha fazlası. Ardından eskisi gibi çevredeki öneriler mesafeye göre sıralanıyor. Haritada artık çok daha fazla yakınlaştırma yapabilirsin.",
-            "quelle": "e632416acdbec7bac43602ccea892f9156c37710"
+            "text": "Gezi önerileri artık Uffenheim'daki ve mahallelerindeki görülmeye değer yerlerle başlıyor: şehir kapıları, kuleler, kiliseler, müze, Kelt sur kalıntıları ve daha fazlası. Ardından eskisi gibi çevredeki öneriler mesafeye göre sıralanıyor. Varsayılan olarak 10 km'ye kadar olan öneriler gösteriliyor; tek bir dokunuşla 50 km'ye kadar her şeyi görebilirsin. Haritada artık çok daha fazla yakınlaştırabilirsin.",
+            "quelle": "19c734f5640f83cba70259fe53fc1e100daa947b"
         },
         "ru": {
-            "titel": "Идеи для поездок: сначала Уффенхайм",
-            "text": "Теперь список идей для поездок начинается с достопримечательностей Уффенхайма и его районов: городских ворот, башен, церквей, музея, кельтских валов и многого другого. Затем, как и раньше, идут советы по окрестностям, отсортированные по расстоянию. Карту теперь можно увеличивать гораздо сильнее.",
-            "quelle": "e632416acdbec7bac43602ccea892f9156c37710"
+            "titel": "Советы для поездок: сначала Уффенхайм",
+            "text": "Теперь советы для поездок начинаются с достопримечательностей Уффенхайма и его районов: городские ворота, башни, церкви, музей, кельтские валы и многое другое. Затем, как и раньше, идут советы из окрестностей, отсортированные по расстоянию. По умолчанию показываются места в радиусе до 10 км, одним нажатием ты увидишь всё в радиусе до 50 км. Карту теперь можно приближать гораздо сильнее.",
+            "quelle": "19c734f5640f83cba70259fe53fc1e100daa947b"
         }
     },
     "meine-daten": {

@@ -13,7 +13,7 @@ return [
     ['id' => 'ausflug-uffenheim-zuerst', 'datum' => '2026-12-28', 'art' => 'besser', 'popup' => false,
         'link' => [null, '/ausflug/index/index'],
         'titel' => 'Ausflugstipps: Uffenheim zuerst',
-        'text' => 'Die Ausflugstipps beginnen jetzt mit den Sehenswürdigkeiten in Uffenheim und den Ortsteilen: Stadttore, Türme, Kirchen, Museum, Keltenschanzen und mehr. Danach folgen wie bisher die Tipps aus der Umgebung nach Entfernung. In die Karte kannst du jetzt viel weiter hineinzoomen.'],
+        'text' => 'Die Ausflugstipps beginnen jetzt mit den Sehenswürdigkeiten in Uffenheim und den Ortsteilen: Stadttore, Türme, Kirchen, Museum, Keltenschanzen und mehr. Danach folgen wie bisher die Tipps aus der Umgebung nach Entfernung. Voreingestellt sind Tipps bis 10 km, mit einem Tipp siehst du alles bis 50 km. In die Karte kannst du jetzt viel weiter hineinzoomen.'],
     ['id' => 'meine-daten', 'datum' => '2026-12-28', 'art' => 'neu', 'popup' => true,
         'link' => [null, '/designwahl/auskunft/index'],
         'titel' => 'Meine Daten: Was ist über dich gespeichert?',

@@ -142,8 +142,8 @@ class Daten
         return $a <= time() && strtotime($e['ende']) - $a > 2 * 86400;
     }
 
-    /** Anzahl je Rubrik (für die Reiter) */
-    public static function anzahl(): array
+    /** Anzahl je Rubrik bis zur Höchstentfernung (für die Reiter); Rubriken ohne Treffer in der Nähe stehen mit 0 darin */
+    public static function anzahl(int $maxKm = 0): array
     {
         $n = [];
         $versteckt = self::alle()['versteckt'];
@@ -154,7 +154,7 @@ class Daten
             if ($e['rubrik'] === 'veranstaltungen' && strtotime($e['ende']) < time()) {
                 continue;
             }
-            $n[$e['rubrik']] = ($n[$e['rubrik']] ?? 0) + 1;
+            $n[$e['rubrik']] = ($n[$e['rubrik']] ?? 0) + ($maxKm > 0 && $e['km'] > $maxKm ? 0 : 1);
         }
         return $n;
     }

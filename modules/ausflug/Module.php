@@ -22,6 +22,10 @@ class Module extends \humhub\components\Module
     /** Ab so vielen Stunden ohne neuen Abruf gilt der Stand als veraltet (Hinweis auf der Seite) */
     public int $veraltetNachStunden = 72;
 
+    /** Auswahl der Entfernung in km (die größte = alle Einträge) und Voreinstellung */
+    public const ENTFERNUNGEN = [10, 20, 30, 50];
+    public const ENTFERNUNG_VORGABE = 10;
+
     /** Rubriken: id => [Text, FontAwesome-4-Symbol, Farbe für Karte/Marke] (Reihenfolge = Reiter) */
     public const RUBRIKEN = [
         'sehenswert' => ['Sehenswertes', 'university', '#8a2a20'],
