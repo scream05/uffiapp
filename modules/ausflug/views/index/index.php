@@ -67,10 +67,10 @@ $url = fn(array $p = []) => Url::to(array_merge(['/ausflug/index/index'], array_
                 <?php if ($ansicht === 'karte'): ?><input type="hidden" name="ansicht" value="karte"><?php endif ?>
                 <input type="search" name="q" class="form-control" value="<?= Html::encode($q) ?>" placeholder="<?= Html::encode($t('Suchen, z. B. Burg, Rothenburg, Radweg')) ?>" aria-label="<?= Html::encode($t('Suchen')) ?>">
                 <select name="km" class="form-control" aria-label="<?= Html::encode($t('Entfernung')) ?>">
-                    <option value=""><?= $t('bis 50 km') ?></option>
                     <?php foreach ([10, 20, 30] as $k): ?>
                         <option value="<?= $k ?>" <?= $km === $k ? 'selected' : '' ?>><?= $t('bis {km} km', ['km' => $k]) ?></option>
                     <?php endforeach ?>
+                    <option value="" <?= $km === 0 ? 'selected' : '' ?>><?= $t('bis 50 km') ?></option>
                 </select>
                 <button class="btn btn-primary" type="submit"><?= $t('Suchen') ?></button>
                 <span style="flex:1"></span>
