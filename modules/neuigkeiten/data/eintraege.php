@@ -10,6 +10,10 @@
  * link   optional [Space-URL oder null, Route] für den Knopf „Ansehen“
  */
 return [
+    ['id' => 'vereine-als-karten', 'datum' => '2026-12-28', 'art' => 'besser', 'popup' => false,
+        'link' => ['vereine-and-ehrenamt', '/vereine/verein/index'],
+        'titel' => 'Vereinsverzeichnis: schneller zum passenden Verein',
+        'text' => 'Das Vereinsverzeichnis sieht jetzt so aus wie das Gewerbeverzeichnis. Oben wählst du mit einem Tipp eine Kategorie wie Sport oder Musik. Zu jedem Verein siehst du gleich eine kurze Beschreibung.'],
     ['id' => 'ausflug-uffenheim-zuerst', 'datum' => '2026-12-28', 'art' => 'besser', 'popup' => false,
         'link' => [null, '/ausflug/index/index'],
         'titel' => 'Ausflugstipps: Uffenheim zuerst',

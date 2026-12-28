@@ -1,4 +1,31 @@
 {
+    "vereine-als-karten": {
+        "en": {
+            "titel": "Club directory: find the right club faster",
+            "text": "The club directory now looks just like the business directory. At the top, you can pick a category such as Sports or Music with a single tap. For each club, you'll immediately see a short description.",
+            "quelle": "21b51a051b65cfa232668fb0d9422c27c3a3e7cd"
+        },
+        "uk": {
+            "titel": "Довідник об'єднань: швидше до потрібного клубу",
+            "text": "Довідник об'єднань тепер виглядає так само, як довідник підприємств. Угорі одним дотиком обираєш категорію, наприклад «Спорт» або «Музика». Біля кожного об'єднання одразу бачиш короткий опис.",
+            "quelle": "21b51a051b65cfa232668fb0d9422c27c3a3e7cd"
+        },
+        "ar": {
+            "titel": "دليل الجمعيات: وصول أسرع إلى الجمعية المناسبة",
+            "text": "أصبح دليل الجمعيات الآن يبدو مثل دليل الأعمال والشركات. في الأعلى تختار فئة مثل الرياضة أو الموسيقى بنقرة واحدة. وبجانب كل جمعية ستجد وصفاً قصيراً لها مباشرةً.",
+            "quelle": "21b51a051b65cfa232668fb0d9422c27c3a3e7cd"
+        },
+        "tr": {
+            "titel": "Dernek rehberi: Size uygun derneğe daha hızlı ulaş",
+            "text": "Dernek rehberi artık işletme rehberiyle aynı görünüme sahip. Üstte tek dokunuşla spor ya da müzik gibi bir kategori seçebilirsin. Her dernek için hemen kısa bir açıklama da görürsün.",
+            "quelle": "21b51a051b65cfa232668fb0d9422c27c3a3e7cd"
+        },
+        "ru": {
+            "titel": "Справочник клубов и обществ: быстрее к подходящему объединению",
+            "text": "Справочник клубов и обществ теперь выглядит так же, как справочник предприятий и услуг. Вверху одним касанием ты выбираешь категорию, например «Спорт» или «Музыка». Для каждого объединения сразу видно краткое описание.",
+            "quelle": "21b51a051b65cfa232668fb0d9422c27c3a3e7cd"
+        }
+    },
     "ausflug-uffenheim-zuerst": {
         "en": {
             "titel": "Excursion tips: Uffenheim first",

@@ -69,8 +69,12 @@ class VereinController extends ContentContainerController
                 }
             }
         }
+        // Anzahl je Kategorie (ohne unbestätigte Vorschläge) für die Kacheln
+        $anzahl = Verein::find()->select(['n' => 'COUNT(*)', 'kategorie'])->where(['!=', 'status', Verein::STATUS_VORGESCHLAGEN])
+            ->groupBy('kategorie')->indexBy('kategorie')->column();
         return $this->render('index', [
             'vereine' => $query->all(),
+            'anzahl' => $anzahl,
             'verwalter' => $verwalter,
             'mine' => $mine,
             'q' => $q,
