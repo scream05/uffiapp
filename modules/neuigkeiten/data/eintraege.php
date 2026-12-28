@@ -10,6 +10,10 @@
  * link   optional [Space-URL oder null, Route] für den Knopf „Ansehen“
  */
 return [
+    ['id' => 'meine-daten', 'datum' => '2026-12-28', 'art' => 'neu', 'popup' => true,
+        'link' => [null, '/designwahl/auskunft/index'],
+        'titel' => 'Meine Daten: Was ist über dich gespeichert?',
+        'text' => 'In den Einstellungen deines Kontos findest du jetzt „Meine Daten“. Gib dein Passwort ein, dann siehst du, was die App über dich gespeichert hat. Du kannst alles auch als Archiv herunterladen.'],
     ['id' => 'stadtrat-stimme-gemini', 'datum' => '2026-12-23', 'art' => 'besser', 'popup' => false,
         'titel' => 'Ratssitzungen: natürlichere Vorlesestimme',
         'text' => 'Neue Kurzfassungen der Ratssitzungen liest ab jetzt eine natürlicher klingende Stimme von Google vor. Dafür geht nur der geprüfte Vorlesetext an Google, keine Angaben über dich.'],

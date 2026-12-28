@@ -1,4 +1,31 @@
 {
+    "meine-daten": {
+        "en": {
+            "titel": "My Data: What's stored about you?",
+            "text": "In your account settings, you'll now find \"My Data\". Enter your password and you'll see what the app has stored about you. You can also download everything as an archive.",
+            "quelle": "335dd3e22e52a66d68843fbc1925453c1ba08f2d"
+        },
+        "uk": {
+            "titel": "Мої дані: що про тебе збережено?",
+            "text": "У налаштуваннях твого облікового запису тепер є розділ «Мої дані». Введи свій пароль, і ти побачиш, що застосунок зберігає про тебе. Усе це також можна завантажити у вигляді архіву.",
+            "quelle": "335dd3e22e52a66d68843fbc1925453c1ba08f2d"
+        },
+        "ar": {
+            "titel": "بياناتي: ما الذي تم حفظه عنك؟",
+            "text": "ستجد الآن في إعدادات حسابك خيار «بياناتي». أدخل كلمة المرور الخاصة بك، وستشاهد ما حفظه التطبيق عنك. ويمكنك أيضًا تنزيل كل شيء كأرشيف.",
+            "quelle": "335dd3e22e52a66d68843fbc1925453c1ba08f2d"
+        },
+        "tr": {
+            "titel": "Verilerim: Hakkında neler kayıtlı?",
+            "text": "Hesabının ayarlarında artık „Verilerim“ bölümünü bulabilirsin. Şifreni gir, uygulamanın senin hakkında neleri kaydettiğini gör. İstersen her şeyi arşiv olarak da indirebilirsin.",
+            "quelle": "335dd3e22e52a66d68843fbc1925453c1ba08f2d"
+        },
+        "ru": {
+            "titel": "Мои данные: что о тебе сохранено?",
+            "text": "В настройках твоего аккаунта теперь есть раздел «Мои данные». Введи свой пароль, и ты увидишь, какие данные о тебе хранятся в приложении. Всё это можно также скачать в виде архива.",
+            "quelle": "335dd3e22e52a66d68843fbc1925453c1ba08f2d"
+        }
+    },
     "stadtrat-stimme-gemini": {
         "en": {
             "titel": "Council meetings: more natural reading voice",

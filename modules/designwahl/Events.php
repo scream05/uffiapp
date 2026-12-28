@@ -32,6 +32,22 @@ class Events
         }
     }
 
+    /** Kontoeinstellungen: „Meine Daten“ (Auskunft nach Art. 15 DSGVO, AuskunftController) */
+    public static function onAccountMenuInit($event)
+    {
+        try {
+            $event->sender->addEntry(new MenuLink([
+                'label' => Yii::t('DesignwahlModule.base', 'Meine Daten'),
+                'url' => Url::to(['/designwahl/auskunft/index']),
+                'icon' => 'database',
+                'sortOrder' => 900,
+                'isActive' => Yii::$app->controller?->uniqueId === 'designwahl/auskunft',
+            ]));
+        } catch (\Throwable $e) {
+            Yii::error($e);
+        }
+    }
+
     /**
      * Ersatz-Widgets: Space-Kopf ohne Zähler und ohne „Einladen“, Mitgliederkasten und Space-Verzeichnis ohne
      * Mitgliederzahl, Profilkopf ohne Follower/Folgt, Mitgliederseite ohne „Neue Leute einladen“;

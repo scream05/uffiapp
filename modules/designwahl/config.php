@@ -16,6 +16,7 @@ return [
     ],
     'events' => [
         ['class' => AccountTopMenu::class, 'event' => AccountTopMenu::EVENT_INIT, 'callback' => [Events::class, 'onAccountTopMenuInit']],
+        ['class' => \humhub\modules\user\widgets\AccountMenu::class, 'event' => 'init', 'callback' => [Events::class, 'onAccountMenuInit']],
         ['class' => Application::class, 'event' => Application::EVENT_BEFORE_REQUEST, 'callback' => [Events::class, 'onBeforeRequest']],
         // Übersetzungen auch in der Konsole (Warteschlange) – Ereignis der gemeinsamen Basisklasse
         ['class' => \yii\base\Application::class, 'event' => \yii\base\Application::EVENT_BEFORE_REQUEST, 'callback' => [Events::class, 'uebersetzungenRegistrieren']],

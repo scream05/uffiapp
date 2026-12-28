@@ -5180,6 +5180,103 @@ class SetupController extends Controller
     }
 
     /**
+     * Auskunft nach Art. 15 DSGVO („Meine Daten“, designwahl\components\Auskunft): Testkonto mit Daten in einer Transaktion,
+     * Vollständigkeit, keine Geheimnisse, nichts von anderen Konten, Archiv; dazu alle echten Konten auf lesbare Bereiche.
+     *   scripts/run-setup.sh auskunft-test
+     */
+    public function actionAuskunftTest()
+    {
+        $ok = $fehler = 0;
+        $pruef = function ($bed, $text) use (&$ok, &$fehler) {
+            $bed ? $ok++ : $fehler++;
+            $this->stdout(($bed ? '  ok  ' : '  FEHLER ') . $text . "\n");
+        };
+        $A = \humhub\modules\designwahl\components\Auskunft::class;
+        $db = Yii::$app->db;
+        Yii::$app->language = 'de';
+        $tx = $db->beginTransaction();
+        $zip = null;
+        try {
+            $konto = function (string $marke) {
+                $u = new User(['scenario' => 'editAdmin']);
+                $u->username = 'auskunft-' . $marke;
+                $u->email = "auskunft-$marke@example.invalid";
+                $u->status = User::STATUS_ENABLED;
+                $u->save() || throw new \Exception(json_encode($u->getErrors()));
+                $u->profile->scenario = 'editAdmin';
+                $u->profile->firstname = "Vor$marke";
+                $u->profile->lastname = "Nach$marke";
+                $u->profile->save(false);
+                return $u;
+            };
+            $m1 = bin2hex(random_bytes(4));
+            $m2 = bin2hex(random_bytes(4));
+            [$u, $fremd] = [$konto($m1), $konto($m2)];
+            $jetzt = date('Y-m-d H:i:s');
+            $rein = fn($t, $w) => $db->createCommand()->insert($t, $w)->execute();
+            foreach ([[$u, $m1], [$fremd, $m2]] as [$x, $m]) {
+                Yii::$app->user->switchIdentity($x);
+                $post = new \humhub\modules\post\models\Post(\humhub\modules\space\models\Space::findOne(['url' => \humhub\modules\designwahl\components\Gemeinde::space('rathaus')]));
+                $post->message = "Beitragstext-$m";
+                $post->save() || throw new \Exception('Beitrag: ' . json_encode($post->getErrors()));
+                $rein('contentcontainer_setting', ['module_id' => 'user', 'contentcontainer_id' => $x->contentcontainer_id, 'name' => 'twofaGoogleAuthSecret', 'value' => "GEHEIM$m"]);
+                $rein('contentcontainer_setting', ['module_id' => 'abfuhr', 'contentcontainer_id' => $x->contentcontainer_id, 'name' => 'gebiet', 'value' => "Gebiet-$m"]);
+                $rein('statistik_konto_tag', ['tag' => '2026-01-02', 'user_id' => $x->id]);
+                // als Gast mit derselben Adresse gemeldet (ohne Konto)
+                $rein('maengel_kontakt', ['content_id' => $post->content->id, 'user_id' => null, 'vorname' => "Gast$m", 'nachname' => 'X', 'email' => mb_strtoupper($x->email), 'created_at' => $jetzt]);
+                $rein('message', ['title' => "Betreff-$m", 'created_at' => $jetzt, 'created_by' => $x->id]);
+                $mid = $db->getLastInsertID();
+                $rein('message_entry', ['message_id' => $mid, 'user_id' => $x->id, 'content' => "Nachricht-$m", 'created_at' => $jetzt, 'created_by' => $x->id]);
+                $rein('user_message', ['message_id' => $mid, 'user_id' => $x->id]);
+            }
+            Yii::$app->user->switchIdentity($u);
+            // $fremd blockiert $u: darf nicht erscheinen
+            $rein('contentcontainer_blocked_users', ['contentcontainer_id' => $fremd->contentcontainer_id, 'user_id' => $u->id]);
+
+            $auskunft = new $A($u);
+            $b = array_column($auskunft->bereiche(), null, 'titel');
+            $alles = json_encode($b, JSON_UNESCAPED_UNICODE);
+            $pruef(!array_filter($b, fn($x) => $x['fehler']), 'Alle Bereiche lesbar');
+            foreach (["Vor$m1", "Nach$m1", $u->email, "Beitragstext-$m1", "Gebiet-$m1", '2026-01-02', "Gast$m1", "Betreff-$m1", "Nachricht-$m1"] as $w) {
+                $pruef(str_contains($alles, $w), "enthalten: $w");
+            }
+            $pruef(!str_contains($alles, 'GEHEIM') && str_contains($alles, 'twofaGoogleAuthSecret'), '2FA-Schlüssel nur vermerkt, nicht ausgegeben');
+            $pruef(!str_contains($alles, $m2), 'Nichts vom anderen Konto');
+            $pruef(!isset($b['Kontakte und Blockierungen']) && !str_contains($alles, 'contentcontainer_blocked_users'), 'Nicht verraten, dass jemand blockiert hat');
+
+            $zip = $auskunft->archiv('<html>Probe</html>');
+            $z = new \ZipArchive();
+            $pruef($z->open($zip) === true && $z->getFromName('auskunft.html') === '<html>Probe</html>'
+                && is_array(json_decode((string)$z->getFromName('daten.json'), true)['bereiche'] ?? null), 'Archiv mit auskunft.html und daten.json');
+            $z->close();
+
+            // Neue Spalten mit Kontobezug landen automatisch in „Weitere Vermerke“; hier nur prüfen, dass die Listen noch stimmen
+            $spalten = $A::kontoSpalten();
+            $doppelt = array_intersect($A::ABGEDECKT, $A::AUSGENOMMEN);
+            $pruef(count($spalten) > 60 && !$doppelt, count($spalten) . ' Spalten mit Kontobezug gefunden');
+        } catch (\Throwable $e) {
+            $fehler++;
+            $this->stdout('  FEHLER ' . get_class($e) . ': ' . $e->getMessage() . ' (' . basename($e->getFile()) . ':' . $e->getLine() . ")\n");
+        } finally {
+            $tx->rollBack();
+            Yii::$app->user->setIdentity(null);
+            Yii::$app->cache->flush();
+            $zip && @unlink($zip);
+        }
+        $n = 0;
+        $schlecht = [];
+        foreach (User::find()->all() as $x) {
+            $n++;
+            foreach ((new $A($x))->bereiche() as $bereich) {
+                $bereich['fehler'] && $schlecht[$bereich['titel']] = true;
+            }
+        }
+        $pruef(!$schlecht, "Alle $n Konten ohne Lesefehler" . ($schlecht ? ': ' . implode(', ', array_keys($schlecht)) : ''));
+        $this->stdout("\n$ok ok, $fehler Fehler\n");
+        return $fehler ? 1 : 0;
+    }
+
+    /**
      * Bauhof-Mitarbeiter ohne Handynummer (Messenger aus, seit 07.12.2026): Anlegen nur mit Namen, keine Nummer
      * gespeichert, Anzeige leer. Alles wird zurückgerollt.   scripts/run-setup.sh bauhof-mitarbeiter-test
      */
