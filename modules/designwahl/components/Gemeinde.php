@@ -128,7 +128,7 @@ class Gemeinde
         return $innen;
     }
 
-    /** Erlaubter Bereich für Kartenkacheln: nah (ab Zoom 15), mittel (13–14), weit (9–12) */
+    /** Erlaubter Bereich für Kartenkacheln: nah (ab Zoom 17), weit (9–16) */
     public static function kacheln(string $stufe): array
     {
         return self::get("kacheln.$stufe");

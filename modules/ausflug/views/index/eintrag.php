@@ -94,14 +94,14 @@ $osm = sprintf('https://www.openstreetmap.org/?mlat=%F&mlon=%F#map=15/%F/%F', $e
             ausflugReady(function () {
                 var el = document.getElementById('af-karte');
                 if (!el || el._leaflet_id) return;
-                var weit = <?= json_encode($e['km'] > 18) ?>, map = ausflugKarte(el, weit), farbe = <?= json_encode($farbe) ?>;
+                var map = ausflugKarte(el), farbe = <?= json_encode($farbe) ?>;
                 var linie = <?= json_encode($e['linie'] ?? null) ?>;
                 var mk = L.circleMarker([<?= (float)$e['lat'] ?>, <?= (float)$e['lng'] ?>], {radius: 9, color: '#fff', weight: 2, fillColor: farbe, fillOpacity: .95}).addTo(map);
                 if (linie && linie.length > 1) {
                     var l = L.polyline(linie, {color: farbe, weight: 4, opacity: .85}).addTo(map);
-                    map.fitBounds(l.getBounds().pad(0.08), {maxZoom: weit ? 12 : 15});
+                    map.fitBounds(l.getBounds().pad(0.08), {maxZoom: 15});
                 } else {
-                    map.setView(mk.getLatLng(), weit ? 12 : 14);
+                    map.setView(mk.getLatLng(), 15);
                 }
             });
             </script>

@@ -2,28 +2,28 @@
     "ausflug-uffenheim-zuerst": {
         "en": {
             "titel": "Excursion tips: Uffenheim first",
-            "text": "The excursion tips now start with the sights in Uffenheim and its districts: city gates, towers, churches, the museum, Celtic earthworks and more. After that, the tips from the surrounding area follow as before, sorted by distance.",
-            "quelle": "cf854707a2a7fb461609406bcb0e21a51ad240ae"
+            "text": "The excursion tips now start with the sights in Uffenheim and its districts: town gates, towers, churches, the museum, Celtic earthworks and more. After that, the tips from the surrounding area follow as before, sorted by distance. You can now zoom much further into the map.",
+            "quelle": "e632416acdbec7bac43602ccea892f9156c37710"
         },
         "uk": {
-            "titel": "Поради для екскурсій: спочатку Uffenheim",
-            "text": "Поради для екскурсій тепер починаються з визначних місць в Uffenheim та його районах: міські брами, вежі, церкви, музей, кельтські вали та багато іншого. Далі, як і раніше, йдуть поради з околиць, відсортовані за відстанню.",
-            "quelle": "cf854707a2a7fb461609406bcb0e21a51ad240ae"
+            "titel": "Поради для екскурсій: спершу Uffenheim",
+            "text": "Поради для екскурсій тепер починаються з визначних місць у самому Uffenheim та його районах: міські ворота, вежі, церкви, музей, кельтські вали та інше. Далі, як і раніше, йдуть поради з околиць, упорядковані за відстанню. Тепер на карті можна набагато сильніше збільшувати масштаб.",
+            "quelle": "e632416acdbec7bac43602ccea892f9156c37710"
         },
         "ar": {
-            "titel": "نصائح للرحلات: Uffenheim أولاً",
-            "text": "تبدأ نصائح الرحلات الآن بالمعالم السياحية في Uffenheim وأحيائها: بوابات المدينة، والأبراج، والكنائس، والمتحف، وتحصينات Keltenschanzen (الحصون الكلتية) وغيرها. وبعد ذلك تأتي كالمعتاد نصائح المنطقة المحيطة مرتبةً حسب المسافة.",
-            "quelle": "cf854707a2a7fb461609406bcb0e21a51ad240ae"
+            "titel": "نصائح للرحلات: أوفنهايم أولاً",
+            "text": "تبدأ نصائح الرحلات الآن بالمعالم السياحية في أوفنهايم وفي الأحياء التابعة لها: بوابات المدينة والأبراج والكنائس والمتحف وتحصينات السلتيين (Keltenschanzen) وغيرها. بعد ذلك تأتي كما في السابق نصائح المنطقة المحيطة مرتبة حسب المسافة. ويمكنك الآن تكبير الخريطة بشكل أكبر بكثير.",
+            "quelle": "e632416acdbec7bac43602ccea892f9156c37710"
         },
         "tr": {
             "titel": "Gezi önerileri: Önce Uffenheim",
-            "text": "Gezi önerileri artık Uffenheim'daki ve mahallelerindeki görülmeye değer yerlerle başlıyor: şehir kapıları, kuleler, kiliseler, müze, Kelt tahkimatları ve daha fazlası. Ardından eskiden olduğu gibi çevredeki öneriler mesafeye göre sıralanıyor.",
-            "quelle": "cf854707a2a7fb461609406bcb0e21a51ad240ae"
+            "text": "Gezi önerileri artık Uffenheim'daki ve mahallelerindeki görülmeye değer yerlerle başlıyor: şehir kapıları, kuleler, kiliseler, müze, Kelt tahkimatları ve daha fazlası. Ardından eskisi gibi çevredeki öneriler mesafeye göre sıralanıyor. Haritada artık çok daha fazla yakınlaştırma yapabilirsin.",
+            "quelle": "e632416acdbec7bac43602ccea892f9156c37710"
         },
         "ru": {
-            "titel": "Советы для поездок: сначала Уффенхайм",
-            "text": "Теперь советы для поездок начинаются с достопримечательностей в самом Уффенхайме и его районах: городские ворота, башни, церкви, музей, кельтские валы и многое другое. Затем, как и раньше, идут советы из окрестностей, отсортированные по расстоянию.",
-            "quelle": "cf854707a2a7fb461609406bcb0e21a51ad240ae"
+            "titel": "Идеи для поездок: сначала Уффенхайм",
+            "text": "Теперь список идей для поездок начинается с достопримечательностей Уффенхайма и его районов: городских ворот, башен, церквей, музея, кельтских валов и многого другого. Затем, как и раньше, идут советы по окрестностям, отсортированные по расстоянию. Карту теперь можно увеличивать гораздо сильнее.",
+            "quelle": "e632416acdbec7bac43602ccea892f9156c37710"
         }
     },
     "meine-daten": {

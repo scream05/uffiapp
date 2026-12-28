@@ -101,14 +101,28 @@ $url = fn(array $p = []) => Url::to(array_merge(['/ausflug/index/index'], array_
                 ausflugReady(function () {
                     var el = document.getElementById('af-karte');
                     if (!el || el._leaflet_id) return;
-                    var map = ausflugKarte(el, <?= json_encode(max(array_column($eintraege, 'km') ?: [0]) > 18) ?>), punkte = <?= json_encode($punkte, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>, gruppe = [];
+                    var map = ausflugKarte(el), punkte = <?= json_encode($punkte, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>, gruppe = [], belegt = {};
                     map.setView([<?= (float)$mitte['lat'] ?>, <?= (float)$mitte['lng'] ?>], 10);
                     L.circleMarker([<?= (float)$mitte['lat'] ?>, <?= (float)$mitte['lng'] ?>], {radius: 6, color: '#fff', weight: 2, fillColor: '#222', fillOpacity: 1})
                         .bindTooltip(<?= json_encode(\humhub\modules\designwahl\components\Gemeinde::name(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>).addTo(map);
+                    // Punkte an derselben Stelle (z. B. mehrere in einer Ortsmitte) im Kreis von rund 15 m auffächern
                     punkte.forEach(function (p) {
-                        gruppe.push(L.circleMarker([p.lat, p.lng], {radius: 8, color: '#fff', weight: 2, fillColor: p.farbe, fillOpacity: .95})
+                        var k = p.lat.toFixed(4) + ',' + p.lng.toFixed(4), n = belegt[k] = (belegt[k] || 0) + 1;
+                        if (n > 1) {
+                            var w = (n - 2) * Math.PI / 3, r = 0.000135 * (1 + Math.floor((n - 2) / 6));
+                            p.lat += r * Math.sin(w);
+                            p.lng += r * Math.cos(w) / Math.cos(p.lat * Math.PI / 180);
+                        }
+                    });
+                    // Rückwärts zeichnen: die ersten Einträge der Liste liegen oben
+                    punkte.reverse().forEach(function (p) {
+                        gruppe.push(L.circleMarker([p.lat, p.lng], {radius: ausflugRadius(map.getZoom()), color: '#fff', weight: 2, fillColor: p.farbe, fillOpacity: .95})
                             .bindPopup('<strong><a href="' + ausflugEsc(p.url) + '">' + ausflugEsc(p.name) + '</a></strong><br>' + ausflugEsc(p.info))
                             .addTo(map));
+                    });
+                    map.on('zoomend', function () {
+                        var z = map.getZoom(), r = ausflugRadius(z);
+                        gruppe.forEach(function (m) { m.setRadius(r); m.setStyle({weight: z <= 12 ? 1 : 2}); });
                     });
                     if (gruppe.length) {
                         map.fitBounds(L.featureGroup(gruppe).getBounds().pad(0.1), {maxZoom: 14, animate: false});

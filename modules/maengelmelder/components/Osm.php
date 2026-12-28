@@ -19,13 +19,12 @@ class Osm
 
     private const TILE_URL = 'https://tile.openstreetmap.org/%d/%d/%d.png';
     private const CACHE_DAYS = 30;
-    /** Erlaubte Kachelbereiche (kein offener Proxy) aus dem Gemeinde-Profil („kacheln“): mittel = Zoom 13–14 rund um den Ort,
-     * weit = Zoom 9–12 im Umkreis der Ausflugstipps (modules/ausflug), nah = ab Zoom 15 nur das Gemeindegebiet mit Ortsteilen
-     * (sonst wären es Hunderttausende Kacheln) */
-    private const WEIT_ZOOM = 12;
-    private const NAH_ZOOM = 15;
+    /** Erlaubte Kachelbereiche (kein offener Proxy) aus dem Gemeinde-Profil („kacheln“): weit = Zoom 9–16 im Umkreis der
+     * Ausflugstipps (modules/ausflug), nah = ab Zoom 17 nur das Gemeindegebiet mit Ortsteilen. Geladen wird nur, was jemand
+     * ansieht; Grenzen je Anschluss (TileController), je Stunde und für den Zwischenspeicher (unten) */
+    private const NAH_ZOOM = 17;
 
-    /** Bereich ab Zoom 15 (Gemeindegebiet mit etwas Rand), auch Suchgebiet für Adressen */
+    /** Bereich ab Zoom 17 (Gemeindegebiet mit etwas Rand), auch Suchgebiet für Adressen */
     public static function nahBounds(): array
     {
         return Gemeinde::kacheln('nah');
@@ -47,7 +46,7 @@ class Osm
         $east = ($x + 1) / $n * 360 - 180;
         $north = rad2deg(atan(sinh(M_PI * (1 - 2 * $y / $n))));
         $south = rad2deg(atan(sinh(M_PI * (1 - 2 * ($y + 1) / $n))));
-        $b = Gemeinde::kacheln($z >= self::NAH_ZOOM ? 'nah' : ($z <= self::WEIT_ZOOM ? 'weit' : 'mittel'));
+        $b = Gemeinde::kacheln($z >= self::NAH_ZOOM ? 'nah' : 'weit');
         if ($east < $b['west'] || $west > $b['east'] || $north < $b['south'] || $south > $b['north']) {
             return null;
         }
