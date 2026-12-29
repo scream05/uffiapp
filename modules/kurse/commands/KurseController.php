@@ -433,6 +433,8 @@ class KurseController extends Controller
         $pruefe($n === Dienst::MAX_PRO_ADRESSE && $hinweis !== null, 'höchstens ' . Dienst::MAX_PRO_ADRESSE . ' Anmeldungen je E-Mail-Adresse und Tag');
         $aufraeumen();
 
+        $this->verschiebenTesten($kurs, $pruefe, $emls);
+
         $mails = glob(Yii::getAlias(Yii::$app->mailer->fileTransportPath) . '/*.eml');
         $this->stdout('Mails als Datei: ' . count($mails) . ' in ' . Yii::getAlias(Yii::$app->mailer->fileTransportPath) . "\n");
         $this->stdout("Token Anna: {$a['Anna']->token}\nToken Dora: {$a['Dora']->token}\nToken Carl: {$a['Carl']->token}\n");
@@ -443,6 +445,83 @@ class KurseController extends Controller
         }
         $this->stdout($fehler ? "$fehler FEHLER\n" : "Alles ok\n");
         return $fehler ? ExitCode::SOFTWARE : ExitCode::OK;
+    }
+
+    /** Teil des Selbsttests: Teilnehmer in andere Kurse verschieben (eigene Testkurse, werden wieder gelöscht) */
+    private function verschiebenTesten(Kurs $vorlage, callable $pruefe, callable $emls): void
+    {
+        $vorlage->refresh(); // Vorgabewerte der Datenbank
+        $neuerKurs = function (string $titel, int $plaetze, float $preis) use ($vorlage) {
+            $k = new Kurs();
+            $k->setAttributes($vorlage->getAttributes(null, ['id', 'created_at', 'created_by', 'updated_at', 'updated_by']), false);
+            $k->setAttributes(['titel' => "SELBSTTEST $titel", 'plaetze' => $plaetze, 'warteliste_max' => null, 'preis_mitglied' => $preis, 'preis_nichtmitglied' => $preis], false);
+            $k->save(false);
+            return $k;
+        };
+        $kind = function (Kurs $k, string $name, bool $mail = true) {
+            $a = new Anmeldung(['kurs_id' => $k->id, 'scenario' => Anmeldung::SCENARIO_HAND]);
+            $a->populateRelation('kurs', $k);
+            $a->setAttributes(['kind_vorname' => $name, 'kind_nachname' => 'Wechsel', 'kind_geburtsdatum' => date('Y-m-d', strtotime('-6 years')),
+                'eltern_name' => 'Eltern Wechsel', 'email' => $mail ? 'wechsel@example.invalid' : null, 'zahlart' => 'ueberweisung']);
+            Dienst::vonHand($a, false);
+            return $a;
+        };
+        $abgelehnt = function (callable $f): bool {
+            try {
+                $f();
+            } catch (\DomainException $e) {
+                return true;
+            }
+            return false;
+        };
+        $kurse = [$von = $neuerKurs('Von', 4, 85), $voll = $neuerKurs('Voll', 1, 155), $leer = $neuerKurs('Leer', 3, 85)];
+        try {
+            [$p1, $p2, $p3, $p4, $w1] = array_map(fn($n) => $kind($von, $n), ['Pa', 'Pb', 'Pc', 'Pd', 'Wa']);
+            $kind($voll, 'Belegt');
+            $wartet = $kind($voll, 'Wartet');
+            $p3->updateAttributes(['email' => null]);
+            $p4->updateAttributes(['bezahlt_am' => date('Y-m-d')]);
+            $bestaetigt = date('Y-m-d H:i:s', strtotime('-5 days')); // früher bestätigt als „Wartet“, trotzdem ans Ende
+            $p1->updateAttributes(['bestaetigt_am' => $bestaetigt]);
+            $pruefe($w1->status === 'warteliste' && $wartet->status === 'warteliste', 'Verschieben: Ausgangslage (Warteliste in beiden Kursen)');
+            $pruefe(isset(Dienst::verschiebeZiele($von)[$voll->id]) && !isset(Dienst::verschiebeZiele($von)[$von->id]), 'Zielkurse: andere Kurse des Vereins, nicht der eigene');
+
+            $vorher = count($emls());
+            $pruefe($abgelehnt(fn() => Dienst::verschieben($von, [$p1->id => [$voll->id, 'warteliste'], $p2->id => [$voll->id, 'platz']], [$voll->id => 1]))
+                && $von->zaehle('platz') === 4 && count($emls()) === $vorher, 'inzwischen voller Kurs: nichts verschoben, keine Mail');
+
+            $e = Dienst::verschieben($von, [$p2->id => [$voll->id, 'warteliste'], $p1->id => [$voll->id, 'warteliste'],
+                $p3->id => [$leer->id, 'platz'], $p4->id => [$voll->id, 'platz']], [$voll->id => 0, $leer->id => 3], 'SELBSTTEST-GRUND');
+            foreach ([$p1, $p2, $p3, $p4, $w1, $wartet] as $a) {
+                $a->refresh();
+            }
+            $pruefe($wartet->getWartelistenPosition() === 1 && $p2->getWartelistenPosition() === 2 && $p1->getWartelistenPosition() === 3,
+                'Warteliste: Verschobene hinter den Wartenden, in gewählter Reihenfolge');
+            $pruefe($p1->bestaetigt_am === $bestaetigt && $p1->betrag === null && $p1->platz_am === null, 'Bestätigungszeitpunkt bleibt, Betrag erst mit Platz');
+            $pruefe($p3->status === 'platz' && (int)$p3->kurs_id === $leer->id && (float)$p3->betrag === 85.0, 'Platz im Kurs mit freien Plätzen');
+            $pruefe($p4->status === 'platz' && $voll->zaehle('platz') === 2 && (float)$p4->betrag === 85.0 && $p4->bezahlt_am !== null, 'Platz im vollen Kurs auf Wunsch, bezahlter Betrag bleibt');
+            $pruefe($w1->status === 'platz' && $e['nachgerueckt'] === 1 && $von->zaehle('platz') === 1, 'bisheriger Kurs: Warteliste rückt nach');
+            $pruefe($e['verschoben'] === 4 && $e['mails'] === 3 && count($e['ohneMail']) === 1 && count($e['klaeren']) === 1, 'Ergebnis: 3 Mails, 1 ohne Adresse, 1 Gebühr zu klären');
+            $neu = array_slice($emls(), 0);
+            $texte = implode('', array_map(fn($f) => quoted_printable_decode(file_get_contents($f)), $neu));
+            $pruefe(count($neu) === $vorher + 4 && substr_count($texte, 'SELBSTTEST-GRUND') >= 3 && str_contains($texte, 'auf der Warteliste (Platz 3)'), 'Infomails mit Grund und Wartelistenplatz, dazu 1 Nachrück-Mail');
+
+            Dienst::stornieren($p4, 'verein', false);
+            $pruefe($voll->zaehle('platz') === 1 && Anmeldung::findOne($wartet->id)->status === 'warteliste', 'überbuchter Kurs: Abmeldung lässt noch niemanden nachrücken');
+            $voll->updateAttributes(['plaetze' => 3]);
+            $nach = array_map(fn($a) => $a->id, Dienst::nachruecken($voll));
+            $pruefe($nach === [$wartet->id, $p2->id], 'Nachrücken in der Reihenfolge der neuen Warteliste');
+
+            $kind($leer, 'Wa');
+            $pruefe($abgelehnt(fn() => Dienst::verschieben($von, [$w1->id => [$leer->id, 'platz']], [$leer->id => 1])), 'Kind im Zielkurs schon angemeldet: abgelehnt');
+            $pruefe($abgelehnt(fn() => Dienst::verschieben($von, [$p1->id => [$leer->id, 'platz']], [$leer->id => 1])), 'Kind nicht (mehr) im bisherigen Kurs: abgelehnt');
+            $leer->updateAttributes(['status' => Kurs::STATUS_ABGESAGT]);
+            $pruefe($abgelehnt(fn() => Dienst::verschieben($von, [$w1->id => [$leer->id, 'platz']], [$leer->id => 1])), 'abgesagter Kurs als Ziel: abgelehnt');
+        } finally {
+            foreach ($kurse as $k) {
+                $k->delete();
+            }
+        }
     }
 
     public function actionSelbsttestLoeschen()

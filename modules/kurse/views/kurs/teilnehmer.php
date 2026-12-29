@@ -6,6 +6,7 @@
  * @var array $zahlen
  * @var \humhub\modules\kurse\models\Anmeldung[] $anmeldungen
  * @var float $offenBetrag
+ * @var array<int,string> $herkunft Titel der Kurse, aus denen Kinder hierher verschoben wurden
  */
 
 use humhub\helpers\Html;
@@ -32,6 +33,9 @@ echo $this->render('_stil');
         <div class="d-flex flex-wrap gap-1 mb-3">
             <?= Html::a('<i class="fa fa-user-plus"></i> ' . Html::encode(Yii::t('KurseModule.base', 'Von Hand eintragen')), $space->createUrl('/kurse/anmeldung/hand', ['kurs' => $kurs->id]), ['class' => 'btn btn-light btn-sm']) ?>
             <?= Html::a('<i class="fa fa-envelope"></i> ' . Html::encode(Yii::t('KurseModule.base', 'Rundmail')), $space->createUrl('/kurse/kurs/rundmail', ['id' => $kurs->id]), ['class' => 'btn btn-light btn-sm']) ?>
+            <?php if ($zahlen['platz'] + $zahlen['warteliste'] > 0 && !$kurs->istVorbei()): ?>
+                <?= Html::a('<i class="fa fa-exchange"></i> ' . Html::encode(Yii::t('KurseModule.base', 'In anderen Kurs verschieben')), $space->createUrl('/kurse/kurs/verschieben', ['id' => $kurs->id]), ['class' => 'btn btn-light btn-sm']) ?>
+            <?php endif ?>
             <?= Html::a('<i class="fa fa-download"></i> ' . Html::encode(Yii::t('KurseModule.base', 'Liste (Excel/CSV)')), $space->createUrl('/kurse/kurs/export', ['id' => $kurs->id]), ['class' => 'btn btn-light btn-sm', 'data-pjax-prevent' => '', 'download' => '']) ?>
         </div>
 
@@ -66,6 +70,9 @@ echo $this->render('_stil');
                             <?php endif ?>
                             <?php if ($a->notfall_telefon): ?><br><?= Yii::t('KurseModule.base', 'Notfall: {telefon}', ['telefon' => Html::encode($a->notfall_telefon)]) ?><?php endif ?>
                             <?php if ($a->schwimmstand): ?><br><span class="text-muted"><?= Yii::t('KurseModule.base', 'Kann schon: {text}', ['text' => Html::encode($a->schwimmstand)]) ?></span><?php endif ?>
+                            <?php if ($a->verschoben_am): ?><br><span class="text-muted"><i class="fa fa-exchange"></i> <?= isset($herkunft[$a->verschoben_aus])
+                                ? Yii::t('KurseModule.base', 'verschoben am {datum} aus „{kurs}“', ['datum' => Kurs::datum($a->verschoben_am), 'kurs' => Html::encode($herkunft[$a->verschoben_aus])])
+                                : Yii::t('KurseModule.base', 'verschoben am {datum}', ['datum' => Kurs::datum($a->verschoben_am)]) ?></span><?php endif ?>
                             <?php if ($a->notiz): ?><br><i class="fa fa-sticky-note-o"></i> <?= Html::encode($a->notiz) ?><?php endif ?>
                         </div>
                     </div>

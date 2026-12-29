@@ -35,6 +35,9 @@ use Yii;
  * @property string|null $unzustellbar_grund verständlicher Grund (deutsch, Unzustellbar::grund)
  * @property string|null $bestaetigt_am
  * @property string|null $platz_am
+ * @property string|null $warteliste_ab Reihenfolge der Warteliste nach dem Verschieben aus einem anderen Kurs (leer = bestaetigt_am)
+ * @property string|null $verschoben_am
+ * @property int|null $verschoben_aus bisheriger Kurs (id; der Kurs kann inzwischen gelöscht sein)
  * @property string|null $storniert_am
  * @property string|null $storniert_von eltern | verein | absage | voll | doppelt (bei der Bestätigung gab es schon eine bestätigte Anmeldung für das Kind)
  * @property string|null $erinnerung_am
@@ -262,15 +265,22 @@ class Anmeldung extends ActiveRecord
         return $this->getNummer() . ' ' . $this->getKindName();
     }
 
+    /** Reihenfolge der Warteliste: Bestätigung, bei Verschobenen der Zeitpunkt des Verschiebens (für orderBy) */
+    public static function wartelisteOrdnung(): array
+    {
+        return [new \yii\db\Expression('COALESCE(warteliste_ab, bestaetigt_am)'), 'id' => SORT_ASC];
+    }
+
     /** Position auf der Warteliste (1 = als Nächstes dran) */
     public function getWartelistenPosition(): ?int
     {
         if ($this->status !== self::STATUS_WARTELISTE) {
             return null;
         }
+        $seit = $this->warteliste_ab ?: $this->bestaetigt_am;
+        $feld = 'COALESCE(warteliste_ab, bestaetigt_am)';
         return 1 + (int)self::find()->where(['kurs_id' => $this->kurs_id, 'status' => self::STATUS_WARTELISTE])
-                ->andWhere(['or', ['<', 'bestaetigt_am', $this->bestaetigt_am],
-                    ['and', ['bestaetigt_am' => $this->bestaetigt_am], ['<', 'id', $this->id]]])->count();
+                ->andWhere("$feld < :seit OR ($feld = :seit AND id < :id)", [':seit' => $seit, ':id' => $this->id])->count();
     }
 
     public function zahlungsfrist(): ?string

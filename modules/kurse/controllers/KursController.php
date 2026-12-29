@@ -24,7 +24,7 @@ class KursController extends ContentContainerController
 {
     protected function getAccessRules()
     {
-        return [['login' => ['create', 'edit', 'kopieren', 'loeschen', 'veroeffentlichen', 'absagen', 'teilnehmer', 'export', 'rundmail', 'freigabe', 'einstellungen']]];
+        return [['login' => ['create', 'edit', 'kopieren', 'loeschen', 'veroeffentlichen', 'absagen', 'teilnehmer', 'export', 'rundmail', 'verschieben', 'freigabe', 'einstellungen']]];
     }
 
     public function beforeAction($action)
@@ -188,12 +188,14 @@ class KursController extends ContentContainerController
             $liste = 'platz';
         }
         $order = $liste === Anmeldung::STATUS_PLATZ ? ['kind_nachname' => SORT_ASC, 'kind_vorname' => SORT_ASC]
-            : ($liste === Anmeldung::STATUS_WARTELISTE ? ['bestaetigt_am' => SORT_ASC, 'id' => SORT_ASC] : ['created_at' => SORT_DESC]);
+            : ($liste === Anmeldung::STATUS_WARTELISTE ? Anmeldung::wartelisteOrdnung() : ['created_at' => SORT_DESC]);
         $zahlen = [];
         foreach (array_keys($listen) as $s) {
             $zahlen[$s] = $kurs->zaehle($s);
         }
+        $herkunft = Anmeldung::find()->select('verschoben_aus')->distinct()->where(['kurs_id' => $kurs->id])->andWhere(['not', ['verschoben_aus' => null]])->column();
         return $this->render('teilnehmer', [
+            'herkunft' => $herkunft ? Kurs::find()->select(['titel', 'id'])->where(['id' => $herkunft])->indexBy('id')->column() : [],
             'kurs' => $kurs,
             'liste' => $liste,
             'listen' => $listen,
@@ -271,6 +273,93 @@ class KursController extends ContentContainerController
                 ->andWhere(['not', ['email' => null]])->count();
         }
         return $this->render('rundmail', ['kurs' => $kurs, 'betreff' => $betreff, 'nachricht' => $nachricht, 'an' => $an, 'anzahl' => $anzahl]);
+    }
+
+    /** Teilnehmer (und Wartende) in andere Kurse des Vereins verschieben: Kurse wählen → Platz/Warteliste festlegen → ausführen */
+    public function actionVerschieben($id)
+    {
+        $kurs = $this->kursZumVerwalten($id);
+        $request = Yii::$app->request;
+        $ziele = $kurs->istVorbei() ? [] : Dienst::verschiebeZiele($kurs);
+        // Teilnehmer zuerst, Wartende in ihrer Reihenfolge – so werden auch die Plätze vorgeschlagen
+        $anmeldungen = array_merge(...array_map(fn($s) => Anmeldung::find()->where(['kurs_id' => $kurs->id, 'status' => $s, 'anonymisiert_am' => null])
+            ->orderBy($s === Anmeldung::STATUS_PLATZ ? ['kind_nachname' => SORT_ASC, 'kind_vorname' => SORT_ASC] : Anmeldung::wartelisteOrdnung())->all(),
+            [Anmeldung::STATUS_PLATZ, Anmeldung::STATUS_WARTELISTE]));
+        $ziel = (array)$request->post('ziel', []);
+        $alsPost = (array)$request->post('als', []);
+        $nachricht = mb_substr(trim((string)$request->post('nachricht', '')), 0, 2000);
+        $wahl = $als = $namen = [];
+        foreach ($anmeldungen as $a) {
+            $z = is_scalar($ziel[$a->id] ?? null) ? (int)$ziel[$a->id] : 0;
+            if (isset($ziele[$z])) {
+                $wahl[$a->id] = $z;
+                $namen[$a->id] = $a->getKindName();
+            }
+            if (in_array($alsPost[$a->id] ?? null, [Anmeldung::STATUS_PLATZ, Anmeldung::STATUS_WARTELISTE], true)) {
+                $als[$a->id] = $alsPost[$a->id];
+            }
+        }
+        $schritt = 1;
+        if ($request->isPost && $request->post('zurueck') === null) {
+            $doppelt = array_filter($anmeldungen, fn($a) => isset($wahl[$a->id]) && Dienst::schonImKurs($a, $ziele[$wahl[$a->id]]));
+            if (!$wahl) {
+                $this->view->error(Yii::t('KurseModule.base', 'Bitte bei mindestens einem Kind einen neuen Kurs wählen.'));
+            } elseif ($doppelt) {
+                $a = reset($doppelt);
+                $this->view->error(Yii::t('KurseModule.base', '{kind} ist im Kurs „{kurs}“ schon angemeldet.', ['kind' => $a->getKindName(), 'kurs' => $ziele[$wahl[$a->id]]->titel]));
+            } else {
+                $schritt = 2;
+                // Ausführen nur, wenn die Seite denselben Stand zeigte: jedes gewählte Kind noch da und eingeteilt
+                if ($request->post('schritt') === 'ausfuehren') {
+                    if (array_diff_key(array_filter($ziel), $wahl) || array_diff_key($wahl, $als)) {
+                        $this->view->error(Yii::t('KurseModule.base', 'Die Teilnehmerliste hat sich inzwischen geändert. Bitte noch einmal auswählen.'));
+                        $schritt = 1;
+                    } else {
+                        $plan = [];
+                        foreach ($wahl as $aid => $z) {
+                            $plan[$aid] = [$z, $als[$aid]];
+                        }
+                        try {
+                            return $this->verschoben($kurs, Dienst::verschieben($kurs, $plan, array_map('intval', array_filter((array)$request->post('frei', []), 'is_scalar')), $nachricht));
+                        } catch (\DomainException $e) {
+                            $this->view->error($e->getMessage());
+                        }
+                    }
+                }
+            }
+        }
+        // Vorschlag: freie Plätze der Reihe nach, der Rest auf die Warteliste
+        $vergeben = [];
+        foreach ($wahl as $aid => $z) {
+            if (($als[$aid] ?? null) === Anmeldung::STATUS_PLATZ) {
+                $vergeben[$z] = ($vergeben[$z] ?? 0) + 1;
+            }
+        }
+        foreach (array_diff_key($wahl, $als) as $aid => $z) {
+            $passt = ($vergeben[$z] ?? 0) < $ziele[$z]->freiePlaetze();
+            $als[$aid] = $passt ? Anmeldung::STATUS_PLATZ : Anmeldung::STATUS_WARTELISTE;
+            $vergeben[$z] = ($vergeben[$z] ?? 0) + ($passt ? 1 : 0);
+        }
+        return $this->render('verschieben', ['kurs' => $kurs, 'ziele' => $ziele, 'anmeldungen' => $anmeldungen, 'wahl' => $wahl, 'als' => $als,
+            'nachricht' => $nachricht, 'schritt' => $schritt]);
+    }
+
+    private function verschoben(Kurs $kurs, array $e)
+    {
+        $probleme = [];
+        if ($e['ohneMail']) {
+            $probleme[] = Yii::t('KurseModule.base', 'Nicht per Mail erreicht, bitte anrufen: {namen}', ['namen' => implode(', ', $e['ohneMail'])]);
+        }
+        if ($e['klaeren']) {
+            $probleme[] = Yii::t('KurseModule.base', 'Kursgebühr bitte klären: {namen}', ['namen' => implode(', ', $e['klaeren'])]);
+        }
+        $text = Yii::t('KurseModule.base', 'Verschoben: {n}. Verschickte Mails: {mails}.', ['n' => $e['verschoben'], 'mails' => $e['mails']]);
+        if ($e['nachgerueckt']) {
+            $text .= ' ' . Yii::t('KurseModule.base', 'Von der Warteliste nachgerückt und per Mail informiert: {n}', ['n' => $e['nachgerueckt']]);
+        }
+        // Nur eine Meldung je Seite wird angezeigt: Probleme gehen vor, das Ergebnis steht dann mit dabei
+        $probleme ? $this->view->error($text . ' ' . implode(' ', $probleme)) : $this->view->success($text);
+        return $this->redirect($kurs->createUrl('/kurse/kurs/teilnehmer', ['id' => $kurs->id]));
     }
 
     /** Empfänger der Rundmail: platz = Teilnehmer, warteliste = nur Warteliste, alle = beides */

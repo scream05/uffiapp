@@ -243,6 +243,7 @@ class Dienst
     {
         $a->status = Anmeldung::STATUS_PLATZ;
         $a->platz_am = date('Y-m-d H:i:s');
+        $a->warteliste_ab = null;
         if ($a->betrag === null && $kurs->hatPreis()) {
             $a->betrag = $kurs->preisFuer((bool)$a->mitglied);
         }
@@ -253,7 +254,7 @@ class Dienst
     {
         $gesetzt = Yii::$app->db->transaction(function () use ($a) {
             $kurs = self::sperren($a->kurs_id);
-            if (!$a->refresh() || !in_array($a->status, [Anmeldung::STATUS_WARTELISTE, Anmeldung::STATUS_UNBESTAETIGT, Anmeldung::STATUS_STORNIERT], true)) {
+            if (!$a->refresh() || (int)$a->kurs_id !== (int)$kurs->id || !in_array($a->status, [Anmeldung::STATUS_WARTELISTE, Anmeldung::STATUS_UNBESTAETIGT, Anmeldung::STATUS_STORNIERT], true)) {
                 return false; // inzwischen nachgerückt oder gelöscht: nicht noch einmal zusagen
             }
             $a->bestaetigt_am = $a->bestaetigt_am ?: date('Y-m-d H:i:s');
@@ -309,7 +310,7 @@ class Dienst
             $frei = $kurs->status === Kurs::STATUS_OFFEN ? $kurs->freiePlaetze() : 0; // inzwischen abgesagt?
             if ($frei > 0) {
                 foreach (Anmeldung::find()->where(['kurs_id' => $kurs->id, 'status' => Anmeldung::STATUS_WARTELISTE])
-                             ->orderBy(['bestaetigt_am' => SORT_ASC, 'id' => SORT_ASC])->limit($frei)->all() as $a) {
+                             ->orderBy(Anmeldung::wartelisteOrdnung())->limit($frei)->all() as $a) {
                     self::platzSetzen($a, $kurs);
                     $a->save(false);
                     $neu[] = $a;
@@ -326,6 +327,129 @@ class Dienst
             }
         }
         return $neu;
+    }
+
+    /**
+     * Kurse, in die Teilnehmer dieses Kurses verschoben werden können: derselbe Verein, nicht abgesagt, nicht vorbei
+     * @return array<int,Kurs> nach Beginn
+     */
+    public static function verschiebeZiele(Kurs $kurs): array
+    {
+        $ziele = Kurs::find()->where(['verein_id' => $kurs->verein_id, 'status' => [Kurs::STATUS_OFFEN, Kurs::STATUS_ENTWURF]])
+            ->andWhere(['!=', 'id', $kurs->id])->orderBy(['beginn' => SORT_ASC, 'id' => SORT_ASC])->all();
+        return \yii\helpers\ArrayHelper::index(array_filter($ziele, fn(Kurs $k) => !$k->istVorbei()), 'id');
+    }
+
+    /** Ist das Kind im Zielkurs schon angemeldet (Platz oder Warteliste)? Dann würde es dort doppelt geführt. */
+    public static function schonImKurs(Anmeldung $a, Kurs $ziel): bool
+    {
+        return Anmeldung::find()->where(['kurs_id' => $ziel->id, 'kind_geburtsdatum' => $a->kind_geburtsdatum,
+            'kind_vorname' => $a->kind_vorname, 'kind_nachname' => $a->kind_nachname,
+            'status' => [Anmeldung::STATUS_PLATZ, Anmeldung::STATUS_WARTELISTE]])->andWhere(['!=', 'id', $a->id])->exists();
+    }
+
+    /**
+     * Kinder in andere Kurse desselben Vereins verschieben, ganz oder gar nicht. Die Kursleitung bestimmt je Kind Platz oder
+     * Warteliste (Platz auch über die Platzzahl hinaus, wie platzGeben); wer auf die Warteliste kommt, steht dort hinter allen
+     * bisherigen, untereinander in der Reihenfolge von $plan. Danach rückt im bisherigen Kurs die Warteliste nach.
+     *
+     * @param array<int,array{0:int,1:string}> $plan Anmeldung => [Zielkurs, 'platz'|'warteliste']
+     * @param array<int,int> $frei Zielkurs => freie Plätze, die der Kursleitung angezeigt wurden
+     * @return array{verschoben:int,mails:int,nachgerueckt:int,ohneMail:string[],klaeren:string[]}
+     * @throws \DomainException mit Meldung für die Kursleitung, wenn sich der Stand inzwischen geändert hat (nichts verschoben)
+     */
+    public static function verschieben(Kurs $von, array $plan, array $frei, string $nachricht = ''): array
+    {
+        ignore_user_abort(true);
+        if (PHP_SAPI !== 'cli') {
+            set_time_limit(300);
+        }
+        $klaeren = [];
+        $verschoben = Yii::$app->db->transaction(function () use ($von, $plan, $frei, &$klaeren) {
+            // Alle beteiligten Kurse in fester Reihenfolge sperren (sonst könnten sich zwei Verschiebungen gegenseitig blockieren)
+            $ids = array_unique(array_merge([(int)$von->id], array_map(fn($p) => (int)$p[0], array_values($plan))));
+            sort($ids);
+            $kurse = [];
+            foreach ($ids as $id) {
+                $kurse[$id] = self::sperren($id);
+            }
+            $alt = $kurse[(int)$von->id];
+            $ziele = self::verschiebeZiele($alt);
+            $jetzt = time();
+            $platz = $ende = [];
+            foreach (array_diff($ids, [(int)$von->id]) as $id) {
+                if (!isset($ziele[$id])) {
+                    throw new \DomainException(Yii::t('KurseModule.base', 'In einen der gewählten Kurse kann nicht verschoben werden.'));
+                }
+                $platz[$id] = 0;
+                $letzter = Anmeldung::find()->where(['kurs_id' => $id, 'status' => Anmeldung::STATUS_WARTELISTE])
+                    ->max('COALESCE(warteliste_ab, bestaetigt_am)');
+                $ende[$id] = max($jetzt, $letzter ? strtotime($letzter) + 1 : 0);
+            }
+            $fertig = [];
+            foreach ($plan as $aid => [$zielId, $als]) {
+                $a = Anmeldung::findOne((int)$aid);
+                if (!$a || (int)$a->kurs_id !== (int)$alt->id || $a->anonymisiert_am
+                    || !in_array($a->status, [Anmeldung::STATUS_PLATZ, Anmeldung::STATUS_WARTELISTE], true)) {
+                    throw new \DomainException(Yii::t('KurseModule.base', 'Die Teilnehmerliste hat sich inzwischen geändert. Bitte noch einmal auswählen.'));
+                }
+                $ziel = $ziele[(int)$zielId] ?? throw new \DomainException(Yii::t('KurseModule.base', 'In einen der gewählten Kurse kann nicht verschoben werden.'));
+                if (self::schonImKurs($a, $ziel)) {
+                    throw new \DomainException(Yii::t('KurseModule.base', '{kind} ist im Kurs „{kurs}“ schon angemeldet.', ['kind' => $a->getKindName(), 'kurs' => $ziel->titel]));
+                }
+                // Betrag: von Hand geänderte und schon bezahlte Beträge bleiben, sonst gilt der Preis des neuen Kurses
+                $altPreis = $alt->hatPreis() ? $alt->preisFuer((bool)$a->mitglied) : null;
+                if (!$a->bezahlt_am && ($a->betrag === null || ($altPreis !== null && abs((float)$a->betrag - $altPreis) < 0.005))) {
+                    $a->betrag = null;
+                }
+                $neuPreis = $ziel->hatPreis() ? (float)$ziel->preisFuer((bool)$a->mitglied) : 0.0;
+                if ($a->bezahlt_am && abs((float)$a->betrag - $neuPreis) >= 0.005) {
+                    $klaeren[] = Yii::t('KurseModule.base', '{kind} (bezahlt {alt}, neuer Kurs {neu})',
+                        ['kind' => $a->getKindName(), 'alt' => Kurs::euro($a->betrag ?? 0), 'neu' => Kurs::euro($neuPreis)]);
+                }
+                $erlaubt = $ziel->hatPreis() ? $ziel->zahlarten() : [];
+                if (!isset($erlaubt[$a->zahlart])) {
+                    $a->zahlart = array_key_first($erlaubt);
+                }
+                $a->kurs_id = $ziel->id;
+                $a->populateRelation('kurs', $ziel);
+                $a->verschoben_am = date('Y-m-d H:i:s', $jetzt);
+                $a->verschoben_aus = $alt->id;
+                $a->erinnerung_am = null; // an den neuen Termin wieder erinnern
+                $a->zahlungserinnerung_am = null; // neue Zahlungsfrist
+                if ($als === Anmeldung::STATUS_PLATZ) {
+                    self::platzSetzen($a, $ziel);
+                    $platz[$ziel->id]++;
+                } else {
+                    $a->status = Anmeldung::STATUS_WARTELISTE;
+                    $a->platz_am = null;
+                    $a->warteliste_ab = date('Y-m-d H:i:s', $ende[$ziel->id]++);
+                }
+                $fertig[] = $a;
+            }
+            // Inzwischen hat sich jemand angemeldet: nicht unbemerkt überbuchen
+            foreach ($platz as $id => $n) {
+                $jetztFrei = $ziele[$id]->freiePlaetze();
+                if ($n > $jetztFrei && $jetztFrei < (int)($frei[$id] ?? 0)) {
+                    throw new \DomainException(Yii::t('KurseModule.base', 'Im Kurs „{kurs}“ sind inzwischen weniger Plätze frei ({n}). Bitte die Einteilung prüfen.', ['kurs' => $ziele[$id]->titel, 'n' => $jetztFrei]));
+                }
+            }
+            foreach ($fertig as $a) {
+                $a->save(false);
+            }
+            return $fertig;
+        });
+        $mails = 0;
+        $ohneMail = [];
+        foreach ($verschoben as $a) {
+            if (self::mailVerschoben($a, $von->titel, $nachricht)) {
+                $mails++;
+            } else {
+                $ohneMail[] = $a->getKindName() . ($a->telefon ? " ({$a->telefon})" : '');
+            }
+        }
+        return ['verschoben' => count($verschoben), 'mails' => $mails, 'nachgerueckt' => count(self::nachruecken($von)),
+            'ohneMail' => $ohneMail, 'klaeren' => $klaeren];
     }
 
     /**
@@ -496,6 +620,33 @@ class Dienst
                 . Yii::t('KurseModule.base', 'Wird ein Platz frei, rückt das nächste Kind automatisch nach und bekommt eine Mail. Du musst nichts weiter tun.') . "\n\n"
                 . self::fuss($a);
             return self::senden($a, Yii::t('KurseModule.base', 'Warteliste: {kurs}', ['kurs' => $a->kurs->titel]), $text, [$a->getStatusUrl(), Yii::t('KurseModule.base', 'Anmeldung ansehen')]);
+        });
+    }
+
+    /** Verein hat das Kind in einen anderen Kurs verschoben (mit Platz oder auf die Warteliste) */
+    public static function mailVerschoben(Anmeldung $a, string $bisher, string $nachricht = ''): bool
+    {
+        return $a->inSprache(function () use ($a, $bisher, $nachricht) {
+            $k = $a->kurs;
+            $platz = $a->status === Anmeldung::STATUS_PLATZ;
+            $text = self::anrede($a) . "\n\n"
+                . Yii::t('KurseModule.base', '{kind} wurde vom Verein in einen anderen Kurs verschoben.', ['kind' => $a->getKindName()]) . "\n\n"
+                . ($nachricht !== '' ? $nachricht . "\n\n" : '')
+                . Yii::t('KurseModule.base', 'Bisher: {kurs}', ['kurs' => $bisher]) . "\n\n"
+                . Yii::t('KurseModule.base', 'Ab jetzt gilt:') . "\n" . self::kursBlock($k) . "\n\n"
+                . ($platz ? Yii::t('KurseModule.base', '{kind} hat im neuen Kurs einen festen Platz.', ['kind' => $a->getKindName()])
+                    : Yii::t('KurseModule.base', 'Im neuen Kurs steht {kind} auf der Warteliste (Platz {position}).', ['kind' => $a->getKindName(), 'position' => $a->getWartelistenPosition()])
+                        . ' ' . Yii::t('KurseModule.base', 'Wird ein Platz frei, rückt das nächste Kind automatisch nach und bekommt eine Mail. Du musst nichts weiter tun.')) . "\n\n"
+                . Yii::t('KurseModule.base', 'Neue Anmeldenummer: {nummer}', ['nummer' => $a->getNummer()]) . "\n";
+            $neuPreis = $k->hatPreis() ? (float)$k->preisFuer((bool)$a->mitglied) : 0.0;
+            if ($a->bezahlt_am && (!$platz || abs((float)$a->betrag - $neuPreis) >= 0.005)) {
+                $text .= "\n" . Yii::t('KurseModule.base', 'Wegen der bereits bezahlten Kursgebühr melden wir uns bei dir.') . "\n";
+            } elseif ($platz && ($z = self::zahlungBlock($a))) {
+                $text .= "\n" . $z . "\n";
+            }
+            $text .= "\n" . Yii::t('KurseModule.base', 'Falls ihr doch nicht teilnehmen könnt, melde dich bitte ab – dann rückt das nächste Kind nach.') . "\n\n" . self::fuss($a);
+            return self::senden($a, Yii::t('KurseModule.base', 'Neuer Kurs für {vorname}: {kurs}', ['vorname' => $a->kind_vorname, 'kurs' => $k->titel]), $text,
+                [$a->getStatusUrl(), Yii::t('KurseModule.base', 'Anmeldung ansehen')]);
         });
     }
 
