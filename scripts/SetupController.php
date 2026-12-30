@@ -5330,4 +5330,57 @@ class SetupController extends Controller
         $this->stdout("\n$ok ok, $fehler Fehler\n");
         return $fehler ? ExitCode::SOFTWARE : ExitCode::OK;
     }
+
+    /**
+     * Telegram-Webhook des Bauhofs nur für private Einzelchats: Gruppen verbinden nicht, machen den Code ungültig
+     * und lösen keine Aktionen aus. Sendet nichts, alles wird zurückgerollt.   scripts/run-setup.sh bauhof-telegram-test
+     */
+    public function actionBauhofTelegramTest()
+    {
+        $M = \humhub\modules\maengelmelder\models\Mitarbeiter::class;
+        $T = \humhub\modules\maengelmelder\components\Telegram::class;
+        $N = \humhub\modules\maengelmelder\models\BauhofNachricht::class;
+        $ok = 0;
+        $fehler = 0;
+        $pruefe = function (string $was, bool $bedingung) use (&$ok, &$fehler) {
+            $bedingung ? $ok++ : $fehler++;
+            $this->stdout(($bedingung ? 'ok   ' : 'FEHL ') . "$was\n");
+        };
+        $ich = ['id' => 4711];
+        $gruppe = ['id' => -100123, 'type' => 'supergroup'];
+        $pruefe('Privatchat erlaubt', $T::privatChat(['id' => 4711, 'type' => 'private'], $ich) === '4711');
+        $pruefe('Fremder Absender abgelehnt', $T::privatChat(['id' => 4711, 'type' => 'private'], ['id' => 4712]) === null);
+        foreach (['group', 'supergroup', 'channel', null] as $typ) {
+            $pruefe('Abgelehnt: ' . ($typ ?? 'ohne Typ'), $T::privatChat(['id' => 4711, 'type' => $typ], $ich) === null);
+        }
+        $pruefe('Ohne Absender abgelehnt', $T::privatChat(['id' => 4711, 'type' => 'private'], null) === null);
+
+        $c = new \humhub\modules\maengelmelder\controllers\TelegramController('telegram', Yii::$app->getModule('maengelmelder'));
+        $update = new \ReflectionMethod($c, 'verarbeiteUpdate');
+        $tx = Yii::$app->db->beginTransaction();
+        try {
+            $m = new $M();
+            $m->name = 'Test UffiTest';
+            $m->einwilligung_at = $m->created_at = date('Y-m-d H:i:s');
+            $m->save(false);
+            foreach (['/start ', '/start@UffiTestBot '] as $befehl) {
+                $code = Yii::$app->security->generateRandomString(24);
+                $m->updateAttributes(['telegram_link_token' => $code, 'telegram_chat_id' => null]);
+                $update->invoke($c, ['message' => ['message_id' => 1, 'chat' => $gruppe, 'from' => $ich, 'text' => $befehl . $code]]);
+                $m->refresh();
+                $pruefe("Gruppe nicht verbunden ($befehl)", $m->telegram_chat_id === null);
+                $pruefe("Code ungültig ($befehl)", $m->telegram_link_token === null);
+            }
+            // Selbst bei einer (alten) Gruppenbindung wird nichts eingetragen
+            $m->updateAttributes(['telegram_chat_id' => '-100123']);
+            $update->invoke($c, ['message' => ['message_id' => 2, 'chat' => $gruppe, 'from' => $ich, 'text' => 'erledigt']]);
+            $update->invoke($c, ['callback_query' => ['from' => $ich, 'data' => 'x', 'message' => ['chat' => $gruppe]]]);
+            $pruefe('Keine Aktion aus der Gruppe', !$N::find()->where(['mitarbeiter_id' => $m->id])->exists());
+        } finally {
+            $tx->rollBack();
+        }
+        $pruefe('Keine Gruppenbindung im Bestand', !$M::find()->where(['like', 'telegram_chat_id', '-%', false])->exists());
+        $this->stdout("\n$ok ok, $fehler Fehler\n");
+        return $fehler ? ExitCode::SOFTWARE : ExitCode::OK;
+    }
 }

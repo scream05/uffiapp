@@ -14,6 +14,7 @@ use yii\web\Response;
 /**
  * Webhook der Telegram Bot API: https://uffni.app/maengelmelder/telegram
  * Ohne Anmeldung erreichbar, abgesichert über das Secret-Token im Kopf (X-Telegram-Bot-Api-Secret-Token).
+ * Nur private Einzelchats (Telegram::privatChat): Gruppen werden weder verbunden noch ausgewertet.
  * Verbinden per „/start <Code>“ (persönlicher Link), danach laufen Nachrichten/Knöpfe über Bauhof::verarbeiten.
  */
 class TelegramController extends Controller
@@ -62,8 +63,17 @@ class TelegramController extends Controller
         if (!is_array($msg) || !isset($msg['chat']['id'])) {
             return;
         }
-        $chatId = (string)$msg['chat']['id'];
         $text = trim((string)($msg['text'] ?? $msg['caption'] ?? ''));
+        $chatId = Telegram::privatChat($msg['chat'], $msg['from'] ?? null);
+        if ($chatId === null) {
+            // Gruppe/Kanal: nie verbinden, nie auswerten, nicht antworten. Ein dort geposteter Code ist für
+            // alle Mitglieder sichtbar und wird deshalb ungültig.
+            if (preg_match('/^\/start(?:@\w+)?\s+(\S+)/', $text, $tr)
+                && Mitarbeiter::updateAll(['telegram_link_token' => null], ['telegram_link_token' => $tr[1]])) {
+                Yii::warning('Telegram: Verbinden-Code in einem Gruppenchat verwendet und deshalb ungültig gemacht', 'maengelmelder');
+            }
+            return;
+        }
 
         // Verbinden: „/start <Code>“ vom persönlichen Link
         if (preg_match('/^\/start\s+(\S+)/', $text, $tr)) {
@@ -100,7 +110,8 @@ class TelegramController extends Controller
         if ($cbId !== '') {
             Telegram::callbackBeantworten($cbId);
         }
-        $chatId = isset($cb['message']['chat']['id']) ? (string)$cb['message']['chat']['id'] : null;
+        // Nur Knöpfe aus dem privaten Chat, gedrückt von genau dieser Person
+        $chatId = Telegram::privatChat($cb['message']['chat'] ?? null, $cb['from'] ?? null);
         $daten = (string)($cb['data'] ?? '');
         if ($chatId === null || $daten === '' || $this->module->bauhofKanal() !== 'telegram') {
             return;

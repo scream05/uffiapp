@@ -23,6 +23,20 @@ class Telegram
         return self::module()->telegramZugang('token') !== null;
     }
 
+    /**
+     * Chat-ID, wenn die Nachricht aus einem privaten Einzelchat vom Chat-Inhaber selbst kommt, sonst null.
+     * In privaten Chats ist die Chat-ID gleich der Telegram-Nutzer-ID; die gespeicherte telegram_chat_id
+     * weist damit zugleich die Person aus.
+     */
+    public static function privatChat($chat, $from): ?string
+    {
+        if (!is_array($chat) || !is_array($from) || ($chat['type'] ?? null) !== 'private'
+            || !isset($chat['id'], $from['id']) || (string)$chat['id'] !== (string)$from['id']) {
+            return null;
+        }
+        return (string)$chat['id'];
+    }
+
     /** Text mit Telegram-HTML (nur <b>); @return string|null message_id */
     public static function sendeText(string $chatId, string $text, ?string $antwortAuf = null): ?string
     {
