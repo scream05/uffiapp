@@ -1,4 +1,31 @@
 {
+    "sport-heute-knopf": {
+        "en": {
+            "titel": "„Sport heute“: Additional games can be expanded again",
+            "text": "In the „Sport heute“ box, nothing sometimes happened when you tapped „+ weitere Spiele heute“. Now the list always expands.",
+            "quelle": "06d19f773d077fd8601c7caca55b38d0e29a663e"
+        },
+        "uk": {
+            "titel": "«Sport heute»: інші матчі знову розгортаються",
+            "text": "У блоці «Sport heute» іноді нічого не відбувалося, коли ти натискав на «+ weitere Spiele heute». Тепер список розгортається завжди.",
+            "quelle": "06d19f773d077fd8601c7caca55b38d0e29a663e"
+        },
+        "ar": {
+            "titel": "«رياضة اليوم»: يمكنك الآن مجددًا توسيع قائمة المباريات الإضافية",
+            "text": "في مربع «رياضة اليوم» كان لا يحدث شيء أحيانًا عند الضغط على «+ مباريات أخرى اليوم». الآن تنفتح القائمة دائمًا.",
+            "quelle": "06d19f773d077fd8601c7caca55b38d0e29a663e"
+        },
+        "tr": {
+            "titel": "„Sport heute“: Diğer maçlar yeniden açılabiliyor",
+            "text": "„Sport heute“ kutusunda „+ weitere Spiele heute“ düğmesine dokunduğunda bazen hiçbir şey olmuyordu. Artık liste her zaman açılıyor.",
+            "quelle": "06d19f773d077fd8601c7caca55b38d0e29a663e"
+        },
+        "ru": {
+            "titel": "«Спорт сегодня»: список дополнительных матчей снова раскрывается",
+            "text": "В блоке «Спорт сегодня» при нажатии на «+ ещё матчи сегодня» иногда ничего не происходило. Теперь список раскрывается всегда.",
+            "quelle": "06d19f773d077fd8601c7caca55b38d0e29a663e"
+        }
+    },
     "rechtstexte-uebersetzt": {
         "en": {
             "titel": "Privacy policy and terms of use in six languages",

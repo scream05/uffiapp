@@ -10,6 +10,9 @@
  * link   optional [Space-URL oder null, Route] für den Knopf „Ansehen“
  */
 return [
+    ['id' => 'sport-heute-knopf', 'datum' => '2026-12-30', 'art' => 'behoben', 'popup' => false,
+        'titel' => '„Sport heute“: weitere Spiele lassen sich wieder aufklappen',
+        'text' => 'Im Kasten „Sport heute“ passierte beim Tippen auf „+ weitere Spiele heute“ manchmal nichts. Jetzt klappt die Liste immer auf.'],
     ['id' => 'rechtstexte-uebersetzt', 'datum' => '2026-12-30', 'art' => 'besser', 'popup' => false,
         'link' => [null, '/legal/page/view?pageKey=privacy'],
         'titel' => 'Datenschutz und Nutzungsbedingungen in sechs Sprachen',

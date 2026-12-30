@@ -32,6 +32,9 @@ usort($spiele, fn($a, $b) => [(int)$a->istVorbei(), $a->istVorbei() ? -$a->getZe
 $weitere = $zeilen > 0 ? max(0, count($spiele) - $zeilen) : 0;
 $seite = $seite . (str_contains($seite, '?') ? '&' : '?') . 'teil=heute' . ($zeilen > 0 ? '' : '&alle=1');
 $seiteLink = $verein->getSpieleUrl();
+// Skripte bei vollem Laden und beim Seitenwechsel in der App (PJAX, gilt auch als Ajax), nicht beim minütlichen Neuladen des Kastens
+$anfrage = Yii::$app->request;
+$mitSkript = $anfrage instanceof \yii\web\Request && (!$anfrage->isAjax || $anfrage->isPjax);
 $wertungText = ['s' => Yii::t('VereineModule.base', 'gewonnen'), 'u' => Yii::t('VereineModule.base', 'unentschieden'), 'n' => Yii::t('VereineModule.base', 'verloren')];
 ?>
 <div class="panel panel-default" id="fvs-heute" data-url="<?= Html::encode($seite) ?>" data-aktiv="<?= $offen ? 1 : 0 ?>">
@@ -118,9 +121,9 @@ $wertungText = ['s' => Yii::t('VereineModule.base', 'gewonnen'), 'u' => Yii::t('
         </div>
     </div>
 </div>
-<?php if ($offen && Yii::$app->request instanceof \yii\web\Request && !Yii::$app->request->isAjax) {
+<?php if ($offen && $mitSkript) {
     $this->registerJs(<<<JS
-(function () {
+;(function () { // „;“ nötig: der HumHub-Kern beendet sein Skript davor ohne Semikolon
     if (window.fvsHeuteTimer) { return; } // läuft schon (PJAX), findet den neuen Kasten selbst
     function laden() {
         var box = document.getElementById('fvs-heute');
@@ -145,7 +148,7 @@ $wertungText = ['s' => Yii::t('VereineModule.base', 'gewonnen'), 'u' => Yii::t('
 })();
 JS);
 } ?>
-<?php if (Yii::$app->request instanceof \yii\web\Request && !Yii::$app->request->isAjax) {
+<?php if ($mitSkript) {
     // „+ n weitere“ auf- und zuklappen (auch nach dem Neuladen des Kastens)
     $this->registerJs(<<<JS
 if (!window.fvsHeuteKlick) {
