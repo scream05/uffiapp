@@ -44,6 +44,7 @@ class Versammlung extends ActiveRecord
             [['art_name', 'kreis'], 'required', 'when' => fn() => $this->art === 'sonstige', 'message' => 'Bei einer eigenen Sitzung bitte angeben.'],
             [['titel'], 'string', 'max' => 200],
             [['ort'], 'string', 'max' => 255],
+            [['einladung_betreff'], 'string', 'max' => 200],
             [['zugang'], 'string', 'max' => 500],
             [['leitung', 'protokollfuehrung'], 'string', 'max' => 150],
             [['tagesordnung', 'einladung_text', 'protokoll'], 'string', 'max' => 60000],
@@ -64,7 +65,7 @@ class Versammlung extends ActiveRecord
         return [
             'art' => 'Art', 'art_name' => 'Name der Sitzungsart', 'kreis' => 'Eingeladen werden', 'titel' => 'Titel', 'beginn' => 'Beginn', 'ort' => 'Ort', 'form' => 'Form',
             'zugang' => 'Zugang für Online-Teilnahme (Link, ggf. Kennwort) – steht nur in den Mails an Teilnahmeberechtigte',
-            'tagesordnung' => 'Tagesordnung (ein Punkt je Zeile)', 'einladung_text' => 'Einladungstext',
+            'tagesordnung' => 'Tagesordnung (ein Punkt je Zeile)', 'einladung_betreff' => 'Betreff der Einladung', 'einladung_text' => 'Einladungstext',
             'leitung' => 'Versammlungsleitung', 'protokollfuehrung' => 'Protokollführung', 'gaeste' => 'Gäste (Anzahl)', 'protokoll' => 'Protokoll',
             'anmeldung_aktiv' => 'Anmeldung per Link erlauben', 'anmeldung_bis' => 'Anmeldeschluss (leer = bis Sitzungsbeginn)',
             'anmeldung_max' => 'Höchstzahl Personen inkl. Begleitung (leer = unbegrenzt)',

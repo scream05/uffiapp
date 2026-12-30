@@ -82,54 +82,86 @@ class VersammlungController extends BaseController
         return $this->render('bearbeiten', ['v' => $v, 'neu' => $neu]);
     }
 
-    /** Einladung: Vorschau/Text bearbeiten (GET), versenden (POST) */
+    /** Einladung: bearbeiten (GET); POST „aktion“: speichern (auch wenn nichts angegeben ist), vorschau oder senden */
     public function actionEinladen($id)
     {
         $this->pruefe('versammlung.schreiben');
         $v = $this->finde($id);
         $empf = $this->empfaenger($v);
+        $vorgabe = 'Einladung: ' . $v->titel . ' am ' . date('d.m.Y', strtotime($v->beginn));
+        $betreff = $v->einladung_betreff ?: $vorgabe;
+        $text = $v->einladung_text ?: $this->einladungsVorlage($v);
+        $vorschau = $fehlerText = null;
         if (Yii::$app->request->isPost) {
-            $text = trim((string)Yii::$app->request->post('text'));
+            $aktion = Yii::$app->request->post('aktion', 'speichern');
             $betreff = trim((string)Yii::$app->request->post('betreff'));
-            if ($text === '' || $betreff === '') {
-                return $this->zurueck('versammlung/einladen', ['id' => $v->id], null, 'Betreff und Text dürfen nicht leer sein.');
-            }
-            if ($v->istSatzungsMv() && date('Y-m-d') > $this->fristEnde($v) && !Yii::$app->request->post('frist_ok')) {
-                return $this->zurueck('versammlung/einladen', ['id' => $v->id], null, 'Die Einladungsfrist ist nicht mehr einzuhalten. Termin verschieben oder bewusst bestätigen.');
-            }
-            $v->einladung_text = $text;
-            $ok = $fehler = 0;
-            $schon = $this->ebenVerschickt('einladung', $v);
-            if ($schon === null) {
-                return $this->zurueck('versammlung/ansehen', ['id' => $v->id], null, 'Die Einladung wird gerade schon verschickt.');
-            }
-            $ics = [[$v->ics($this->verein->get('name')), 'termin.ics', 'text/calendar']];
-            foreach ($empf['mail'] as $e) {
-                if (isset($schon[mb_strtolower($e['email'])])) {
-                    $ok++;
-                    continue;
+            $text = trim(str_replace(["\r\n", "\r"], "\n", (string)Yii::$app->request->post('text')));
+            $v->einladung_betreff = $betreff === '' || $betreff === $vorgabe ? null : $betreff;
+            $v->einladung_text = $text === '' ? null : $text;
+            // Bei Fehlern bleibt der eingegebene Text im Formular stehen
+            if (!$v->validate(['einladung_betreff', 'einladung_text'])) {
+                $fehlerText = implode(' ', $v->getFirstErrors());
+            } elseif ($aktion === 'vorschau' || $aktion === 'senden') {
+                if ($text === '' || $betreff === '') {
+                    $fehlerText = 'Betreff und Text dürfen nicht leer sein.';
+                } elseif ($aktion === 'senden') {
+                    if (!$v->istSatzungsMv() || date('Y-m-d') <= $this->fristEnde($v) || Yii::$app->request->post('frist_ok')) {
+                        return $this->einladungSenden($v, $empf, $betreff, $text);
+                    }
+                    $fehlerText = 'Die Einladungsfrist ist nicht mehr einzuhalten. Termin verschieben oder bewusst bestätigen.';
+                } else {
+                    $name = $empf['mail'][0]['name'] ?? 'Vorname Nachname';
+                    $vorschau = ['name' => $name, 'html' => $this->verein->mailHtml($this->einladungsText($v, $text, $name))];
                 }
-                $t = str_replace('{name}', $e['name'], $text);
-                if ($v->form !== 'praesenz' && $v->zugang) {
-                    $t .= "\n\nZugang zur Online-Teilnahme (bitte nicht weitergeben):\n" . $v->zugang;
-                }
-                $this->verein->mail($e['email'], $betreff, $t, 'einladung', $v->id, $e['mitglied_id'] ?? null, $e['user_id'] ?? null, $ics) ? $ok++ : $fehler++;
+            } else {
+                $v->save(false);
+                $this->verein->log('einladung-gespeichert', $v->titel);
+                return $this->zurueck('versammlung/einladen', ['id' => $v->id], $text === ''
+                    ? 'Gespeichert. Das Textfeld war leer, deshalb steht hier wieder die Vorlage.'
+                    : 'Einladung gespeichert. Verschickt wurde nichts.');
             }
-            if ($ok || count($empf['post'])) { // ging gar nichts raus, gilt die Sitzung nicht als eingeladen
-                $v->eingeladen_am = date('Y-m-d H:i:s');
-                $v->eingeladen_von = Yii::$app->user->id;
-            }
-            $v->save(false);
-            $this->verein->log('einladung', "{$v->titel}: $ok versandt, $fehler Fehler, " . count($empf['post']) . ' per Post');
-            return $this->zurueck('versammlung/ansehen', ['id' => $v->id], "Einladung an $ok Empfänger versandt."
-                . ($fehler ? " $fehler Mails gingen nicht raus (siehe Versandnachweis)." : '')
-                . (count($empf['post']) ? ' ' . count($empf['post']) . ' Mitglieder ohne E-Mail bitte per Post einladen (Liste unten).' : ''));
         }
         return $this->render('einladen', [
             'v' => $v, 'empf' => $empf, 'frist' => $this->fristEnde($v),
-            'betreff' => 'Einladung: ' . $v->titel . ' am ' . date('d.m.Y', strtotime($v->beginn)),
-            'text' => $v->einladung_text ?: $this->einladungsVorlage($v),
+            'betreff' => $betreff, 'text' => $text, 'vorschau' => $vorschau, 'fehler' => $fehlerText,
         ]);
+    }
+
+    /** Text, wie er beim Empfänger ankommt – für Versand und Vorschau gleich */
+    private function einladungsText(Versammlung $v, string $text, string $name): string
+    {
+        $t = str_replace('{name}', $name, $text);
+        if ($v->form !== 'praesenz' && $v->zugang) {
+            $t .= "\n\nZugang zur Online-Teilnahme (bitte nicht weitergeben):\n" . $v->zugang;
+        }
+        return $t;
+    }
+
+    /** Betreff und Text stehen schon geprüft in $v und werden mit dem Versand gespeichert */
+    private function einladungSenden(Versammlung $v, array $empf, string $betreff, string $text)
+    {
+        $ok = $fehler = 0;
+        $schon = $this->ebenVerschickt('einladung', $v);
+        if ($schon === null) {
+            return $this->zurueck('versammlung/ansehen', ['id' => $v->id], null, 'Die Einladung wird gerade schon verschickt.');
+        }
+        $ics = [[$v->ics($this->verein->get('name')), 'termin.ics', 'text/calendar']];
+        foreach ($empf['mail'] as $e) {
+            if (isset($schon[mb_strtolower($e['email'])])) {
+                $ok++;
+                continue;
+            }
+            $this->verein->mail($e['email'], $betreff, $this->einladungsText($v, $text, $e['name']), 'einladung', $v->id, $e['mitglied_id'] ?? null, $e['user_id'] ?? null, $ics) ? $ok++ : $fehler++;
+        }
+        if ($ok || count($empf['post'])) { // ging gar nichts raus, gilt die Sitzung nicht als eingeladen
+            $v->eingeladen_am = date('Y-m-d H:i:s');
+            $v->eingeladen_von = Yii::$app->user->id;
+        }
+        $v->save(false);
+        $this->verein->log('einladung', "{$v->titel}: $ok versandt, $fehler Fehler, " . count($empf['post']) . ' per Post');
+        return $this->zurueck('versammlung/ansehen', ['id' => $v->id], "Einladung an $ok Empfänger versandt."
+            . ($fehler ? " $fehler Mails gingen nicht raus (siehe Versandnachweis)." : '')
+            . (count($empf['post']) ? ' ' . count($empf['post']) . ' Mitglieder ohne E-Mail bitte per Post einladen (Liste unten).' : ''));
     }
 
     public function actionProtokoll($id)

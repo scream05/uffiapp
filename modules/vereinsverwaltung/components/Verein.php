@@ -151,9 +151,7 @@ class Verein
         if ($an !== '' && filter_var($an, FILTER_VALIDATE_EMAIL)) {
             try {
                 $mailer = Yii::$app->mailer;
-                $html = nl2br(\yii\helpers\Html::encode($text), false);
-                $html = preg_replace('#https?://[^\s<]+#', '<a href="$0">$0</a>', $html);
-                $html = $mailer->render('@humhub/views/mail/TextOnly', ['message' => $html], $mailer->htmlLayout);
+                $html = $this->mailHtml($text);
                 $mail = $mailer->compose()
                     ->setFrom([Yii::$app->settings->get('mailerSystemEmailAddress') => mb_substr($this->get('name'), 0, 120)])
                     ->setTo($an)
@@ -186,6 +184,15 @@ class Verein
         ]);
         $v->save(false);
         return $ok;
+    }
+
+    /** HTML-Fassung einer Mail im Plattform-Layout (Versand und Vorschau) */
+    public function mailHtml(string $text): string
+    {
+        $mailer = Yii::$app->mailer;
+        $html = nl2br(\yii\helpers\Html::encode($text), false);
+        $html = preg_replace('#https?://[^\s<]+#', '<a href="$0">$0</a>', $html);
+        return $mailer->render('@humhub/views/mail/TextOnly', ['message' => $html], $mailer->htmlLayout);
     }
 
     public function gruss(): string
