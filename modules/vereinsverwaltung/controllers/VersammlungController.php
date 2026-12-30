@@ -110,9 +110,6 @@ class VersammlungController extends BaseController
                     continue;
                 }
                 $t = str_replace('{name}', $e['name'], $text);
-                if ($v->anmeldung_aktiv && $v->anmeldeUrl() && !str_contains($t, $v->anmeldeUrl())) {
-                    $t .= "\n\nBitte melden Sie sich bis " . date('d.m.Y, H:i', strtotime($v->anmeldeschluss())) . " Uhr an (gerne auch mit Begleitpersonen):\n" . $v->anmeldeUrl();
-                }
                 if ($v->form !== 'praesenz' && $v->zugang) {
                     $t .= "\n\nZugang zur Online-Teilnahme (bitte nicht weitergeben):\n" . $v->zugang;
                 }
@@ -355,20 +352,24 @@ class VersammlungController extends BaseController
             'hybrid' => 'in ' . $v->ort . ' oder online (den Zugang finden Sie am Ende dieser Mail)',
             default => 'in ' . $v->ort,
         };
+        // Steht sichtbar im Text und lässt sich dort entfernen; beim Versand wird nichts zur Anmeldung ergänzt
+        $anmeldung = $v->anmeldung_aktiv && $v->anmeldeUrl()
+            ? 'Bitte melden Sie sich bis ' . date('d.m.Y, H:i', strtotime($v->anmeldeschluss())) . " Uhr an (gerne auch mit Begleitpersonen):\n" . $v->anmeldeUrl() . "\n\n"
+            : '';
         if (!$v->istMv()) {
-            return "Hallo {name},\n\nwir treffen uns zur {$v->titel} am {$v->zeitText()} $wo.\n\nTagesordnung:\n$tops\nBitte gib kurz Bescheid, falls du nicht kannst.\n\n" . $this->verein->gruss();
+            return "Hallo {name},\n\nwir treffen uns zur {$v->titel} am {$v->zeitText()} $wo.\n\nTagesordnung:\n$tops\nBitte gib kurz Bescheid, falls du nicht kannst.\n\n" . $anmeldung . $this->verein->gruss();
         }
         if (!$v->istSatzungsMv()) {
             return "Guten Tag {name},\n\nhiermit laden wir Sie herzlich ein zur\n\n{$v->titel}\nam {$v->zeitText()}\n$wo.\n\n"
                 . "Tagesordnung:\n$tops\n"
-                . "Den Termin können Sie über den Anhang in Ihren Kalender übernehmen.\n\n" . $this->verein->gruss();
+                . "Den Termin können Sie über den Anhang in Ihren Kalender übernehmen.\n\n" . $anmeldung . $this->verein->gruss();
         }
         return "Guten Tag {name},\n\nhiermit lädt der Vorstand Sie herzlich ein zur\n\n{$v->titel}\nam {$v->zeitText()}\n$wo.\n\n"
             . "Tagesordnung:\n$tops\n"
             . "Anträge zur Tagesordnung senden Sie bitte bis eine Woche vor der Versammlung an den Vorstand (Antwort auf diese Mail genügt).\n\n"
             . "Stimmberechtigt sind die ordentlichen Mitglieder; Fördermitglieder haben Rederecht (§ 5 der Satzung). "
             . "Juristische Personen üben ihr Stimmrecht durch eine bevollmächtigte Person aus.\n\n"
-            . "Den Termin können Sie über den Anhang in Ihren Kalender übernehmen.\n\n" . $this->verein->gruss();
+            . "Den Termin können Sie über den Anhang in Ihren Kalender übernehmen.\n\n" . $anmeldung . $this->verein->gruss();
     }
 
     private function protokollVorlage(Versammlung $v): string

@@ -69,7 +69,7 @@ $gesperrt = $v->anmeldungGesperrt();
     });
 })();
 JS) ?>
-        <p class="vv-hinweis">Diesen Link per Mail, Messenger oder Aushang weitergeben. In der Einladungsmail steht er automatisch.</p>
+        <p class="vv-hinweis">Diesen Link per Mail, Messenger oder Aushang weitergeben. In der Vorlage der Einladungsmail steht er schon, dort lässt er sich auch entfernen.</p>
     <?php elseif (!$v->anmeldung_aktiv): ?>
         <p class="vv-hinweis">Die Anmeldung per Link ist aus; neue Anmeldungen nur von Hand.</p>
     <?php endif ?>
