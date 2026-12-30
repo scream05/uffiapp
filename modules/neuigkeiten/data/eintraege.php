@@ -10,6 +10,10 @@
  * link   optional [Space-URL oder null, Route] für den Knopf „Ansehen“
  */
 return [
+    ['id' => 'rechtstexte-uebersetzt', 'datum' => '2026-12-30', 'art' => 'besser', 'popup' => false,
+        'link' => [null, '/legal/page/view?pageKey=privacy'],
+        'titel' => 'Datenschutz und Nutzungsbedingungen in sechs Sprachen',
+        'text' => 'Datenschutzerklärung, Nutzungsbedingungen und Impressum gibt es jetzt auch auf Englisch, Ukrainisch, Arabisch, Türkisch und Russisch. Rechtlich verbindlich bleibt die deutsche Fassung, sie ist oben auf jeder Seite verlinkt.'],
     ['id' => 'vereine-als-karten', 'datum' => '2026-12-28', 'art' => 'besser', 'popup' => false,
         'link' => ['vereine-and-ehrenamt', '/vereine/verein/index'],
         'titel' => 'Vereinsverzeichnis: schneller zum passenden Verein',

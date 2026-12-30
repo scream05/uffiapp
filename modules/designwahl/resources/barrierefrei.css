@@ -277,3 +277,8 @@ html .checkbox > input[type="checkbox"].form-control:checked { border-color: var
 html:not([data-bs-theme="dark"]) .form-check-input:not(:checked):not(:indeterminate):not(:disabled) { border-color: #7a8086 !important; }
 html[data-bs-theme="dark"] .form-check-input:not(:checked):not(:indeterminate):not(:disabled),
 html[data-bs-theme="dark"] .checkbox > input[type="checkbox"]:not(:checked) { border-color: #9aa6b0 !important; }
+
+/* Arabische Rechtstexte (dir="rtl" aus Events::onResponseBeforeSend): Absätze rechtsbündig, Zitatstrich und Listen rechts */
+[data-ui-widget="legal.Content"][dir="rtl"] :is(p, li, th, td, blockquote, h1, h2, h3) { text-align: right !important; }
+[data-ui-widget="legal.Content"][dir="rtl"] blockquote { border-left: 0 !important; border-right: 5px solid var(--bs-primary, #446e88) !important; }
+[data-ui-widget="legal.Content"][dir="rtl"] :is(ul, ol) { padding-left: 0 !important; padding-right: 1.5em !important; }

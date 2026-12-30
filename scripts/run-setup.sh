@@ -78,6 +78,8 @@ if [ "${1:-}" = admin-hinweis ]; then
     php -d auto_prepend_file="$T/laden.php" /app/bin/yii setup/admin-hinweis "${@:2}"
   exit
 fi
+# Rechtstexte: melden, wenn die Übersetzungen nicht mehr zum deutschen Text passen (bricht nicht ab)
+if [ "${1:-}" = legal ]; then python3 scripts/rechtstexte-pruefen.py || true; fi
 # Nur ein Lauf gleichzeitig (Cron + manuell): alle Läufe teilen sich /tmp/SetupController.php, /tmp/legal und /tmp/design
 exec 9>/tmp/humhub-run-setup${INSTANZ:+-$(basename "$INSTANZ")}.lock
 flock -w 300 9

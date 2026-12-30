@@ -322,6 +322,10 @@ class Events
             if ($controller && $controller->uniqueId === 'legal/page') {
                 $pageKey = Yii::$app->request->get('pageKey');
                 $titel = self::rechtstext(is_string($pageKey) ? $pageKey : null);
+                // Arabische Rechtstexte von rechts nach links (HumHub selbst kennt keine RTL-Darstellung)
+                if (Yii::$app->language === 'ar') {
+                    $html = preg_replace('/<div (?=[^>]*data-ui-widget="legal\.Content")/', '<div dir="rtl" ', $html);
+                }
             }
             if ($titel !== null) {
                 $name = Yii::$app->name;
@@ -523,6 +527,10 @@ JS, ['DN_GRUND' => json_encode(components\Ruecksprung::hinweis(), JSON_UNESCAPED
         }
         try {
             self::gastSprache();
+            // Übersetzte Rechtstexte verlinken die verbindliche deutsche Fassung (…&sprache=de, nur für diesen Aufruf)
+            if ($event->action->uniqueId === 'legal/page/view' && Yii::$app->request->get('sprache') === 'de') {
+                Yii::$app->language = 'de';
+            }
             // Seitentitel der Übersicht: HumHub setzt ihn schon in init(), bei Gästen also noch vor gastSprache()
             if ($event->sender instanceof \humhub\modules\dashboard\controllers\DashboardController) {
                 $event->sender->setPageTitle(Yii::t('DesignwahlModule.base', 'Übersicht'));

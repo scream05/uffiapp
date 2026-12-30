@@ -1,4 +1,31 @@
 {
+    "rechtstexte-uebersetzt": {
+        "en": {
+            "titel": "Privacy policy and terms of use in six languages",
+            "text": "The privacy policy, terms of use and legal notice are now also available in English, Ukrainian, Arabic, Turkish and Russian. The German version remains the legally binding one, and you'll find a link to it at the top of every page.",
+            "quelle": "7e11877b0bbf0f652951ffdb948419e6161b6fe2"
+        },
+        "uk": {
+            "titel": "Політика конфіденційності та умови користування шістьма мовами",
+            "text": "Політика конфіденційності, умови користування та вихідні дані (Impressum) тепер доступні також англійською, українською, арабською, турецькою та російською мовами. Юридично обов'язковою залишається німецька версія — посилання на неї є вгорі на кожній сторінці.",
+            "quelle": "7e11877b0bbf0f652951ffdb948419e6161b6fe2"
+        },
+        "ar": {
+            "titel": "سياسة الخصوصية وشروط الاستخدام بست لغات",
+            "text": "أصبحت سياسة الخصوصية وشروط الاستخدام وبيانات الناشر (Impressum) متوفرة الآن أيضًا بالإنجليزية والأوكرانية والعربية والتركية والروسية. تبقى النسخة الألمانية هي الملزمة قانونيًا، وتجدها مرتبطة في أعلى كل صفحة.",
+            "quelle": "7e11877b0bbf0f652951ffdb948419e6161b6fe2"
+        },
+        "tr": {
+            "titel": "Gizlilik ve kullanım koşulları altı dilde",
+            "text": "Gizlilik politikası, kullanım koşulları ve yasal bilgiler (Impressum) artık İngilizce, Ukraynaca, Arapça, Türkçe ve Rusça olarak da mevcut. Hukuken bağlayıcı olan sürüm Almanca olanıdır; her sayfanın en üstünde bağlantısı bulunuyor.",
+            "quelle": "7e11877b0bbf0f652951ffdb948419e6161b6fe2"
+        },
+        "ru": {
+            "titel": "Конфиденциальность и условия использования на шести языках",
+            "text": "Политика конфиденциальности, условия использования и выходные данные (Impressum) теперь доступны также на английском, украинском, арабском, турецком и русском языках. Юридически обязательной остаётся немецкая версия — ссылка на неё есть вверху каждой страницы.",
+            "quelle": "7e11877b0bbf0f652951ffdb948419e6161b6fe2"
+        }
+    },
     "vereine-als-karten": {
         "en": {
             "titel": "Club directory: find the right club faster",

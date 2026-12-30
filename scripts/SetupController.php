@@ -235,17 +235,32 @@ class SetupController extends Controller
             }
             $this->stdout("$key gespeichert\n");
         }
-        // Cookie-Hinweis in den übrigen Sprachen (legal/cookies.<sprache>.md, Titel = Knopf); die Rechtstexte selbst nur deutsch
-        foreach (['en-US' => 'Got it', 'uk' => 'Зрозуміло', 'ar' => 'حسنًا', 'tr' => 'Anladım', 'ru' => 'Понятно'] as $lang => $title) {
-            $page = \humhub\modules\legal\models\Page::findOne(['page_key' => 'cookies', 'language' => $lang])
-                ?? new \humhub\modules\legal\models\Page(['page_key' => 'cookies', 'language' => $lang]);
-            $page->title = $title;
-            $page->content = trim(\humhub\modules\designwahl\components\Gemeinde::rechtstext("cookies.$lang.md", '/tmp/legal', $lang === 'en-US' ? 'en' : $lang));
-            if (!$page->save()) {
-                $this->stderr("cookies $lang: " . json_encode($page->getErrors()) . "\n");
-                return ExitCode::UNSPECIFIED_ERROR;
+        // Übersetzungen (legal/<name>.<sprache>.md, seit 30.12.2026 auch die Rechtstexte; verbindlich bleibt die deutsche Fassung).
+        // Titel aus designwahl/messages, beim Cookie-Hinweis ist er der Knopf. Prüfung: scripts/rechtstexte-pruefen.py
+        $knopf = ['en-US' => 'Got it', 'uk' => 'Зрозуміло', 'ar' => 'حسنًا', 'tr' => 'Anladım', 'ru' => 'Понятно'];
+        $g = \humhub\modules\designwahl\components\Gemeinde::class;
+        foreach ($knopf as $lang => $verstanden) {
+            foreach ($pages as $key => [$title, $file]) {
+                $datei = str_replace('.md', ".$lang.md", $file);
+                $page = \humhub\modules\legal\models\Page::findOne(['page_key' => $key, 'language' => $lang]);
+                // Hat die Gemeinde einen eigenen deutschen Text, passt die allgemeine Übersetzung nicht dazu
+                $eigenDe = is_file($g::ordner() . "/legal/$file") && !is_file($g::ordner() . "/legal/$datei");
+                if ($eigenDe || (!is_file("/tmp/legal/$datei") && !is_file($g::ordner() . "/legal/$datei"))) {
+                    if ($page !== null) {
+                        $page->delete(); // dann erscheint die deutsche Fassung
+                    }
+                    $this->stdout("$key $lang: keine Übersetzung, es gilt die deutsche Fassung\n");
+                    continue;
+                }
+                $page ??= new \humhub\modules\legal\models\Page(['page_key' => $key, 'language' => $lang]);
+                $page->title = $key === 'cookies' ? $verstanden : Yii::t('DesignwahlModule.base', $title, [], $lang);
+                $page->content = trim($g::rechtstext($datei, '/tmp/legal', $lang === 'en-US' ? 'en' : $lang));
+                if (!$page->save()) {
+                    $this->stderr("$key $lang: " . json_encode($page->getErrors()) . "\n");
+                    return ExitCode::UNSPECIFIED_ERROR;
+                }
+                $this->stdout("$key $lang gespeichert\n");
             }
-            $this->stdout("cookies $lang gespeichert\n");
         }
         Yii::$app->settings->set('defaultLanguage', 'de'); // Systemsprache (Gäste: designwahl)
         $settings = Yii::$app->getModule('legal')->settings;
