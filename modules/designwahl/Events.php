@@ -775,7 +775,7 @@ JS, ['DN_GRUND' => json_encode(components\Ruecksprung::hinweis(), JSON_UNESCAPED
     /**
      * Zahl am Symbol der Web-App, auch wenn sie geschlossen ist: Jeder Push an die Web-App (fcm-push, Treiber Fcm)
      * trägt die Zahl in data.notification_count; der Service Worker setzt sie damit. Stille Nachrichten nimmt Safari
-     * bei Web-Apps nicht an, daher sinkt die Zahl erst beim Öffnen (resources/kennzeichen/kennzeichen.js).
+     * bei Web-Apps nicht an, daher sinkt die Zahl erst beim Öffnen oder Zurückkehren (resources/kennzeichen/kennzeichen.js).
      */
     public static function onServiceWorkerInit($event)
     {

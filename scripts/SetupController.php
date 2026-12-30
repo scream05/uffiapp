@@ -370,11 +370,12 @@ class SetupController extends Controller
 
     /**
      * Alte Push-Geräte aufräumen (Crontab täglich): Die HumHub-App legt bei fast jedem Start einen neuen Token an, die alten
-     * bleiben in fcmpush_user liegen. Je Konto und Push-Weg bleibt der neueste Eintrag immer stehen; ältere Einträge fallen
-     * weg, wenn sie seit <tage> Tagen nicht erneuert wurden. Ein Gerät, das so lange nicht geöffnet wurde, meldet sich beim
-     * nächsten App-Start neu an. setup/push-geraete-aufraeumen [tage=30] [probe=0]
+     * bleiben in fcmpush_user liegen. Abgemeldete Geräte entfernt fcm-push selbst beim nächsten Push (Firebase meldet sie
+     * als ungültig). Hier fällt nur weg, was seit <tage> Tagen nicht erneuert wurde und nicht der neueste Eintrag des Kontos
+     * auf diesem Push-Weg ist. 270 Tage = Frist, nach der Firebase selbst ein Gerät als abgelaufen behandelt; die früheren
+     * 30 Tage konnten ein gültiges, nur selten geöffnetes Zweitgerät treffen. setup/push-geraete-aufraeumen [tage=270] [probe=0]
      */
-    public function actionPushGeraeteAufraeumen($tage = 30, $probe = 0)
+    public function actionPushGeraeteAufraeumen($tage = 270, $probe = 0)
     {
         $bedingung = 'FROM fcmpush_user f JOIN (SELECT user_id, sender_id, MAX(id) AS neueste FROM fcmpush_user GROUP BY user_id, sender_id) k'
             . ' ON k.user_id = f.user_id AND k.sender_id = f.sender_id'

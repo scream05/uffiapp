@@ -10,6 +10,9 @@
  * link   optional [Space-URL oder null, Route] für den Knopf „Ansehen“
  */
 return [
+    ['id' => 'zahl-am-symbol', 'datum' => '2026-12-30', 'art' => 'behoben', 'popup' => false,
+        'titel' => 'Rote Zahl am App-Symbol stimmt wieder',
+        'text' => 'Hast du die Uffni.App auf dem Startbildschirm, blieb am Symbol manchmal eine rote Zahl stehen, obwohl du alles gelesen hattest. Jetzt verschwindet sie nach dem Lesen. Hast du auf einem anderen Gerät gelesen, stimmt sie, sobald du die App wieder öffnest.'],
     ['id' => 'sport-heute-knopf', 'datum' => '2026-12-30', 'art' => 'behoben', 'popup' => false,
         'titel' => '„Sport heute“: weitere Spiele lassen sich wieder aufklappen',
         'text' => 'Im Kasten „Sport heute“ passierte beim Tippen auf „+ weitere Spiele heute“ manchmal nichts. Jetzt klappt die Liste immer auf.'],
