@@ -43,7 +43,7 @@ $tops = $v->tops();
         <?php endif ?>
         <p class="vv-hinweis"><?= count($empfaenger['mail']) ?> Empfänger per E-Mail<?= $empfaenger['post'] ? ', ' . count($empfaenger['post']) . ' ohne E-Mail (Post)' : '' ?>.</p>
         <?php if ($schreiben): ?>
-            <a class="btn btn-sm btn-primary" href="<?= $c->url('versammlung/einladen', ['id' => $v->id]) ?>"><i class="fa fa-envelope-o"></i> <?= $v->eingeladen_am ? 'Erneut einladen / Nachtrag' : 'Einladung schreiben und senden' ?></a>
+            <a class="btn btn-sm btn-primary" href="<?= $c->url('versammlung/einladen', ['id' => $v->id]) ?>"><i class="fa fa-envelope-o"></i> <?= $v->eingeladen_am ? 'Erneut einladen / Nachtrag' : 'Einladung bearbeiten und Vorschau' ?></a>
         <?php endif ?>
         <?php if ($empfaenger['post']): ?>
             <details class="mt-2"><summary>Per Post einzuladen (<?= count($empfaenger['post']) ?>)</summary>
