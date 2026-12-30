@@ -27,6 +27,7 @@ def zaehle(muster, text):
 
 def merkmale(text):
     ort = re.sub(r'\{\{ort_(gen|pre)\}\}', '{{ort}}', text)
+    ort = re.sub(r'\{\{(ort_art|rat)\}\}', '', ort)  # dürfen Übersetzungen umschreiben („municipality“, „council“)
     ohne_ziele = re.sub(r'\]\([^)]*\)', ']', text)
     return {
         'Absätze/Zeilen': [len(z) > 0 and (re.match(r'(#+|-|\||\*\*|>)', z) or [''])[0] for z in text.strip().split('\n')],
