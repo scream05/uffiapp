@@ -16,6 +16,9 @@ use yii\web\NotFoundHttpException;
  * Der Link enthält einen geheimen Schlüssel je Sitzung; der Vereins-Space selbst bleibt geschlossen.
  * Wer eine E-Mail angibt, bekommt eine Bestätigung mit persönlichem Link zum Ändern oder Abmelden.
  *
+ * Doppelt abgeschickt (Doppeltipp, Neuladen): Jedes Formular trägt eine Zufallskennung („absendung“). Nach dem Speichern geht es
+ * auf eine eigene Bestätigungsseite; dieselbe Kennung noch einmal führt nur dorthin statt in „Captcha schon benutzt“.
+ *
  * Schutz: Captcha (Gäste), verstecktes Feld, Mengenlimit je Anschluss, je Adresse und insgesamt.
  *
  * @property Module $module
@@ -25,6 +28,8 @@ class AnmeldenController extends Controller
     private const MAX_JE_ANSCHLUSS_STUNDE = 10;
     private const MAX_JE_ADRESSE_TAG = 3;
     private const MAX_GESAMT_STUNDE = 100;
+    /** So lange lässt sich die Bestätigungsseite neu laden (Sekunden) */
+    private const DANKE_SEKUNDEN = 3600;
 
     public function beforeAction($action)
     {
@@ -48,12 +53,23 @@ class AnmeldenController extends Controller
             $a->nachname = $p->lastname ?? null;
             $a->email = Yii::$app->user->identity->email;
         }
+        $absendung = Yii::$app->request->post('absendung');
+        $absendung = is_string($absendung) && preg_match('/^[\w-]{32}$/', $absendung) ? $absendung : null;
+        if ($absendung !== null) {
+            // Der zweite Versand wartet, bis der erste fertig ist (Freigabe spätestens am Ende der Anfrage)
+            $sperre = 'vv-absendung-' . $absendung;
+            Yii::$app->mutex->acquire($sperre, 10);
+            Yii::$app->response->on(\yii\web\Response::EVENT_AFTER_PREPARE, fn() => Yii::$app->mutex->release($sperre));
+            if (Yii::$app->cache->get($this->dankeSchluessel($v, $absendung))) {
+                return $this->redirect(['danke', 't' => $v->anmeldung_token, 'n' => $absendung]);
+            }
+        }
         $gesperrt = $v->anmeldungGesperrt();
         $hinweis = null;
         if ($gesperrt === null && $a->load(Yii::$app->request->post())) {
             if (trim((string)$a->webseite) !== '') {
                 // Bot: so tun, als wäre alles gut
-                return $this->render('danke', ['v' => $v, 'a' => $a, 'verein' => $verein]);
+                return $this->fertig($v, $a, $absendung);
             }
             if ($a->validate()) {
                 if (($hinweis = $this->limit($a)) === null) {
@@ -75,12 +91,40 @@ class AnmeldenController extends Controller
                         if ($a->email) {
                             $this->bestaetigung($vorhanden ?? $a, $v, $verein, $vorhanden !== null);
                         }
-                        return $this->render('danke', ['v' => $v, 'a' => $a, 'verein' => $verein]);
+                        return $this->fertig($v, $a, $absendung);
                     }
                 }
             }
         }
         return $this->render('index', ['v' => $v, 'a' => $a, 'verein' => $verein, 'gesperrt' => $gesperrt, 'hinweis' => $hinweis]);
+    }
+
+    /** Gespeichert: Angaben für die Bestätigungsseite kurz merken und dorthin weiterleiten (Neuladen schickt so nichts noch einmal ab) */
+    private function fertig(Versammlung $v, Anmeldung $a, ?string $absendung)
+    {
+        $absendung ??= Yii::$app->security->generateRandomString(32);
+        Yii::$app->cache->set($this->dankeSchluessel($v, $absendung),
+            $a->getAttributes(['vorname', 'nachname', 'begleitung', 'email']), self::DANKE_SEKUNDEN);
+        return $this->redirect(['danke', 't' => $v->anmeldung_token, 'n' => $absendung]);
+    }
+
+    private function dankeSchluessel(Versammlung $v, string $absendung): string
+    {
+        return 'vv-danke-' . $v->id . '-' . hash('sha256', $absendung);
+    }
+
+    /** Bestätigungsseite nach dem Absenden; nach Ablauf zurück zum Formular */
+    public function actionDanke($t = '', $n = '')
+    {
+        $v = $this->findeSitzung((string)$t);
+        $angaben = Yii::$app->cache->get($this->dankeSchluessel($v, (string)$n));
+        if (!is_array($angaben)) {
+            return $this->redirect(['index', 't' => $v->anmeldung_token]);
+        }
+        $this->view->title = 'Anmeldung: ' . $v->titel;
+        $a = new Anmeldung();
+        $a->setAttributes($angaben, false);
+        return $this->render('danke', ['v' => $v, 'a' => $a, 'verein' => new Verein(Space::findOne($v->space_id))]);
     }
 
     /** $f ausführen, während die Sitzung gesperrt ist (Platzzahl und Doppelte verlässlich prüfen) */

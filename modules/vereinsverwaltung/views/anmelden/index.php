@@ -12,6 +12,25 @@ use humhub\modules\vereinsverwaltung\models\Anmeldung;
 use humhub\widgets\form\ActiveForm;
 use humhub\widgets\form\CaptchaField;
 
+// Knopf nach dem ersten Absenden sperren (Doppeltipp); beim Zurückblättern wieder freigeben
+$this->registerJs(<<<'JS'
+;(function () {
+    var knopf = function () { return $('#vv-anmeldung button[type=submit]'); };
+    $(document).off('submit.vvAnmeldung').on('submit.vvAnmeldung', '#vv-anmeldung', function (e) {
+        if (knopf().prop('disabled')) {
+            e.preventDefault();
+            return;
+        }
+        if (!e.isDefaultPrevented()) {
+            knopf().prop('disabled', true).text('Wird gesendet …');
+        }
+    });
+    $(window).off('pageshow.vvAnmeldung').on('pageshow.vvAnmeldung', function () {
+        knopf().prop('disabled', false).text('Anmelden');
+    });
+})();
+JS, \yii\web\View::POS_READY, 'vv-anmeldung-einmal');
+
 ?>
 <div class="container" style="max-width:44rem">
 <div class="panel panel-default">
@@ -24,6 +43,7 @@ use humhub\widgets\form\CaptchaField;
             <?php if ($hinweis): ?><div class="alert alert-danger"><?= Html::encode($hinweis) ?></div><?php endif ?>
             <p>Bitte melden Sie sich hier an, damit wir planen können, wie viele Personen kommen. Ein Konto in der App brauchen Sie dafür nicht.</p>
             <?php $f = ActiveForm::begin(['id' => 'vv-anmeldung', 'enableClientValidation' => false]) ?>
+            <?= Html::hiddenInput('absendung', Yii::$app->security->generateRandomString(32), ['id' => null]) ?>
             <div class="row">
                 <div class="col-sm-6"><?= $f->field($a, 'vorname')->textInput(['maxlength' => 100, 'autocomplete' => 'given-name']) ?></div>
                 <div class="col-sm-6"><?= $f->field($a, 'nachname')->textInput(['maxlength' => 100, 'autocomplete' => 'family-name']) ?></div>
