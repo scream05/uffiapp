@@ -123,7 +123,7 @@ return [
     'Begrüßung' => 'Welcome',
     'Hallo' => 'Hi',
     'Willkommen in {ort}' => 'Welcome to {ort}',
-    'Termine, Abfuhr, Notdienste und Neues aus der Stadt – ohne Anmeldung. Mit kostenlosem Konto zusätzlich: Mängel melden, Abfuhr-Erinnerung aufs Handy und mitreden.' => 'Events, waste collection, emergency services and news from town – no login needed. With a free account you can also report issues, get waste collection reminders on your phone and join the conversation.',
+    'Termine, Abfuhr, Notdienste und Neues aus der {ort_art} – ohne Anmeldung. Mit kostenlosem Konto zusätzlich: Mängel melden, Abfuhr-Erinnerung aufs Handy und mitreden.' => 'Events, waste collection, emergency services and news from {ort} – no login needed. With a free account you can also report issues, get waste collection reminders on your phone and join the conversation.',
     'Konto anlegen' => 'Create account',
     'Betreiber: {betreiber} (in Gründung), {betreiber_ort} – kein Angebot der {ort_voll}.' => 'Operator: {betreiber} (being founded), {betreiber_ort} – not a service of the {ort_voll}.',
     'Wetter in {ort}' => 'Weather in {ort}',

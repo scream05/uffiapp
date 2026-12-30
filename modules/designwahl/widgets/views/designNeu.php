@@ -31,7 +31,7 @@ $sprache = str_starts_with(Yii::$app->language, 'de') ? [] : ['sprache' => Yii::
                             aria-label="<?= Yii::t('DesignwahlModule.base', 'Hinweis einklappen') ?>" title="<?= Yii::t('DesignwahlModule.base', 'Hinweis einklappen') ?>"><i class="fa fa-chevron-up" aria-hidden="true"></i></button>
                 </div>
                 <div class="dn-hero-mehr" id="dn-hero-mehr">
-                <p class="dn-hero-gast"><?= Yii::t('DesignwahlModule.base', 'Termine, Abfuhr, Notdienste und Neues aus der Stadt – ohne Anmeldung. Mit kostenlosem Konto zusätzlich: Mängel melden, Abfuhr-Erinnerung aufs Handy und mitreden.') ?></p>
+                <p class="dn-hero-gast"><?= \humhub\modules\designwahl\components\Gemeinde::t('DesignwahlModule.base', 'Termine, Abfuhr, Notdienste und Neues aus der {ort_art} – ohne Anmeldung. Mit kostenlosem Konto zusätzlich: Mängel melden, Abfuhr-Erinnerung aufs Handy und mitreden.') ?></p>
                 <p class="dn-hero-knoepfe">
                     <a class="dn-hero-knopf" href="<?= Html::encode(Url::to(['/user/auth/login'])) ?>" data-pjax-prevent><?= Yii::t('DesignwahlModule.base', 'Konto anlegen') ?></a>
                     <a class="dn-hero-knopf dn-hero-knopf-hell" href="<?= Html::encode(Url::to(['/user/auth/login'])) ?>" data-pjax-prevent><?= Yii::t('DesignwahlModule.base', 'Anmelden') ?></a>

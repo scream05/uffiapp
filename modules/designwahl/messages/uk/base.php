@@ -123,7 +123,7 @@ return [
     'Begrüßung' => 'Вітання',
     'Hallo' => 'Привіт',
     'Willkommen in {ort}' => 'Ласкаво просимо до {ort}',
-    'Termine, Abfuhr, Notdienste und Neues aus der Stadt – ohne Anmeldung. Mit kostenlosem Konto zusätzlich: Mängel melden, Abfuhr-Erinnerung aufs Handy und mitreden.' => 'Події, вивіз сміття, чергові служби й новини міста – без входу. З безкоштовним обліковим записом ще й: повідомляти про проблеми, отримувати нагадування про вивіз сміття на телефон і брати участь в обговореннях.',
+    'Termine, Abfuhr, Notdienste und Neues aus der {ort_art} – ohne Anmeldung. Mit kostenlosem Konto zusätzlich: Mängel melden, Abfuhr-Erinnerung aufs Handy und mitreden.' => 'Події, вивіз сміття, чергові служби й новини {ort_gen} – без входу. З безкоштовним обліковим записом ще й: повідомляти про проблеми, отримувати нагадування про вивіз сміття на телефон і брати участь в обговореннях.',
     'Konto anlegen' => 'Створити обліковий запис',
     'Betreiber: {betreiber} (in Gründung), {betreiber_ort} – kein Angebot der {ort_voll}.' => 'Оператор: {betreiber} (у процесі заснування), {betreiber_ort} – не є сервісом {ort_voll}.',
     'Wetter in {ort}' => 'Погода в {ort_pre}',

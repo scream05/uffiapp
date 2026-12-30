@@ -123,7 +123,7 @@ return [
     'Begrüßung' => 'Karşılama',
     'Hallo' => 'Merhaba',
     'Willkommen in {ort}' => '{ort}\'e hoş geldin',
-    'Termine, Abfuhr, Notdienste und Neues aus der Stadt – ohne Anmeldung. Mit kostenlosem Konto zusätzlich: Mängel melden, Abfuhr-Erinnerung aufs Handy und mitreden.' => 'Etkinlikler, çöp toplama, nöbetçi hizmetler ve şehirden haberler – giriş yapmadan. Ücretsiz bir hesapla ayrıca: sorun bildir, çöp toplama hatırlatmasını telefonuna al ve sohbete katıl.',
+    'Termine, Abfuhr, Notdienste und Neues aus der {ort_art} – ohne Anmeldung. Mit kostenlosem Konto zusätzlich: Mängel melden, Abfuhr-Erinnerung aufs Handy und mitreden.' => 'Etkinlikler, çöp toplama, nöbetçi hizmetler ve {ort} haberleri – giriş yapmadan. Ücretsiz bir hesapla ayrıca: sorun bildir, çöp toplama hatırlatmasını telefonuna al ve sohbete katıl.',
     'Konto anlegen' => 'Hesap oluştur',
     'Betreiber: {betreiber} (in Gründung), {betreiber_ort} – kein Angebot der {ort_voll}.' => 'İşletmeci: {betreiber} (kuruluş aşamasında), {betreiber_ort} – {ort_voll}\'nin bir hizmeti değildir.',
     'Wetter in {ort}' => '{ort}\'da hava',

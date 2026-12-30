@@ -123,7 +123,7 @@ return [
     'Begrüßung' => 'Приветствие',
     'Hallo' => 'Привет',
     'Willkommen in {ort}' => 'Добро пожаловать в {ort}',
-    'Termine, Abfuhr, Notdienste und Neues aus der Stadt – ohne Anmeldung. Mit kostenlosem Konto zusätzlich: Mängel melden, Abfuhr-Erinnerung aufs Handy und mitreden.' => 'События, вывоз мусора, дежурные службы и новости города – без входа. С бесплатным аккаунтом ещё и: сообщать о проблемах, получать напоминания о вывозе мусора на телефон и участвовать в обсуждениях.',
+    'Termine, Abfuhr, Notdienste und Neues aus der {ort_art} – ohne Anmeldung. Mit kostenlosem Konto zusätzlich: Mängel melden, Abfuhr-Erinnerung aufs Handy und mitreden.' => 'События, вывоз мусора, дежурные службы и новости {ort_gen} – без входа. С бесплатным аккаунтом ещё и: сообщать о проблемах, получать напоминания о вывозе мусора на телефон и участвовать в обсуждениях.',
     'Konto anlegen' => 'Создать аккаунт',
     'Betreiber: {betreiber} (in Gründung), {betreiber_ort} – kein Angebot der {ort_voll}.' => 'Оператор: {betreiber} (в процессе учреждения), {betreiber_ort} – не сервис {ort_voll}.',
     'Wetter in {ort}' => 'Погода в {ort_pre}',

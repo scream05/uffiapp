@@ -123,7 +123,7 @@ return [
     'Begrüßung' => 'ترحيب',
     'Hallo' => 'مرحبًا',
     'Willkommen in {ort}' => 'مرحبًا بك في {ort}',
-    'Termine, Abfuhr, Notdienste und Neues aus der Stadt – ohne Anmeldung. Mit kostenlosem Konto zusätzlich: Mängel melden, Abfuhr-Erinnerung aufs Handy und mitreden.' => 'المواعيد وجمع النفايات وخدمات الطوارئ وأخبار المدينة – بدون تسجيل دخول. ومع حساب مجاني يمكنك أيضًا: الإبلاغ عن الأعطال، وتلقي تذكير بمواعيد جمع النفايات على هاتفك، والمشاركة في النقاش.',
+    'Termine, Abfuhr, Notdienste und Neues aus der {ort_art} – ohne Anmeldung. Mit kostenlosem Konto zusätzlich: Mängel melden, Abfuhr-Erinnerung aufs Handy und mitreden.' => 'المواعيد وجمع النفايات وخدمات الطوارئ وأخبار {ort} – بدون تسجيل دخول. ومع حساب مجاني يمكنك أيضًا: الإبلاغ عن الأعطال، وتلقي تذكير بمواعيد جمع النفايات على هاتفك، والمشاركة في النقاش.',
     'Konto anlegen' => 'إنشاء حساب',
     'Betreiber: {betreiber} (in Gründung), {betreiber_ort} – kein Angebot der {ort_voll}.' => 'المشغّل: {betreiber} (قيد التأسيس), {betreiber_ort} – ليست خدمة تابعة ل{ort_voll}.',
     'Wetter in {ort}' => 'الطقس في {ort}',
