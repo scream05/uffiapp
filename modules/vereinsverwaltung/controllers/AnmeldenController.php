@@ -53,31 +53,29 @@ class AnmeldenController extends Controller
         if ($gesperrt === null && $a->load(Yii::$app->request->post())) {
             if (trim((string)$a->webseite) !== '') {
                 // Bot: so tun, als wäre alles gut
-                return $this->render('danke', ['v' => $v, 'a' => $a, 'verein' => $verein, 'doppelt' => false]);
+                return $this->render('danke', ['v' => $v, 'a' => $a, 'verein' => $verein]);
             }
             if ($a->validate()) {
                 if (($hinweis = $this->limit($a)) === null) {
                     // Zwei Anmeldungen im selben Augenblick (oder Doppelklick): nacheinander prüfen und speichern
-                    $doppelt = false;
-                    $hinweis = $this->gesperrt($v, function () use ($v, $a, &$doppelt) {
-                        if ($doppelt = $a->istDoppelt()) {
-                            return null;
-                        }
-                        if (($grund = $v->anmeldungGesperrt($a->personen())) === null) {
+                    // Schon vorhanden: Die Seite zeigt dasselbe wie sonst, sonst ließe sich ablesen, wer angemeldet ist.
+                    // Was gilt, steht nur in der Mail an die angegebene Adresse. Platzzahl zuerst, auch die verriete es sonst.
+                    $vorhanden = null;
+                    $hinweis = $this->gesperrt($v, function () use ($v, $a, &$vorhanden) {
+                        if (($grund = $v->anmeldungGesperrt($a->personen())) === null && ($vorhanden = $a->vorhandene()) === null) {
                             $a->quelle = 'link';
                             $a->save(false);
                         }
                         return $grund;
                     });
-                    if ($doppelt) {
-                        return $this->render('danke', ['v' => $v, 'a' => $a, 'verein' => $verein, 'doppelt' => true]);
-                    }
                     if ($hinweis === null) {
-                        $verein->log('anmeldung', "{$v->titel}: Anmeldung über Link (" . $a->personen() . ' Pers.)');
-                        if ($a->email) {
-                            $this->bestaetigung($a, $v, $verein);
+                        if ($vorhanden === null) {
+                            $verein->log('anmeldung', "{$v->titel}: Anmeldung über Link (" . $a->personen() . ' Pers.)');
                         }
-                        return $this->render('danke', ['v' => $v, 'a' => $a, 'verein' => $verein, 'doppelt' => false]);
+                        if ($a->email) {
+                            $this->bestaetigung($vorhanden ?? $a, $v, $verein, $vorhanden !== null);
+                        }
+                        return $this->render('danke', ['v' => $v, 'a' => $a, 'verein' => $verein]);
                     }
                 }
             }
@@ -146,12 +144,16 @@ class AnmeldenController extends Controller
         return $v;
     }
 
-    private function bestaetigung(Anmeldung $a, Versammlung $v, Verein $verein): void
+    private function bestaetigung(Anmeldung $a, Versammlung $v, Verein $verein, bool $vorhanden = false): void
     {
         $wo = $v->form === 'virtuell' ? 'online' : 'in ' . $v->ort . ($v->form === 'hybrid' ? ' (oder online)' : '');
-        $text = "Guten Tag {$a->getName()},\n\nvielen Dank für Ihre Anmeldung zur\n\n{$v->titel}\nam {$v->zeitText()}\n$wo.\n\n"
+        $text = "Guten Tag {$a->getName()},\n\n"
+            . ($vorhanden ? "unter Ihrem Namen und dieser E-Mail-Adresse gibt es schon eine Anmeldung. Sie gilt unverändert weiter, es wurde nichts doppelt eingetragen. Es geht um die\n\n"
+                : "vielen Dank für Ihre Anmeldung zur\n\n")
+            . "{$v->titel}\nam {$v->zeitText()}\n$wo.\n\n"
             . 'Angemeldet: ' . $a->personen() . ($a->begleitung ? ' Personen (Sie und ' . $a->begleitung . ' Begleitperson' . ($a->begleitung > 1 ? 'en' : '') . ')' : ' Person') . "\n\n"
             . "Wenn sich etwas ändert oder Sie doch nicht kommen können, nutzen Sie bitte diesen persönlichen Link:\n" . $a->statusUrl() . "\n\n"
+            . ($vorhanden ? "Wollten Sie eine weitere Person mit gleichem Namen anmelden? Dann erhöhen Sie über den Link bitte die Zahl der Begleitpersonen.\n\n" : '')
             . "Falls Sie sich nicht selbst angemeldet haben, können Sie die Anmeldung über denselben Link löschen.\n\n"
             . "Den Termin können Sie über den Anhang in Ihren Kalender übernehmen.\n\n" . $verein->gruss();
         $verein->mail($a->email, 'Anmeldung bestätigt: ' . $v->titel . ' am ' . date('d.m.Y', strtotime($v->beginn)), $text,
@@ -178,13 +180,21 @@ class AnmeldenController extends Controller
         return null;
     }
 
+    /** Lesen, prüfen und erhöhen unter einer Sperre, damit gleichzeitige Anfragen nicht denselben Stand verbrauchen */
     private function zaehlen(string $key, int $max, int $sekunden): bool
     {
-        $n = (int)Yii::$app->cache->get($key);
-        if ($n >= $max) {
+        if (!Yii::$app->mutex->acquire($key, 5)) {
             return false;
         }
-        Yii::$app->cache->set($key, $n + 1, $sekunden);
-        return true;
+        try {
+            $n = (int)Yii::$app->cache->get($key);
+            if ($n >= $max) {
+                return false;
+            }
+            Yii::$app->cache->set($key, $n + 1, $sekunden);
+            return true;
+        } finally {
+            Yii::$app->mutex->release($key);
+        }
     }
 }

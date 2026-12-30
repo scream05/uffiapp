@@ -278,13 +278,11 @@ class VersammlungController extends BaseController
         if (!$a->validate()) {
             return $this->zurueck('versammlung/ansehen', ['id' => $v->id], null, implode(' ', $a->getFirstErrors()));
         }
-        if ($a->istDoppelt()) {
-            return $this->zurueck('versammlung/ansehen', ['id' => $v->id], null, $a->getName() . ' ist schon angemeldet.');
-        }
+        $gleich = $a->istDoppelt() ? ' Hinweis: Unter diesem Namen gibt es schon eine Anmeldung. Falls es dieselbe Person ist, bitte eine davon löschen.' : '';
         $a->save(false);
         $this->verein->log('anmeldung', "{$v->titel}: von Hand nachgetragen (" . $a->personen() . ' Pers.)');
         $voll = $v->anmeldung_max && $v->angemeldetePersonen() > (int)$v->anmeldung_max ? ' Hinweis: Damit ist die Höchstzahl überschritten.' : '';
-        return $this->zurueck('versammlung/ansehen', ['id' => $v->id, '#' => 'anmeldungen'], $a->getName() . ' eingetragen.' . $voll);
+        return $this->zurueck('versammlung/ansehen', ['id' => $v->id, '#' => 'anmeldungen'], $a->getName() . ' eingetragen.' . $gleich . $voll);
     }
 
     public function actionAnmeldungLoeschen($id, $anmeldung)

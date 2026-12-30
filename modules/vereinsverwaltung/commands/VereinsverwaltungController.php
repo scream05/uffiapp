@@ -7,6 +7,7 @@ use humhub\modules\vereinsverwaltung\components\Geld;
 use humhub\modules\vereinsverwaltung\components\Kasse;
 use humhub\modules\vereinsverwaltung\components\Sepa;
 use humhub\modules\vereinsverwaltung\components\Verein;
+use humhub\modules\vereinsverwaltung\models\Anmeldung;
 use humhub\modules\vereinsverwaltung\models\Buchung;
 use humhub\modules\vereinsverwaltung\models\Forderung;
 use humhub\modules\vereinsverwaltung\models\Lastschrift;
@@ -130,6 +131,17 @@ class VereinsverwaltungController extends Controller
             $vs->save(false);
             $this->pruef('Tagesordnung erkannt', $vs->tops() === ['Begrüßung', 'Wahlen', 'Verschiedenes']);
             $this->pruef('Kalenderanhang', str_contains($vs->ics('Testverein'), 'DTSTART;TZID=Europe/Berlin:' . $jahr . '0320T190000'));
+
+            $anm = fn(array $x) => new Anmeldung($x + ['versammlung_id' => $vs->id, 'space_id' => $space->id, 'vorname' => 'Test', 'nachname' => 'Gleich', 'begleitung' => 1, 'quelle' => 'link']);
+            $a1 = $anm(['email' => 'test@example.invalid']);
+            $this->pruef('Anmeldung: neu ist nicht vorhanden', $a1->vorhandene() === null && $a1->save(false));
+            $this->pruef('Anmeldung: gleicher Name + E-Mail erkannt', $anm(['nachname' => 'GLEICH', 'email' => 'Test@example.invalid'])->vorhandene()?->id === $a1->id);
+            $this->pruef('Anmeldung: gleicher Name, andere E-Mail = weitere Person', $anm(['email' => 'zwei@example.invalid'])->vorhandene() === null);
+            $a2 = $anm([]);
+            $this->pruef('Anmeldung: gleicher Name ohne E-Mail = weitere Person', $a2->vorhandene() === null && $a2->save(false));
+            $this->pruef('Anmeldung: Doppelklick ohne E-Mail erkannt', $anm([])->vorhandene()?->id === $a2->id);
+            $a2->updateAttributes(['created_at' => date('Y-m-d H:i:s', time() - 3600)]);
+            $this->pruef('Anmeldung: ohne E-Mail später = weitere Person', $anm([])->vorhandene() === null);
 
             Mitglied::findOne($m2->id)->updateAttributes(['status' => 'ausgetreten', 'austritt' => "$jahr-12-31"]);
             $m = Mitglied::findOne($m2->id);

@@ -25,6 +25,9 @@ if MODEL == 'jinaai/jina-embeddings-v2-base-de':
     TextEmbedding.add_custom_model(model=geladen, pooling=PoolingType.MEAN, normalization=True, dim=768,
                                    sources=ModelSource(hf=MODEL), model_file='onnx/model_fp16.onnx')
 model = TextEmbedding(geladen, threads=int(os.environ.get('EMBED_THREADS', '2')))
+MAX_EMBED = 2_000_000  # Bytes je Anfrage: 64 Abschnitte zu 3000 Zeichen, großzügig gerechnet
+MAX_SUCHE = 256_000
+VERBINDUNGEN = 16
 lock = threading.Lock()  # ein Rechenauftrag zur Zeit, sonst wächst der Speicherbedarf
 DIM = len(next(iter(model.query_embed(['Uffenheim']))))
 
@@ -55,7 +58,46 @@ def load_index(datei=INDEX):
         return dict(index)
 
 
+class Server(ThreadingHTTPServer):
+    """Höchstens VERBINDUNGEN gleichzeitig: weitere warten kurz und werden dann getrennt"""
+    daemon_threads = True
+    plaetze = threading.BoundedSemaphore(VERBINDUNGEN)
+
+    def process_request(self, request, client_address):
+        if not self.plaetze.acquire(timeout=2):
+            return self.shutdown_request(request)
+        try:
+            super().process_request(request, client_address)
+        except BaseException:
+            self.plaetze.release()
+            raise
+
+    def process_request_thread(self, request, client_address):
+        try:
+            super().process_request_thread(request, client_address)
+        finally:
+            self.plaetze.release()
+
+
 class Handler(BaseHTTPRequestHandler):
+    timeout = 30  # Sekunden ohne Daten vom Client, dann trennen
+
+    def koerper(self, grenze):
+        """Anfragekörper lesen; None = schon mit Fehler beantwortet. Länge prüfen, bevor etwas in den Speicher kommt."""
+        laenge = self.headers.get('Content-Length', '')
+        if not (laenge.isascii() and laenge.isdigit()) or self.headers.get('Transfer-Encoding'):
+            status, fehler = 411, 'Content-Length fehlt oder ist ungültig'
+        elif len(laenge) > 12 or int(laenge) > grenze:
+            status, fehler = 413, f'Anfrage zu groß (höchstens {grenze} Bytes)'
+        else:
+            daten = self.rfile.read(int(laenge))
+            if len(daten) == int(laenge):
+                return daten
+            status, fehler = 400, 'Anfrage unvollständig'
+        self.close_connection = True
+        self.reply(status, {'fehler': fehler})
+        return None
+
     def do_GET(self):
         self.reply(200, {'modell': MODEL})
 
@@ -64,8 +106,11 @@ class Handler(BaseHTTPRequestHandler):
             return self.suche()
         if self.path != '/embed':
             return self.reply(404, {'fehler': 'unbekannter Pfad'})
+        daten = self.koerper(MAX_EMBED)
+        if daten is None:
+            return None
         try:
-            req = json.loads(self.rfile.read(int(self.headers.get('Content-Length', 0))))
+            req = json.loads(daten)
             texte = [str(t) for t in req['texte']][:64]
         except (ValueError, KeyError, TypeError):
             return self.reply(400, {'fehler': 'erwartet {"texte": [...]}'})
@@ -76,8 +121,11 @@ class Handler(BaseHTTPRequestHandler):
         self.reply(200, {'modell': MODEL, 'dim': int(v.shape[1]), 'vektoren': v.round(6).tolist()})
 
     def suche(self):
+        daten = self.koerper(MAX_SUCHE)
+        if daten is None:
+            return None
         try:
-            req = json.loads(self.rfile.read(int(self.headers.get('Content-Length', 0))))
+            req = json.loads(daten)
             frage = str(req['frage'])[:4000]
         except (ValueError, KeyError, TypeError):
             return self.reply(400, {'fehler': 'erwartet {"frage": "..."}'})
@@ -117,4 +165,4 @@ def preload():
 
 
 threading.Thread(target=preload, daemon=True).start()  # erste Frage nach dem Start nicht warten lassen
-ThreadingHTTPServer(('0.0.0.0', 8000), Handler).serve_forever()
+Server(('0.0.0.0', 8000), Handler).serve_forever()

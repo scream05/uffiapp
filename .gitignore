@@ -1,5 +1,25 @@
 .env
 secrets/
+.env.bak*
+# Betriebsdaten und Sicherungen (enthalten Datenbank, Uploads und Zugangsdaten)
+/backups/
+/sicherung/
+/humhub-data/
+/mysql-data/
+/abfall/
+/rss/
+/wissen/
+/wissen-sperrliste.txt
+/vorleser/stimmen/
+/vorleser/whisper/
+/modules/gewerbe/vendor/
+/modules/stadtrat/vendor-py/
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.sql
+*.sql.gz
 __pycache__/
 embeddings/cache/
 modules/ki-assistent/vendor/

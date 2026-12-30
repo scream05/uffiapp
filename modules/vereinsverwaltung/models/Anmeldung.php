@@ -106,12 +106,33 @@ class Anmeldung extends ActiveRecord
     /** Gleicher Name (ohne Groß-/Kleinschreibung) schon angemeldet? */
     public function istDoppelt(): bool
     {
+        return $this->gleicherName()->exists();
+    }
+
+    /**
+     * Dieselbe Anmeldung noch einmal abgeschickt? Der Name allein genügt nicht (zwei Personen können gleich heißen):
+     * mit E-Mail zählen Name + Adresse, ohne E-Mail nur eine gleiche Anmeldung der letzten 10 Minuten (Doppelklick).
+     */
+    public function vorhandene(): ?self
+    {
+        $q = $this->gleicherName()->orderBy(['id' => SORT_DESC]);
+        if ($this->email) {
+            $q->andWhere('LOWER(email) = :e', [':e' => mb_strtolower($this->email)]);
+        } else {
+            $q->andWhere(['email' => null, 'begleitung' => (int)$this->begleitung])
+                ->andWhere(['>=', 'created_at', date('Y-m-d H:i:s', time() - 600)]);
+        }
+        return $q->one();
+    }
+
+    private function gleicherName(): \yii\db\ActiveQuery
+    {
         $q = self::find()->where(['versammlung_id' => $this->versammlung_id])
             ->andWhere('LOWER(vorname) = :v AND LOWER(nachname) = :n', [':v' => mb_strtolower($this->vorname), ':n' => mb_strtolower($this->nachname)]);
         if (!$this->isNewRecord) {
             $q->andWhere(['!=', 'id', $this->id]);
         }
-        return $q->exists();
+        return $q;
     }
 
     public function statusUrl(): string

@@ -12,6 +12,7 @@ use humhub\modules\vereinsverwaltung\models\Anmeldung;
 $c = $this->context;
 $personen = array_sum(array_map(fn($a) => $a->personen(), $anmeldungen));
 $begleitung = $personen - count($anmeldungen);
+$namen = array_count_values(array_map(fn($a) => mb_strtolower($a->getListenName()), $anmeldungen));
 $gesperrt = $v->anmeldungGesperrt();
 ?>
 <h4 class="mt-4" id="anmeldungen">Anmeldungen</h4>
@@ -80,7 +81,7 @@ JS) ?>
             <tbody>
             <?php foreach ($anmeldungen as $a): ?>
                 <tr>
-                    <td><?= Html::encode($a->nachname) ?></td>
+                    <td><?= Html::encode($a->nachname) ?><?= $namen[mb_strtolower($a->getListenName())] > 1 ? ' <span class="badge bg-warning text-dark" title="Zwei Personen mit gleichem Namen oder doppelt angemeldet? Bitte prüfen.">Name mehrfach</span>' : '' ?></td>
                     <td><?= Html::encode($a->vorname) ?></td>
                     <td class="text-end"><?= (int)$a->begleitung ?: '–' ?></td>
                     <td><?= Html::encode((string)$a->email) ?></td>

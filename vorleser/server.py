@@ -19,6 +19,7 @@ import json
 import os
 import re
 import threading
+import time
 import urllib.error
 import urllib.request
 import wave
@@ -34,6 +35,16 @@ TEMPO = float(os.environ.get('PIPER_TEMPO', '1.0'))  # length_scale: >1 langsame
 WHISPER = os.environ.get('WHISPER_MODELL', 'small')  # small: ~1 s je Sekunde Audio auf 4 Kernen, ~1 GB Speicher
 ZEITLIMIT = int(os.environ.get('VORLESER_ZEITLIMIT', '1800'))  # Sekunden je Auftrag
 lock = threading.Lock()  # ein Auftrag zur Zeit
+# Kostenschutz Gemini: nur diese Modelle, ein Aufruf zur Zeit, begrenzte Textlänge und Aufrufe je Tag (beide Apps zusammen;
+# üblich sind 1–2 je Kurzfassung mit rund 1400 Zeichen). Der Tageszähler übersteht Neustarts.
+GEMINI_MODELLE = os.environ.get('GEMINI_MODELLE', 'gemini-3.8-flash-tts').split(',')
+GEMINI_JE_TAG = int(os.environ.get('GEMINI_JE_TAG', '30'))
+GEMINI_ZEICHEN = int(os.environ.get('GEMINI_ZEICHEN', '10000'))
+GEMINI_ZAEHLER = os.environ.get('GEMINI_ZAEHLER', '/whisper/.gemini-zaehler.json')
+gemini_lock = threading.Lock()
+aufnahme_lock = threading.Lock()  # nur eine Aufnahme (bis 100 MB) zur Zeit im Speicher
+MAX_TEXT = 200_000  # Bytes je Textauftrag
+VERBINDUNGEN = 8
 # Jeder Auftrag in einem eigenen Prozess, der danach endet: onnxruntime/CTranslate2 geben sonst ~400 MB nicht zurück
 _ctx = multiprocessing.get_context('spawn')
 
@@ -113,6 +124,35 @@ def gemini(text: str, modell: str, stimme: str) -> bytes:
     return buf.getvalue()
 
 
+class Abgelehnt(Exception):
+    def __init__(self, status, fehler):
+        super().__init__(fehler)
+        self.status = status
+
+
+def gemini_begrenzt(text: str, modell: str, stimme: str) -> bytes:
+    if modell not in GEMINI_MODELLE:
+        raise Abgelehnt(400, f'Modell nicht freigegeben: {modell[:60]}')
+    if len(text) > GEMINI_ZEICHEN:
+        raise Abgelehnt(413, f'Text zu lang (höchstens {GEMINI_ZEICHEN} Zeichen)')
+    with gemini_lock:
+        heute = time.strftime('%Y-%m-%d')
+        try:
+            with open(GEMINI_ZAEHLER) as f:
+                stand = json.load(f)
+            n = int(stand['anzahl']) if stand['tag'] == heute else 0
+        except FileNotFoundError:
+            n = 0
+        # Vor dem Aufruf zählen, auch Fehlversuche; ist der Zähler nicht les- oder schreibbar, gibt es keinen Aufruf
+        if n >= GEMINI_JE_TAG:
+            print(f'Gemini: Tagesgrenze von {GEMINI_JE_TAG} Aufrufen erreicht', flush=True)
+            raise Abgelehnt(429, f'Tagesgrenze von {GEMINI_JE_TAG} Gemini-Aufrufen erreicht')
+        with open(GEMINI_ZAEHLER + '.neu', 'w') as f:
+            json.dump({'tag': heute, 'anzahl': n + 1}, f)
+        os.replace(GEMINI_ZAEHLER + '.neu', GEMINI_ZAEHLER)
+        return gemini(text, modell, stimme)
+
+
 def abschrift(wav: bytes) -> str:
     from faster_whisper import WhisperModel
     with wave.open(io.BytesIO(wav)) as w:
@@ -147,24 +187,70 @@ def abschrift(wav: bytes) -> str:
         gc.collect()
 
 
+class Server(ThreadingHTTPServer):
+    """Höchstens VERBINDUNGEN gleichzeitig: weitere warten kurz und werden dann getrennt"""
+    daemon_threads = True
+    plaetze = threading.BoundedSemaphore(VERBINDUNGEN)
+
+    def process_request(self, request, client_address):
+        if not self.plaetze.acquire(timeout=2):
+            return self.shutdown_request(request)
+        try:
+            super().process_request(request, client_address)
+        except BaseException:
+            self.plaetze.release()
+            raise
+
+    def process_request_thread(self, request, client_address):
+        try:
+            super().process_request_thread(request, client_address)
+        finally:
+            self.plaetze.release()
+
+
 class Handler(BaseHTTPRequestHandler):
+    timeout = 30  # Sekunden ohne Daten vom Client, dann trennen
+
+    def koerper(self, grenze):
+        """Anfragekörper lesen; None = schon mit Fehler beantwortet. Länge prüfen, bevor etwas in den Speicher kommt."""
+        laenge = self.headers.get('Content-Length', '')
+        if not (laenge.isascii() and laenge.isdigit()) or self.headers.get('Transfer-Encoding'):
+            status, fehler = 411, 'Content-Length fehlt oder ist ungültig'
+        elif len(laenge) > 12 or int(laenge) > grenze:
+            status, fehler = 413, f'Anfrage zu groß (höchstens {grenze} Bytes)'
+        else:
+            daten = self.rfile.read(int(laenge))
+            if len(daten) == int(laenge):
+                return daten
+            status, fehler = 400, 'Anfrage unvollständig'
+        self.close_connection = True
+        self.antwort(status, 'application/json', json.dumps({'fehler': fehler}).encode())
+        return None
+
     def do_GET(self):
         self.antwort(200, 'application/json', json.dumps({'stimme': os.path.basename(STIMME), 'abschrift': WHISPER}).encode())
 
     def do_POST(self):
         try:
-            laenge = int(self.headers.get('Content-Length') or 0)
             if self.path.rstrip('/') == '/abschrift':
-                if not 0 < laenge <= 100_000_000:
-                    return self.antwort(400, 'application/json', b'{"fehler":"keine Aufnahme"}')
-                return self.antwort(200, 'application/json', json.dumps({'text': im_prozess(abschrift, self.rfile.read(laenge))}).encode())
-            auftrag = json.loads(self.rfile.read(min(laenge, 200_000)) or b'{}')
+                with aufnahme_lock:
+                    daten = self.koerper(100_000_000)
+                    if daten is None:
+                        return None
+                    text = im_prozess(abschrift, daten)
+                return self.antwort(200, 'application/json', json.dumps({'text': text}).encode())
+            daten = self.koerper(MAX_TEXT)
+            if daten is None:
+                return None
+            auftrag = json.loads(daten or b'{}')
             text = str(auftrag.get('text') or '').strip()
             if not text:
                 return self.antwort(400, 'application/json', b'{"fehler":"kein Text"}')
             if self.path.rstrip('/') == '/gemini':
-                return self.antwort(200, 'audio/wav', gemini(text, str(auftrag.get('modell')), str(auftrag.get('stimme'))))
+                return self.antwort(200, 'audio/wav', gemini_begrenzt(text, str(auftrag.get('modell')), str(auftrag.get('stimme'))))
             self.antwort(200, 'audio/wav', im_prozess(vorlesen, text))
+        except Abgelehnt as e:
+            self.antwort(e.status, 'application/json', json.dumps({'fehler': str(e)}).encode())
         except Exception as e:  # noqa: BLE001
             self.antwort(500, 'application/json', json.dumps({'fehler': str(e)}).encode())
 
@@ -180,4 +266,4 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == '__main__':
-    ThreadingHTTPServer(('0.0.0.0', 5000), Handler).serve_forever()
+    Server(('0.0.0.0', 5000), Handler).serve_forever()
