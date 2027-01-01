@@ -104,14 +104,15 @@ def fetch_zeitraum(street, number, zeitraum=None):
     radios = [t for t in re.findall(r"<INPUT[^>]*>", page, re.I) if re.search(r'NAME="Zeitraum"', t, re.I)]
     wert = {t: html.unescape(re.search(r'VALUE="([^"]*)"', t, re.I).group(1)) for t in radios}
     angeboten = list(wert.values())
-    if not angeboten:
-        raise RuntimeError("Portal bietet keinen Zeitraum an (Seite geändert?)")
-    if zeitraum is None:
+    # Die Jahresauswahl gibt es nur, solange das Portal zwei Jahre anbietet (etwa im Dezember). Sonst ohne Zeitraum
+    # abrufen; hat sich die Seite wirklich geändert, fehlt unten die Terminliste und die alte Datei bleibt stehen.
+    if zeitraum is None and angeboten:
         zeitraum = next((wert[t] for t in radios if re.search(r"\bCHECKED\b", t, re.I)), angeboten[-1])
+    auswahl = {"Zeitraum": zeitraum} if zeitraum is not None else {}
     f = fields(page)
-    f.update(Ort=ORT, SubmitAction="CITYCHANGED", Zeitraum=zeitraum)
+    f.update(Ort=ORT, SubmitAction="CITYCHANGED", **auswahl)
     f = fields(post(f))
-    f.update(Ort=ORT, Strasse=street, Hausnummer=number, SubmitAction="forward", Zeitraum=zeitraum)
+    f.update(Ort=ORT, Strasse=street, Hausnummer=number, SubmitAction="forward", **auswahl)
     for i in range(1, 12):
         f["ContainerGewaehlt_%d" % i] = "on"
     page = post(f)
